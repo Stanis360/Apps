@@ -1,0 +1,478 @@
+{
+	id: "5ADBF17A88388864"
+	filename: "chemie"
+	group: "46132AA0784D686B"
+	order_index: 4
+	icon: {
+		id: "bunkerwerk:bauplan_chemie"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "5684136FDE90DD45"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "5684136FDE90DD45"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.75d
+			tasks: [
+				{
+					id: "7D891796ACA06C85"
+					type: "advancement"
+					advancement: "bunkerwerk:halle_chemie"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "22CCCDB8CE32468D"
+					type: "item"
+					item: {
+						id: "minecraft:cooked_beef"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "18F5252DDCB277A7"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"7A36D0D7314B684B"
+			]
+			icon: {
+				id: "bunkerwerk:bauplan_chemie"
+				count: 1
+			}
+		}
+		{
+			id: "6D94CF36EF52FC40"
+			x: 2.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6264EECD4F32F107"
+					type: "item"
+					item: {
+						id: "bunkerwerk:bauplan_chemie"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "26A1A39DA6881026"
+					type: "item"
+					item: {
+						id: "bunkerwerk:leitung"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"5684136FDE90DD45"
+			]
+		}
+		{
+			id: "11B839D8899E378A"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "77715A72EB852C15"
+					type: "item"
+					item: {
+						id: "bunkerwerk:trennsaeule"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "165D72AE7E774454"
+					type: "item"
+					item: {
+						id: "bunkerwerk:staub_schwefel"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"6D94CF36EF52FC40"
+				"031F3CF5F65C1AC0"
+			]
+		}
+		{
+			id: "36DF330E9D9B2F4E"
+			x: 6.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "0FAE98B734870E29"
+					type: "item"
+					item: {
+						id: "bunkerwerk:cracker"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "3C1199AAD1F3C457"
+					type: "item"
+					item: {
+						id: "bunkerwerk:feuerfestziegel"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"11B839D8899E378A"
+			]
+		}
+		{
+			id: "029FB5297D827E3F"
+			x: 9.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "5BC13136746E16FC"
+					type: "item"
+					item: {
+						id: "bunkerwerk:druckreaktor"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "1B35F6463B82D956"
+					type: "item"
+					item: {
+						id: "bunkerwerk:ventil"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"36DF330E9D9B2F4E"
+			]
+		}
+		{
+			id: "3687ED34D1A422E1"
+			x: 11.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "0FEB9F3053EDB2A7"
+					type: "item"
+					item: {
+						id: "bunkerwerk:kunststoff"
+						count: 1
+					}
+					count: 64L
+				}
+			]
+			rewards: [
+				{
+					id: "0B021DE2C32EFB50"
+					type: "item"
+					item: {
+						id: "minecraft:bread"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "463BE3AA6FFEF68B"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"029FB5297D827E3F"
+			]
+		}
+		{
+			id: "171D1966A081D087"
+			x: 4.5d
+			y: 1.75d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "040FF9CEE60E6F28"
+					type: "item"
+					item: {
+						id: "bunkerwerk:filterpresse"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "638E3401EB41DBD9"
+					type: "item"
+					item: {
+						id: "bunkerwerk:staub_salz"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"6D94CF36EF52FC40"
+				"031F3CF5F65C1AC0"
+			]
+		}
+		{
+			id: "17A1713A715724A5"
+			x: 6.75d
+			y: 1.75d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1676DBEEC4BFBF68"
+					type: "item"
+					item: {
+						id: "bunkerwerk:elektrolysebad"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "396F310187FB45F6"
+					type: "item"
+					item: {
+						id: "bunkerwerk:staub_salz"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"171D1966A081D087"
+			]
+		}
+		{
+			id: "17297662DA89FB48"
+			x: 9.0d
+			y: 1.75d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "201FD418728C0C8B"
+					type: "item"
+					item: {
+						id: "bunkerwerk:mischreaktor"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "25F5C1A7535E4440"
+					type: "item"
+					item: {
+						id: "bunkerwerk:staub_schwefel"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"17A1713A715724A5"
+			]
+		}
+		{
+			id: "6EBFE7C461D5C009"
+			x: 11.25d
+			y: 1.75d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "668A436510CA467F"
+					type: "item"
+					item: {
+						id: "bunkerwerk:katalysator"
+						count: 1
+					}
+					count: 2L
+				}
+				{
+					id: "73945DA31D05E2E0"
+					type: "item"
+					item: {
+						id: "bunkerwerk:dotierstoff"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "0013EA497E0F68C8"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"17297662DA89FB48"
+			]
+		}
+		{
+			id: "5955AC8B627AA7C8"
+			x: 4.5d
+			y: -1.75d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "49B44ECBD82B8E4E"
+					type: "item"
+					item: {
+						id: "bunkerwerk:gasverfluessiger"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "4734775639F42EBA"
+					type: "item"
+					item: {
+						id: "minecraft:packed_ice"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"6D94CF36EF52FC40"
+			]
+		}
+		{
+			id: "66B3FCDF69963FF1"
+			x: 9.0d
+			y: 5.25d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "2BC12E1464BE933A"
+					type: "item"
+					item: {
+						id: "bunkerwerk:kristallzuechter"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "76B164E23C566197"
+					type: "item"
+					item: {
+						id: "minecraft:amethyst_shard"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"17A1713A715724A5"
+			]
+		}
+		{
+			id: "3F7530445B2040D2"
+			x: 11.25d
+			y: 5.25d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "681A1A22B123EE63"
+					type: "item"
+					item: {
+						id: "bunkerwerk:siliziumkristall"
+						count: 1
+					}
+					count: 8L
+				}
+				{
+					id: "1657AEA9208CDA02"
+					type: "item"
+					item: {
+						id: "bunkerwerk:tiefenkristall"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "4FBE8A512C4DD717"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"66B3FCDF69963FF1"
+			]
+		}
+		{
+			id: "4AEDC8EEBF67C607"
+			x: 11.25d
+			y: 3.5d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3ECE4A6FC2D2869E"
+					type: "item"
+					item: {
+						id: "bunkerwerk:aktivkohle"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "36CA37673DDC1AB9"
+					type: "item"
+					item: {
+						id: "minecraft:charcoal"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"17297662DA89FB48"
+			]
+		}
+	]
+}

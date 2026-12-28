@@ -1,0 +1,374 @@
+{
+	id: "7B129503B5662A29"
+	filename: "kontrollzentrum"
+	group: "3821ABBA99255C1D"
+	order_index: 12
+	icon: {
+		id: "bunkerwerk:kommandopult"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "69C24E1A5D472B85"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "69C24E1A5D472B85"
+			x: 0.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "2568BD134DE9D26C"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "743222D50FD4502B"
+					type: "item"
+					item: {
+						id: "ae2:fluix_glass_cable"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "24071112C91AEA30"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"7C0E6EDB97F7E281"
+			]
+			icon: {
+				id: "bunkerwerk:kommandopult"
+				count: 1
+			}
+		}
+		{
+			id: "7F82BF0D60AE824A"
+			x: 2.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4D0494CEB309778A"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "74F0D116EBB6CA55"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"69C24E1A5D472B85"
+			]
+			icon: {
+				id: "bunkerwerk:akku"
+				count: 1
+			}
+		}
+		{
+			id: "35F4898BAD448A6D"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1DDCE32AA4DDA31D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0F7EB5573DC45E50"
+					type: "item"
+					item: {
+						id: "bunkerwerk:gehaeuse_1"
+						count: 1
+					}
+				}
+			]
+			dependencies: [
+				"7F82BF0D60AE824A"
+			]
+			icon: {
+				id: "bunkerwerk:lichtbogenofen"
+				count: 1
+			}
+		}
+		{
+			id: "0104202559F3F74D"
+			x: 6.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "242099AF000FD5D1"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "09EAACBF3D7744E2"
+					type: "item"
+					item: {
+						id: "minecraft:iron_ingot"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"35F4898BAD448A6D"
+				"19801B50D3B43C34"
+			]
+			icon: {
+				id: "bunkerwerk:platte_eisen"
+				count: 1
+			}
+		}
+		{
+			id: "67478BEB86450C34"
+			x: 9.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "0627D4DD14C30725"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "1361EB13D64EEC9A"
+					type: "item"
+					item: {
+						id: "ae2:fluix_glass_cable"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"0104202559F3F74D"
+			]
+			icon: {
+				id: "bunkerwerk:bauplan_mechanik"
+				count: 1
+			}
+		}
+		{
+			id: "35E4C83CA1AD6B98"
+			x: 11.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "34E32CA04005AC71"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "6B3ADE78127C84B5"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"67478BEB86450C34"
+			]
+			icon: {
+				id: "minecraft:bell"
+				count: 1
+			}
+		}
+		{
+			id: "585340E98DBDE8E8"
+			x: 2.25d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "4EAD3364A548F825"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "59CFF780ABDB7D0B"
+					type: "item"
+					item: {
+						id: "minecraft:glass"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"69C24E1A5D472B85"
+			]
+			icon: {
+				id: "bunkerwerk:grossbildschirm"
+				count: 1
+			}
+			optional: true
+		}
+		{
+			id: "0C439CBD6879E141"
+			x: 4.5d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "784E16E397A94F77"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0C91D7DC9DB50EF8"
+					type: "item"
+					item: {
+						id: "minecraft:coal"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"585340E98DBDE8E8"
+			]
+			icon: {
+				id: "minecraft:coal"
+				count: 1
+			}
+			optional: true
+		}
+		{
+			id: "6B458C9105D45904"
+			x: 4.5d
+			y: 3.5d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "6FE9EEDF7A39FE67"
+					type: "item"
+					item: {
+						id: "bunkerwerk:grossbildschirm"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "42C29B9B4694D17D"
+					type: "item"
+					item: {
+						id: "minecraft:glass"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"585340E98DBDE8E8"
+				"6B63FE98821430C1"
+			]
+			optional: true
+		}
+		{
+			id: "701D19831EEB6D38"
+			x: 6.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "2C40AE2AE6AD9675"
+					type: "item"
+					item: {
+						id: "bunkerwerk:kommandopult"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "58908034D98C155F"
+					type: "item"
+					item: {
+						id: "minecraft:glass"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"35F4898BAD448A6D"
+				"0968760ADCEF73B3"
+			]
+			optional: true
+		}
+		{
+			id: "1554A8F2BA9C881B"
+			x: 2.25d
+			y: -1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "661D7CF8A8BD7F0A"
+					type: "item"
+					item: {
+						id: "handcrafted:oak_chair"
+						count: 1
+					}
+				}
+				{
+					id: "3A4DA17484E111AD"
+					type: "item"
+					item: {
+						id: "handcrafted:oak_desk"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "0570A4979F95ECCB"
+					type: "item"
+					item: {
+						id: "minecraft:lantern"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"69C24E1A5D472B85"
+			]
+			optional: true
+		}
+	]
+}

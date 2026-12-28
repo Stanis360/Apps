@@ -1,0 +1,583 @@
+{
+	id: "32A1B1B3936DFD5A"
+	filename: "elektronik"
+	group: "46132AA0784D686B"
+	order_index: 8
+	icon: {
+		id: "bunkerwerk:bauplan_elektronik"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "7505E8A49501A167"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "7505E8A49501A167"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.75d
+			tasks: [
+				{
+					id: "1A91DE5E3BD8C54D"
+					type: "advancement"
+					advancement: "bunkerwerk:halle_elektronik"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "7E4A309FDA176092"
+					type: "item"
+					item: {
+						id: "minecraft:golden_carrot"
+						count: 1
+					}
+					count: 32
+				}
+				{
+					id: "3C911A7185DEDABB"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"5684136FDE90DD45"
+				"7809010B23846C47"
+				"7299B4798F0CF165"
+				"0289E8E447B12B44"
+				"3687ED34D1A422E1"
+				"2056686A1545C471"
+				"31A204387560CC23"
+				"45414133747FC5B4"
+			]
+			icon: {
+				id: "bunkerwerk:bauplan_elektronik"
+				count: 1
+			}
+		}
+		{
+			id: "59A39699EF949C8E"
+			x: 2.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "296AAF03C2F4F68D"
+					type: "item"
+					item: {
+						id: "bunkerwerk:bauplan_elektronik"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "14AED044054ED3D4"
+					type: "item"
+					item: {
+						id: "ae2:fluix_glass_cable"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"7505E8A49501A167"
+			]
+		}
+		{
+			id: "7F80619B26E639C8"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "11206DE04620F6C9"
+					type: "item"
+					item: {
+						id: "bunkerwerk:motor_stark"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "4301FE048A7751C5"
+					type: "item"
+					item: {
+						id: "bunkerwerk:magnet"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"59A39699EF949C8E"
+				"376130A15BA78304"
+			]
+		}
+		{
+			id: "4012677C23239DAF"
+			x: 6.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1438134048E8E589"
+					type: "item"
+					item: {
+						id: "bunkerwerk:waferschneider"
+						count: 1
+					}
+				}
+				{
+					id: "11E099628EB147A5"
+					type: "item"
+					item: {
+						id: "bunkerwerk:wafer"
+						count: 1
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "053655CA611BA3DB"
+					type: "item"
+					item: {
+						id: "bunkerwerk:siliziumkristall"
+						count: 1
+					}
+				}
+			]
+			dependencies: [
+				"7F80619B26E639C8"
+				"3F7530445B2040D2"
+				"5955AC8B627AA7C8"
+			]
+		}
+		{
+			id: "77C67B3B28BB39B4"
+			x: 9.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "5A7C3F3F63B5E92F"
+					type: "item"
+					item: {
+						id: "bunkerwerk:lithograf"
+						count: 1
+					}
+				}
+				{
+					id: "32E6038C596EC990"
+					type: "item"
+					item: {
+						id: "bunkerwerk:wafer_belichtet"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "2C99FCC201BF4477"
+					type: "item"
+					item: {
+						id: "bunkerwerk:maske"
+						count: 1
+					}
+				}
+			]
+			dependencies: [
+				"4012677C23239DAF"
+				"17297662DA89FB48"
+				"6F289C10A9AF58D6"
+				"171D1966A081D087"
+			]
+		}
+		{
+			id: "0BE79F7F70367FD4"
+			x: 11.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6DE8A57BAEFAFBA4"
+					type: "item"
+					item: {
+						id: "bunkerwerk:aetzbad"
+						count: 1
+					}
+				}
+				{
+					id: "4DD8E98159E7EB81"
+					type: "item"
+					item: {
+						id: "bunkerwerk:wafer_fertig"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "4A11067F78DB6755"
+					type: "item"
+					item: {
+						id: "bunkerwerk:fasermatte"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"77C67B3B28BB39B4"
+				"4AEDC8EEBF67C607"
+				"00BE17FAAC3FCF53"
+			]
+		}
+		{
+			id: "11B482108E1106DB"
+			x: 13.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "640C24E9811DB887"
+					type: "item"
+					item: {
+						id: "bunkerwerk:chipfertigung"
+						count: 1
+					}
+				}
+				{
+					id: "1593033DF9001395"
+					type: "item"
+					item: {
+						id: "bunkerwerk:chip_logik"
+						count: 1
+					}
+					count: 6L
+				}
+			]
+			rewards: [
+				{
+					id: "45E2F09DDD1A9208"
+					type: "item"
+					item: {
+						id: "bunkerwerk:dotierstoff"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"0BE79F7F70367FD4"
+				"6EBFE7C461D5C009"
+			]
+		}
+		{
+			id: "48ABA7F29274D510"
+			x: 15.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "222F8E3513735BCA"
+					type: "item"
+					item: {
+						id: "bunkerwerk:bestuecker"
+						count: 1
+					}
+				}
+				{
+					id: "14B669F3B453745F"
+					type: "item"
+					item: {
+						id: "bunkerwerk:kondensator"
+						count: 1
+					}
+					count: 8L
+				}
+				{
+					id: "43FFE8B44BAD4D4C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:widerstand"
+						count: 1
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "5572ECD585A6A639"
+					type: "item"
+					item: {
+						id: "bunkerwerk:keramik"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"11B482108E1106DB"
+			]
+		}
+		{
+			id: "2A9B414BA795999F"
+			x: 18.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "543D011166AC48C8"
+					type: "item"
+					item: {
+						id: "bunkerwerk:loetstrasse"
+						count: 1
+					}
+				}
+				{
+					id: "36FE80CABD742C9C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schaltkreis_3"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "662EFFCFDA06BB63"
+					type: "item"
+					item: {
+						id: "bunkerwerk:draht_loetzinn"
+						count: 1
+					}
+					count: 8
+				}
+				{
+					id: "42A3C6001E2E519C"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"48ABA7F29274D510"
+			]
+		}
+		{
+			id: "09AABE7F1F8F5FA9"
+			x: 20.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "5A7D9EC2EE734398"
+					type: "item"
+					item: {
+						id: "bunkerwerk:kabelwickler"
+						count: 1
+					}
+				}
+				{
+					id: "26FF13D664636BE5"
+					type: "item"
+					item: {
+						id: "bunkerwerk:datenkabel"
+						count: 1
+					}
+					count: 6L
+				}
+			]
+			rewards: [
+				{
+					id: "4E80F1911159CB6D"
+					type: "item"
+					item: {
+						id: "bunkerwerk:gummi"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"2A9B414BA795999F"
+				"28518F3150581FE0"
+			]
+		}
+		{
+			id: "234EFE9EBC1EAD33"
+			x: 22.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3F830718B7BC03D6"
+					type: "item"
+					item: {
+						id: "bunkerwerk:pruefstand"
+						count: 1
+					}
+				}
+				{
+					id: "370010755698EDA6"
+					type: "item"
+					item: {
+						id: "bunkerwerk:steuereinheit"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "28C2FDF95754BFAE"
+					type: "item"
+					item: {
+						id: "bunkerwerk:linse"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"09AABE7F1F8F5FA9"
+			]
+		}
+		{
+			id: "54BB318AE7A39736"
+			x: 24.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "2DC461FB5C614959"
+					type: "item"
+					item: {
+						id: "bunkerwerk:platte_titanstahl"
+						count: 1
+					}
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "3A0BC35EB46124E3"
+					type: "item"
+					item: {
+						id: "bunkerwerk:roh_titan"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"234EFE9EBC1EAD33"
+			]
+		}
+		{
+			id: "34DCCBB470833980"
+			x: 6.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "4570C0A467B8C18D"
+					type: "item"
+					item: {
+						id: "bunkerwerk:ausbau_3"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "4B8F74B6DE479524"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"7F80619B26E639C8"
+				"1F11D6EF71B62BC8"
+				"28518F3150581FE0"
+			]
+			optional: true
+		}
+		{
+			id: "2DD9AE6CC944B07E"
+			x: 24.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "366542CA9E015B78"
+					type: "item"
+					item: {
+						id: "bunkerwerk:ausbau_4"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "29E06B784796F8DE"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"234EFE9EBC1EAD33"
+			]
+			optional: true
+		}
+		{
+			id: "65E00786F81D8D72"
+			x: 22.5d
+			y: 1.75d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "486BF1D830EED368"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schaltkreis_4"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "04801C14113346EF"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"09AABE7F1F8F5FA9"
+			]
+		}
+	]
+}

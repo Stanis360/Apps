@@ -1,0 +1,432 @@
+{
+	id: "5893CB6EE956F852"
+	filename: "baustoffe"
+	group: "46132AA0784D686B"
+	order_index: 6
+	icon: {
+		id: "bunkerwerk:bauplan_baustoffe"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "7299B4798F0CF165"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "7299B4798F0CF165"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.75d
+			tasks: [
+				{
+					id: "2607FAF212572A6C"
+					type: "advancement"
+					advancement: "bunkerwerk:halle_baustoffe"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "60FA52F16AE3E31F"
+					type: "item"
+					item: {
+						id: "minecraft:cooked_beef"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "73D68BD12AFB563B"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"7A36D0D7314B684B"
+			]
+			icon: {
+				id: "bunkerwerk:bauplan_baustoffe"
+				count: 1
+			}
+		}
+		{
+			id: "6947DAF8C49E77E7"
+			x: 2.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6F6EFFFC412994A0"
+					type: "item"
+					item: {
+						id: "bunkerwerk:bauplan_baustoffe"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "7B7B26DA607C4941"
+					type: "item"
+					item: {
+						id: "minecraft:clay_ball"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"7299B4798F0CF165"
+			]
+		}
+		{
+			id: "7CB6B20742C17D55"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "44356B21C55EC7BF"
+					type: "item"
+					item: {
+						id: "bunkerwerk:glasblaeser"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "7C8B572653BE962A"
+					type: "item"
+					item: {
+						id: "minecraft:sand"
+						count: 1
+					}
+					count: 32
+				}
+			]
+			dependencies: [
+				"6947DAF8C49E77E7"
+			]
+		}
+		{
+			id: "31A204387560CC23"
+			x: 6.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "23E5581A4894CF90"
+					type: "item"
+					item: {
+						id: "bunkerwerk:reinraumglas"
+						count: 1
+					}
+					count: 64L
+				}
+			]
+			rewards: [
+				{
+					id: "2596CE7E5E56C1B7"
+					type: "item"
+					item: {
+						id: "minecraft:quartz"
+						count: 1
+					}
+					count: 8
+				}
+				{
+					id: "5AEE459F4240A9A8"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"7CB6B20742C17D55"
+			]
+		}
+		{
+			id: "18CC07FFDB54B150"
+			x: 9.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "305BF5B3AD3590C0"
+					type: "item"
+					item: {
+						id: "bunkerwerk:webmaschine"
+						count: 1
+					}
+				}
+				{
+					id: "1F0A918DD57FE8B9"
+					type: "item"
+					item: {
+						id: "bunkerwerk:fasermatte"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "24EEEB0D7D0D29B7"
+					type: "item"
+					item: {
+						id: "minecraft:sugar_cane"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"31A204387560CC23"
+			]
+		}
+		{
+			id: "00BE17FAAC3FCF53"
+			x: 11.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "07401D70C3F17C52"
+					type: "item"
+					item: {
+						id: "bunkerwerk:fliesenpresse"
+						count: 1
+					}
+				}
+				{
+					id: "3F6109043F88BE51"
+					type: "item"
+					item: {
+						id: "bunkerwerk:keramik"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "5487701E11D10A6A"
+					type: "item"
+					item: {
+						id: "bunkerwerk:fliese_schach"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"18CC07FFDB54B150"
+			]
+		}
+		{
+			id: "53982F042E882C83"
+			x: 4.5d
+			y: 3.5d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "12DA7FECF6CA5683"
+					type: "item"
+					item: {
+						id: "bunkerwerk:betonmischer"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "28AEB70377FCD2E0"
+					type: "item"
+					item: {
+						id: "bunkerwerk:werkbeton_dunkel"
+						count: 1
+					}
+					count: 32
+				}
+			]
+			dependencies: [
+				"6947DAF8C49E77E7"
+			]
+		}
+		{
+			id: "5DF8AB1BC1329C7A"
+			x: 6.75d
+			y: 3.5d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4260A63BCA9C9819"
+					type: "item"
+					item: {
+						id: "bunkerwerk:pressmasse"
+						count: 1
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "2839B7610F0F627C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:staub_holz"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"53982F042E882C83"
+				"031F3CF5F65C1AC0"
+			]
+		}
+		{
+			id: "28518F3150581FE0"
+			x: 9.0d
+			y: 3.5d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "2E1C1424B774FC72"
+					type: "item"
+					item: {
+						id: "bunkerwerk:spritzguss"
+						count: 1
+					}
+				}
+				{
+					id: "2355FC0287424321"
+					type: "item"
+					item: {
+						id: "bunkerwerk:isolator"
+						count: 1
+					}
+					count: 6L
+				}
+			]
+			rewards: [
+				{
+					id: "078BBB31A3EE64DB"
+					type: "item"
+					item: {
+						id: "bunkerwerk:wandpaneel"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"5DF8AB1BC1329C7A"
+			]
+		}
+		{
+			id: "4DB1346B84C5588B"
+			x: 4.5d
+			y: -1.75d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3C2496D8CF1042E0"
+					type: "item"
+					item: {
+						id: "bunkerwerk:ziegelpresse"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "26C4AC43679CCD12"
+					type: "item"
+					item: {
+						id: "minecraft:bricks"
+						count: 1
+					}
+					count: 32
+				}
+			]
+			dependencies: [
+				"6947DAF8C49E77E7"
+			]
+		}
+		{
+			id: "03B78D8379E43313"
+			x: 6.75d
+			y: -1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "0DE13E4195F18463"
+					type: "item"
+					item: {
+						id: "bunkerwerk:steinsaege"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "420D775628735A2C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:werkbeton_glatt"
+						count: 1
+					}
+					count: 32
+				}
+			]
+			dependencies: [
+				"4DB1346B84C5588B"
+			]
+			optional: true
+		}
+		{
+			id: "6C37B9B97C17DE0C"
+			x: 6.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "51B40AE7F4C1FAF6"
+					type: "item"
+					item: {
+						id: "bunkerwerk:faerbebad"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "3219F7714C445520"
+					type: "item"
+					item: {
+						id: "minecraft:white_dye"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"7CB6B20742C17D55"
+			]
+			optional: true
+		}
+	]
+}

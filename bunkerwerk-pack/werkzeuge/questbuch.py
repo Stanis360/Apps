@@ -14,6 +14,11 @@ Jede Datei NN_name.py ist ein Kapitel, die Nummer bestimmt die Reihenfolge:
     k.quest("stein", ("Stein", "Stone"), (2, 0), [Item("minecraft:cobblestone", 16)], ("…", "…"),
             nach="aufwachen", lohn=[Item("minecraft:bread", 4), Erfahrung(10)])
 
+Meist legt das Werkzeug die Quests selbst aus: k.neu(name, titel, aufgaben, text, nach=…) ist wie k.quest, nur ohne Ort. Der erste Vorgänger
+aus demselben Kapitel ist der Ast, an dem die Quest hängt, der Hauptweg läuft gerade nach rechts, Nebenwege wachsen abwechselnd nach unten und oben.
+
+tuerpreis("mechanik") liefert als Paar, was die Tür der Halle frisst, frisch aus der Mod.
+
 Texte sind immer Paare (deutsch, englisch) mit gleich vielen Absätzen. Farben wie bei FTB: &6 gold, &l fett, &r zurück.
 Der Name einer Quest legt ihre Id fest. Wer ihn ändert, löscht den Spielern den Fortschritt dieser Quest.
 Vorgänger aus anderen Kapiteln gehen auch, sie erscheinen als Hinweis unter dem Text statt als Linie.
@@ -29,7 +34,7 @@ from dataclasses import dataclass, field
 from itertools import combinations
 from pathlib import Path
 
-__all__ = ["Kapitel", "Item", "Haken", "Fortschritt", "Besuch", "Erfahrung"]
+__all__ = ["Kapitel", "Item", "Haken", "Fortschritt", "Besuch", "Erfahrung", "tuerpreis"]
 
 PACK = Path(__file__).resolve().parent.parent
 DEUTSCH, ENGLISCH = ("de_de", "de_at", "de_ch"), ("en_us",)
@@ -113,8 +118,62 @@ class Kapitel:
         self.quests.append(Quest(name, titel, ort, list(aufgaben), text, [nach] if isinstance(nach, str) else list(nach), list(lohn),
                                  art, symbol, unter, eine_reicht, ohne_linie, versteckt))
 
+    def neu(self, name, titel, aufgaben, text, **rest):
+        """Wie quest, der Ort ergibt sich aus dem Vorgänger."""
+        self.quest(name, titel, None, aufgaben, text, **rest)
+
+    def auslegen(self, breit=2.25, hoch=1.75):
+        """Verteilt alle Quests ohne Ort als Baum, bei dem sich nichts überschneidet."""
+        namen, kinder = {q.name: q for q in self.quests if not q.ort}, {}
+        for q in namen.values():
+            kinder.setdefault(next((v for v in q.nach if v in namen), None), []).append(q)
+
+        def stapeln(aeste, belegt, wo, ab):
+            """Hängt Äste untereinander in die Spalten ab „ab“. belegt: Spalte -> (oben, unten)."""
+            aeste = sorted(aeste, key=lambda a: a.art not in ("haupt", "halle", "ziel"))
+            for i, q in enumerate(aeste):
+                sub, orte = ast(q)
+                sub = {s + ab: w for s, w in sub.items()}
+                gemeinsam = sub.keys() & belegt.keys()
+                if not gemeinsam:
+                    y = 0
+                elif i % 2:
+                    y = max(belegt[s][1] + hoch - sub[s][0] for s in gemeinsam)
+                else:
+                    y = min(belegt[s][0] - hoch - sub[s][1] for s in gemeinsam)
+                for s, (o, u) in sub.items():
+                    alt = belegt.get(s, (o + y, u + y))
+                    belegt[s] = (min(alt[0], o + y), max(alt[1], u + y))
+                wo |= {n: (x + ab, y2 + y) for n, (x, y2) in orte.items()}
+            return belegt, wo
+
+        def ast(q):
+            unten, orte = stapeln(kinder.get(q.name, []), {}, {}, 1)
+            return {0: (0, 0)} | unten, {q.name: (0, 0)} | orte
+
+        for n, (x, y) in stapeln(kinder.get(None, []), {}, {}, 0)[1].items():
+            namen[n].ort = (x * breit, y)
+
 
 ALLE: list[Kapitel] = []
+
+
+def tuerpreis(halle):
+    """(deutsch, englisch): was die Tür frisst, zum Beispiel „256 Eisenplatte und 256 Kupferdraht“."""
+    daten = PACK.parent / "bunkerwerk/src/generated/resources"
+    preis = next(h["preis"] for h in json.loads((daten / "bunkerwerk/inhalt.json").read_text("utf8"))["hallen"] if h["id"] == halle)
+    vanille = {"iron_ingot": ("Eisenbarren", "Iron Ingot"), "copper_ingot": ("Kupferbarren", "Copper Ingot"), "glass": ("Glas", "Glass"),
+               "cobblestone": ("Bruchstein", "Cobblestone")}
+    aus = []
+    for s, (sprache, und) in enumerate((("de_de", " und "), ("en_us", " and "))):
+        worte = json.loads((daten / f"assets/bunkerwerk/lang/{sprache}.json").read_text("utf8"))
+        teile = []
+        for p in preis:
+            raum, name = p["item"].split(":")
+            wort = vanille[name][s] if raum == "minecraft" else worte.get(f"item.{raum}.{name}") or worte[f"block.{raum}.{name}"]
+            teile.append(f"&6{p['anzahl']}× {wort}&r")
+        aus.append(und.join([", ".join(teile[:-1]), teile[-1]] if teile[1:] else teile))
+    return tuple(aus)
 
 
 def absaetze(text):
@@ -138,6 +197,8 @@ def kreuzt(a, b, c, d):
 
 def pruefe(items):
     fehler, wo = [], {}
+    for k in ALLE:
+        k.auslegen()
 
     def paar(ort, text, muss=True):
         if text is None and not muss:
@@ -338,7 +399,11 @@ def main():
         runpy.run_path(str(datei))
     if not ALLE:
         raise SystemExit(f"Keine Kapitel in {wahl.quelle}")
-    wo = pruefe(set(json.loads(wahl.items.read_text())["items"]) if wahl.items else set())
+    items = set(json.loads(wahl.items.read_text())["items"]) if wahl.items else set()
+    if items and not any(i.startswith("bunkerwerk:") for i in items):       # Export ohne unsere Mod: die eigenen Ids stehen in der Sprachdatei
+        worte = json.loads((PACK.parent / "bunkerwerk/src/generated/resources/assets/bunkerwerk/lang/de_de.json").read_text("utf8"))
+        items |= {"bunkerwerk:" + w.split(".")[2] for w in worte if re.fullmatch(r"(item|block)\.bunkerwerk\.\w+", w)}
+    wo = pruefe(items)
     for k in ALLE:
         print(f"{k.titel[0]}: {len(k.quests)} Quests")
     if not wahl.nur_pruefen:

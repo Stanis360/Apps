@@ -1,0 +1,555 @@
+{
+	id: "1D664844F69660F2"
+	filename: "hochtechnik"
+	group: "46132AA0784D686B"
+	order_index: 9
+	icon: {
+		id: "bunkerwerk:bauplan_hochtechnik"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "74A42DF5D5CC427C"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "74A42DF5D5CC427C"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.75d
+			tasks: [
+				{
+					id: "5DEF86B54F829598"
+					type: "advancement"
+					advancement: "bunkerwerk:halle_hochtechnik"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "4D82D6B851393E6F"
+					type: "item"
+					item: {
+						id: "minecraft:golden_carrot"
+						count: 1
+					}
+					count: 32
+				}
+				{
+					id: "4B0A5530568BEEA0"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"54BB318AE7A39736"
+			]
+			icon: {
+				id: "bunkerwerk:bauplan_hochtechnik"
+				count: 1
+			}
+		}
+		{
+			id: "4226D37ADA511AD2"
+			x: 2.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "787579FBDEBD7DA2"
+					type: "item"
+					item: {
+						id: "bunkerwerk:bauplan_hochtechnik"
+						count: 1
+					}
+				}
+				{
+					id: "25680039240B9EB5"
+					type: "item"
+					item: {
+						id: "bunkerwerk:gehaeuse_3"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "371AF618744A6B31"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schraube_titan"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"74A42DF5D5CC427C"
+			]
+		}
+		{
+			id: "53878CBC06D0EA2D"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "705E787BFB0C1759"
+					type: "item"
+					item: {
+						id: "bunkerwerk:kaeltekammer"
+						count: 1
+					}
+				}
+				{
+					id: "397DA0EC358BDCD6"
+					type: "item"
+					item: {
+						id: "bunkerwerk:barren_supraleiter"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "6C64EB054B51C14A"
+					type: "item"
+					item: {
+						id: "bunkerwerk:tiefenkristall"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"4226D37ADA511AD2"
+			]
+		}
+		{
+			id: "63EE0B71D51A7427"
+			x: 6.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1838A24E7E695994"
+					type: "item"
+					item: {
+						id: "bunkerwerk:magnetpresse"
+						count: 1
+					}
+				}
+				{
+					id: "3326F7B4DBAF0C52"
+					type: "item"
+					item: {
+						id: "bunkerwerk:feldspule"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "238F4E64319A3DA8"
+					type: "item"
+					item: {
+						id: "bunkerwerk:magnet"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"53878CBC06D0EA2D"
+			]
+		}
+		{
+			id: "0A029C7820D8A70F"
+			x: 9.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "32A82CF8706D28BB"
+					type: "item"
+					item: {
+						id: "bunkerwerk:vakuumkammer"
+						count: 1
+					}
+				}
+				{
+					id: "3BC3190BDE4428FC"
+					type: "item"
+					item: {
+						id: "bunkerwerk:vakuumkapsel"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "3FAC3261AE946BBE"
+					type: "item"
+					item: {
+						id: "bunkerwerk:reinraumglas"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"63EE0B71D51A7427"
+			]
+		}
+		{
+			id: "16C4146D79DAAA31"
+			x: 11.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "064BF8C6560E8058"
+					type: "item"
+					item: {
+						id: "bunkerwerk:teilchenring"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "3E05800DA540DBCF"
+					type: "item"
+					item: {
+						id: "bunkerwerk:tiefenkristall"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"0A029C7820D8A70F"
+				"65E00786F81D8D72"
+			]
+		}
+		{
+			id: "6336F73824E9F291"
+			x: 13.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4CEAE5DB52694EB4"
+					type: "item"
+					item: {
+						id: "bunkerwerk:kristall_geladen"
+						count: 1
+					}
+				}
+				{
+					id: "3BD32AEE049809E8"
+					type: "item"
+					item: {
+						id: "bunkerwerk:urmaterie"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "16AC780418151134"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"16C4146D79DAAA31"
+			]
+		}
+		{
+			id: "77AFA3434F5614CA"
+			x: 15.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4D1CD7B863444C16"
+					type: "item"
+					item: {
+						id: "bunkerwerk:materiedrucker"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "16EAE90A7E7E28AF"
+					type: "item"
+					item: {
+						id: "minecraft:obsidian"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"6336F73824E9F291"
+			]
+		}
+		{
+			id: "06AEEA84BB358422"
+			x: 18.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "30947FC33A3452B8"
+					type: "item"
+					item: {
+						id: "bunkerwerk:plasmaschneider"
+						count: 1
+					}
+				}
+				{
+					id: "513B6170E45680C9"
+					type: "item"
+					item: {
+						id: "bunkerwerk:plasmazelle"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "650E8289923F442C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:elektrode"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"77AFA3434F5614CA"
+			]
+		}
+		{
+			id: "0C2BCD4CAD155FA8"
+			x: 20.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "096340DE5F068C83"
+					type: "item"
+					item: {
+						id: "bunkerwerk:barren_urstahl"
+						count: 1
+					}
+					count: 8L
+				}
+				{
+					id: "78D546540F34024B"
+					type: "item"
+					item: {
+						id: "bunkerwerk:platte_urstahl"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "6938AC03B8D6F39B"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"06AEEA84BB358422"
+			]
+		}
+		{
+			id: "7ACB817A5BE46801"
+			x: 22.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "2646838BE53D2750"
+					type: "item"
+					item: {
+						id: "bunkerwerk:nanodrucker"
+						count: 1
+					}
+				}
+				{
+					id: "38233F9F1C7594A9"
+					type: "item"
+					item: {
+						id: "bunkerwerk:nanofaser"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "738EB46CB5662080"
+					type: "item"
+					item: {
+						id: "bunkerwerk:kohlefaser"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"0C2BCD4CAD155FA8"
+			]
+		}
+		{
+			id: "3DFEE589B3518050"
+			x: 24.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4C26C640C8E97AF0"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schaltkreis_5"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "5C695DBB9828FDF8"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"7ACB817A5BE46801"
+			]
+		}
+		{
+			id: "164EDD8E474B78E9"
+			x: 4.5d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "590523F80803B2C1"
+					type: "item"
+					item: {
+						id: "bunkerwerk:laserschneider"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "354EA4A9404E16BE"
+					type: "item"
+					item: {
+						id: "bunkerwerk:linse"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"4226D37ADA511AD2"
+			]
+			optional: true
+		}
+		{
+			id: "6589B41114F84270"
+			x: 27.0d
+			y: 0.0d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "09DD90DF695BA6C7"
+					type: "item"
+					item: {
+						id: "bunkerwerk:ausbau_5"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "0089A90C470A13B7"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"3DFEE589B3518050"
+			]
+			optional: true
+		}
+		{
+			id: "42C76B32B226F455"
+			x: 18.0d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "470C8DC0A331587B"
+					type: "item"
+					item: {
+						id: "minecraft:totem_of_undying"
+						count: 1
+					}
+				}
+				{
+					id: "44C71CB05B44103C"
+					type: "item"
+					item: {
+						id: "minecraft:elytra"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "6349037BD17D71E6"
+					type: "item"
+					item: {
+						id: "minecraft:firework_rocket"
+						count: 1
+					}
+					count: 32
+				}
+			]
+			dependencies: [
+				"77AFA3434F5614CA"
+			]
+			optional: true
+		}
+	]
+}
