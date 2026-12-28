@@ -218,7 +218,7 @@ def grosses_tor():
     r.scheibe(90, -4, 0, 'eben:' + DUNKEL, innen=76); r.scheibe(76, -6, 2, 'eben:#d0a01e,1.5', innen=71)
     print('Ring', r.kacheln('tor_ring', -96, -96, 4, 4))
     h = Maschine('tor_halter', 'mechanik', gross=True)
-    h.q((-1, 12, -8), (17, 24, -3), 'stahl'); h.q((-2, 14, -9), (0, 22, -3), 'blech'); h.q((16, 14, -9), (18, 22, -3), 'blech'); sichern(h, 'teil/tor_halter')
+    h.q((-1, 12, -8), (17, 24, -3), 'stahl'); h.q((-2, 14, -9), (0, 22, -3.5), 'blech'); h.q((16, 14, -9), (18, 22, -3.5), 'blech'); sichern(h, 'teil/tor_halter')
     k = Maschine('tor_riegel', 'mechanik', gross=True)
     k.q((3, -4, -12), (13, 26, -7), 'blech'); k.q((2, -8, -12.5), (14, -3, -6), 'stahl'); k.q((4, 0, -13), (12, 10, -12), 'glatt:' + STAHL, ohne='s')
     k.q((5, 1, -13.5), (11, 9, -13), 'hlicht', ohne='s'); k.q((2, 25, -12.5), (14, 28, -6), 'stahl'); sichern(k, 'teil/tor_riegel')
