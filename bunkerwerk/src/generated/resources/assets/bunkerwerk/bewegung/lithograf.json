@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/lithograf_tisch","art":"heben","achse":"x","drehpunkt":[8,6,8.4],"tempo":20,"weg":1.6,"phase":0,"leuchtet":false},{"modell":"bunkerwerk:block/teil/lithograf_strahl","art":"fest","achse":"y","drehpunkt":[8,8,8],"tempo":90,"weg":0,"phase":0,"leuchtet":true}]
