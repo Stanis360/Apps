@@ -1,0 +1,2072 @@
+{
+	"chapter.23F12CC7AA7E789D.chapter_subtitle": [
+		"Laser, Kälte, Teilchenring und Stufe 4"
+	]
+	"chapter.23F12CC7AA7E789D.title": "5. Großfabrik"
+	"chapter.2A04AF8BF6E9105F.chapter_subtitle": [
+		"Fertige Hallen für deine Maschinen"
+	]
+	"chapter.2A04AF8BF6E9105F.title": "Gebäude auf Knopfdruck"
+	"chapter.2D0345FEFE0263B7.chapter_subtitle": [
+		"Großaufträge für deine fertige Fabrik"
+	]
+	"chapter.2D0345FEFE0263B7.title": "7. Lieferant der Sterne"
+	"chapter.3523BA9EEC540901.chapter_subtitle": [
+		"Gase, Kunststoff und Stufe 3"
+	]
+	"chapter.3523BA9EEC540901.title": "4. Chemie und Elektronik"
+	"chapter.36E6C28F4A50850F.chapter_subtitle": [
+		"Ausbausatz, ME-Lager und Aufträge auf Knopfdruck"
+	]
+	"chapter.36E6C28F4A50850F.title": "3. Das Netz"
+	"chapter.37279E4AEFFFBE8F.chapter_subtitle": [
+		"Bronze, Stahl und der erste Schaltkreis"
+	]
+	"chapter.37279E4AEFFFBE8F.title": "2. Erste Linie"
+	"chapter.39EC5AABEB010919.chapter_subtitle": [
+		"Insel, Bohrer und die erste Kette"
+	]
+	"chapter.39EC5AABEB010919.title": "1. Erster Boden"
+	"chapter.52357EBE4CCEB103.chapter_subtitle": [
+		"Pflanzen, Zellen und Beute aus der Maschine"
+	]
+	"chapter.52357EBE4CCEB103.title": "Leben ohne Tiere"
+	"chapter.58FC8453F003C8E3.chapter_subtitle": [
+		"Fliegen, bohren, gut aussehen"
+	]
+	"chapter.58FC8453F003C8E3.title": "Flügel und Ausrüstung"
+	"chapter.59D99C9EFFBB7F55.chapter_subtitle": [
+		"Kleine Helfer, die viel Zeit sparen"
+	]
+	"chapter.59D99C9EFFBB7F55.title": "Werkzeug und Komfort"
+	"chapter.64C35B8A2968216B.chapter_subtitle": [
+		"Große Zahlen für große Fabriken"
+	]
+	"chapter.64C35B8A2968216B.title": "Meilensteine"
+	"chapter.66EED6D11F88AC8B.chapter_subtitle": [
+		"Vom Schwungrad bis zum Plasmakraftwerk"
+	]
+	"chapter.66EED6D11F88AC8B.title": "Strom"
+	"chapter.7C4475AEA45DA313.chapter_subtitle": [
+		"Alles aus Strom"
+	]
+	"chapter.7C4475AEA45DA313.title": "6. Die Weltmaschine"
+	"chapter_group.31B206639D21F9AB.title": "Leerenwerk"
+	"chapter_group.5FDDF36B95E2D1E7.title": "Nebenkapitel"
+	"file.0000000000000001.title": "Leerenwerk"
+	"quest.01013E4D5E75BC15.quest_desc": [
+		"Sie mischt jeden Stoff. Du brauchst 512 Kunststoffplatten, 256 Pumpen, 64 Leerenkristalle, 128 Quantenschaltkreise, 16 Nullkerne und acht Eimer Nullfluid."
+		""
+		"Hinter dem Kunststoff steckt viel Bioöl. Ein paar Baumkammern für Laub helfen dabei sehr."
+	]
+	"quest.01013E4D5E75BC15.title": "Weltretorte"
+	"quest.0121B3CC3E59D0AB.quest_desc": [
+		"Beides macht der Bestücker. Ein Kondensator speichert kurz Strom: zwei Aluminiumplatten und eine Kunststoffplatte ergeben vier Stück."
+		""
+		"Ein Transistor ist ein winziger Schalter: ein Chip 1, ein Golddraht und ein Kunststoffgranulat ergeben ebenfalls vier."
+	]
+	"quest.0121B3CC3E59D0AB.title": "Kondensatoren und Transistoren"
+	"quest.01B07CE88E14B18D.quest_desc": [
+		"Brich Wrackteile im Brecher auf. Du bekommst Stahlstaub, oft Aluminium und ab und zu ein wenig Titan."
+		""
+		"Heb das Titan gut auf. Für Stufe 3 brauchst du vier Barren, und die passende Bohrschicht kommt erst danach."
+	]
+	"quest.01B07CE88E14B18D.title": "Titan aus Wrackteilen"
+	"quest.01EC9F7A36AF5983.quest_desc": [
+		"Im Bohrer gibt es ein Fach mit dem Namen „Suchmuster“. Leg ein Erz hinein, und der Bohrer findet es fünfmal so oft. Es wird nicht verbraucht."
+		""
+		"Leg rohes Eisen hinein, davon brauchst du jetzt am meisten."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Erz liegt im Fach „Suchmuster“&r."
+	]
+	"quest.01EC9F7A36AF5983.title": "Der Bohrer sucht für dich"
+	"quest.022CC3138AE20275.quest_desc": [
+		"Halt die Taste links neben der 1 gedrückt und bau einen Block ab. Alle gleichen Blöcke daneben gehen mit."
+		""
+		"Das klappt bei Bäumen, bei Bruchstein und beim Ernten. Es macht hungrig, also iss vorher etwas."
+		""
+		"Dreh dabei am Mausrad und schleich, dann wechselst du die Form, zum Beispiel zu einem Tunnel."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.022CC3138AE20275.title": "Eine ganze Ader auf einmal"
+	"quest.024EA4267DD2FB97.quest_desc": [
+		"Zwei Titan, zwei Stahl, ein Kobalt und etwas Argon ergeben im Legierungsofen vier Titanstahl."
+		""
+		"Acht Barren reichen genau für einen Rahmen 3 und einen Ausbausatz 3. Verbau sie also nicht für etwas anderes."
+	]
+	"quest.024EA4267DD2FB97.title": "Titanstahl"
+	"quest.02B76D57B52B29DB.quest_desc": [
+		"Füll Bioöl in die Trennsäule. Du bekommst Ethylen, Methan und manchmal etwas Schwefel."
+		""
+		"Ethylen wird zu Kunststoff. Methan brennt gut in der Gasturbine und hilft später beim Züchten von Diamanten."
+	]
+	"quest.02B76D57B52B29DB.title": "Ethylen aus Bioöl"
+	"quest.02B938DFE052E677.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_lab.png width:192 height:108 align:center}"
+		""
+		"Für Laser, Vakuum, Kälte und den Teilchenring. Mach daneben Platz für Akkus, diese Maschinen ziehen viel Strom."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: Hochtechnik-Labor&r."
+	]
+	"quest.02B938DFE052E677.title": "Hochtechnik-Labor"
+	"quest.02C83136A5D4CF03.quest_desc": [
+		"Vier Supraleiterdrähte, eine Magnetspule und eine Titanstahlplatte. Gekühlt wird mit Flüssigstickstoff."
+		""
+		"Drei Spulen stecken im Teilchenring, eine in jedem Quantenkern."
+	]
+	"quest.02C83136A5D4CF03.title": "Supraleiterspulen"
+	"quest.0354C5333F20D0AF.quest_desc": [
+		"Das Säurebad löst gereinigten Metallstaub aus dem Magnetabscheider in Schwefelsäure. Aus drei Staub werden fünf Metallsalze."
+		""
+		"Der Kristallzüchter macht mit Wasser aus jedem Salz einen Kristall, und der Lichtbogenofen schmilzt ihn zu einem Barren."
+	]
+	"quest.0354C5333F20D0AF.title": "Fünf Barren je Erz"
+	"quest.03C54435ECBE40F3.quest_desc": [
+		"Mit Stufe 3 und 96 Gestängen erreicht der Bohrer die Hartzone. Hier gibt es nur Titan, Wolfram und Niob."
+		""
+		"Titan macht leichte, feste Rahmen, Wolfram hält größte Hitze aus, und aus Niob werden Supraleiter."
+		""
+		"Alle drei sind zäh: Jede Maschine braucht für sie zwei- bis dreimal so lange. Rüste deine Erzkette deshalb als Nächstes auf Stufe 3 auf."
+		""
+		"&6Wird erst grün nach:&r „Ausbausatz 3“ (4. Chemie und Elektronik)."
+	]
+	"quest.03C54435ECBE40F3.title": "Die Hartzone"
+	"quest.0530919415C7BFF3.quest_desc": [
+		"Holz brauchst du ständig: für Kisten, für Holzkohle und später für Biomasse. Leg dir einen kleinen Vorrat an Setzlingen an."
+		""
+		"Aus einem Eichensetzling und einem Farbstoff wird an der Werkbank jeder andere Baum. Weiß ergibt zum Beispiel Birke, Braun ergibt Fichte."
+	]
+	"quest.0530919415C7BFF3.title": "Ein kleiner Wald"
+	"quest.0546FEEC1A73C7CF.quest_desc": [
+		"Ein ME-Laufwerk hat zehn Plätze für Speicherzellen. Jede Zelle fasst höchstens 63 verschiedene Sorten, eine 1k-Zelle davon zusammen rund 8.000 Stück."
+		""
+		"Verbinde Energieakzeptor, Laufwerk und Terminal mit Kabeln. Steck die Zelle ins Laufwerk und leg etwas ins Terminal. Damit läuft dein ME-Netz!"
+		""
+		"Jedes Gerät braucht einen &lKanal&r. Ohne Controller gibt es acht davon, das reicht am Anfang gut. Unsere Maschinen brauchen gar keinen Kanal."
+	]
+	"quest.0546FEEC1A73C7CF.title": "Laufwerk und Speicherzelle"
+	"quest.06153A4AD65FDDE7.quest_desc": [
+		"Öffne an einer angeschlossenen Maschine den Reiter &l„Rezepte und ME“&r. Lass oben „Automatisch“ eingestellt. Klick bei einem Rezept auf das Kästchen ganz links. Probier es mit den Eisenplatten im Walzwerk."
+		""
+		"Öffne nun das Terminal. Dort steht die Eisenplatte, auch wenn keine da ist. Klick darauf, wähl die Menge, dann „Weiter“ und „Start“. Das Netz schickt Eisen ins Walzwerk und holt die Platten ab."
+		""
+		"Muster schreiben musst du nicht, das erledigt der Haken. Hak jetzt die Rezepte vom Kupferdraht bis zum Schaltkreis an. Danach bestellst du einen Schaltkreis, und alle Maschinen arbeiten zusammen."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin bestellter Gegenstand ist im Netz angekommen&r."
+	]
+	"quest.06153A4AD65FDDE7.title": "Der erste Auftrag"
+	"quest.0670D8CE24A5299F.quest_desc": [
+		"Leg ein Stück Leder als Probe in den Zelltank und gib Zellkultur dazu. Heraus kommen Rindfleisch und Leder."
+		""
+		"So geht es mit jedem Tier: Wolle für das Schaf, Feder für das Huhn, Tintensack für den Tintenfisch, Schleimball für den Schleim."
+		""
+		"Fehlt dir eine Probe, schau in JEI nach. Fast jede lässt sich im Zelltank aus einfachen Dingen züchten."
+	]
+	"quest.0670D8CE24A5299F.title": "Fleisch, Leder, Wolle"
+	"quest.06C50FFEA601C0FD.quest_desc": [
+		"Halt die Schleichtaste gedrückt und klick mit &lleerer Hand&r rechts auf das Rad. Vier Stöße bringen es auf volle Drehzahl, ganz ohne Brennstoff."
+		""
+		"Damit es weiterläuft, klick mit Kohle oder Holzkohle darauf. Eine Kohle reicht bei voller Drehzahl für etwa 80 Sekunden."
+		""
+		"Ist der Stromspeicher voll, verbraucht das Rad nichts mehr. Du verschwendest also keine Kohle."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDas Schwungrad dreht sich&r."
+	]
+	"quest.06C50FFEA601C0FD.title": "Anstoßen und einheizen"
+	"quest.07152EA8C9DDFB79.quest_desc": [
+		"Der erste gehört wieder in den &lLeerenbohrer&r. Damit kommt er in die Hartzone mit Titan und Wolfram, und Titan ist danach kein Problem mehr."
+		""
+		"Eine Maschine muss immer erst Stufe 2 haben, bevor sie Stufe 3 bekommt."
+		""
+		"Auf Stufe 3 braucht der Bohrer rund 380 FE je Tick. Ein Schwungrad auf Stufe 3 schafft 1.500."
+	]
+	"quest.07152EA8C9DDFB79.title": "Ausbausatz 3"
+	"quest.07415710D57A68D7.quest_desc": [
+		"Hier wird nichts gesiebt. Vier Bruchsteine ergeben an der Werkbank vier Kies, vier Kies ergeben vier Sand."
+		""
+		"Drei Kies nebeneinander ergeben einen Feuerstein. Zwei davon brauchst du gleich für den Brecher."
+	]
+	"quest.07415710D57A68D7.title": "Kies und Sand"
+	"quest.076F3B12477466A9.quest_desc": [
+		"Es zerlegt alles in seine kleinsten Teile. Du brauchst 64 Nullstahlplatten, 256 Diamantstaub, 64 Motoren, 128 Quantenschaltkreise, 16 Nullkerne und Salzsäure."
+		""
+		"Den Diamantstaub liefert die Diamantzucht aus Kapitel 4 oder der Materiedrucker."
+	]
+	"quest.076F3B12477466A9.title": "Weltmahlwerk"
+	"quest.09661E72DDCAA22F.quest_desc": [
+		"Stell die Weltmaschine auf, mindestens zwei Blöcke über dem Boden. Sie sitzt in der Mitte einer Wand und schaut nach außen, der Würfel wächst hinter ihr."
+		""
+		"Nimm Gehäuse und Glas ins Inventar, öffne das Menü und klick auf &l„Bauen“&r. Sie setzt alle Blöcke von selbst. Steht etwas im Weg, zeigt sie dir die Stelle an."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bIm Menü steht „Fertig“&r."
+	]
+	"quest.09661E72DDCAA22F.title": "Der Würfel steht"
+	"quest.0994BC3B9B11C6B1.quest_desc": [
+		"Auf Stufe 5 macht ein Plasmakraftwerk 20 Millionen FE je Tick. Du brauchst also mehrere davon, wenn du eine große Weltmaschine satt bekommen willst."
+		""
+		"Achte auf den Weg des Stroms: Auch Flux Stecker haben eine Grenze. Stell sie im Fenster höher oder setz mehrere."
+		""
+		"&6Wird erst grün nach:&r „Das Plasmakraftwerk“ und „Ausbausatz 5“ (6. Die Weltmaschine)."
+	]
+	"quest.0994BC3B9B11C6B1.title": "Zwanzig Millionen"
+	"quest.0A3D1F6693934AAF.quest_desc": [
+		"Über der Rezeptliste steht „×1“. Das ist die Bündelung: So oft steckt das Rezept in einem Muster."
+		""
+		"Lass sie am Anfang auf 1. Wenn du später tausende Teile auf einmal bestellst, stell sie auf 16 oder 64. Dann muss das Netz viel weniger einzelne Päckchen verschicken."
+		""
+		"Bedenke aber: Bei „×64“ wird immer mindestens das 64-fache hergestellt."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.0A3D1F6693934AAF.title": "Bündelung"
+	"quest.0B7EB5023C2FD425.quest_desc": [
+		"Ein Bildschirm für die ganze Fabrik. Setz mehrere nebeneinander und übereinander, dann werden sie ein großer, bis acht mal fünf Blöcke."
+		""
+		"Er zeigt dir, welche Maschinen stehen und warum, was du herstellst und wohin der Strom geht. Klickst du im Menü auf eine Maschine, leuchtet sie durch alle Wände."
+		""
+		"Ein einzelner Block ist eine Ampel, das passt gut neben die Tür."
+		""
+		"&6Wird erst grün nach:&r „Verbesserter Schaltkreis“, „Eine Linse“ (2. Erste Linie) und „Prüfstand und Sensoren“ (2. Erste Linie)."
+	]
+	"quest.0B7EB5023C2FD425.title": "Die Leitwarte"
+	"quest.0B85AF9FDD0D6B4F.quest_desc": [
+		"Rechts neben deinem Inventar stehen alle Gegenstände. Zeig auf einen und drück &lR&r, dann siehst du, wie man ihn herstellt. Mit &lU&r siehst du, wofür man ihn braucht."
+		""
+		"Das gilt auch für unsere Maschinen: Das Rezept nennt immer die Maschine, die Zeit und den Strom."
+		""
+		"Im Suchfeld unten rechts kannst du nach Namen suchen. &l@leerenwerk&r zeigt nur die Gegenstände unserer eigenen Mod."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.0B85AF9FDD0D6B4F.title": "Rezepte nachschlagen"
+	"quest.0C14F625538C4C11.quest_desc": [
+		"Gib dem ausgebauten Bohrer weiteres Gestänge, bis 48 verbaut sind. In der &lKristallzone&r liegen Aluminium, Diamanten, Lithium, Smaragde, Himmelsstein, Kobalt und Fluorit."
+		""
+		"Leg einen Diamanten ins Suchmuster, sobald du einen hast. Für das ME-Netz brauchst du jetzt vor allem Diamanten."
+	]
+	"quest.0C14F625538C4C11.title": "Die Kristallzone"
+	"quest.0C9A3706B68908E1.quest_desc": [
+		"Dafür müssen Chemie, Laser und Kälte gleichzeitig laufen. Klappt das ohne Stau, bist du bereit für die Weltmaschine."
+		""
+		"&6Wird erst grün nach:&r „Ein Stapel Schaltkreise“ und „Quantenschaltkreis“ (5. Großfabrik)."
+	]
+	"quest.0C9A3706B68908E1.title": "Feine Elektronik"
+	"quest.0CB595F22C43D063.quest_desc": [
+		"Wenn zwei Maschinen nicht nebeneinander stehen können, hilft ein Schleichrohr. Es trägt Gegenstände, Flüssigkeiten und Strom, alles in einem."
+		""
+		"Klick rechts, um es flach an eine Fläche zu legen. Mit gedrückter Schleichtaste verschwindet es in der Wand."
+		""
+		"Wo das Rohr ein Gerät berührt, entsteht ein Ende. Klick mit dem Rohrschlüssel darauf und stell an der Quelle &l„Herausholen“&r ein. Für Strom muss „Strom“ an beiden Enden an sein."
+	]
+	"quest.0CB595F22C43D063.title": "Schleichrohre"
+	"quest.0D03CDFEB72340E3.quest_desc": [
+		"Der Lithograf brennt mit Licht feine Leitungen auf den Wafer. Für die erste Chipstufe genügen ein Wafer und ein Redstone."
+		""
+		"Er braucht 40 FE je Tick, also fast ein ganzes Schwungrad. Wird der Strom knapp, schau ins Kapitel „Strom“."
+	]
+	"quest.0D03CDFEB72340E3.title": "Der Lithograf"
+	"quest.0D1D97E3CF78A2F1.quest_desc": [
+		"Stell Fässer und Kisten von Sophisticated Storage dicht an dicht und setz den Lagerkern daneben. Er verbindet sie zu einem großen Lager."
+		""
+		"Lass deine Maschinen in den Lagerkern auswerfen. Er sortiert alles in die Kiste, in der diese Sorte schon liegt."
+	]
+	"quest.0D1D97E3CF78A2F1.title": "Alle Kisten an einem Ort"
+	"quest.0D25C76FCE4751A1.quest_desc": [
+		"Die Mühle mahlt fast alles zu Staub. Wichtig ist jetzt der Kohlenstaub: Aus jeder Kohle werden zwei Häufchen. Damit machst du bald Stahl."
+		""
+		"Nebenbei macht sie aus einem Knochen sechs Knochenmehl und aus Wolle Fäden."
+	]
+	"quest.0D25C76FCE4751A1.title": "Die Mühle"
+	"quest.0D71D912028303B3.quest_desc": [
+		"Stufe 4 bedeutet 64 Vorgänge gleichzeitig. Auch dieser erste Satz gehört in den Leerenbohrer, denn ganz unten wartet noch eine Schicht."
+		""
+		"Der Bohrer zieht dann rund 1.600 FE je Tick."
+	]
+	"quest.0D71D912028303B3.title": "Ausbausatz 4"
+	"quest.0D8D97632EBDB21B.quest_desc": [
+		"Helium wird erst bei minus 269 Grad flüssig. Der Gasverflüssiger kühlt es deshalb mit Flüssigstickstoff vor."
+		""
+		"Helium ist knapp: Aus zehn Eimern Leerennebel wird nur einer. Stell mehrere Nebelfänger auf, oder bring einen auf Stufe 3."
+		""
+		"Vieles davon kommt später zurück, denn die Kältekammer gibt verdampftes Helium wieder ab."
+	]
+	"quest.0D8D97632EBDB21B.title": "Flüssighelium"
+	"quest.0DF26AE8255D2FFF.quest_desc": [
+		"Alte Elektronik zieht der Magnetkran aus der Leere. In der Zentrifuge zerfällt sie zu Kupfer, Gold und Quarz. Mit Glück ist ein ganzer Schaltkreis dabei."
+		""
+		"&6Wird erst grün nach:&r „Acht Barren je Erz“ und „Der Magnetkran“ (2. Erste Linie)."
+	]
+	"quest.0DF26AE8255D2FFF.title": "Schätze im Elektroschrott"
+	"quest.0E9D0BF7309B7545.quest_desc": [
+		"Jeder Block kostet genau sich selbst. Der Reiter &l„Material“&r zählt auf, was gebraucht wird und was du schon hast."
+		""
+		"Die Hallen bestehen vor allem aus Rahmen, Platten und Glas. Acht Blöcke rund um einen Eisenbarren ergeben immer 16 Stück: hellgrauer Beton für Rahmen, weißer Beton für Platten, normales Glas für Reinraumglas."
+		""
+		"Fehlt etwas, wartet die Baustelle. Leg das Material nach, dann geht es von selbst weiter."
+	]
+	"quest.0E9D0BF7309B7545.title": "Material bereitlegen"
+	"quest.0EEE65B9E9588BB1.quest_desc": [
+		"Das Walzwerk zieht aus zwei Glas drei Glasfasern. Mit einer Kupferplatte und Epoxidharz macht der Bestücker daraus eine feste Platine."
+	]
+	"quest.0EEE65B9E9588BB1.title": "Die Glasfaserplatine"
+	"quest.0F48F00297EC860B.quest_desc": [
+		"Er jagt Teilchen fast auf Lichtgeschwindigkeit. Dabei entstehen Stoffe, die es sonst nirgends gibt."
+		""
+		"Der Ring braucht 2.000 FE je Tick, manche Rezepte bis zu 8.000. Ein Akku davor hilft, die Spitzen abzufangen."
+	]
+	"quest.0F48F00297EC860B.title": "Der Teilchenring"
+	"quest.0FA1FE9AFE97CAE7.quest_desc": [
+		"Von Hand dauert das ewig. Bestell sie im ME-Netz und bau in der Zwischenzeit etwas anderes."
+		""
+		"&6Wird erst grün nach:&r „Tausend Kupfer“ und „Der erste Auftrag“ (3. Das Netz)."
+	]
+	"quest.0FA1FE9AFE97CAE7.title": "Ein Stapel Schaltkreise"
+	"quest.0FDB39CCD8F26F43.quest_desc": [
+		"Certusquarz kommt aus dem Erzgürtel. Bau ein &lLadegerät&r von AE2, stell es neben ein Schwungrad und klick mit einem Certusquarz darauf. Nach kurzer Zeit funkelt der Kristall und ist geladen."
+		""
+		"Geht der Certusquarz aus, vermehrt ihn der Kristallzüchter: Mahl einen Certusquarz und einen gewöhnlichen Quarz zu Staub. Mit Wasser wachsen daraus zwei Certusquarze."
+	]
+	"quest.0FDB39CCD8F26F43.title": "Geladener Certusquarz"
+	"quest.0FE77A12AE184AF1.quest_desc": [
+		"Du brauchst keine Meteoriten zu suchen. Das Walzwerk prägt alle vier Pressen: zwei Eisenplatten und je nach Presse zwei Silizium, Gold, Diamanten oder Certusquarz."
+		""
+		"Damit kannst du die Gravurmaschine von AE2 benutzen. Nötig ist das nur, wenn du mit Zusatzmods wie MEGA Cells weitermachen willst."
+	]
+	"quest.0FE77A12AE184AF1.title": "Pressen für AE2"
+	"quest.100163BE0C6EE77D.quest_desc": [
+		"27 Plätze mehr, und du kannst ihn auf dem Rücken tragen. Mit der Taste &lB&r öffnest du ihn."
+		""
+		"Mit Eisen, Gold und Diamanten wird er größer. Der Inhalt bleibt dabei erhalten."
+	]
+	"quest.100163BE0C6EE77D.title": "Der Rucksack"
+	"quest.109A3890F1E5C663.quest_desc": [
+		"Schick Nickel durch Brecher, Mühle und Magnetabscheider. Ab und zu liegt etwas Kobaltstaub dabei. Schmilz ihn zu einem Barren."
+		""
+		"Aus Kobalt, einer Stahlplatte und sechs Kupferdrähten baut der Bestücker zwei Magnetspulen."
+	]
+	"quest.109A3890F1E5C663.title": "Kobalt nebenbei"
+	"quest.10B512997D32CB23.quest_desc": [
+		"Jetzt rechnen die Legierungsöfen. Ein paar Ausbausätze oder ein zweiter Ofen helfen sehr."
+		""
+		"&6Wird erst grün nach:&r „Tausend Eisen“ und „Stahl“ (2. Erste Linie)."
+	]
+	"quest.10B512997D32CB23.title": "Tausend Stahl"
+	"quest.11219B849DB3A65B.quest_desc": [
+		"Der Steingenerator macht von allein Bruchstein. Du brauchst dafür sechs glatte Steine: Bruchstein zweimal im Ofen brennen."
+		""
+		"Stell ihn zwischen Wasser und Lava, sie müssen sich an ihm genau gegenüberliegen. Er schiebt den Bruchstein nach oben, also stell eine Kiste auf ihn. Mit anderen Blöcken links und rechts macht er auch andere Steine, JEI zeigt welche."
+	]
+	"quest.11219B849DB3A65B.title": "Stein auf Knopfdruck"
+	"quest.117A307F82BDAAF7.quest_desc": [
+		"Eine Schublade nimmt eine einzige Sorte auf, davon aber sehr viele. Bau für jedes Metall eine."
+		""
+		"Mit Rechtsklick legst du hinein, mit Linksklick holst du heraus. Maschinen können direkt in eine Schublade auswerfen."
+	]
+	"quest.117A307F82BDAAF7.title": "Ordnung im Lager"
+	"quest.11BA9710C54F4BEF.quest_desc": [
+		"Jede Maschine hat vier Fächer für Module. „Tempo“ macht sie um die Hälfte schneller, sie braucht dann aber etwas mehr Strom. Vier Stück machen sie dreimal so schnell."
+		""
+		"Später kommen „Sparsam“ für weniger Strom und „Ertrag“ für mehr Ausbeute dazu."
+	]
+	"quest.11BA9710C54F4BEF.title": "Module: schneller oder sparsamer"
+	"quest.11E65DB92A8B5E85.quest_desc": [
+		"Bestell dir vier Ausbausätze auf einmal. Rüste zuerst aus, was am meisten zu tun hat: Lichtbogenofen, Brecher, Bestücker und Schwungrad."
+		""
+		"Ein Schwungrad auf Stufe 2 macht 300 statt 60 FE je Tick und nutzt die Kohle besser aus. Es ist also oft der beste Platz für den nächsten Satz."
+		""
+		"Spätestens jetzt lohnt sich ein richtiges Gebäude und ein Blick ins Kapitel „Strom“."
+	]
+	"quest.11E65DB92A8B5E85.title": "Eine Fabrik auf Stufe 2"
+	"quest.1216E7176A24592F.quest_desc": [
+		"Aus vier Diamantstaub, zwei Graphit und etwas Methan wachsen im Kristallzüchter drei neue Diamanten. Aus einem Diamanten macht die Mühle zwei Staub, du gewinnst also bei jeder Runde einen dazu."
+	]
+	"quest.1216E7176A24592F.title": "Diamanten züchten"
+	"quest.12BAFF112151B0C3.quest_desc": [
+		"Ohne Luft lassen sich Dinge bauen, die sonst sofort verbrennen. Zuerst machst du Vakuumröhren aus Glas, Wolframdraht und einer Titanplatte."
+		""
+		"Zwei Röhren, zwei Magnetspulen und zwei Titanstahlplatten ergeben ein Strahlrohr."
+	]
+	"quest.12BAFF112151B0C3.title": "Die Vakuumkammer"
+	"quest.13082F9A5F8A6A8F.quest_desc": [
+		"Die ME-Konsole ist dein Fenster ins Lager, meist nennt man sie Terminal. Du brauchst dafür ein Leuchtfeld mit Leuchtsteinstaub, einen Logikprozessor und zwei Kerne."
+		""
+		"Setz sie seitlich an ein Kabel. Noch zeigt sie nichts, denn es fehlt das Laufwerk."
+	]
+	"quest.13082F9A5F8A6A8F.title": "Das Terminal"
+	"quest.1380241541C122FB.quest_desc": [
+		"Der große Bruder des Baustabs: Er setzt ganze Wände, Säulen und Treppen aus der Entfernung."
+		""
+		"Schleich und klick rechts auf einen Block, dann merkt er sich ihn. Größe und Form stellst du im Menü ein. Er braucht Strom, lade ihn also vorher."
+		""
+		"&6Wird erst grün nach:&r „Der Magnet“ und „Die Kristallzone“ (3. Das Netz)."
+	]
+	"quest.1380241541C122FB.title": "Das Baugerät"
+	"quest.13F01B866C71A141.quest_desc": [
+		"Verbinde den drahtlosen Zugangspunkt mit deinem ME-Netz. Leg das Terminal in das kleine Feld in seinem Fenster, dann kennt es dein Lager."
+		""
+		"Jetzt kommst du überall in der Nähe an alles heran. Geht ihm der Strom aus, lädst du es in einem AE2-Ladegerät."
+		""
+		"&6Wird erst grün nach:&r „Licht ohne Fackeln“ und „Das Terminal“ (3. Das Netz)."
+	]
+	"quest.13F01B866C71A141.title": "Das Lager in der Hand"
+	"quest.140B14A59C32D11B.quest_desc": [
+		"Auf eine Glasfaserplatine kommen ein Graphen, eine Silberplatte und etwas Ätzmittel. Der Strom fließt darauf fast ohne Verlust."
+	]
+	"quest.140B14A59C32D11B.title": "Die Graphenplatine"
+	"quest.14229F546725D81F.quest_desc": [
+		"Ein eigener kleiner Stern. Er gibt an jeder Seite Strom ab, so viel du willst, und braucht nichts dafür."
+		""
+		"Stell ihn neben die Weltmaschine, dann wird aus nichts wirklich alles. Mehr geht nicht. Danke, dass du bis hierher gespielt hast!"
+		""
+		"&6Wird erst grün nach:&r „Dreißig Aufträge“, „Etwas aus nichts“ (6. Die Weltmaschine) und „Der Akku“ (Strom)."
+	]
+	"quest.14229F546725D81F.title": "Das Sternenherz"
+	"quest.152418BC56C5F7C1.quest_desc": [
+		"Heb eine Fläche von zwei mal zwei Blöcken aus und gieß in zwei gegenüberliegende Ecken Wasser. Daraus kannst du beliebig oft schöpfen."
+		""
+		"Leg die Quelle nah an deinen Bauplatz. Viele Maschinen brauchen später Wasser, und du kannst sie direkt mit dem Eimer füllen."
+	]
+	"quest.152418BC56C5F7C1.title": "Wasser ohne Ende"
+	"quest.15527E635D58BB41.quest_desc": [
+		"Im Teilchenring verschmelzen ein Quantenkern, zwei Nullstahl, ein Leerenkristall und ein Eimer Plasma. Dafür braucht der Ring 8.000 FE je Tick."
+		""
+		"Insgesamt brauchst du 98 Nullkerne: 16 für jedes der sechs Teile und zwei für die Maschine selbst. Jeder Ausbausatz 5 kostet noch einmal zwei."
+	]
+	"quest.15527E635D58BB41.title": "Der Nullkern"
+	"quest.15A306A7AC1F9F8D.quest_desc": [
+		"Die Schicht mit Titan erreicht dein Bohrer noch nicht. Es gibt aber zwei Wege."
+		""
+		"Schick Aluminium durch Brecher, Mühle und Magnetabscheider: Dabei fällt ab und zu Titanstaub ab. Oder brich Wrackteile aus dem Magnetkran im Brecher auf."
+		""
+		"Steht der Magnetabscheider auf Stufe 2, geht es viermal so schnell. Mehr als vier Barren brauchst du vorerst nicht."
+	]
+	"quest.15A306A7AC1F9F8D.title": "Die ersten vier Titanbarren"
+	"quest.15CC52458122CAA3.quest_desc": [
+		"Jetzt kommt alles zusammen: Glasfaserplatine, zwei Chips 3, zwei Kondensatoren, zwei Transistoren, ein Konstruktionsprozessor und ein Barren Lötzinn."
+		""
+		"Zwei Stück brauchst du für den ersten Ausbausatz 3. Danach steckt einer davon in jeder Maschine der Hochtechnik."
+	]
+	"quest.15CC52458122CAA3.title": "Präzisionsschaltkreis"
+	"quest.168CBBC227E85A5F.quest_desc": [
+		"25 Kilometer und 4 Barren Nullstahl. Mit 90 Blöcken in der Sekunde bist du schneller als jeder Zug."
+		""
+		"Halte &lN&r gedrückt, dann fliegen dich die Flügel aus jeder Dimension nach Hause."
+		""
+		"&6Wird erst grün nach:&r „Rolle und Sturzflug“ und „Nullstahl“ (5. Großfabrik)."
+	]
+	"quest.168CBBC227E85A5F.title": "Heimflug"
+	"quest.16997082402FB579.quest_desc": [
+		"Silizium ist der Stoff, aus dem Chips sind. Leg zwei Quarzstaub und einen Kohlenstaub in den Lichtbogenofen, das gibt zwei Silizium."
+		""
+		"Liegt im selben Ofen auch Erz, stell einen zweiten Ofen nur für Silizium auf."
+	]
+	"quest.16997082402FB579.title": "Silizium"
+	"quest.16BE5C7871541C55.quest_desc": [
+		"Jedes Bohrgestänge bringt den Bohrer einen Block tiefer. Mit 16 Stück erreichst du den &lErzgürtel&r: Blei, Nickel, Silber, Gold, Quarz, Certusquarz, Lapis, Schwefel und Steinsalz."
+		""
+		"Klick mit dem Gestänge auf den Bohrer, oder leg es im Menü ins Fach. Er baut es nach und nach ein. Mehr als 16 nimmt er auf Stufe 1 nicht an."
+		""
+		"Links im Menü siehst du die Schichten. Klick auf eine, dann bohrt er dort. So kannst du jederzeit zurück zu Eisen und Kupfer. Besser ist auf Dauer ein zweiter Bohrer."
+	]
+	"quest.16BE5C7871541C55.title": "Tiefer in die Leere"
+	"quest.17EE6DAC08469847.quest_desc": [
+		"Für den Bildschirm des Terminals brauchst du Leuchtsteinstaub. Er wächst im Kristallzüchter aus zwei Redstone, einem Goldklumpen und etwas Wasser."
+		""
+		"Mach ruhig mehr davon. Auch leere Schablonen und viele Lampen brauchen ihn."
+	]
+	"quest.17EE6DAC08469847.title": "Leuchtsteinstaub"
+	"quest.184AF6F682B8F4D7.quest_desc": [
+		"Stell den Leerenbohrer direkt neben das Schwungrad. Öffne beim Bohrer die Seiten und stell die Seite zum Schwungrad auf &lAuswerfen&r."
+		""
+		"Das Schwungrad nimmt nur Brennstoff an. Die Kohle wandert also von allein hinein, und alles andere bleibt im Bohrer."
+		""
+		"Ein Bohrer braucht 20 FE je Tick, das Rad macht 60. Der Rest gehört dir."
+		""
+		"&6Wird erst grün nach:&r „Woher kommt der Strom?“ und „Der Leerenbohrer“ (1. Erster Boden)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDas Schwungrad bekommt seine Kohle von allein&r."
+	]
+	"quest.184AF6F682B8F4D7.title": "Der Bohrer füttert das Schwungrad"
+	"quest.186ADF4F9369D7E5.quest_desc": [
+		"In den Kristallzüchter kommen ein geladener Certusquarz, ein Redstone, ein Quarz und etwas Wasser. Du bekommst drei Fluixkristalle."
+		""
+		"Fluix leitet Daten. Daraus bestehen alle Kabel im ME-Netz."
+	]
+	"quest.186ADF4F9369D7E5.title": "Fluixkristalle"
+	"quest.188AB8B5E664DF17.quest_desc": [
+		"Dieses Kraftwerk lässt eine Sonde in die Leere hinab. Es verbrennt nichts, braucht aber dauernd Wasser, zum Beispiel aus einem Nebelfänger daneben."
+		""
+		"Leg Bohrgestänge hinein, je mehr, desto tiefer kommt die Sonde und desto mehr Strom gibt es."
+		""
+		"&6Wird erst grün nach:&r „Der Akku“, „Motoren“ (2. Erste Linie) und „Wasser von allein“ (2. Erste Linie)."
+	]
+	"quest.188AB8B5E664DF17.title": "Wärme aus der Tiefe"
+	"quest.18BCB610EE53B3E5.quest_desc": [
+		"Der Nebelfänger sammelt Wasser ganz ohne Strom, zwei Eimer alle 20 Sekunden. Stell eine Seite auf „Auswerfen“ und eine Maschine oder einen Tank daneben."
+		""
+		"Mit Strom fängt er doppelt so viel, und die Hälfte davon ist Leerennebel. Den brauchst du in Kapitel 4."
+	]
+	"quest.18BCB610EE53B3E5.title": "Wasser von allein"
+	"quest.191B7DC7292829C7.quest_desc": [
+		"Dieser Akku passt in den Akkubohrer und in jedes Teil des Reinraumanzugs. Darin geht der Strom nie wieder aus."
+		""
+		"&6Wird erst grün nach:&r „Der erste Großauftrag“ und „Mehr Platz für Strom“ (Flügel und Ausrüstung)."
+	]
+	"quest.191B7DC7292829C7.title": "Nie wieder aufladen"
+	"quest.1966B4BBB768F7C3.quest_desc": [
+		"Zwei Endertruhen mit denselben drei Farben haben denselben Inhalt. Klick mit Farbstoff auf die Knöpfe am Deckel, um die Farben zu ändern."
+		""
+		"Rohre können hineinlegen und herausnehmen. So schickst du Gegenstände beliebig weit, ohne eine einzige Leitung."
+		""
+		"&6Wird erst grün nach:&r „Wegsteine“ und „Lohenruten“ (Leben ohne Tiere)."
+	]
+	"quest.1966B4BBB768F7C3.title": "Eine Truhe an zwei Orten"
+	"quest.1969184D0DAB12FF.quest_desc": [
+		"Der &lFlux Stecker&r nimmt Strom auf, setz ihn an den Akku. Der &lFlux Punkt&r gibt ihn wieder ab, setz ihn an eine Maschine."
+		""
+		"Klick rechts auf einen der beiden und leg ein Netzwerk an. Wähl danach bei allen Geräten dasselbe Netzwerk aus."
+		""
+		"Für die Kerne brauchst du Enderaugen. Wie du dafür an Lohenstaub kommst, steht im Kapitel „Leben ohne Tiere“."
+		""
+		"&6Wird erst grün nach:&r „Flux-Staub“ und „Lohenruten“ (Leben ohne Tiere)."
+	]
+	"quest.1969184D0DAB12FF.title": "Strom ohne Kabel"
+	"quest.19EA4D877882397B.quest_desc": [
+		"Mit Argon werden aus acht Silizium in der Vakuumkammer sechs Stäbe statt zwei. Und mit Diamantstaub schneidet der Waferschneider aus zwei Stäben 20 Wafer statt zwölf."
+		""
+		"Hak bei großen Aufträgen nur eines der Rezepte an, dann nimmt das Netz immer das gute."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.19EA4D877882397B.title": "Mehr Wafer aus weniger Silizium"
+	"quest.1A101E53CC3850CD.quest_desc": [
+		"Hier kommt alles zusammen: Platine, Chips und Draht. Später macht die Maschine auch die Prozessoren für das ME-Netz."
+		""
+		"Für den Bau brauchst du Golddraht aus dem Drahtzieher und einen Redstoneblock."
+	]
+	"quest.1A101E53CC3850CD.title": "Die Chipfertigung"
+	"quest.1A75551244779F41.quest_desc": [
+		"Schwefel aus dem Erzgürtel und ein halber Eimer Wasser ergeben einen halben Eimer Schwefelsäure. Lass das Rezept zweimal laufen und klick dann mit einem leeren Eimer auf die Maschine."
+		""
+		"Die Säure ätzt gleich feine Leitungen in den Wafer. Später löst sie Metall aus Erz."
+	]
+	"quest.1A75551244779F41.title": "Schwefelsäure"
+	"quest.1A901B196180BD13.quest_desc": [
+		"Nach drei Aufträgen steigst du einen Rang auf, insgesamt gibt es zehn. Mit jedem Rang kommen neue Kunden dazu."
+		""
+		"Die Mengen wachsen jedes Mal um die Hälfte, dafür gibt es mehr Siegel. Auf Rang 10 heißt du Legende der Leere."
+		""
+		"Bestell die Ware rechtzeitig im Terminal oder stell bei den Maschinen „Vorrat halten“ hoch ein."
+	]
+	"quest.1A901B196180BD13.title": "Mehr Rang, mehr Siegel"
+	"quest.1B7D82457BD4C24B.quest_desc": [
+		"Große Aufträge brauchen viel Speicher im Rechner und viele Prozessoreinheiten. Jede Einheit lässt das Netz einen Schritt mehr zur gleichen Zeit verschicken."
+		""
+		"Bau einen Quader aus Fertigungsspeichern und Prozessoreinheiten. Für das letzte Kapitel sollte er groß sein."
+	]
+	"quest.1B7D82457BD4C24B.title": "Größere Rechner"
+	"quest.1B8CFCDDC318F08B.quest_desc": [
+		"Zehn Kilometer und 8 Hartmetallbarren. Dashst du zur Seite, rollst du nun, und solange trifft dich nichts."
+		""
+		"Ducken beim Boost macht daraus einen Sturzflug. Der Aufprall trifft nur Monster, deine Fabrik bleibt heil."
+		""
+		"&6Wird erst grün nach:&r „Boost und Schweben“ und „Hartmetall“ (5. Großfabrik)."
+	]
+	"quest.1B8CFCDDC318F08B.title": "Rolle und Sturzflug"
+	"quest.1BD8654EA4DBA063.quest_desc": [
+		"Eine Legierung ist eine Mischung aus mehreren Metallen. Der Legierungsofen macht sie aus Barren."
+		""
+		"Du brauchst dafür Eisen- und Kupferplatten aus dem Walzwerk und einen gewöhnlichen Ofen."
+	]
+	"quest.1BD8654EA4DBA063.title": "Der Legierungsofen"
+	"quest.1C322610CB3CD65F.quest_desc": [
+		"Führ ein ME-Kabel an eine Maschine. Mehr ist nicht nötig, kein Bus und keine Schnittstelle. Steht eine zweite Maschine direkt daneben, ist sie gleich mit im Netz. So verbindest du eine ganze Reihe mit einem einzigen Kabel."
+		""
+		"Im Reiter „Arbeit“ steht unten „ME-Netz“, sobald es klappt. Im Reiter „Seiten“ entscheidet ein Knopf, ob Ergebnisse ins Netz gehen oder in der Maschine bleiben."
+		""
+		"Schließ auch deine Bohrer an. Dann landen alle Erze von selbst im Netz."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEine Maschine legt ihre Ergebnisse ins ME-Netz&r."
+	]
+	"quest.1C322610CB3CD65F.title": "Maschinen anschließen"
+	"quest.1C6D48A9D151A5A1.quest_desc": [
+		"Ein Bohrer arbeitet immer nur in einer Schicht. Bau zwei neue dazu: Einer bleibt oben bei Eisen und Kupfer, einer holt Quarz und Gold."
+		""
+		"Wähl im Menü links die Schicht aus und leg in jeden ein anderes Suchmuster. So bekommst du genau das, was dir fehlt."
+	]
+	"quest.1C6D48A9D151A5A1.title": "Ein Bohrer für jede Schicht"
+	"quest.1CF3732398E86B8F.quest_desc": [
+		"Kein Huhn weit und breit? Vier Biomasse und zwei Knochenmehl werden im Zelltank zu einem Ei. Damit startest du deine erste Zellkultur."
+	]
+	"quest.1CF3732398E86B8F.title": "Zuerst das Ei"
+	"quest.1D7D616533EF26E9.quest_desc": [
+		"Er zieht alles zu dir, was am Boden liegt. Schalte ihn mit einem Rechtsklick ein und aus."
+		""
+		"In der Nähe deiner Maschinen stört er nicht, denn sie geben ihre Sachen direkt weiter."
+		""
+		"&6Wird erst grün nach:&r „Der Aufzug“ und „Tiefer in die Leere“ (1. Erster Boden)."
+	]
+	"quest.1D7D616533EF26E9.title": "Der Magnet"
+	"quest.1FFEB08B28C1DFD7.quest_desc": [
+		"Ein Motor, zwei Stahlplatten und ein Sensor ergeben zwei Greifarme. Den Sensor macht der Prüfstand."
+		""
+		"&6Wird erst grün nach:&r „Titanstahl“ und „Prüfstand und Sensoren“ (2. Erste Linie)."
+	]
+	"quest.1FFEB08B28C1DFD7.title": "Greifarme"
+	"quest.2006E1474BF34DB1.quest_desc": [
+		"Stell nebeneinander auf: Bohrer, Brecher, Lichtbogenofen, Kiste. Jede der drei Maschinen berührt ein Schwungrad."
+		""
+		"Öffne den Bohrer und geh auf „Seiten“. Klick auf die Seite, an der der Brecher steht, bis sie auf &l„Auswerfen“&r steht. Mach das Gleiche beim Brecher in Richtung Ofen und beim Ofen in Richtung Kiste."
+		""
+		"Links und rechts gelten so, wie du sie siehst, wenn du vor der Maschine stehst. L ist links, R ist rechts, H ist hinten."
+		""
+		"Was der Brecher nicht annimmt, zum Beispiel Kohle, bleibt im Bohrer. Stell dort auf eine zweite Seite eine Kiste, die auch auf „Auswerfen“ steht. Oder leg Eisen ins Suchmuster und hol den Rest ab und zu heraus."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bBohrer, Brecher und Ofen arbeiten von allein&r."
+	]
+	"quest.2006E1474BF34DB1.title": "Eine Kette ganz ohne Rohre"
+	"quest.202932E572356921.quest_desc": [
+		"Bau den ME-Sender in den Bohrer ein, schleich und klick mit dem Bohrer auf deinen drahtlosen Zugangspunkt. Ab dann landet alles Abgebaute direkt im ME-Netz."
+		""
+		"&6Wird erst grün nach:&r „Mehr Platz für Strom“, „Das Lager in der Hand“ (Werkzeug und Komfort) und „Präzisionsschaltkreis“ (4. Chemie und Elektronik)."
+	]
+	"quest.202932E572356921.title": "Vom Bohrer ins Lager"
+	"quest.203A0B4450455DFF.quest_desc": [
+		"Vier Stufen größer geht es immer weiter: 4k, 16k, 64k und 256k. Jede Zelle fasst viermal so viel wie die davor."
+		""
+		"Für Flüssigkeiten gibt es eigene Zellen. Bau davon mindestens eine, dann verschwinden auch Säuren und Gase im Netz statt in Tanks."
+	]
+	"quest.203A0B4450455DFF.title": "Größere Zellen"
+	"quest.20CFCA66FE7D9321.quest_desc": [
+		"Steck sie ins Laufwerk, dann nimmt das ME-Netz auch Flüssigkeiten und Gase an. Jede Zelle fasst fünf Sorten, zusammen rund 8.000 Eimer."
+		""
+		"Bau am besten gleich zwei. In diesem Kapitel kommen mehr als zehn Sorten zusammen."
+	]
+	"quest.20CFCA66FE7D9321.title": "Eine Zelle für Flüssigkeiten"
+	"quest.210FEAC0AE6F7AC7.quest_desc": [
+		"Ein Eimer &lEthylen&r bringt 160.000 FE, Methan 120.000, Bioöl 90.000. Ein Eimer Wasserstoff bringt nur 1.000."
+		""
+		"Wasserstoff kostet in der Elektrolyse mehr Strom, als er liefert. Verbrenn ihn nur, wenn er als Rest übrig bleibt."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.210FEAC0AE6F7AC7.title": "Welcher Brennstoff lohnt sich?"
+	"quest.21A8F8D7E2724FE9.quest_desc": [
+		"Strom heißt hier FE. Jede Maschine sagt dir in ihrem Fenster, wie viel FE je Tick sie zieht. Zwanzig Ticks sind eine Sekunde."
+		""
+		"Zähl zusammen, was gleichzeitig laufen soll, und bau immer etwas mehr Kraftwerke. Reicht der Strom nicht, geht nichts kaputt, es läuft nur langsamer oder wartet."
+		""
+		"&6Wird erst grün nach:&r „Anstoßen und einheizen“ (1. Erster Boden)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.21A8F8D7E2724FE9.title": "Woher kommt der Strom?"
+	"quest.21B010691EA569D5.quest_desc": [
+		"Reinraumplatten, Glas und Licht mit goldenem Rand, damit jeder sieht, wer hier liefert. Ein Siegel reicht für 32 Blöcke."
+	]
+	"quest.21B010691EA569D5.title": "Goldene Kanten"
+	"quest.21ED7FFD7647F025.quest_desc": [
+		"Dasselbe für alles, was auf dem Boden wächst: Weizen, Karotten, Zuckerrohr, Kaktus, Bambus, Blumen, Pilze und Seetang."
+		""
+		"Ein Samen als Probe genügt. Blumen liefern dir nebenbei die Farbstoffe."
+	]
+	"quest.21ED7FFD7647F025.title": "Die Pflanzenkammer"
+	"quest.22156365B23EE2F3.quest_desc": [
+		"Chlor und Wasserstoff ergeben im Mischreaktor Salzsäure. Fluorit und Salzsäure ergeben Ätzmittel."
+		""
+		"Das Ätzmittel frisst auf dem Wafer genau das weg, was nicht stehen bleiben soll."
+	]
+	"quest.22156365B23EE2F3.title": "Salzsäure und Ätzmittel"
+	"quest.22D58DB2742BED6B.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_power.png width:192 height:108 align:center}"
+		""
+		"Turbinen und Akkus in Reihen. Der Spiegelturm gehört nach draußen, seine Heliostaten brauchen freien Himmel."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: Kraftwerkshalle&r."
+	]
+	"quest.22D58DB2742BED6B.title": "Kraftwerkshalle"
+	"quest.233A44E463767AA9.quest_desc": [
+		"Für Rezepte aus der Werkbank, zum Beispiel ganze Maschinen, brauchst du die klassische Art von AE2: einen Schablonen-Provider und direkt daneben einen Molekularassembler."
+		""
+		"Schreib das Muster in der Schablonenkonsole, wieder mit dem Pluszeichen in JEI, und leg es in den Provider."
+		""
+		"Auch unsere Maschinen kennen diese Art. Stell sie auf &l„Provider“&r, dann bieten sie selbst nichts an und werden nur vom Provider daneben beliefert."
+	]
+	"quest.233A44E463767AA9.title": "Werkbankrezepte im Netz"
+	"quest.238E0CD178236CEF.quest_desc": [
+		"In der Trennsäule teilt sich eine Flüssigkeit in ihre Bestandteile. Aus Wasser wird Reinstwasser, das Chips und Kristalle sauber hält."
+		""
+		"Bau lieber zwei: eine für Wasser, eine für Bioöl. Leg sie mit „Nur dieses Rezept“ fest, dann läuft nichts durcheinander."
+	]
+	"quest.238E0CD178236CEF.title": "Die Trennsäule"
+	"quest.23C50D4DADDE2031.quest_desc": [
+		"Vier Kohlenstaub werden im Lichtbogenofen zu Graphit. Ein Graphit und ein Kupferdraht ergeben im Bestücker vier Widerstände."
+	]
+	"quest.23C50D4DADDE2031.title": "Graphit und Widerstände"
+	"quest.2725C6B516D1F757.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_datacenter.png width:192 height:108 align:center}"
+		""
+		"In die Regale kommen Laufwerke, in die Glashalle in der Mitte passt ein Controller mit bis zu 7 mal 7 mal 7 Blöcken."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: ME-Rechenzentrum&r."
+	]
+	"quest.2725C6B516D1F757.title": "ME-Rechenzentrum"
+	"quest.277A7DCE9740BB0B.quest_desc": [
+		"Alle 16 Farben gehen von Anfang an: Weiß aus Knochenmehl, Schwarz aus zwei Kohlen, Rot, Gelb und Blau aus Blumen. Eine Blume mit zwei Knochenmehl ergibt zwei Blumen."
+		""
+		"Beton muss nicht ins Wasser. Leg acht Betonpulver um einen Wassereimer in die Werkbank, der Eimer bleibt übrig."
+	]
+	"quest.277A7DCE9740BB0B.title": "Farben und Beton"
+	"quest.27B667A0EEC65D91.quest_desc": [
+		"Leg in den Lithografen einen Wafer und einen Goldklumpen, und füll etwas Schwefelsäure ein. Den fertigen Wafer zerteilt wieder der Waferschneider."
+		""
+		"Ist die Säure schon im Mischreaktor, stell den Lithografen daneben und die Seite dazwischen auf „Auswerfen“. Das geht auch mit Flüssigkeiten."
+	]
+	"quest.27B667A0EEC65D91.title": "Chip 2"
+	"quest.2990E633130BA0B7.quest_desc": [
+		"Die ME-Fertigungskonsole hat eine Werkbank eingebaut. Klick in JEI bei einem Rezept auf das Pluszeichen, dann füllt sie sich von selbst aus dem Netz."
+	]
+	"quest.2990E633130BA0B7.title": "Bauen direkt aus dem Lager"
+	"quest.2A28F0016EF2BD19.quest_desc": [
+		"Im Menü gibt es den Knopf „Rückgängig“. Er baut dein letztes Gebäude wieder ab und gibt dir alles Material zurück. Das geht für die letzten fünf Gebäude, auch für eine Baustelle, die noch auf Material wartet."
+		""
+		"Kisten und Maschinen, die im Weg stehen, werden nie überbaut. Du kannst also nichts kaputt machen."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.2A28F0016EF2BD19.title": "Doch nicht so"
+	"quest.2B50AA18E2BEC86D.quest_desc": [
+		"Auf den meisten Startinseln liegen in der Kiste Spawneier für Hühner, Schafe und Kühe. Bau zuerst einen Zaun, dann setz die Tiere hinein. Sonst laufen sie über den Rand."
+		""
+		"Schafe geben Wolle, Kühe Leder. Hast du die Insel „Allein im Nichts“ gewählt, gibt es keine Tiere. Das ist nicht schlimm: Leder entsteht im Räucherofen aus verrottetem Fleisch, und später züchtest du alles im Zelltank."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.2B50AA18E2BEC86D.title": "Die ersten Tiere"
+	"quest.2C14EBD93B43A63B.quest_desc": [
+		"Hier beginnt die Chemie. Der Mischreaktor rührt Flüssigkeiten und feste Stoffe zusammen."
+		""
+		"Jede Flüssigkeit hat im Menü ihren eigenen Tank. Mit gedrückter Umschalttaste und Rechtsklick leerst du einen Tank, falls das Falsche darin ist."
+	]
+	"quest.2C14EBD93B43A63B.title": "Der Mischreaktor"
+	"quest.2C73DF925E39F809.quest_desc": [
+		"Zwei Wolfram, zwei Graphit, ein Kobalt und etwas Argon ergeben im Legierungsofen drei Hartmetall."
+		""
+		"Das Rezept braucht 240 FE je Tick, und auf höheren Stufen entsprechend mehr. Schau vorher, ob dein Kraftwerk mitkommt."
+	]
+	"quest.2C73DF925E39F809.title": "Hartmetall"
+	"quest.2CA9404C76C23871.quest_desc": [
+		"In der Gießerei werden zwei Eisen zu drei Gestängen und zwei Stahl sogar zu acht."
+		""
+		"Leg dir schon jetzt einen Vorrat an. Für die nächste Schicht braucht der Bohrer insgesamt 48 Stück, und dazu einen Ausbausatz aus dem nächsten Kapitel."
+	]
+	"quest.2CA9404C76C23871.title": "Günstiges Gestänge"
+	"quest.2D25CE7B766D88C7.quest_desc": [
+		"Das ist die längste Zucht im Pack: vier Chorusfrüchte, zwei Hornschilde der Schildkröte und zwei Leerenkristalle."
+		""
+		"Das Schild züchtest du aus zwei Kunststoffplatten und Seetang. Leerenkristalle liefern dir die Bohrer auf Schicht 5."
+		""
+		"Mit der ersten Schale macht der Beutesimulator weiter. Aus zwei Schalen und einer Kiste wird eine Shulkerkiste, und für die Weltmaschine brauchst du 64 Stück."
+		""
+		"&6Wird erst grün nach:&r „Chorusfrucht“, „Der Leerengrund“ (5. Großfabrik) und „Kunststoff“ (4. Chemie und Elektronik)."
+	]
+	"quest.2D25CE7B766D88C7.title": "Shulkerschalen"
+	"quest.2DCC5B2C5CDF5061.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_electronics.png width:192 height:108 align:center}"
+		""
+		"Waferschneider, Lithograf, Bestücker, Chipfertigung und Prüfstand unter einem Dach. Leg ein einziges ME-Kabel in den Bodenkanal, dann ist die ganze Linie angeschlossen."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: Elektronik-Reinraum&r."
+	]
+	"quest.2DCC5B2C5CDF5061.title": "Elektronik-Reinraum"
+	"quest.2E35C8523DA02A7B.quest_desc": [
+		"Setz zwei Aufzugblöcke genau übereinander. Stell dich auf einen: Springen bringt dich nach oben, Schleichen nach unten."
+		""
+		"Das geht über viele Stockwerke hinweg und braucht keinen Strom."
+	]
+	"quest.2E35C8523DA02A7B.title": "Der Aufzug"
+	"quest.2E91365493B93377.quest_desc": [
+		"Stell den Leerenbohrer direkt neben das Schwungrad. Er holt mit Strom Erze aus der Leere, etwa 30 Stück in der Minute."
+		""
+		"Unter ihm darf stehen, was will. Am schönsten sieht er am Rand der Insel aus, dort siehst du das Gestänge in die Tiefe ragen."
+		""
+		"Bohrgestänge brauchst du noch keins. Die oberste Schicht heißt &lTreibgestein&r und liefert Eisen, Kupfer, Kohle, Zinn und Redstone."
+	]
+	"quest.2E91365493B93377.title": "Der Leerenbohrer"
+	"quest.2EB62411FB707903.quest_desc": [
+		"Acht Stapel Rahmen und acht Stapel Platten reichen für mehr als eine Starterhalle. Der Baustoff kostet fast nur Kies, Sand und Farbe."
+		""
+		"&6Wird erst grün nach:&r „Zeig, was deine Fabrik kann“ und „Material bereitlegen“ (Gebäude auf Knopfdruck)."
+	]
+	"quest.2EB62411FB707903.title": "Baustoff für eine Halle"
+	"quest.2EBF2948CA994129.quest_desc": [
+		"Vier Silizium wachsen hier zu einem Stab. Das dauert 15 Sekunden. Aus einem Stab werden gleich sechs Wafer, einer genügt also für den Anfang."
+	]
+	"quest.2EBF2948CA994129.title": "Ein Siliziumstab"
+	"quest.2EFC13EB156552CF.quest_desc": [
+		"Auf Stufe 3 arbeitet jede Maschine 16-mal gleichzeitig. Dafür brauchst du drei Dinge: den Präzisionsschaltkreis (oben), Titanstahl (Mitte) und einen Greifarm."
+		""
+		"Hier gibt es viele Gase und Säuren. Am bequemsten lagerst du sie im ME-Netz in einer Flüssigkeitszelle. Schließ alle Chemiemaschinen ans Netz an, dann holen sie sich ihre Zutaten selbst."
+		""
+		"Ganz unten findest du zwei freiwillige Schritte für noch mehr Metall aus deinem Erz."
+		""
+		"&6Wird erst grün nach:&r „Der erste Auftrag“ (3. Das Netz)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.2EFC13EB156552CF.title": "Das nächste Ziel: Stufe 3"
+	"quest.2F1E0816AB11FCD9.quest_desc": [
+		"Durch die Quests hast du inzwischen viele Erfahrungsstufen. Hier werden sie zu Effizienz und Haltbarkeit auf deinem Werkzeug."
+		""
+		"Bücherregale im Kreis herum machen die Angebote besser. Holz und Zuckerrohr dafür kommen aus deinen Kammern."
+	]
+	"quest.2F1E0816AB11FCD9.title": "Der Zaubertisch"
+	"quest.30428846A465BAD1.quest_desc": [
+		"Klick damit auf eine Wand oder einen Boden, und er setzt eine ganze Reihe gleicher Blöcke daran. Die Blöcke nimmt er aus deinem Inventar."
+		""
+		"So vergrößerst du deine Insel in Sekunden, und zwar ohne an der Kante zu balancieren."
+	]
+	"quest.30428846A465BAD1.title": "Der Baustab"
+	"quest.30DA5D9DC98398F7.quest_desc": [
+		"Graphen ist eine Schicht Kohlenstoff, nur ein Atom dick. Das Walzwerk presst sie aus vier Graphit und etwas Argon."
+	]
+	"quest.30DA5D9DC98398F7.title": "Graphen"
+	"quest.31FAE6F15F154E99.quest_desc": [
+		"Weiß, sauber und mit Platz für Module. Er schützt dich, geht nie kaputt und passt gut zu den Flügeln."
+		""
+		"Jedes Teil hat eigenen Strom. Ist der leer, ruhen nur die Module."
+		""
+		"&6Wird erst grün nach:&r „Der Akkubohrer“, „Batterien und Sparsamkeit“ (4. Chemie und Elektronik), „Gummi“ (3. Das Netz) und „Verbesserter Schaltkreis“ (3. Das Netz)."
+	]
+	"quest.31FAE6F15F154E99.title": "Der Reinraumanzug"
+	"quest.320F3BA6475F5C85.quest_desc": [
+		"Hast du dein Eisen für etwas anderes verbraucht? Dann brenn Kies im Ofen. Jeder Block gibt einen Eisenklumpen, neun Klumpen sind ein Barren."
+		""
+		"Das ist langsam, aber so bleibst du nie stecken. Kupfer und Redstone bekommst du aus den Quests, wenn du sie der Reihe nach machst."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.320F3BA6475F5C85.title": "Wenn das Eisen fehlt"
+	"quest.34039BC30F3AA669.quest_desc": [
+		"Jede Maschine hat fünf Stufen. Auf Stufe 1 macht sie ein Rezept nach dem anderen, auf Stufe 2 vier gleichzeitig, dann 16, 64 und auf Stufe 5 sogar 256."
+		""
+		"Du musst dafür nichts neu bauen. Du nimmst einen Ausbausatz in die Hand und klickst auf die Maschine. Den ersten baust du in Kapitel 3."
+		""
+		"Beim Abbauen behält eine Maschine ihre Stufe, ihren Inhalt und alle Einstellungen. Du kannst also jederzeit umziehen."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.34039BC30F3AA669.title": "Maschinen wachsen mit"
+	"quest.3403D37ECB57ADD9.quest_desc": [
+		"Sand wird im Ofen zu Glas. Zwei Stück brauchst du für den Lichtbogenofen, noch mehr für spätere Maschinen."
+	]
+	"quest.3403D37ECB57ADD9.title": "Glas"
+	"quest.343BF9E822B6A361.quest_desc": [
+		"Er lässt Kristalle wachsen: jetzt Siliziumstäbe, später Certus, Fluix, Diamanten und reine Metallkristalle."
+		""
+		"Für viele Rezepte braucht er Wasser. Klick einfach mit dem Wassereimer auf die Maschine."
+	]
+	"quest.343BF9E822B6A361.title": "Der Kristallzüchter"
+	"quest.3489BACC75AF92BB.quest_desc": [
+		"Eine Werkbank für die Hosentasche. Rechtsklick öffnet sie überall. Das Gleiche gibt es auch für den Steinsäger, den Amboss und andere Tische."
+	]
+	"quest.3489BACC75AF92BB.title": "Die Werkbank am Stock"
+	"quest.34BF04BCBCB5A56D.quest_desc": [
+		"Dieselbe Maschine presst aus acht Biomasse und etwas Wasser einen halben Eimer Bioöl."
+		""
+		"Es ist der Grundstoff für Gummi, später auch für Kunststoff. Und es brennt gut, falls du eine Gasturbine baust."
+	]
+	"quest.34BF04BCBCB5A56D.title": "Bioöl"
+	"quest.34F758D2FF18D427.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_complex.png width:192 height:108 align:center}"
+		""
+		"95 mal 95 Blöcke und rund 31.500 Blöcke Material: Hallen, Gänge, Höfe und Lager als eine einzige Anlage."
+		""
+		"Bau es am besten aus dem ME-Netz und lass Platten und Glas vorher in Mengen herstellen. Wähl den Ort gut, danach steht hier deine ganze Fabrik."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDas Komplettwerk steht&r."
+	]
+	"quest.34F758D2FF18D427.title": "Das Komplettwerk"
+	"quest.35AF4B7AFA3625B1.quest_desc": [
+		"In fast jeder Maschine steckt ein &lMaschinenrahmen 1&r: vier Eisen, zwei Kupfer und zwei Redstone."
+		""
+		"Bau zwei Stück. Einer wird zum Kraftwerk, einer zum Bohrer. Das Eisen aus der Startkiste reicht auf jeder Insel genau dafür."
+	]
+	"quest.35AF4B7AFA3625B1.title": "Die ersten Rahmen"
+	"quest.3656A1203F412827.quest_desc": [
+		"Enderperle, zwei Nährsubstrat und violetter Farbstoff werden im Zelltank zu einer Chorusblüte. Als Probe in der Pflanzenkammer trägt sie Früchte."
+		""
+		"Du brauchst die Früchte später für Shulkerschalen."
+	]
+	"quest.3656A1203F412827.title": "Chorusfrucht"
+	"quest.365C185B0F8C270D.quest_desc": [
+		"Mit &lM&r öffnest du die Karte. Klick auf das Feld für die Bereiche und zieh mit der Maus über deine Insel. So gehört sie dir."
+		""
+		"Halt dabei die Umschalttaste gedrückt, dann bleibt der Bereich immer geladen. Deine Maschinen arbeiten so weiter, auch wenn du weit weg bist."
+		""
+		"Bis zu 100 Bereiche von je 16 mal 16 Blöcken dürfen immer geladen sein."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMeine Fabrik ist als „immer geladen“ markiert&r."
+	]
+	"quest.365C185B0F8C270D.title": "Karte und Bereiche"
+	"quest.3879AC5CF7071741.quest_desc": [
+		"Der Spiegelturm braucht keinen Brennstoff. Stell ihn unter freien Himmel und verteil Heliostaten im Umkreis von 12 Blöcken um ihn herum."
+		""
+		"Jeder Spiegel bringt 12 FE je Tick, auf Stufe 1 zählen bis zu 16 Stück. Über jedem Heliostaten muss der Himmel frei sein."
+		""
+		"Nachts gibt er nur noch seine Restwärme ab. Ein Akku hilft dir bis zum Morgen."
+		""
+		"&6Wird erst grün nach:&r „Der Akku“, „Eine Linse“ (2. Erste Linie), „Motoren“ (2. Erste Linie), „Lötzinn und Invar“ (2. Erste Linie) und „Stahl“ (2. Erste Linie)."
+	]
+	"quest.3879AC5CF7071741.title": "Strom aus Sonne"
+	"quest.38B03FFC94829FC3.quest_desc": [
+		"Ein Eisenbarren und zwei Kohlenstaub ergeben einen Stahlbarren. Den Kohlenstaub macht die Mühle aus Kohle oder Holzkohle."
+		""
+		"Stahl brauchst du ab jetzt ständig. Stell am besten einen zweiten Legierungsofen auf und leg ihn mit „Nur dieses Rezept“ auf Stahl fest."
+	]
+	"quest.38B03FFC94829FC3.title": "Stahl"
+	"quest.392C5D9829A07F8D.quest_desc": [
+		"Aus Lithium, Graphit, Aluminium und Schwefelsäure baut der Bestücker Batteriezellen. Lithium findest du in der Kristallzone."
+		""
+		"Mit zwei Zellen baust du das Modul „Sparsam“. Eines senkt den Verbrauch einer Maschine um ein Viertel."
+	]
+	"quest.392C5D9829A07F8D.title": "Batterien und Sparsamkeit"
+	"quest.394DD6DB1AAB49A7.quest_desc": [
+		"Die Chipfertigung macht die Prozessoren von AE2 direkt, ganz ohne Pressen: ein Chip 1, ein Redstone und dazu Gold für den Logikprozessor oder Certusquarz für den Kalkulationsprozessor. Du bekommst immer drei Stück."
+		""
+		"Mit einem Diamanten entsteht der Konstruktionsprozessor. Ihn brauchst du gleich für das Laufwerk."
+	]
+	"quest.394DD6DB1AAB49A7.title": "Drei Prozessoren"
+	"quest.3962F9FAA4C90C6D.quest_desc": [
+		"Stell den Kochtopf auf einen Herd oder ein Lagerfeuer. Eintöpfe und Suppen machen lange satt und geben oft noch eine gute Wirkung dazu."
+		""
+		"Was du mit deinen Zutaten kochen kannst, zeigt dir JEI, wenn du auf den Topf „Verwendungen“ drückst."
+	]
+	"quest.3962F9FAA4C90C6D.title": "Richtig kochen"
+	"quest.39CADEEAB59BF753.quest_desc": [
+		"192 Gestänge, dann ist der Bohrer am Grund der Leere. Hier liegen Iridium, antiker Schrott für Netherit und die seltenen &lLeerenkristalle&r."
+		""
+		"Leg einen Leerenkristall ins Suchmuster, sobald du den ersten hast. Du brauchst sehr viele davon."
+	]
+	"quest.39CADEEAB59BF753.title": "Der Leerengrund"
+	"quest.3A28E0FD0B014BE1.quest_desc": [
+		"Reichen dir 256k-Zellen nicht mehr? MEGA Cells geht weiter: 1M, 4M, 16M, 64M und 256M. Eine 256M-Zelle ersetzt mehr als tausend 256k-Zellen."
+		""
+		"Du brauchst dafür Himmelsstahl: Wirf geladenen Certusquarz, Eisen und Himmelsstein zusammen in Lava. Den Akkumulationsprozessor macht die Gravurmaschine von AE2."
+	]
+	"quest.3A28E0FD0B014BE1.title": "MEGA Cells"
+	"quest.3A3C4391DFD5F3DF.quest_desc": [
+		"Sie verbrennt Gase und Bioöl und macht schon auf Stufe 1 400 FE je Tick. Auf Stufe 5 sind es 250.000."
+		""
+		"Bring den Brennstoff mit einem Rohr hinein. Ein Nährstoffmischer, der Bioöl macht, reicht für den Anfang."
+		""
+		"&6Wird erst grün nach:&r „Mehr aus Kohle“, „Bioöl“ (3. Das Netz), „Verbesserter Schaltkreis“ (3. Das Netz) und „Maschinenrahmen 2“ (3. Das Netz)."
+	]
+	"quest.3A3C4391DFD5F3DF.title": "Die Gasturbine"
+	"quest.3A44A39279BC9081.quest_desc": [
+		"Aus Glas und Quarzstaub werden Quarzfasern, mit Fluix werden daraus Kabel."
+		""
+		"Der Energieakzeptor bringt Strom ins ME-Netz. Stell ihn neben ein Schwungrad oder leg ein Schleichrohr hin."
+	]
+	"quest.3A44A39279BC9081.title": "Kabel und Strom"
+	"quest.3AF25BDF21E4D7E7.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_world.png width:192 height:108 align:center}"
+		""
+		"Der richtige Rahmen für das letzte Projekt. In der Mitte sind 15 mal 15 Blöcke frei und 20 Blöcke Höhe. Der Würfel der Weltmaschine passt mit viel Abstand hinein."
+		""
+		"&6Wird erst grün nach:&r „Das Komplettwerk“ und „Das letzte Projekt“ (6. Die Weltmaschine)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDie Halle der Weltmaschine steht&r."
+	]
+	"quest.3AF25BDF21E4D7E7.title": "Halle der Weltmaschine"
+	"quest.3B8CB332CBEADBB9.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_drill.png width:192 height:108 align:center}"
+		""
+		"Sie gehört an den Rand der Insel, mit dem Steuerhaus auf festem Boden. In der Mitte ist ein Loch von drei mal drei Blöcken, das bis ganz nach unten frei ist."
+		""
+		"Hier stehen deine Bohrer am besten, und du siehst das Gestänge arbeiten."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: Bohrplattform&r."
+	]
+	"quest.3B8CB332CBEADBB9.title": "Bohrplattform"
+	"quest.3C55408E6B13C3B1.quest_desc": [
+		"Neun Barren. Im Legierungsofen brauchst du dafür nur halb so viel Netheritplatten wie an der Werkbank. Stell ihn an einen Ort, an dem du ihn oft siehst."
+		""
+		"&6Wird erst grün nach:&r „Tausend Diamanten“ und „Netherit“ (5. Großfabrik)."
+	]
+	"quest.3C55408E6B13C3B1.title": "Ein Block Netherit"
+	"quest.3C6D0647F54731F9.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_smelter.png width:192 height:108 align:center}"
+		""
+		"Für Lichtbogenöfen, Legierungsöfen, Gießerei und Walzwerk. Davon brauchst du immer mehr, als du denkst."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: Schmelzhalle&r."
+	]
+	"quest.3C6D0647F54731F9.title": "Schmelzhalle"
+	"quest.3CB0B6175DCD224D.quest_desc": [
+		"Hast du noch keine Diamanten? Dann nimm statt des Laufwerks eine &lME-Truhe&r. Sie fasst eine einzige Speicherzelle, und dafür reicht ein zweites Terminal als Zutat."
+		""
+		"Verbinde sie mit Energieakzeptor und Terminal. Schon hast du ein kleines ME-Netz, an das du auch Maschinen anschließen kannst. Die Zelle steckst du später ins Laufwerk um."
+	]
+	"quest.3CB0B6175DCD224D.title": "Ein Netz ohne Diamanten"
+	"quest.3CBCCABE32B043BF.quest_desc": [
+		"Das Modul für den Helm zeigt dir jede stehende Maschine in 40 Blöcken Umkreis, auch hinter Wänden, und nennt den Grund."
+		""
+		"&6Wird erst grün nach:&r „Der Reinraumanzug“ und „Prüfstand und Sensoren“ (2. Erste Linie)."
+	]
+	"quest.3CBCCABE32B043BF.title": "Durch Wände sehen"
+	"quest.3D99AB3C83E17577.quest_desc": [
+		"Auf Stufe 2 zählt der Turm 32 Spiegel, und jeder bringt 40 FE je Tick. Das sind zusammen 1.280 FE, und sie kosten dich keine einzige Kohle."
+		""
+		"Die Spiegel drehen sich mit der Sonne. Es lohnt sich, einmal davor stehen zu bleiben."
+		""
+		"&6Wird erst grün nach:&r „Strom aus Sonne“ und „Der erste Ausbausatz“ (3. Das Netz)."
+	]
+	"quest.3D99AB3C83E17577.title": "Ein Feld aus Spiegeln"
+	"quest.3E99F6463AB3C099.quest_desc": [
+		"Leg links eine Vorlage ein, zum Beispiel einen Diamanten. Sie wird nicht verbraucht. Neun Vorlagen passen hinein."
+		""
+		"Ein einfacher Gegenstand kostet eine Million FE, seltene kosten mehr. Der Preis steht neben der Vorlage."
+		""
+		"Mit „Vorrat“ bestimmst du, wie viel sie von jeder Vorlage bereithält. Hängt sie am ME-Netz, kannst du dort auch einzeln bestellen. Jeder Auftrag kostet dann einen Leerenstaub."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDie Weltmaschine hat ihren ersten Gegenstand gemacht&r."
+	]
+	"quest.3E99F6463AB3C099.title": "Etwas aus nichts"
+	"quest.3EE666D9E33061AF.quest_desc": [
+		"Oben im Menü ist ein Textfeld. Schreib hinein, was du möchtest, zum Beispiel „Lagerhalle 30x40 mit Keller“, und drück Enter. Jedes Mal kommt eine neue Variante heraus."
+		""
+		"Im Reiter „Anpassen“ stellst du Größe, Stil, Farbe und Dach selbst ein. Unter „Zeichnen“ malst du sogar einen eigenen Grundriss."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.3EE666D9E33061AF.title": "Dein eigener Wunsch"
+	"quest.3F293FB6BAD35E2D.quest_desc": [
+		"Das Schwungrad ist dein erstes Kraftwerk. Es speichert Schwung und macht daraus Strom, bis zu 60 FE je Tick. &lFE&r ist die Einheit für Strom, ein Tick ist eine Zwanzigstelsekunde."
+		""
+		"Es gibt seinen Strom an alles weiter, was direkt daneben steht. Kabel brauchst du am Anfang nicht."
+	]
+	"quest.3F293FB6BAD35E2D.title": "Das Schwungrad"
+	"quest.3FE2971E201C8885.quest_desc": [
+		"Alle sechs Weltteile baut der Bestücker. Die Mengen sind so groß, dass sie erst ab Stufe 3 in seine Fächer passen. JEI zeigt dir die nötige Stufe an."
+		""
+		"Ein Teil zieht 20.000 FE je Tick und dauert auf Stufe 1 zehn Minuten. Auf Stufe 4 oder 5 geht es fast doppelt so schnell."
+		""
+		"Nimm für diesen Bestücker einen eigenen Stromanschluss, am besten einen Flux Punkt oder einen Akku direkt daneben."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.3FE2971E201C8885.title": "So klappt es mit den Weltteilen"
+	"quest.402831642D36BDB1.quest_desc": [
+		"Eine Platine hält die Bauteile und verbindet sie. Der Bestücker macht aus einer Kupferplatte und einem Papier zwei Stück."
+		""
+		"Papier kommt aus Zuckerrohr. Das Walzwerk macht aus drei Zuckerrohr doppelt so viel Papier wie die Werkbank."
+	]
+	"quest.402831642D36BDB1.title": "Die Kupferplatine"
+	"quest.40E3E472EC366FE1.quest_desc": [
+		"Zwei Graphenplatinen, vier Chips 5, ein Quantenkern, zwei Quantenschaltkreise, vier Supraleiterdrähte und Flüssighelium. Zum Schluss noch einmal der Prüfstand."
+		""
+		"Mehr Technik passt nicht auf eine Platine. Jetzt fehlt nur noch das letzte Kapitel."
+	]
+	"quest.40E3E472EC366FE1.title": "Nullschaltkreis"
+	"quest.41AB5BE216D01B81.quest_desc": [
+		"Gleiche Teile Wasserstoff und Argon werden im Ring so heiß, dass Plasma entsteht."
+		""
+		"Du kannst es im Plasmakraftwerk verbrennen, das 200.000 FE je Tick liefert. Mehr dazu im Kapitel „Strom“."
+	]
+	"quest.41AB5BE216D01B81.title": "Plasma"
+	"quest.41D579B7D7BDFE15.quest_desc": [
+		"Hier wachsen Zellen in Nährlösung. Der Zelltank ersetzt dir jedes Tier."
+		""
+		"Schließ einen Tank oder einen zweiten Nährstoffmischer an, denn er braucht ständig Nährlösung."
+		""
+		"&6Wird erst grün nach:&r „Nährlösung statt Wasser“, „Der erste Ausbausatz“ (3. Das Netz) und „Die Kristallzone“ (3. Das Netz)."
+	]
+	"quest.41D579B7D7BDFE15.title": "Der Zelltank"
+	"quest.42736AE8F033AB21.quest_desc": [
+		"Damit das Netz etwas herstellen kann, braucht es einen Rechner, die &lFertigungs-CPU&r. Für den Anfang reicht ein einzelner 1k-Fertigungsspeicher am Kabel."
+		""
+		"Jeder Rechner bearbeitet einen Auftrag zur gleichen Zeit. Bau später zwei oder drei. Größere Aufträge brauchen mehr Speicher, stell dazu weitere Fertigungsspeicher zu einem Quader zusammen."
+	]
+	"quest.42736AE8F033AB21.title": "Ein Rechner für Aufträge"
+	"quest.43479702BD400933.quest_desc": [
+		"Er schneidet, was für jedes Messer zu fein oder zu hart ist. Du brauchst dafür einen Diamantblock und zwei Sensoren."
+		""
+		"Aus zwei Graphit und einem Kunststoffgranulat werden hier drei Kohlefasern."
+	]
+	"quest.43479702BD400933.title": "Der Laserschneider"
+	"quest.439DB3691DD48E8F.quest_desc": [
+		"Am Ende dieses Kapitels hast du ein &lME-Netz&r. Das ist ein Lager, in dem alles an einem Ort liegt. Du bestellst dort einen Gegenstand, und die Maschinen bauen ihn mit allen Zwischenschritten von allein."
+		""
+		"Vorher brauchst du einen besseren Schaltkreis und einen besseren Rahmen. Oben entsteht der Schaltkreis, unten der Rahmen. Du kannst beides gleichzeitig angehen."
+		""
+		"&6Wird erst grün nach:&r „Drei Barren je Erz“ (2. Erste Linie)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.439DB3691DD48E8F.title": "Ein Lager, das mitdenkt"
+	"quest.440E5D0554E7D139.quest_desc": [
+		"Die Zentrifuge schleudert fünf Salze zu acht Konzentraten. Mit Reinstwasser wächst daraus im Kristallzüchter reines Metall."
+		""
+		"Mehr als acht Barren holst du aus einem Erz nicht heraus. Die ganze Kette lohnt sich vor allem für seltene Metalle."
+	]
+	"quest.440E5D0554E7D139.title": "Acht Barren je Erz"
+	"quest.44539701423FB53D.quest_desc": [
+		"Weiß, hell und sauber: Aus acht weißem Beton und einem Eisen werden 16 Reinraumplatten. Dazu gibt es Fliesen, Rahmen, Glas, Gitter und Licht."
+		""
+		"Die Hallen aus dem Kapitel „Gebäude auf Knopfdruck“ bestehen aus genau diesen Blöcken."
+	]
+	"quest.44539701423FB53D.title": "Der Reinraum-Look"
+	"quest.447AB11A311784C1.quest_desc": [
+		"Flux Networks schickt Strom ohne Kabel, auch von einer Insel zur anderen. Den Staub dafür machst du an der Werkbank: ein Obsidian in der Mitte, acht Redstone rundherum."
+	]
+	"quest.447AB11A311784C1.title": "Flux-Staub"
+	"quest.44B22EC22E09AB07.quest_desc": [
+		"Wird das Netz größer als acht Geräte, brauchst du einen Controller. Er gibt auf jeder Seite 32 Kanäle ab. Ein Glaskabel trägt davon acht, ein dichtes Kabel alle 32."
+		""
+		"Den Himmelsstein musst du vorher im Ofen glatt brennen."
+		""
+		"Tipp: Zeig im Inventar auf einen Gegenstand von AE2 und halt &lG&r gedrückt. Dann öffnet sich das Handbuch der Mod."
+	]
+	"quest.44B22EC22E09AB07.title": "Der ME-Controller"
+	"quest.44F6FBC7C9868603.quest_desc": [
+		"Diese Lampen leuchten immer, ganz ohne Strom. Du kannst sie in jeder Farbe färben, und es gibt sie auch flach für Wand und Decke."
+		""
+		"Mit &lF8&r siehst du, wo es noch zu dunkel ist und Monster entstehen können."
+		""
+		"&6Wird erst grün nach:&r „Der Magnet“ und „Geladener Certusquarz“ (3. Das Netz)."
+	]
+	"quest.44F6FBC7C9868603.title": "Licht ohne Fackeln"
+	"quest.45289B889A46164D.quest_desc": [
+		"Stell den Nährstoffmischer direkt neben die Baumkammer. Lass die Kammer in seine Richtung auswerfen und stell den Mischer auf „Nur dieses Rezept“: Laub zu Biomasse."
+		""
+		"Führ die Stämme mit einem gefilterten Rohr in eine Kiste, sonst verstopfen sie den Mischer."
+	]
+	"quest.45289B889A46164D.title": "Biomasse läuft von allein"
+	"quest.4713D0AC82A1E21D.quest_desc": [
+		"Hack Erde neben Wasser um und säe die Weizenkörner. Mit schnellem Ducken daneben wächst der Weizen sofort. Drei Weizen geben ein Brot."
+		""
+		"Weizenkörner, ein Farbstoff und Knochenmehl ergeben an der Werkbank auch anderes Saatgut, zum Beispiel Karotten mit Gelb oder Kartoffeln mit Hellgrau."
+	]
+	"quest.4713D0AC82A1E21D.title": "Etwas zu essen"
+	"quest.47226F11FE8C0E35.quest_desc": [
+		"Eine Energiezelle am Kabel speichert Strom für das Netz. Dann fällt es nicht gleich aus, wenn das Schwungrad einmal stehen bleibt."
+	]
+	"quest.47226F11FE8C0E35.title": "Ein kleiner Puffer"
+	"quest.47373B6999A72C77.quest_desc": [
+		"In den Nether musst du dafür nicht. Vier Schwarzpulver, zwei Schwefel und ein Goldbarren werden im Zelltank zur ersten Lohenrute."
+		""
+		"Sie kommt als Probe in den Beutesimulator, der dann laufend neue macht."
+		""
+		"Lohenstaub und Enderperle ergeben Enderaugen, und die öffnen dir drahtlosen Strom und die Endertruhe."
+	]
+	"quest.47373B6999A72C77.title": "Lohenruten"
+	"quest.4751E21542FF0B89.quest_desc": [
+		"Was hineinkommt, ist weg. Mit einem Filter wirft sie nur weg, was du bestimmst."
+		""
+		"Stell sie ans Ende einer Leitung, dann verstopft überschüssiger Kies deine Kette nie wieder."
+	]
+	"quest.4751E21542FF0B89.title": "Die Abfalltonne"
+	"quest.47A352EAC107BEFF.quest_desc": [
+		"Jenseits der Leere wohnen Kunden, und sie bestellen in Mengen, für die deine Fabrik gebaut ist: tausende Motoren, zehntausende Barren, ganze Städte aus Glas."
+		""
+		"Die Rampe zeigt dir drei Aufträge zugleich. Gefällt dir einer nicht, tausch ihn mit dem Pfeil gegen einen anderen."
+		""
+		"Du kannst schon vor der Weltmaschine damit anfangen. Beides ergänzt sich gut."
+		""
+		"&6Wird erst grün nach:&r „Der Nullkern“ (6. Die Weltmaschine), „Quantenschaltkreis“ (5. Großfabrik), „Laserdioden“ (5. Großfabrik) und „Maschinenrahmen 4“ (5. Großfabrik)."
+	]
+	"quest.47A352EAC107BEFF.title": "Die Versandrampe"
+	"quest.47D7EBD616E71C01.quest_desc": [
+		"Gib dem Nebelfänger Strom, dann fängt er auch Leerennebel. Im Menü stellst du ein, wie viel davon Nebel sein soll. Dreh ihn ganz auf Nebel."
+		""
+		"Die Trennsäule macht daraus Stickstoff, Argon und Helium. Argon schützt heißes Metall vor der Luft. Heb auch das Helium auf, es wird später kostbar."
+		""
+		"&6Wird erst grün nach:&r „Die Trennsäule“ und „Wasser von allein“ (2. Erste Linie)."
+	]
+	"quest.47D7EBD616E71C01.title": "Argon aus dem Nebel"
+	"quest.4807F32A39F3886D.quest_desc": [
+		"Im Säurebad bleibt Säurerest übrig. Läuft sein Tank voll, steht die Maschine."
+		""
+		"Schick den Rest durch eine Trennsäule. Du bekommst einen Teil der Säure zurück, dazu ab und zu Kupfer und Silber."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEine Trennsäule verarbeitet Säurerest&r."
+	]
+	"quest.4807F32A39F3886D.title": "Säure zurückgewinnen"
+	"quest.487F41ECD9409FED.quest_desc": [
+		"Er speichert zwei Millionen FE und fängt auf, was du gerade nicht brauchst. Damit laufen große Maschinen auch dann, wenn sie kurz viel ziehen."
+		""
+		"Vorne gibt er Strom ab, an allen anderen Seiten nimmt er ihn auf. Stell ihn also mit der Vorderseite zu den Maschinen."
+		""
+		"Mit Ausbausätzen fasst er 20 Millionen, 200 Millionen und noch viel mehr."
+		""
+		"&6Wird erst grün nach:&r „Der Bohrer füttert das Schwungrad“ und „Schätze aus dem Erzgürtel“ (2. Erste Linie)."
+	]
+	"quest.487F41ECD9409FED.title": "Der Akku"
+	"quest.48F136F077A24F7D.quest_desc": [
+		"Sechs Hartmetallplatten, vier Kohlefasern und ein Rahmen 3. Die Gießerei braucht dafür 400 FE je Tick."
+	]
+	"quest.48F136F077A24F7D.title": "Maschinenrahmen 4"
+	"quest.494F772F75B4D551.quest_desc": [
+		"Leg den belichteten Wafer zurück in den Waferschneider. Er zerteilt ihn in vier Chips."
+		""
+		"So läuft es auf jeder Stufe: schneiden, belichten, wieder schneiden. Nur die Zutaten werden feiner."
+	]
+	"quest.494F772F75B4D551.title": "Der erste Chip"
+	"quest.496877D81E57DED1.quest_desc": [
+		"Er druckt Rohstoffe aus Plasma. Leg als Probe zum Beispiel rohes Iridium oder einen Diamanten ein. Sie wird nicht verbraucht."
+		""
+		"So bekommst du genau den Rohstoff, der dir gerade fehlt."
+	]
+	"quest.496877D81E57DED1.title": "Der Materiedrucker"
+	"quest.49F7E116E4B7062F.quest_desc": [
+		"Ein Schwungrad schafft 60 FE je Tick. Der Bohrer braucht 20, ein Brecher auch, der Lichtbogenofen 30. Rechne kurz nach, dann weißt du, wann es knapp wird."
+		""
+		"Ein Rad versorgt nur Maschinen, die es berührt. Bau zwei weitere Räder und stell eines hinter den Brecher und eines hinter den Lichtbogenofen. Stoß sie an und gib ihnen Kohle."
+	]
+	"quest.49F7E116E4B7062F.title": "Ein Rad für jede Maschine"
+	"quest.4A0163E8D8A97B61.quest_desc": [
+		"Der kleine Reparatur-Talisman flickt langsam alles, was du bei dir trägst. Er muss nur in deinem Inventar liegen."
+		""
+		"Später gibt es eine stärkere Fassung, die schneller arbeitet."
+	]
+	"quest.4A0163E8D8A97B61.title": "Werkzeug heilt sich selbst"
+	"quest.4C16F3CC3DE821D3.quest_desc": [
+		"Gleite 150 Meter weit und gib den Flügeln im Menü 16 Eisen. Danach fliegst du wie im Kreativmodus: zweimal schnell die Leertaste, und du bist oben."
+		""
+		"Fällst du ins Nichts, fangen sie dich auf."
+	]
+	"quest.4C16F3CC3DE821D3.title": "Freier Flug"
+	"quest.4C2A15B5A020424D.quest_desc": [
+		"Dreißig Ausbausätze der höchsten Stufe, einer für jede Art von Maschine. Setz sie danach ruhig alle ein."
+		""
+		"Eine Fabrik auf Stufe 5 arbeitet nicht nur schneller, sie macht auch in jedem Durchgang viel mehr auf einmal."
+		""
+		"&6Wird erst grün nach:&r „Feine Elektronik“ und „Ausbausatz 5“ (6. Die Weltmaschine)."
+	]
+	"quest.4C2A15B5A020424D.title": "Alles auf Stufe 5"
+	"quest.4E512B25973999E7.quest_desc": [
+		"Holz, Essen, Leder, Perlen, Lohenruten: Für all das brauchst du irgendwann große Mengen. Dieses Kapitel zeigt dir die Maschinen dafür."
+		""
+		"Das Prinzip ist immer gleich: Ein einziges Stück dient als &lProbe&r. Es liegt in einem eigenen Feld, wird nie verbraucht, und die Maschine vermehrt es."
+		""
+		"Fang mit den beiden Kammern an, sobald du deinen ersten Schaltkreis hast."
+		""
+		"&6Wird erst grün nach:&r „Einfacher Schaltkreis“ (2. Erste Linie)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.4E512B25973999E7.title": "Kein Stall, keine Monsterfalle"
+	"quest.4F351D216DFBB8CF.quest_desc": [
+		"Dieses Mal wird ein Wafer 3 ein zweites Mal belichtet, mit Elektrumdraht und Graphen. Ein Wafer ergibt nur noch drei Chips."
+		""
+		"Elektrum ist eine Mischung aus Gold und Silber."
+	]
+	"quest.4F351D216DFBB8CF.title": "Chip 4"
+	"quest.4F7E7F4BB819F7D5.quest_desc": [
+		"Der Würfel ist 5 mal 5 mal 5 Blöcke groß und innen hohl. Die Kanten brauchen 44 Weltgehäuse. In die Flächen passen 53 Blöcke, am schönsten ist Weltglas."
+		""
+		"Du darfst in den Flächen auch Gehäuse, ME-Kabel und Akkus verwenden. Ist dir das Glas zu teuer, nimm überall Gehäuse und lös den Glas-Teil dieser Quest später."
+	]
+	"quest.4F7E7F4BB819F7D5.title": "Gehäuse und Glas"
+	"quest.505D6AD53F8D5057.quest_desc": [
+		"Eine Perle als Probe genügt. Du bekommst sie von einem Enderman, mit Glück vom Magnetkran, oder du züchtest sie im Zelltank aus verrottetem Fleisch, zwei Smaragden und Leerenstaub."
+		""
+		"Leg gleich einen Vorrat an. Für die Weltmaschine brauchst du später 256 Stück."
+	]
+	"quest.505D6AD53F8D5057.title": "Perlen am laufenden Band"
+	"quest.507360865F8B1799.quest_desc": [
+		"Der Nährstoffmischer macht aus zwei Biomasse, einem Knochenmehl und einem Eimer Wasser einen Eimer Nährlösung."
+		""
+		"Füll sie statt Wasser in die Kammern. Dann wächst alles schneller, und du erntest rund das Dreifache."
+		""
+		"Knochenmehl bekommst du aus Knochen, die der Magnetkran und die Skelette liefern."
+		""
+		"&6Wird erst grün nach:&r „Die Baumkammer“, „Die Pflanzenkammer“ und „Der Nährstoffmischer“ (3. Das Netz)."
+	]
+	"quest.507360865F8B1799.title": "Nährlösung statt Wasser"
+	"quest.5139239E6075A0BB.quest_desc": [
+		"Große Hallen passen nicht ins Inventar. Schleich und klick mit dem Bauplan auf eine Kiste, dann holt er sich das Material dort."
+		""
+		"Später klickst du damit auf ein Gerät im ME-Netz. Dann baust du direkt aus deinem ganzen Lager."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Bauplan ist mit einer Kiste oder dem ME-Netz verbunden&r."
+	]
+	"quest.5139239E6075A0BB.title": "Aus der Kiste bauen"
+	"quest.516A4FC831844AC5.quest_desc": [
+		"Unter dir ist nichts. Kein Boden, keine Höhlen, keine Dörfer. Alles, was du brauchst, holst du mit Maschinen aus der Leere."
+		""
+		"Dieses Buch führt dich durch das ganze Pack. Große und eckige Symbole sind der Hauptweg. Runde Symbole sind freiwillig, aber oft nützlich."
+		""
+		"Hast du eine Quest geschafft, klick hier rechts auf die Belohnung, um sie abzuholen. Zeig mit der Maus ganz an den linken Rand, dann öffnet sich die Liste aller Kapitel."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.516A4FC831844AC5.title": "Willkommen im Nichts"
+	"quest.51C5C4D5F52CDAC7.quest_desc": [
+		"Bau die Flügel und leg sie mit einem Rechtsklick an. Sie belegen keinen Rüstungsplatz und bleiben auch nach dem Tod dran."
+		""
+		"Drück in der Luft die Leertaste, dann flatterst du bis zu dreimal. Hältst du sie gedrückt, gleitest du. Fallschaden bekommst du damit keinen mehr."
+		""
+		"Mit &lN&r öffnest du ihr Menü. Dort lässt du sie wachsen und suchst dir eines von vier Aussehen aus."
+		""
+		"&6Wird erst grün nach:&r „Schätze aus dem Erzgürtel“ (2. Erste Linie)."
+	]
+	"quest.51C5C4D5F52CDAC7.title": "Eigene Flügel"
+	"quest.5259A93AA16E119F.quest_desc": [
+		"Vier Stahlplatten, zwei Gummi und ein Maschinenrahmen 1 kommen in die Gießerei."
+		""
+		"Einer kommt gleich in den Ausbausatz. Den zweiten hebst du für Kapitel 4 auf."
+	]
+	"quest.5259A93AA16E119F.title": "Maschinenrahmen 2"
+	"quest.52851F6DD07DF177.quest_desc": [
+		"Stell einen Wegstein zu Hause auf und einen an deiner Baustelle. Klick beide einmal an, dann reist du mit einem Klick zwischen ihnen hin und her."
+	]
+	"quest.52851F6DD07DF177.title": "Wegsteine"
+	"quest.53537928106254E9.quest_desc": [
+		"Andere bauen daraus Häuser. Du brauchst sie für Laser, Quantenkerne und Gestänge."
+		""
+		"&6Wird erst grün nach:&r „Tausend Stahl“ und „Diamanten züchten“ (4. Chemie und Elektronik)."
+	]
+	"quest.53537928106254E9.title": "Tausend Diamanten"
+	"quest.53A6D4FC8C5C3E49.quest_desc": [
+		"Eine Kupferplatine, ein Chip und zwei Kupferdrähte ergeben deinen ersten Schaltkreis. Glückwunsch, das war die erste lange Kette!"
+		""
+		"Du brauchst jetzt für fast jede neue Maschine einen davon. Lass die Linie ein paar Minuten laufen und leg dir zehn Stück zurück."
+	]
+	"quest.53A6D4FC8C5C3E49.title": "Einfacher Schaltkreis"
+	"quest.53E062E514293B9D.quest_desc": [
+		"Ein Chip 2, eine Linse, ein Golddraht und eine Amethystscherbe ergeben zwei Laserdioden."
+		""
+		"Amethyst züchtest du im Kristallzüchter aus zwei Quarzstaub, einem Eisenklumpen und Wasser."
+	]
+	"quest.53E062E514293B9D.title": "Laserdioden"
+	"quest.54047B8C665C9F19.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_ore.png width:192 height:108 align:center}"
+		""
+		"Lange Reihen für Brecher, Mühle, Magnetabscheider, Säurebad und Zentrifuge. Stell die Maschinen in der Reihenfolge der Kette auf, dann können sie direkt ineinander auswerfen."
+		""
+		"Die große Fassung hat Platz für mehrere Ketten nebeneinander."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: Erzverarbeitung&r."
+	]
+	"quest.54047B8C665C9F19.title": "Erzverarbeitung"
+	"quest.547C6294779EEA35.quest_desc": [
+		"Zuerst das Nullfluid: zwei Leerenkristalle, Flüssighelium und Leerennebel im Mischreaktor."
+		""
+		"Dann kommen Hartmetall, Iridium, Leerenstaub und Nullfluid in den Legierungsofen. Den Leerenstaub mahlst du aus Leerenkristallen."
+		""
+		"Das Rezept braucht 2.000 FE je Tick."
+	]
+	"quest.547C6294779EEA35.title": "Nullstahl"
+	"quest.5555E470F74CD20B.quest_desc": [
+		"In den Lithografen kommen ein Wafer, ein Golddraht, Fotolack und Ätzmittel. Danach schneidet ihn der Waferschneider mit etwas Reinstwasser."
+		""
+		"Du bestellst das am besten im Terminal. Hast du alle Rezepte angehakt, rechnet das Netz die Kette bis zum Quarz selbst aus."
+	]
+	"quest.5555E470F74CD20B.title": "Chip 3"
+	"quest.55721EF5F77D64D9.quest_desc": [
+		"Der Haken genügt fast immer. Willst du selbst bestimmen, welche Zutat das Netz nimmt, schreib ein eigenes Muster. AE2 nennt es Schablone."
+		""
+		"Leg eine leere Schablone in die ME-Schablonenkonsole. Such das Rezept in JEI und klick auf das Pluszeichen: Es füllt alles richtig aus. Danach klickst du auf „Schablone kodieren“."
+		""
+		"Schalte die Maschine unter „Rezepte und ME“ auf &l„Eigene Muster“&r und leg das Muster direkt in die Maschine. Neun Stück passen hinein."
+	]
+	"quest.55721EF5F77D64D9.title": "Eigene Muster"
+	"quest.55F30B6CC902ECFD.quest_desc": [
+		"Bau einen oder besser zwei Öfen. Du brauchst sie nur für den Anfang, danach übernehmen die Maschinen."
+		""
+		"Brenn Stämme zu Holzkohle. Sie ist nicht nur Brennstoff für den Ofen, sondern gleich auch für dein erstes Kraftwerk."
+	]
+	"quest.55F30B6CC902ECFD.title": "Ein Ofen"
+	"quest.56155C490D486A5D.quest_desc": [
+		"Sie hält jede Hitze aus. Du brauchst 64 Hartmetallplatten, 512 Heizspulen, 32 Netheritbarren, 128 Quantenschaltkreise, 16 Nullkerne und vier Eimer Plasma."
+		""
+		"Für die Heizspulen gehen über 1.000 Kupferdrähte drauf. Stell für Kupferdraht „Vorrat halten“ ein."
+	]
+	"quest.56155C490D486A5D.title": "Weltesse"
+	"quest.565093013322F70D.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_storage.png width:192 height:108 align:center}"
+		""
+		"Zwei Stockwerke voller Regale für Kisten, Fässer und Schubladen. Gut für die Zeit, bevor dein ME-Netz alles aufnimmt."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: Reinraum-Lagerhaus&r."
+	]
+	"quest.565093013322F70D.title": "Reinraum-Lagerhaus"
+	"quest.56DF2045CED07A83.quest_desc": [
+		"Das Leittablett zeigt dieselbe Übersicht wie die Leitwarte, nur überall. So siehst du sofort, wenn zu Hause etwas steht."
+		""
+		"&6Wird erst grün nach:&r „Batterien und Sparsamkeit“ und „Die Leitwarte“ (3. Das Netz)."
+	]
+	"quest.56DF2045CED07A83.title": "Die Fabrik in der Tasche"
+	"quest.56EB15E89B4BF939.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_bio.png width:192 height:108 align:center}"
+		""
+		"Links Plätze für Maschinen, rechts Beete mit Wasser. Hier fühlen sich Pflanzenkammer, Baumkammer und Zelltank wohl."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: Gewächshaus-Modul&r."
+	]
+	"quest.56EB15E89B4BF939.title": "Gewächshaus-Modul"
+	"quest.5741165A99D87B95.quest_desc": [
+		"Er schmilzt wie ein Ofen, aber mit Strom und ohne Kohle. Außerdem macht er Dinge, die ein Ofen nicht kann, zum Beispiel Silizium und Graphit."
+		""
+		"Stell ihn direkt neben den Brecher. In der nächsten Quest verbindest du beide."
+	]
+	"quest.5741165A99D87B95.title": "Der Lichtbogenofen"
+	"quest.583718BF9C98550B.quest_desc": [
+		"Ein Motor, zwei Bronzeplatten und ein Gummi ergeben zwei Pumpen. Sie stecken in Trennsäule, Zelltank und Kühlspiralen."
+	]
+	"quest.583718BF9C98550B.title": "Pumpen"
+	"quest.59303386FED3F86D.quest_desc": [
+		"Fällst du in die Leere, landest du wieder oben auf der Insel. Stirbst du an etwas anderem, steht dort ein Grabstein mit all deinen Sachen. Hol sie einfach ab."
+		""
+		"Mit &l/home&r und &l/back&r kommst du schnell zurück. Den Ort für dein Zuhause setzt du mit &l/sethome&r."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.59303386FED3F86D.title": "Wenn du doch einmal stirbst"
+	"quest.5A1AC81E42EF90F1.quest_desc": [
+		"Nimm den Ausbausatz in die Hand und klick rechts auf eine Maschine. Sie springt auf Stufe 2: Sie macht jetzt &lvier&r Vorgänge gleichzeitig, ist etwas schneller und braucht je Stück weniger Strom."
+		""
+		"&6Der erste gehört in den Leerenbohrer.&r Er fördert dann viermal so viel und darf in die nächste Schicht."
+		""
+		"Er braucht dann auch rund 90 FE je Tick. Zwei Schwungräder sind das Mindeste."
+	]
+	"quest.5A1AC81E42EF90F1.title": "Der erste Ausbausatz"
+	"quest.5A454EF850AB952F.quest_desc": [
+		"Am Anfang hattest du einen Baum und eine Kiste. Jetzt hast du eine Fabrik, die aus Strom alles machen kann."
+		""
+		"Danke fürs Spielen! Wenn du weitermachen willst: Rüste die Weltmaschine auf Stufe 5 aus, bau das Komplettwerk aus dem Gebäude-Kapitel oder schau, was unter „Meilensteine“ noch offen ist."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bIch habe die Leere gefüllt&r."
+	]
+	"quest.5A454EF850AB952F.title": "Geschafft"
+	"quest.5A565F01B4AFDB7B.quest_desc": [
+		"Mit dem Flux Kontroller lädt dein Netzwerk die Geräte, die du bei dir trägst, zum Beispiel das drahtlose Terminal."
+		""
+		"Setz ihn irgendwo hin, verbinde ihn mit deinem Netzwerk und schalte in seinem Fenster das drahtlose Laden ein."
+	]
+	"quest.5A565F01B4AFDB7B.title": "Laden im Vorbeigehen"
+	"quest.5A7DB34210554207.quest_desc": [
+		"Vier Titanstahlplatten, zwei Kunststoffplatten und ein Rahmen 2 kommen in die Gießerei."
+	]
+	"quest.5A7DB34210554207.title": "Maschinenrahmen 3"
+	"quest.5A85CA46AFC63059.quest_desc": [
+		"Ethylen und etwas Sauerstoff aus dem Elektrolysebad ergeben im Mischreaktor vier Kunststoffgranulat."
+		""
+		"Die Gießerei drückt je zwei davon zu einer Platte."
+	]
+	"quest.5A85CA46AFC63059.title": "Kunststoff"
+	"quest.5A9E85E366959975.quest_desc": [
+		"Öffne den Bohrer und hol die Erze heraus. Die Kohle legst du gleich wieder ins Schwungrad."
+		""
+		"Schmilz die ersten Erze im Ofen ein. Im Reiter „Seiten“ siehst du einen aufgeklappten Würfel: Jede Seite einer Maschine lässt sich einzeln einstellen. Dazu gleich mehr."
+	]
+	"quest.5A9E85E366959975.title": "Das erste Erz"
+	"quest.5AFE0B88FD5F852F.quest_desc": [
+		"Nichts in diesem Kapitel ist Pflicht. Jeder Eintrag nimmt dir eine lästige Kleinigkeit ab."
+		""
+		"Links steht, was du sofort bauen kannst. Je weiter rechts etwas steht, desto später bekommst du es."
+		""
+		"&6Wird erst grün nach:&r „Bruchstein ohne Ende“ (1. Erster Boden)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.5AFE0B88FD5F852F.title": "Lauter kleine Helfer"
+	"quest.5B64DB389A737441.quest_desc": [
+		"Damit läufst du schneller und gehst Stufen hoch, ohne zu springen. Mit &lO&r schaltest du jedes Modul einzeln an und aus."
+	]
+	"quest.5B64DB389A737441.title": "Leichte Füße"
+	"quest.5BCCA3864D09547B.quest_desc": [
+		"Ein Wafer 4 wird mit Nullfluid und Supraleiterdraht belichtet. Der Lithograf zieht dabei 3.000 FE je Tick."
+		""
+		"Ein Wafer ergibt nur zwei Chips. Lass die Chipkette also früh anlaufen."
+	]
+	"quest.5BCCA3864D09547B.title": "Chip 5"
+	"quest.5C276B2086478113.quest_desc": [
+		"Ethylen, Chlor und Steinsalz ergeben Epoxidharz. Mischst du Harz mit Reinstwasser und magentafarbenem Farbstoff, wird daraus Fotolack."
+		""
+		"Fotolack härtet dort aus, wo Licht hinfällt. So kommt das feine Muster auf den Chip."
+	]
+	"quest.5C276B2086478113.title": "Epoxidharz und Fotolack"
+	"quest.5C7B910B1BF34775.quest_desc": [
+		"Der Prüfstand eicht Sensoren aus einem Schaltkreis, einer Linse und einem Redstone."
+		""
+		"Sensoren stecken in Greifarmen und im Laserschneider. In Kapitel 5 prüft er außerdem die großen Schaltkreise."
+	]
+	"quest.5C7B910B1BF34775.title": "Prüfstand und Sensoren"
+	"quest.5D1EB768E5332559.quest_desc": [
+		"Von jedem Metall nur ein einziger Barren. Bei den letzten hilft es, mit einem Suchmuster gezielt zu bohren."
+		""
+		"&6Wird erst grün nach:&r „Baustoff für eine Halle“ und „Der Leerengrund“ (5. Großfabrik)."
+	]
+	"quest.5D1EB768E5332559.title": "Die Metallsammlung"
+	"quest.5EE303EDBAC11A65.quest_desc": [
+		"Monster entstehen nur auf dunklen Flächen. Verteil Fackeln, dann hast du Ruhe. Kohle brauchst du dafür nicht: Holzstämme werden im Ofen zu Holzkohle."
+		""
+		"&lF8&r zeigt dir an, wo es noch zu dunkel ist."
+	]
+	"quest.5EE303EDBAC11A65.title": "Licht gegen Monster"
+	"quest.5F04B1770D8B236F.quest_desc": [
+		"Der Versorger im Helm hält dich satt. Essen brauchst du dann nur noch, wenn du Lust darauf hast."
+		""
+		"&6Wird erst grün nach:&r „Durch Wände sehen“, „Präzisionsschaltkreis“ (4. Chemie und Elektronik) und „Zellkultur“ (Leben ohne Tiere)."
+	]
+	"quest.5F04B1770D8B236F.title": "Satt durch Strom"
+	"quest.5FBE39F2068C31F7.quest_desc": [
+		"Leg in der Werkbank vier Sand in die Ecken, vier Erde an die Seiten und einen Wassereimer in die Mitte. Das gibt acht Lehmblöcke."
+		""
+		"Zerleg sie zu Tonklumpen und brenn diese im Ofen zu Ziegeln. Ziegel stecken in allen heißen Maschinen."
+	]
+	"quest.5FBE39F2068C31F7.title": "Lehm und Ziegel"
+	"quest.601B6EC34753417B.quest_desc": [
+		"Im Umkreis von 64 Blöcken entstehen keine Monster mehr, egal wie dunkel es ist."
+		""
+		"Denk daran, dass dann auch keine Knochen und Perlen mehr vorbeikommen. Der Beutesimulator ersetzt sie dir."
+		""
+		"&6Wird erst grün nach:&r „Der Magnet“ und „Die Kristallzone“ (3. Das Netz)."
+	]
+	"quest.601B6EC34753417B.title": "Die Megafackel"
+	"quest.60C3CE68BEF19EC5.quest_desc": [
+		"Alle sechs Weltteile, zwei Nullkerne und ein Rahmen 5 kommen in die Werkbank. Das ist das wertvollste Rezept im ganzen Pack."
+		""
+		"Allein steht sie noch still. Sie braucht ein Gehäuse um sich herum."
+	]
+	"quest.60C3CE68BEF19EC5.title": "Die Weltmaschine"
+	"quest.60D797027105E2ED.quest_desc": [
+		"Der Magnetkran fischt mit Strom Dinge aus der Leere: Schrott, Wrackteile, alte Elektronik, Fäden, Knochen und manchmal eine Enderperle."
+		""
+		"Er braucht kein Gestänge. Stell ihn auf und lass ihn einfach laufen."
+	]
+	"quest.60D797027105E2ED.title": "Der Magnetkran"
+	"quest.60DC5FEC2C535D71.quest_desc": [
+		"Der Meißel verwandelt einen Block in Dutzende Muster. Leg den Block hinein und such dir eines aus. Es kostet nichts und geht auch wieder zurück."
+	]
+	"quest.60DC5FEC2C535D71.title": "Schöner bauen"
+	"quest.620F77DA5E7F5579.quest_desc": [
+		"Der ME Anforderer hält ebenfalls einen Vorrat, aber für alles im Netz, auch für Rezepte aus der Werkbank. Stell einen Gegenstand und eine Menge ein, und er bestellt von allein nach."
+		""
+		"Der Unterschied zu „Vorrat halten“ in der Maschine: Er benutzt richtige Aufträge und kann deshalb auch lange Ketten auslösen."
+	]
+	"quest.620F77DA5E7F5579.title": "Der ME Anforderer"
+	"quest.623108BDFB63DACB.quest_desc": [
+		"Zwei Eisenplatten, vier Kupferdrähte und ein Redstone ergeben zwei Motoren."
+		""
+		"Sie stecken in allem, was sich dreht. Bau gleich ein paar mehr."
+	]
+	"quest.623108BDFB63DACB.title": "Motoren"
+	"quest.62A290C2A3BB3CD7.quest_desc": [
+		"Er macht aus Laub, Setzlingen, Samen und Ernte einen Brei: &lBiomasse&r. Acht Blätter ergeben zwei Biomasse."
+		""
+		"Mit einer Schere bekommst du Laub am schnellsten. Mit der Baumkammer aus dem Kapitel „Leben ohne Tiere“ kommt es von allein."
+	]
+	"quest.62A290C2A3BB3CD7.title": "Der Nährstoffmischer"
+	"quest.64F24E48ABFAD5FF.quest_desc": [
+		"Es wirft Überschuss in die Leere und macht daraus Strom. Teure Dinge bringen mehr als Bruchstein."
+		""
+		"Am ME-Netz stellst du im Reiter &l„Aufräumen“&r ein, was es verbrennen darf und wie viel davon im Lager bleiben soll. So läuft dein Lager nie wieder voll."
+		""
+		"&6Wird erst grün nach:&r „Laufwerk und Speicherzelle“ (3. Das Netz), „Titanstahl“ (4. Chemie und Elektronik), „Maschinenrahmen 3“ (4. Chemie und Elektronik) und „Präzisionsschaltkreis“ (4. Chemie und Elektronik)."
+	]
+	"quest.64F24E48ABFAD5FF.title": "Zu viel ist genau richtig"
+	"quest.650278C6B70FBD53.quest_desc": [
+		"Beim dreißigsten Auftrag liegt neben den Siegeln ein Leerenstern. Danach gibt es bei jedem zehnten Auftrag noch einen."
+		""
+		"Mehrere Rampen zählen jede für sich. Bleib also bei einer und rüste sie lieber aus."
+	]
+	"quest.650278C6B70FBD53.title": "Dreißig Aufträge"
+	"quest.655C38A05A6EB2E5.quest_desc": [
+		"Vier Schwungräder nebeneinander machen 240 FE je Tick. Mit Ausbausätzen werden es je Rad 300, dann 1.500, 8.000 und 40.000."
+		""
+		"Es ist oft klüger, ein Rad auszubauen, als fünf neue hinzustellen. Höhere Stufen holen auch mehr aus jedem Stück Kohle."
+	]
+	"quest.655C38A05A6EB2E5.title": "Mehr aus Kohle"
+	"quest.661C2C80A6AB5EE9.quest_desc": [
+		"Es merkt sich, wie jeder Gegenstand aufgebaut ist. Du brauchst 64 Nullschaltkreise, 256 Chips 5, 64 Quantenkerne, 16 Speicherkomponenten mit 256k, 16 Nullkerne und Flüssighelium."
+		""
+		"Das ist das teuerste Teil. Fang früh damit an und lass es im Hintergrund laufen."
+	]
+	"quest.661C2C80A6AB5EE9.title": "Weltgehirn"
+	"quest.667A014DB055F4B9.quest_desc": [
+		"250 Millionen FE je Tick. Das sind über zwölf Plasmakraftwerke auf Stufe 5 oder ein sehr großer Akku."
+		""
+		"Wenn sie so läuft, hast du alles gesehen, was dieses Pack zu bieten hat. Danke fürs Spielen!"
+		""
+		"&6Wird erst grün nach:&r „Alles auf Stufe 5“ und „Etwas aus nichts“ (6. Die Weltmaschine)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMeine Weltmaschine läuft auf Stufe 5&r."
+	]
+	"quest.667A014DB055F4B9.title": "Die Weltmaschine auf Stufe 5"
+	"quest.66EAD0AB7046D477.quest_desc": [
+		"Er rechnet einen Kampf durch und spuckt die Beute aus. Du brauchst nur Zellkultur und eine Probe."
+		""
+		"Ein Knochen steht für das Skelett, Schwarzpulver für den Creeper, ein Faden für die Spinne, eine Enderperle für den Enderman. Verrottetes Fleisch bringt sogar manchmal Eisen und Kartoffeln."
+		""
+		"Danach kannst du die Insel komplett ausleuchten."
+	]
+	"quest.66EAD0AB7046D477.title": "Der Beutesimulator"
+	"quest.66EFA6C4AFDD6679.quest_desc": [
+		"Zwei Quantenschaltkreise, eine Supraleiterspule, ein Leerenkristall und Flüssighelium. Die Kältekammer braucht dafür 20 Sekunden."
+	]
+	"quest.66EFA6C4AFDD6679.title": "Quantenkerne"
+	"quest.66FE146EA41DDF65.quest_desc": [
+		"In der Jacke fängt er Schaden mit Strom ab, auf höheren Stufen immer mehr. Mit dem Rückenlader lädt die Jacke außerdem deine anderen Geräte."
+		""
+		"&6Wird erst grün nach:&r „Leichte Füße“ und „Präzisionsschaltkreis“ (4. Chemie und Elektronik)."
+	]
+	"quest.66FE146EA41DDF65.title": "Der Kraftschild"
+	"quest.674F9E1BD0F622D1.quest_desc": [
+		"Erst züchtest du aus acht Knochen und einer Zellkultur einen Skelettschädel. Mit acht Kohle und vier Schwefel wird daraus der eines Witherskeletts."
+		""
+		"Den legst du als Probe in den Beutesimulator. Drei Schädel und vier Seelensand rufen den Wither. Bau ihn weit weg von deiner Fabrik, er sprengt alles in seiner Nähe!"
+	]
+	"quest.674F9E1BD0F622D1.title": "Wither-Skelettschädel"
+	"quest.6797194F348C4883.quest_desc": [
+		"Zwei Zinn und ein Blei ergeben Lötzinn. Damit klebst du später Schaltkreise zusammen."
+		""
+		"Zwei Eisen und ein Nickel ergeben Invar. Daraus werden Heizspulen, und die brauchst du für Spiegelturm und Gasturbine."
+	]
+	"quest.6797194F348C4883.title": "Lötzinn und Invar"
+	"quest.67A1604190EA0B2F.quest_desc": [
+		"Mit dem Bauplan setzt du fertige Hallen in die Welt. Du brauchst zwei Papier, einen Stock und blauen Farbstoff."
+		""
+		"Das lohnt sich schon jetzt: Eine Halle gibt dir ebenen Boden, Licht und markierte Plätze für die Maschinen. Wie es geht, steht im Kapitel „Gebäude auf Knopfdruck“ links in der Liste."
+	]
+	"quest.67A1604190EA0B2F.title": "Gebäude auf Knopfdruck"
+	"quest.67DE61BA2280ED91.quest_desc": [
+		"Dieses Bad zerlegt Stoffe mit Strom. Füll Wasser ein, und du bekommst Wasserstoff und Sauerstoff."
+		""
+		"Es kann noch mehr: Aus zwei Redstone und einem Quarzstaub macht es drei Redstone. Damit geht dir Redstone nie wieder aus."
+	]
+	"quest.67DE61BA2280ED91.title": "Das Elektrolysebad"
+	"quest.6855CFB1241A33C5.quest_desc": [
+		"Halt den Bauplan in der Hand, schleich und klick rechts. Das Menü öffnet sich. Unter &l„Vorlagen“&r findest du die Gruppe „Reinraum-Fabriken“, sie ist für dieses Pack gemacht."
+		""
+		"Wähl eine Halle und klick auf &l„Platzieren“&r. Du siehst sie jetzt durchsichtig in der Welt. Das kostet noch nichts."
+		""
+		"&6Wird erst grün nach:&r „Gebäude auf Knopfdruck“ (1. Erster Boden)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEine Halle schwebt als Vorschau in der Welt&r."
+	]
+	"quest.6855CFB1241A33C5.title": "Der Bauplan"
+	"quest.685CC81BDCF8A3D7.quest_desc": [
+		"Der Brecher zerkleinert ein Roherz zu &lzwei&r Brocken. Jeder Brocken wird im Ofen zu einem Barren. Du hast also sofort doppelt so viel Metall."
+		""
+		"Jedes Erz läuft später durch immer mehr Maschinen. Die Ausbeute steigt dabei von 1 auf 2, 3, 5 und am Ende 8 Barren je Erz."
+	]
+	"quest.685CC81BDCF8A3D7.title": "Der Brecher"
+	"quest.6872D8EA6B20FDB5.quest_desc": [
+		"Nimm einen Ausbausatz 2 auf den Mauszeiger und klick damit im Inventar auf den Bohrer. Er wird schneller, speichert mehr und gräbt drei mal drei Blöcke. Ab Stufe 4 sind es fünf mal fünf."
+		""
+		"Schleichen und Mausrad schalten die Fläche um. Die Ausbausätze passen genauso in jedes Teil des Anzugs."
+		""
+		"&6Wird erst grün nach:&r „Der Akkubohrer“ und „Der erste Ausbausatz“ (3. Das Netz)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Bohrer hat Stufe 2&r."
+	]
+	"quest.6872D8EA6B20FDB5.title": "Drei mal drei"
+	"quest.68C607AA1EADF719.quest_desc": [
+		"In der Kältekammer entstehen aus drei Niobdrähten, einem Silberdraht, einem Zinn und Flüssighelium zwei Supraleiter."
+		""
+		"Ein Supraleiter leitet Strom ganz ohne Verlust. Damit baust du Magnete, die stark genug für den Teilchenring sind."
+	]
+	"quest.68C607AA1EADF719.title": "Supraleiter"
+	"quest.68CA499D83E189F9.quest_desc": [
+		"Der Lichtbogenofen macht aus einem antiken Schrott zwei Netheritplatten. Vier davon und vier Gold ergeben im Legierungsofen zwei Netheritbarren."
+		""
+		"Eine Schmiedevorlage baust du an der Werkbank. Damit wird aus Diamantwerkzeug Netheritwerkzeug."
+	]
+	"quest.68CA499D83E189F9.title": "Netherit"
+	"quest.6910849475377819.quest_desc": [
+		"Sie bündelt Energie zu Materie. Du brauchst 256 Laserdioden, 64 Strahlrohre, 128 Supraleiterspulen, vier Nethersterne, 16 Nullkerne und Flüssigstickstoff."
+		""
+		"Einen Netherstern macht der Teilchenring aus vier Leerenkristallen, einem Diamantblock und Plasma. Gegen den Wither musst du nicht kämpfen."
+	]
+	"quest.6910849475377819.title": "Weltlinse"
+	"quest.6920958E14B7DE4F.quest_desc": [
+		"Das sind knapp 16 Stapel. Mit einer Kette aus Brecher, Mühle und Lichtbogenofen geht es schneller, als du denkst."
+	]
+	"quest.6920958E14B7DE4F.title": "Tausend Eisen"
+	"quest.698D5C3A32BEE1C5.quest_desc": [
+		"Hier geht es um große Mengen. Alles, was gezählt wird, musst du einmal gleichzeitig im Inventar haben. Danach legst du es einfach zurück ins Lager."
+		""
+		"Verbraucht wird nichts. Die Belohnungen sind dafür etwas größer."
+		""
+		"&6Wird erst grün nach:&r „Eine Kette ganz ohne Rohre“ (1. Erster Boden)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.698D5C3A32BEE1C5.title": "Zeig, was deine Fabrik kann"
+	"quest.69A1A59479ED80EF.quest_desc": [
+		"Spitzhacke, Axt und Schaufel in einem, und er geht nie kaputt. Er braucht nur Strom."
+		""
+		"Leg ihn in eine Ladestation von AE2 oder lass ihn drahtlos über Flux Networks laden."
+		""
+		"Mit &lO&r öffnest du das Menü deiner Ausrüstung und siehst, was noch hineinpasst."
+		""
+		"&6Wird erst grün nach:&r „Eigene Flügel“ und „Motoren“ (2. Erste Linie)."
+	]
+	"quest.69A1A59479ED80EF.title": "Der Akkubohrer"
+	"quest.6A6CED6149E8DE39.quest_desc": [
+		"Applied Flux legt FE wie Gegenstände in dein ME-Netz. Die Zelle kommt ins Laufwerk, der Flux Accessor bringt den Strom hinein und an Maschinen neben ihm wieder heraus."
+		""
+		"So versorgst du eine ganze Reihe Maschinen über das Kabel, das ohnehin schon dort liegt."
+		""
+		"&6Wird erst grün nach:&r „Flux-Staub“, „Laufwerk und Speicherzelle“ (3. Das Netz) und „Kunststoff“ (4. Chemie und Elektronik)."
+	]
+	"quest.6A6CED6149E8DE39.title": "Strom im ME-Netz"
+	"quest.6A953832C707832D.quest_desc": [
+		"Leg Steinsalz in das Elektrolysebad und füll Wasser ein. Es entstehen gleich viel Chlor und Wasserstoff."
+		""
+		"Stell dafür am besten ein eigenes Elektrolysebad auf. Eines für Wasser, eines für Salz und eines für Redstone ist eine gute Aufteilung."
+	]
+	"quest.6A953832C707832D.title": "Chlor aus Steinsalz"
+	"quest.6B29233C349E91C9.quest_desc": [
+		"Wo fließendes Wasser auf Lava trifft, entsteht Bruchstein. Bau ihn ab, und er entsteht neu."
+		""
+		"Auf der Forschungsplattform steht so eine Bruchstein-Maschine schon fertig da. Auf den anderen Inseln baust du sie selbst: eine Rinne, an einem Ende Wasser, am anderen Lava, dazwischen ein freies Feld."
+		""
+		"Tipp: Halt die Taste links neben der 1 gedrückt und bau einen Block ab. Dann brechen alle gleichen Blöcke daneben mit."
+	]
+	"quest.6B29233C349E91C9.title": "Bruchstein ohne Ende"
+	"quest.6B96A84683052E77.quest_desc": [
+		"Schleichen und Mausrad dreht das Gebäude. Die Pfeiltasten schieben es, Alt und Mausrad verändern die Höhe."
+		""
+		"Ein Rechtsklick hält die Vorschau fest, der nächste startet den Bau. Mit Linksklick löst du sie wieder oder blendest sie aus."
+		""
+		"Es darf über den Rand der Insel hinausragen. Der Boden wird einfach mitgebaut."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.6B96A84683052E77.title": "Drehen und verschieben"
+	"quest.6BECFE20AE53749D.quest_desc": [
+		"Leg einen Setzling in das Probenfeld und füll Wasser ein. Alle 15 Sekunden kommen Stämme und Laub heraus, ganz ohne Axt."
+		""
+		"Bei Eichen fällt manchmal auch ein Apfel ab. Das Laub hebst du auf, daraus wird Biomasse."
+	]
+	"quest.6BECFE20AE53749D.title": "Die Baumkammer"
+	"quest.6CE00720DABAC2FF.quest_desc": [
+		"In einen Tank passen 64 Eimer einer Flüssigkeit. Klick mit einem vollen oder leeren Eimer darauf."
+		""
+		"Stell den Tank auf „Auswerfen“, dann füllt er eine Maschine daneben von allein nach."
+	]
+	"quest.6CE00720DABAC2FF.title": "Ein Tank"
+	"quest.6D58D8F6A8D2B933.quest_desc": [
+		"Das Walzwerk drückt einen Barren zu einer Platte. Fast alle weiteren Maschinen brauchen Platten statt Barren."
+		""
+		"Es braucht drei Steine, also gebrannten Bruchstein. Lass ein paar Eisenplatten auf Vorrat laufen."
+	]
+	"quest.6D58D8F6A8D2B933.title": "Das Walzwerk"
+	"quest.6D81BCFE3CF3854F.quest_desc": [
+		"Die Gießerei gießt Metall und Glas in Formen. Sie macht Maschinenrahmen für vier Eisen und zwei Kupferklumpen, also deutlich billiger als die Werkbank."
+		""
+		"Für den Bau brauchst du einen Kessel aus sieben Eisen."
+	]
+	"quest.6D81BCFE3CF3854F.title": "Die Gießerei"
+	"quest.6D9C5093BC95BD5D.quest_desc": [
+		"Der Teilchenring presst aus zwei Leerenstaub wieder einen Leerenkristall. Das Strahlrohr bleibt dabei fast immer erhalten."
+		""
+		"Ein wenig Leerenstaub fällt auch in der Trennsäule an, wenn sie Leerennebel verarbeitet. Bei großen Mengen Nebel kommt so einiges zusammen."
+	]
+	"quest.6D9C5093BC95BD5D.title": "Leerenkristalle ohne Bohrer"
+	"quest.6DE58C7DB2F9CBF7.quest_desc": [
+		"Schleich und klick mit der Datenkarte auf eine Maschine, dann merkt sie sich alle Einstellungen: Seiten, Haken, Vorrat und Bündelung."
+		""
+		"Ein normaler Klick überträgt sie auf die nächste. Bei einer anderen Maschinenart werden nur die Seiten und der Netzanschluss übernommen."
+	]
+	"quest.6DE58C7DB2F9CBF7.title": "Einstellungen kopieren"
+	"quest.6DE771DE9F95A107.quest_desc": [
+		"Ein &lWafer&r ist eine dünne Scheibe Silizium. Der Waferschneider sägt sie vom Stab, dafür braucht er etwas Wasser."
+		""
+		"Du brauchst die Maschine später noch einmal: Sie schneidet auch den fertigen Wafer in einzelne Chips."
+	]
+	"quest.6DE771DE9F95A107.title": "Der Waferschneider"
+	"quest.6E005A13553379E1.quest_desc": [
+		"Aus einem Barren werden hier zwei Drähte. Kupferdraht steckt in Motoren, Schaltkreisen und vielen Maschinen."
+	]
+	"quest.6E005A13553379E1.title": "Der Drahtzieher"
+	"quest.6E2E2DC7536CE645.quest_desc": [
+		"Die Chipfertigung liefert zuerst einen &lungeprüften&r Schaltkreis. Erst der Prüfstand macht daraus einen fertigen."
+		""
+		"Hak also beide Rezepte an, dann erledigt das Netz den zweiten Schritt von selbst."
+		""
+		"Der Bau zieht 1.000 FE je Tick und braucht Flüssigstickstoff zur Kühlung."
+	]
+	"quest.6E2E2DC7536CE645.title": "Quantenschaltkreis"
+	"quest.6FCF949BA82D1AEF.quest_desc": [
+		"Die Weltmaschine macht aus Strom jeden Gegenstand, von dem du ein Stück besitzt. Dafür baust du sechs Weltteile, eines aus jedem Bereich deiner Fabrik."
+		""
+		"Jedes Teil verschlingt Berge von Material und 16 Nullkerne. Das ist ein Projekt für mehrere Abende, und dafür ist deine Fabrik da."
+		""
+		"Bestell die Teile einzeln im Terminal und schau, was fehlt. Alles, was das Netz als fehlend anzeigt, ist deine nächste Baustelle."
+		""
+		"&6Wird erst grün nach:&r „Nullschaltkreis“ (5. Großfabrik)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.6FCF949BA82D1AEF.title": "Das letzte Projekt"
+	"quest.7034F5C328261243.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_crafting.png width:192 height:108 align:center}"
+		""
+		"Hier stehen deine Fertigungs-CPUs, die Molekularassembler und ihre Provider. Bau sie an das Rechenzentrum an, dann teilen sich beide das Kabel."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: Autocrafting-Halle&r."
+	]
+	"quest.7034F5C328261243.title": "Autocrafting-Halle"
+	"quest.7166D4DD63CEC6F7.quest_desc": [
+		"Es macht eine Maschine um 200 Prozentpunkte schneller, ohne mehr Strom je Stück zu verlangen. Es passt in jede Maschine und auch in die Rampe selbst."
+	]
+	"quest.7166D4DD63CEC6F7.title": "Das Sternmodul"
+	"quest.71AEE0C98444BA7D.quest_desc": [
+		"Bestell vier Ausbausätze 3 auf einmal. Gute Plätze sind Lichtbogenofen, Bestücker, Chipfertigung und dein Kraftwerk."
+		""
+		"Kopier danach mit der Datenkarte die Einstellungen von einer Maschine auf die nächste."
+	]
+	"quest.71AEE0C98444BA7D.title": "Alles auf Stufe 3"
+	"quest.72726A25A3832083.quest_desc": [
+		"Du willst nie wieder ohne Motoren dastehen? In der Rezeptliste steht rechts neben jedem Rezept ein Strich. Klick darauf, und es erscheint eine Zahl."
+		""
+		"Liegt im Netz weniger davon, holt sich die Maschine die Zutaten selbst und füllt nach. Dafür braucht sie keinen Auftrag und keinen Rechner."
+		""
+		"Gut geeignet sind Platten, Drähte, Motoren und Silizium. Rechtsklick macht die Zahl wieder kleiner."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bFür ein Rezept ist „Vorrat halten“ eingestellt&r."
+	]
+	"quest.72726A25A3832083.title": "Vorrat halten"
+	"quest.737232F13381ADAF.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_home.png width:192 height:108 align:center}"
+		""
+		"Ein kleines Zuhause mit Möbeln. Schlaf hier, dann wachst du auch hier wieder auf, falls etwas schiefgeht."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: Wohnmodul&r."
+	]
+	"quest.737232F13381ADAF.title": "Wohnmodul"
+	"quest.73BE7F537BF0E7FB.quest_desc": [
+		"Kupfer steckt in jedem Draht und in jedem Motor. Wer davon genug hat, muss selten warten."
+	]
+	"quest.73BE7F537BF0E7FB.title": "Tausend Kupfer"
+	"quest.74ED19C9B82D64BD.quest_desc": [
+		"Drei Kilometer Flug und 8 Titanbarren bringen dir den Boost: Im Flug vorwärts und Sprinten halten."
+		""
+		"Ducken und Leertaste zusammen lassen dich auf der Stelle schweben. In der Luft baust du jetzt so schnell ab wie am Boden."
+		""
+		"&6Wird erst grün nach:&r „Freier Flug“ und „Die ersten vier Titanbarren“ (4. Chemie und Elektronik)."
+	]
+	"quest.74ED19C9B82D64BD.title": "Boost und Schweben"
+	"quest.7544CD9A2ED6AF0B.quest_desc": [
+		"Ohne sie könnte die Maschine nichts Lebendiges nachbauen. Du brauchst 1.024 Zellkulturen, 64 Shulkerschalen, 256 Enderperlen, 128 Quantenschaltkreise, 16 Nullkerne und 16 Eimer Nährlösung."
+		""
+		"Die Zutaten kommen aus Zelltank und Beutesimulator. Das Kapitel „Leben ohne Tiere“ erklärt beide."
+		""
+		"&6Wird erst grün nach:&r „Der Nullkern“ und „Shulkerschalen“ (Leben ohne Tiere)."
+	]
+	"quest.7544CD9A2ED6AF0B.title": "Weltsaat"
+	"quest.7641831BB85F98F5.quest_desc": [
+		"Das Modul „Ertrag“ gibt 15 Prozent mehr Ergebnis, kostet dafür aber mehr Strom. Zwei Stück passen in eine Maschine."
+		""
+		"Am meisten bringt es im Leerenbohrer und in den Maschinen der Erzkette. Beim Zusammenbauen von Teilen passt es nicht hinein."
+	]
+	"quest.7641831BB85F98F5.title": "Mehr aus allem"
+	"quest.7722818F07F791F3.quest_desc": [
+		"Drei Kohlenstaub, ein Schwefel und etwas Bioöl werden in der Gießerei zu vier Gummi."
+		""
+		"Gummi dichtet ab. Ohne Gummi gibt es keine Pumpen und keinen Rahmen 2."
+	]
+	"quest.7722818F07F791F3.title": "Gummi"
+	"quest.772ACF79CAB1C045.quest_desc": [
+		"In die Chipfertigung kommen: eine Kupferplatine, zwei Chips 2, ein einfacher Schaltkreis, zwei Widerstände und ein Klumpen Lötzinn."
+		""
+		"Du brauchst zwei Stück für den ersten Ausbausatz. Weitere kommen in Kapitel 4 in Trennsäule und Elektrolysebad."
+	]
+	"quest.772ACF79CAB1C045.title": "Verbesserter Schaltkreis"
+	"quest.776E409464804311.quest_desc": [
+		"Die höchste Stufe: 256 Vorgänge gleichzeitig, doppeltes Tempo und nur noch 60 Prozent Strom je Stück."
+		""
+		"Rüste zuerst den Teilchenring und die Kältekammer aus. Dort staut es sich am meisten."
+	]
+	"quest.776E409464804311.title": "Ausbausatz 5"
+	"quest.77F5E4F1C0DB1F83.quest_desc": [
+		"Liegen in einer Maschine Zutaten für mehrere Rezepte, macht sie irgendeins davon. Das kann stören, zum Beispiel bei Eisen und Kohlenstaub."
+		""
+		"Öffne den Reiter „Rezepte und ME“. Ganz rechts in jeder Zeile ist ein Kreis. Klick darauf, dann macht die Maschine nur noch dieses Rezept und nimmt auch nur dessen Zutaten an."
+		""
+		"Unten im Reiter „Arbeit“ siehst du die Festlegung und kannst sie mit einem Klick lösen."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEine Maschine ist auf ein Rezept festgelegt&r."
+	]
+	"quest.77F5E4F1C0DB1F83.title": "Nur dieses Rezept"
+	"quest.7821CC166878CEF3.quest_desc": [
+		"Mahl Quarz in der Mühle zu Quarzstaub. Zwei Glas und ein Quarzstaub werden in der Gießerei zu einer Linse."
+		""
+		"Die Linse kommt gleich in den Lithografen, der Chips mit Licht beschreibt."
+	]
+	"quest.7821CC166878CEF3.title": "Eine Linse"
+	"quest.7840C5A6A554E48D.quest_desc": [
+		"Schalte einen Auftrag auf &l„An“&r. Hängt die Rampe am ME-Netz, holt sie sich die Ware von selbst, bis der Auftrag voll ist. Jedes Stück kostet 200 FE."
+		""
+		"Ohne Netz gehen Rohre, ein Rechtsklick mit der Ware oder der Knopf &l„Einlegen“&r."
+		""
+		"Achte auf dein Lager: Eingeschaltet nimmt die Rampe alles, was passt. Schalte sie aus, wenn du die Sachen selbst brauchst."
+		""
+		"Zum Lohn liegen Sternsiegel im Ausgang. Die Weltmaschine kann sie nicht kopieren."
+	]
+	"quest.7840C5A6A554E48D.title": "Der erste Großauftrag"
+	"quest.78A8B036CAFD7D5F.quest_desc": [
+		"Zwei Biomasse und ein Ei ergeben zwei Zellkulturen. Danach brauchst du keine Eier mehr: Eine Zellkultur und eine Biomasse werden wieder zu zwei Zellkulturen."
+		""
+		"Halt immer ein paar zurück. Zellkultur ist das Futter für alles, was in diesem Kapitel noch kommt."
+	]
+	"quest.78A8B036CAFD7D5F.title": "Zellkultur"
+	"quest.78D721228833EE1D.quest_desc": [
+		"Er kühlt Gase, bis sie flüssig werden. Aus zwei Teilen Stickstoff wird ein Teil Flüssigstickstoff."
+		""
+		"Für den Bau brauchst du eine Kühlspirale. Der Bestücker macht sie aus Aluminium, Kupfer und einer Pumpe. Den Stickstoff liefert der Leerennebel in der Trennsäule."
+	]
+	"quest.78D721228833EE1D.title": "Der Gasverflüssiger"
+	"quest.79AE0DEFB8300FB1.quest_desc": [
+		"Tipp im Flug zweimal schnell W, A, S oder D, dann schießt du in diese Richtung. Mit &lAlt links&r geht es auch, auf Wunsch schräg, hoch oder runter."
+		""
+		"Die Bögen unter dem Fadenkreuz zeigen deine Ladungen. Höhere Stufen haben mehr davon."
+	]
+	"quest.79AE0DEFB8300FB1.title": "Dash"
+	"quest.79D0AD201B8BE935.quest_desc": [
+		"Drei Kupfer und ein Zinn ergeben vier Bronze. Bronze steckt in Pumpen, im Bestücker und in den ersten Chemiemaschinen."
+	]
+	"quest.79D0AD201B8BE935.title": "Bronze"
+	"quest.7A368F50AA9AE8BB.quest_desc": [
+		"Fäll den Baum und heb die Setzlinge auf, die aus den Blättern fallen. Setz sie gleich wieder ein."
+		""
+		"Tipp: Stell dich neben einen Setzling und drück mehrmals schnell hintereinander die Schleichtaste. Er wächst dann in wenigen Sekunden. Das klappt auch bei Weizen, Zuckerrohr und fast allen anderen Pflanzen."
+	]
+	"quest.7A368F50AA9AE8BB.title": "Holz"
+	"quest.7A72141134AD5DA7.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_starter.png width:192 height:108 align:center}"
+		""
+		"Außen 15 mal 14 Blöcke groß, rund 800 Blöcke Material. Das reicht genau für deine erste Kette."
+		""
+		"Die weißen Plätze mit Warnstreifen sind für Maschinen gedacht. Unter den dunklen Gittern im Boden liegt ein Kanal: Gitter abbauen, Kabel oder Rohre hineinlegen, Gitter wieder darauf."
+		""
+		"Die Kanäle verbinden alle Plätze und enden an der Haustür. Setzt du dort das nächste Gebäude an, gehen die Kabel einfach weiter."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDie Starterhalle steht&r."
+	]
+	"quest.7A72141134AD5DA7.title": "Die Starterhalle"
+	"quest.7B4FA29966780029.quest_desc": [
+		"Sobald alle 16 Gestänge verbaut sind, fährt der Bohrkopf nach unten. Das dauert einen Moment."
+		""
+		"Danach findest du diese Erze. Sammle sie in einer Kiste, du brauchst in diesem Kapitel von allem etwas."
+		""
+		"Am Ende des Kapitels hältst du deinen ersten Schaltkreis in der Hand. Er öffnet die Tür zu mehr als zehn neuen Maschinen."
+		""
+		"&6Wird erst grün nach:&r „Tiefer in die Leere“ (1. Erster Boden)."
+	]
+	"quest.7B4FA29966780029.title": "Schätze aus dem Erzgürtel"
+	"quest.7B593D865CF56D3F.quest_desc": [
+		"Bau eine Werkbank und zuerst eine Holzspitzhacke. Mit den ersten drei Bruchsteinen machst du daraus eine Steinspitzhacke."
+		""
+		"Stein gibt es auf deiner Insel, oder du gehst gleich zur nächsten Quest."
+		""
+		"&6Wichtig:&r Mach keine Werkzeuge aus Eisen. Das Eisen aus der Kiste brauchst du für die ersten beiden Maschinen."
+	]
+	"quest.7B593D865CF56D3F.title": "Werkbank und Spitzhacke"
+	"quest.7B8539885A19ADB5.quest_desc": [
+		"Module klickst du im Inventar auf das Teil, in das sie sollen. Der Zusatzakku verdoppelt den Speicher und darf mehrfach hinein."
+		""
+		"Für den Bohrer gibt es später Glück oder Behutsam. Beides zugleich geht nicht."
+		""
+		"&6Wird erst grün nach:&r „Drei mal drei“ und „Batterien und Sparsamkeit“ (4. Chemie und Elektronik)."
+	]
+	"quest.7B8539885A19ADB5.title": "Mehr Platz für Strom"
+	"quest.7C2F49DFF7D13AF3.quest_desc": [
+		"Acht Nullstahlplatten, vier Graphen und ein Rahmen 4. Das ist der letzte Rahmen, einer davon wird das Herz der Weltmaschine."
+	]
+	"quest.7C2F49DFF7D13AF3.title": "Maschinenrahmen 5"
+	"quest.7D3DC1905512259B.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_chemistry.png width:192 height:108 align:center}"
+		""
+		"Platz für Mischreaktoren, Trennsäulen und Elektrolysebäder, dazu Stellen für Tanks. Sie passt gut zu Kapitel 4."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: Chemiehalle&r."
+	]
+	"quest.7D3DC1905512259B.title": "Chemiehalle"
+	"quest.7E90B5A4BC0B0EE9.quest_desc": [
+		"Stell den Magnetabscheider hinter Brecher und Mühle. Der Weg ist jetzt: Brecher, Mühle, Magnetabscheider, Lichtbogenofen."
+		""
+		"Aus einem Roherz werden so drei Häufchen gereinigter Staub und daraus drei Barren. Und es fällt etwas nebenbei an: Bei Nickel ist es Kobalt, bei Kupfer ist es Gold."
+	]
+	"quest.7E90B5A4BC0B0EE9.title": "Drei Barren je Erz"
+	"quest.7F56A8F773091EB5.quest_desc": [
+		"Ist kein Platz für ein Ergebnis, bleibt die Maschine stehen. Mit dem Modul „Überlauf“ wirft sie den Rest weg und läuft weiter."
+		""
+		"Leg es in ein Modulfach unten im Reiter „Arbeit“. Das ist gut für den Bohrer und für Maschinen mit Nebenprodukten."
+		""
+		"Für die Zutat Kaktus mischst du Zuckerrohr, Sand und grünen Farbstoff."
+	]
+	"quest.7F56A8F773091EB5.title": "Damit nichts verstopft"
+	"quest.7F6DAF8CEBC14FF5.quest_desc": [
+		"Schon auf Stufe 1 macht es 200.000 FE je Tick, so viel wie 500 Gasturbinen. Es läuft mit Plasma aus dem Teilchenring."
+		""
+		"Ein Eimer Plasma bringt mehrere Millionen FE. Behalt trotzdem etwas übrig, die Weltmaschine und der Materiedrucker wollen auch davon."
+		""
+		"Stell Akkus auf hoher Stufe daneben, damit nichts verloren geht."
+		""
+		"&6Wird erst grün nach:&r „Strom ohne Kabel“, „Plasma“ (5. Großfabrik), „Supraleiterspulen“ (5. Großfabrik), „Maschinenrahmen 4“ (5. Großfabrik) und „Quantenschaltkreis“ (5. Großfabrik)."
+	]
+	"quest.7F6DAF8CEBC14FF5.title": "Das Plasmakraftwerk"
+	"quest.7FE89E2A694D3A33.quest_desc": [
+		"Der Bestücker setzt aus Platten, Drähten und Kleinteilen fertige Bauteile zusammen. Kaum eine Maschine wirst du öfter benutzen."
+		""
+		"Er braucht zwei Kolben: Bretter, Bruchstein, Eisen und Redstone."
+	]
+	"quest.7FE89E2A694D3A33.title": "Der Bestücker"
+	"task.009B36D6147271B3.title": "Der Bohrer hat Stufe 2"
+	"task.024EA051FD235493.title": "Eine Halle schwebt als Vorschau in der Welt"
+	"task.03A0FA7377D5E2B1.title": "Gebaut: Wohnmodul"
+	"task.050A7CFFF318CC21.title": "Ein bestellter Gegenstand ist im Netz angekommen"
+	"task.07FDBC582101B08D.title": "Gebaut: Chemiehalle"
+	"task.080CB90EEEC7D08F.title": "Gut zu wissen"
+	"task.0868AC30D6F87D25.title": "Verstanden"
+	"task.08C8F2FAF069129D.title": "Das Schwungrad dreht sich"
+	"task.0ACFD79C3846FC93.title": "Gebaut: Schmelzhalle"
+	"task.0B193C7644E8AE6B.title": "Ich habe die Leere gefüllt"
+	"task.0D21DA7034C0BBDF.title": "Flügel auf Stufe 2"
+	"task.0D276CCBED45AA8B.title": "8 Stämme im Inventar"
+	"task.100AD2DFDC35243F.title": "Meine Fabrik ist als „immer geladen“ markiert"
+	"task.1074BF1B0B03D713.title": "Gebaut: Bohrplattform"
+	"task.133BA066C5232417.title": "Verstanden"
+	"task.136D6F834C3F85C1.title": "Gut zu wissen"
+	"task.13C1FC22A3EE9EAF.title": "Flügel auf Stufe 5"
+	"task.159E24A82AE88047.title": "Eine Maschine legt ihre Ergebnisse ins ME-Netz"
+	"task.1F1F3E6196609DD3.title": "Gebaut: Autocrafting-Halle"
+	"task.24DABFA309196A13.title": "Verstanden"
+	"task.2B9C6255071760C3.title": "Verstanden"
+	"task.2D1865FDFE3D40B1.title": "Im Menü steht „Fertig“"
+	"task.2DE786306ABEB463.title": "Der Bauplan ist mit einer Kiste oder dem ME-Netz verbunden"
+	"task.3210C007E2DF0ED9.title": "Gebaut: Erzverarbeitung"
+	"task.34DE60482E34F40D.title": "Gebaut: Gewächshaus-Modul"
+	"task.3598A6D5B04A7CD7.title": "Verstanden"
+	"task.390156911470829F.title": "Flügel anlegen"
+	"task.3B2666AACEF833DD.title": "Eine Maschine ist auf ein Rezept festgelegt"
+	"task.3C1BF45EBFE32F21.title": "Das Schwungrad bekommt seine Kohle von allein"
+	"task.3D5F34CF827A4593.title": "Gebaut: ME-Rechenzentrum"
+	"task.3E52E44E135AD6F5.title": "Das Komplettwerk steht"
+	"task.3E5F16948E027571.title": "Ein Erz liegt im Fach „Suchmuster“"
+	"task.42970D565D4D9FED.title": "Gut zu wissen"
+	"task.47A033E6E0E431A1.title": "Gut zu wissen"
+	"task.4A2BA2C173240D69.title": "Die Halle der Weltmaschine steht"
+	"task.5022E5EBA5BFF273.title": "Die Weltmaschine hat ihren ersten Gegenstand gemacht"
+	"task.5827DFD4D6FF73AF.title": "Meine Weltmaschine läuft auf Stufe 5"
+	"task.583EB802F2CB4957.title": "Verstanden"
+	"task.58F4FEADB00B1CDB.title": "Flügel auf Stufe 3"
+	"task.5941F9E7ED339F21.title": "Eine Trennsäule verarbeitet Säurerest"
+	"task.5B1DC2694BEE771F.title": "Bohrer, Brecher und Ofen arbeiten von allein"
+	"task.61AFFFFC162DF86B.title": "Gut zu wissen"
+	"task.632FE870EC95B56F.title": "Für ein Rezept ist „Vorrat halten“ eingestellt"
+	"task.63A812C0DB04165D.title": "Gebaut: Reinraum-Lagerhaus"
+	"task.663510E1BAA057B7.title": "Verstanden"
+	"task.67B5497AA2688A01.title": "Gemerkt"
+	"task.691F817DA5DD5BE7.title": "Gemerkt"
+	"task.696A7607B5963831.title": "Gut zu wissen"
+	"task.69BA85C63266709D.title": "Gemerkt"
+	"task.6A754CB77EF0CC89.title": "Gut zu wissen"
+	"task.71B7CA2C46DF054F.title": "Ein Dash im Flug"
+	"task.71D880498F52CB7F.title": "Gebaut: Kraftwerkshalle"
+	"task.7281091485BB76C9.title": "8 Setzlinge im Inventar"
+	"task.74842FFDF188331D.title": "Verstanden"
+	"task.7684F29BCF0F81DD.title": "Gemerkt"
+	"task.76A3A77BE738171B.title": "Gemerkt"
+	"task.78FB8E5C85D80A97.title": "Gebaut: Hochtechnik-Labor"
+	"task.7ADE571875B8E971.title": "Gebaut: Elektronik-Reinraum"
+	"task.7C544990F53CD551.title": "Flügel auf Stufe 4"
+	"task.7CF7607A8AC4581D.title": "Die Starterhalle steht"
+	"task.7F849EED997EFC33.title": "Gut zu wissen"
+}

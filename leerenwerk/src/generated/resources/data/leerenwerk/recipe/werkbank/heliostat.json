@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  " M ",
+  "PPP"
+ ],
+ "key": {
+  "S": {
+   "item": "leerenwerk:heliostatspiegel"
+  },
+  "M": {
+   "item": "leerenwerk:motor"
+  },
+  "P": {
+   "tag": "c:plates/iron"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:heliostat",
+  "count": 2
+ }
+}

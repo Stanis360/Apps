@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "PRP",
+  "PEP"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "E": {
+   "item": "minecraft:bucket"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:kristallzuechter",
+  "count": 1
+ }
+}

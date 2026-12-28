@@ -1,0 +1,540 @@
+{
+	autofocus_id: "6FCF949BA82D1AEF"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "weltmaschine"
+	group: "31B206639D21F9AB"
+	icon: {
+		id: "leerenwerk:weltmaschine"
+	}
+	id: "7C4475AEA45DA313"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			id: "6FCF949BA82D1AEF"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "74842FFDF188331D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0D58283FCB66AF05"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"40E3E472EC366FE1"
+			]
+			icon: {
+				id: "minecraft:nether_star"
+			}
+		}
+		{
+			id: "15527E635D58BB41"
+			shape: "hexagon"
+			size: 2.0d
+			x: 3.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "13D4378ED3969883"
+					item: {
+						count: 1
+						id: "leerenwerk:nullkern"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "008E78C8E6A2B4B7"
+					item: {
+						count: 1
+						id: "leerenwerk:nullkern"
+					}
+					type: "item"
+				}
+				{
+					id: "3DDF0A86DECF31DB"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"6FCF949BA82D1AEF"
+			]
+		}
+		{
+			id: "776E409464804311"
+			shape: "hexagon"
+			size: 2.0d
+			x: 3.0d
+			y: -3.2d
+			tasks: [
+				{
+					id: "4B4261A76F876763"
+					item: {
+						count: 1
+						id: "leerenwerk:ausbau_5"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2BA57C40CD2B925F"
+					item: {
+						count: 1
+						id: "leerenwerk:nullkern"
+					}
+					type: "item"
+				}
+				{
+					id: "4261A6FE6CC76C45"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"15527E635D58BB41"
+			]
+		}
+		{
+			id: "3FE2971E201C8885"
+			shape: "gear"
+			size: 1.0d
+			x: 3.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "69BA85C63266709D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4A2F9976FEB60D81"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"15527E635D58BB41"
+			]
+			icon: {
+				id: "leerenwerk:bestuecker"
+			}
+			optional: true
+		}
+		{
+			id: "076F3B12477466A9"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: -6.25d
+			tasks: [
+				{
+					id: "539C2B8ED1915671"
+					item: {
+						count: 1
+						id: "leerenwerk:weltteil_zerlegen"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7CA2F0A758C5A7E7"
+					item: {
+						count: 1
+						id: "leerenwerk:nullkern"
+					}
+					type: "item"
+				}
+				{
+					id: "7E9AA350F0CDDB5D"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"15527E635D58BB41"
+			]
+		}
+		{
+			id: "56155C490D486A5D"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: -3.75d
+			tasks: [
+				{
+					id: "0F78775F50776B3F"
+					item: {
+						count: 1
+						id: "leerenwerk:weltteil_schmelzen"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1557DFDA3E035321"
+					item: {
+						count: 1
+						id: "leerenwerk:nullkern"
+					}
+					type: "item"
+				}
+				{
+					id: "53B966F499642953"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"15527E635D58BB41"
+			]
+		}
+		{
+			id: "01013E4D5E75BC15"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: -1.25d
+			tasks: [
+				{
+					id: "6BC0301E7E251C85"
+					item: {
+						count: 1
+						id: "leerenwerk:weltteil_chemie"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3B5F5BD04F50A28D"
+					item: {
+						count: 1
+						id: "leerenwerk:nullkern"
+					}
+					type: "item"
+				}
+				{
+					id: "09FC9269C9BD7D59"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"15527E635D58BB41"
+			]
+		}
+		{
+			id: "661C2C80A6AB5EE9"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 1.25d
+			tasks: [
+				{
+					id: "5D96DDF15A758D29"
+					item: {
+						count: 1
+						id: "leerenwerk:weltteil_elektronik"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "51663DF771B2C95D"
+					item: {
+						count: 1
+						id: "leerenwerk:nullkern"
+					}
+					type: "item"
+				}
+				{
+					id: "0B794B6D1F24B8F9"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"15527E635D58BB41"
+			]
+		}
+		{
+			id: "6910849475377819"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 3.75d
+			tasks: [
+				{
+					id: "5CD7DAFAA6E8A09D"
+					item: {
+						count: 1
+						id: "leerenwerk:weltteil_hochtechnik"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "14EA859CBB0A770B"
+					item: {
+						count: 1
+						id: "leerenwerk:nullkern"
+					}
+					type: "item"
+				}
+				{
+					id: "173481D25AAA51EB"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"15527E635D58BB41"
+			]
+		}
+		{
+			id: "7544CD9A2ED6AF0B"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 6.25d
+			tasks: [
+				{
+					id: "32A279B7C43CB5C3"
+					item: {
+						count: 1
+						id: "leerenwerk:weltteil_leben"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "537946C474C3180D"
+					item: {
+						count: 1
+						id: "leerenwerk:nullkern"
+					}
+					type: "item"
+				}
+				{
+					id: "2FAF05143C007487"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"15527E635D58BB41"
+				"2D25CE7B766D88C7"
+			]
+		}
+		{
+			id: "60C3CE68BEF19EC5"
+			shape: "hexagon"
+			size: 2.0d
+			x: 13.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "3D5524FABAD86DFB"
+					item: {
+						count: 1
+						id: "leerenwerk:weltmaschine"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "19B92F2DA21D64A9"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "40D4A8E1F4EC592F"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"076F3B12477466A9"
+				"56155C490D486A5D"
+				"01013E4D5E75BC15"
+				"661C2C80A6AB5EE9"
+				"6910849475377819"
+				"7544CD9A2ED6AF0B"
+			]
+		}
+		{
+			id: "4F7E7F4BB819F7D5"
+			shape: "square"
+			size: 1.25d
+			x: 13.0d
+			y: 4.5d
+			tasks: [
+				{
+					id: "640F82743319FF91"
+					item: {
+						count: 1
+						id: "leerenwerk:weltgehaeuse"
+					}
+					type: "item"
+					count: 44L
+				}
+				{
+					id: "1801241AC40D9337"
+					item: {
+						count: 1
+						id: "leerenwerk:weltglas"
+					}
+					type: "item"
+					count: 53L
+				}
+			]
+			rewards: [
+				{
+					id: "047DDC2ED722E3B7"
+					item: {
+						count: 1
+						id: "leerenwerk:weltgehaeuse"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0D71D814C1671E45"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"60C3CE68BEF19EC5"
+			]
+		}
+		{
+			id: "09661E72DDCAA22F"
+			shape: "square"
+			size: 1.25d
+			x: 16.5d
+			y: 4.5d
+			tasks: [
+				{
+					id: "2D1865FDFE3D40B1"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "596C2CE4D2BD5FF7"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"4F7E7F4BB819F7D5"
+			]
+			icon: {
+				id: "leerenwerk:weltgehaeuse"
+			}
+		}
+		{
+			id: "3E99F6463AB3C099"
+			shape: "square"
+			size: 1.25d
+			x: 16.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "5022E5EBA5BFF273"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "63397DAC76756C85"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+				}
+				{
+					id: "215563022632272D"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"09661E72DDCAA22F"
+			]
+			icon: {
+				id: "minecraft:diamond"
+			}
+		}
+		{
+			id: "5A454EF850AB952F"
+			shape: "hexagon"
+			size: 2.0d
+			x: 20.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "0B193C7644E8AE6B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4CDE338C0970B0AD"
+					item: {
+						count: 1
+						id: "minecraft:enchanted_golden_apple"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "3123ED16B0BC39D7"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "634D921CA8589E9F"
+					type: "xp"
+					xp: 2000
+				}
+			]
+			dependencies: [
+				"3E99F6463AB3C099"
+			]
+			icon: {
+				id: "minecraft:dragon_egg"
+			}
+		}
+	]
+}

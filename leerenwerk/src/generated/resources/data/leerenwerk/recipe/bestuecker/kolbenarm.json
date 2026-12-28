@@ -1,0 +1,36 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "bestuecker",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:motor"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/steel"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:sensor"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:kolbenarm",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 120,
+ "fe": 60
+}

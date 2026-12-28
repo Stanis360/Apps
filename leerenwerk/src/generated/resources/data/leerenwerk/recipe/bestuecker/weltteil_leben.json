@@ -1,0 +1,53 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "bestuecker",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:zellkultur"
+   },
+   "anzahl": 1024
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:nullkern"
+   },
+   "anzahl": 16
+  },
+  {
+   "zutat": {
+    "item": "minecraft:shulker_shell"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "minecraft:ender_pearl"
+   },
+   "anzahl": 256
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:schaltkreis_4"
+   },
+   "anzahl": 128
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:naehrloesung",
+   "menge": 16000
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:weltteil_leben",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 12000,
+ "fe": 200000
+}

@@ -1,0 +1,41 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "legierungsofen",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:ingots/tungsten"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:graphit"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/cobalt"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:argon",
+   "menge": 200
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:barren_hartmetall",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 400,
+ "fe": 240
+}

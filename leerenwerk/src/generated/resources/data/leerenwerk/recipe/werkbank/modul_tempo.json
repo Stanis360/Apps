@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PSP",
+  "MCM",
+  "PSP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/copper"
+  },
+  "S": {
+   "item": "minecraft:sugar"
+  },
+  "M": {
+   "item": "leerenwerk:motor"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_2"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:modul_tempo",
+  "count": 1
+ }
+}

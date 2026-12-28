@@ -1,0 +1,53 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "bestuecker",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:schaltkreis_5"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:nullkern"
+   },
+   "anzahl": 16
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:chip_5"
+   },
+   "anzahl": 256
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:quantenkern"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "ae2:cell_component_256k"
+   },
+   "anzahl": 16
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:fluessighelium",
+   "menge": 4000
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:weltteil_elektronik",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 12000,
+ "fe": 200000
+}

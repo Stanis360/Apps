@@ -1,0 +1,26 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "pflanzenkammer",
+ "eingaben": [],
+ "proben": [
+  {
+   "item": "minecraft:bamboo"
+  }
+ ],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:naehrloesung",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:bamboo",
+   "anzahl": 36,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 160,
+ "fe": 30
+}

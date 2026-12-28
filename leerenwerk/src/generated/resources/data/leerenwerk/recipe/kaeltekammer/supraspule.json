@@ -1,0 +1,46 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "kaeltekammer",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:wires/superconductor"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:magnetspule"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/titanium_steel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:fluessigstickstoff",
+   "menge": 200
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:supraspule",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:stickstoff",
+   "menge": 150
+  }
+ ],
+ "ticks": 240,
+ "fe": 400
+}

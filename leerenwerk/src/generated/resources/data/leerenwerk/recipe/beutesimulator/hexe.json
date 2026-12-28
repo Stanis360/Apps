@@ -1,0 +1,43 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "beutesimulator",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:zellkultur"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "minecraft:glass_bottle",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:redstone",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:glowstone_dust",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:sugar",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 240,
+ "fe": 120
+}

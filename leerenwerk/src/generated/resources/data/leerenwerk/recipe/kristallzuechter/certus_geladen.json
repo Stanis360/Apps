@@ -1,0 +1,29 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "kristallzuechter",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "ae2:certus_quartz_crystal"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:reinstwasser",
+   "menge": 50
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "ae2:charged_certus_quartz_crystal",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 60,
+ "fe": 40
+}

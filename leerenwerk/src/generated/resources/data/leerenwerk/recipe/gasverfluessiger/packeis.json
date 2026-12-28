@@ -1,0 +1,29 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "gasverfluessiger",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "minecraft:ice"
+   },
+   "anzahl": 4
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 500
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:packed_ice",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 60,
+ "fe": 40
+}

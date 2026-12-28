@@ -1,0 +1,24 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "kristallzuechter",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:silicon"
+   },
+   "anzahl": 4
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:siliziumstab",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 300,
+ "fe": 40
+}

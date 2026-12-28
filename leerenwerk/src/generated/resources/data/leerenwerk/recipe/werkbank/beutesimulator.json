@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PLP",
+  "BRB",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/steel"
+  },
+  "L": {
+   "item": "leerenwerk:linse"
+  },
+  "B": {
+   "item": "leerenwerk:zellkultur"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_2"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_2"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:beutesimulator",
+  "count": 1
+ }
+}

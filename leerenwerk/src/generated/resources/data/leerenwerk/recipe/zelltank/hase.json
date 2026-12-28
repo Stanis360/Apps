@@ -1,0 +1,38 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "zelltank",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:zellkultur"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [
+  {
+   "item": "minecraft:rabbit_hide"
+  }
+ ],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:naehrloesung",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:rabbit_hide",
+   "anzahl": 4,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:rabbit_foot",
+   "anzahl": 1,
+   "chance": 0.25
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 200,
+ "fe": 60
+}

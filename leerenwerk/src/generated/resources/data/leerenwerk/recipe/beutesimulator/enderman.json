@@ -1,0 +1,28 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "beutesimulator",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:zellkultur"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [
+  {
+   "item": "minecraft:ender_pearl"
+  }
+ ],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "minecraft:ender_pearl",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 240,
+ "fe": 120
+}

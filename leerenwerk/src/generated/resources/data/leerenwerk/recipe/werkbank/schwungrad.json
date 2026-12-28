@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CSC",
+  "SRS",
+  "CSC"
+ ],
+ "key": {
+  "C": {
+   "tag": "c:ingots/copper"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "S": {
+   "tag": "c:cobblestones"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:schwungrad",
+  "count": 1
+ }
+}

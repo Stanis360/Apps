@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GNG",
+  "NLN",
+  "GNG"
+ ],
+ "key": {
+  "G": {
+   "item": "leerenwerk:reinraumglas"
+  },
+  "N": {
+   "tag": "c:plates/void_steel"
+  },
+  "L": {
+   "item": "leerenwerk:leerenkristall"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:weltglas",
+  "count": 4
+ }
+}

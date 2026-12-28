@@ -1,0 +1,33 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "beutesimulator",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:zellkultur"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [
+  {
+   "item": "minecraft:string"
+  }
+ ],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "minecraft:string",
+   "anzahl": 4,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:spider_eye",
+   "anzahl": 1,
+   "chance": 0.4
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 240,
+ "fe": 120
+}

@@ -1,0 +1,21 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "gasverfluessiger",
+ "eingaben": [],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:stickstoff",
+   "menge": 500
+  }
+ ],
+ "ausgaben": [],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:fluessigstickstoff",
+   "menge": 250
+  }
+ ],
+ "ticks": 100,
+ "fe": 120
+}

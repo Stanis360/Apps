@@ -1,0 +1,26 @@
+<body style="margin:0;background:#8fb8dc"><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"/nm/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+// Zeichnet Blockmodelle wie das Spiel: Seitenschatten, Leuchtflächen, Ausschnitt-Transparenz
+const Q=JSON.parse(decodeURIComponent(location.hash.slice(1))),{modelle,spalten,zelle,winkel=[30,215],mass=1,bild=0,grund=null}=Q;
+const cache={},J=async p=>cache[p]??=fetch('/assets/'+p).then(r=>{if(!r.ok)throw Error('fehlt '+p);return r.json()});
+const ort=(id,art)=>`${art}/${id.replace('leerenwerk:','')}`;
+async function lade(id,j0){let m={},t={},r;if(j0){t=j0.textures||{};id=j0.parent}while(id&&!id.startsWith('minecraft:')){const j=await J(ort(id,'models')+'.json');if(j.children)return{kinder:Object.values(j.children)};m.elements??=j.elements;r??=j.render_type;t={...j.textures,...t};id=j.parent;if(id=='minecraft:block/cube_all'){const f={};for(const s of['up','down','north','south','east','west'])f[s]={texture:'#all',uv:[0,0,16,16]};m.elements=[{from:[0,0,0],to:[16,16,16],faces:f}]}}
+ return{...m,t,r}}
+const tx={};const tex=p=>tx[p]??=new Promise((ok,no)=>{const i=new Image;i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=i.width;const n=i.height/i.width;c.getContext('2d').drawImage(i,0,(bild%n)*i.width,i.width,i.width,0,0,i.width,i.width);const t=new T.CanvasTexture(c);t.magFilter=t.minFilter=T.NearestFilter;t.colorSpace=T.SRGBColorSpace;t.generateMipmaps=false;ok(t)};i.onerror=()=>no(Error('Bild fehlt '+p));i.src='/assets/'+ort(p,'textures')+'.png'});
+const V={up:(s,t,a,b)=>[a[0]+s*(b[0]-a[0]),b[1],a[2]+t*(b[2]-a[2])],down:(s,t,a,b)=>[a[0]+s*(b[0]-a[0]),a[1],b[2]-t*(b[2]-a[2])],north:(s,t,a,b)=>[b[0]-s*(b[0]-a[0]),b[1]-t*(b[1]-a[1]),a[2]],south:(s,t,a,b)=>[a[0]+s*(b[0]-a[0]),b[1]-t*(b[1]-a[1]),b[2]],west:(s,t,a,b)=>[a[0],b[1]-t*(b[1]-a[1]),a[2]+s*(b[2]-a[2])],east:(s,t,a,b)=>[b[0],b[1]-t*(b[1]-a[1]),b[2]-s*(b[2]-a[2])]};
+const N={up:[0,1,0],down:[0,-1,0],north:[0,0,-1],south:[0,0,1],west:[-1,0,0],east:[1,0,0]};
+async function bau(id,j0){const m=await lade(id,j0),g=new T.Group();if(m.kinder){for(const k of m.kinder)g.add(await bau(id,k));return g}for(const e of m.elements){for(const[s,f]of Object.entries(e.faces)){
+ let n=f.texture;while(n.startsWith('#')){const k=n.slice(1);n=m.t[k];if(!n)throw Error(id+' '+k)}
+ const map=await tex(n),ge=new T.BufferGeometry,[u0,v0,u1,v1]=f.uv,R=(f.rotation||0)/90;
+ const ec=[[0,0],[0,1],[1,1],[1,0]],P=ec.map(([a,b])=>new T.Vector3(...V[s](a,b,e.from,e.to))),uv=[0,1,2,3].map(i=>ec[(i+R)%4]).map(([a,b])=>[(u0+a*(u1-u0))/16,1-(v0+b*(v1-v0))/16]);
+ const no=new T.Vector3(...N[s]);if(e.rotation){const o=new T.Vector3(...e.rotation.origin),ax=new T.Vector3(...{x:[1,0,0],y:[0,1,0],z:[0,0,1]}[e.rotation.axis]),w=e.rotation.angle*Math.PI/180;P.forEach(p=>p.sub(o).applyAxisAngle(ax,w).add(o));no.applyAxisAngle(ax,w)}
+ ge.setAttribute('position',new T.Float32BufferAttribute(P.flatMap(p=>[p.x-8,p.y-8,p.z-8]),3));ge.setAttribute('uv',new T.Float32BufferAttribute(uv.flat(),2));ge.setIndex([0,1,2,0,2,3]);
+ let h=Math.min(1,no.x*no.x*.6+no.y*no.y*(no.y>0?1:.5)+no.z*no.z*.8);if(e.shade===false)h=1;const c=new T.Color().setRGB(h,h,h,T.SRGBColorSpace);
+ const tr=m.r=='minecraft:translucent',k=new T.Mesh(ge,new T.MeshBasicMaterial({map,color:c,alphaTest:tr?.01:.5,transparent:tr}));g.add(k)}}return g}
+const z=Math.ceil(modelle.length/spalten),B=spalten*zelle,H=z*zelle,rn=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});rn.setSize(B,H);rn.setScissorTest(true);rn.setClearColor(0x9dbfdc);
+const k=new T.OrthographicCamera(-15*mass,15*mass,15*mass,-15*mass,-200,200),[nei,dr]=winkel.map(w=>w*Math.PI/180);k.position.set(Math.sin(dr)*Math.cos(nei)*50,Math.sin(nei)*50,Math.cos(dr)*Math.cos(nei)*50);k.lookAt(0,0,0);
+try{for(let i=0;i<modelle.length;i++){const s=new T.Scene;const teile=Array.isArray(modelle[i])?modelle[i]:[modelle[i]];for(const q of teile){const[id,x=0,y=0,zz=0]=q.split('@').flatMap((a,j)=>j?a.split(',').map(Number):[a]);const g=await bau(id);g.position.set(x*16,y*16,zz*16);s.add(g)}
+ const x=i%spalten*zelle,y=(z-1-Math.floor(i/spalten))*zelle;rn.setViewport(x,y,zelle,zelle);rn.setScissor(x,y,zelle,zelle);rn.render(s,k)}document.title='ok'}catch(e){console.error(e.message);document.title='fehler'}
+</script>

@@ -1,0 +1,44 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "zentrifuge",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:altelektronik"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:staub_kupfer",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "id": "leerenwerk:staub_gold",
+   "anzahl": 1,
+   "chance": 0.4
+  },
+  {
+   "id": "leerenwerk:schaltkreis_1",
+   "anzahl": 1,
+   "chance": 0.1
+  },
+  {
+   "id": "leerenwerk:quarzstaub",
+   "anzahl": 1,
+   "chance": 0.5
+  },
+  {
+   "id": "leerenwerk:schaltkreis_2",
+   "anzahl": 1,
+   "chance": 0.02
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 160,
+ "fe": 80
+}

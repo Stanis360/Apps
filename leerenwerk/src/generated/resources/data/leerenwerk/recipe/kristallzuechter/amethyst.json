@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "kristallzuechter",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:quarzstaub"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "minecraft:iron_nugget"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:amethyst_shard",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 200,
+ "fe": 40
+}

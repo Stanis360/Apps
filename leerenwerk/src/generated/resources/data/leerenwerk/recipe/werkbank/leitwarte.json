@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PGP",
+  "LCL",
+  "PSP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/steel"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "L": {
+   "item": "leerenwerk:linse"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_2"
+  },
+  "S": {
+   "item": "leerenwerk:sensor"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:leitwarte",
+  "count": 4
+ }
+}

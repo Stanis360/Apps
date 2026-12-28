@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PCP",
+  "MRM",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/void_steel"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_5"
+  },
+  "M": {
+   "item": "leerenwerk:nullkern"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_5"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:ausbau_5",
+  "count": 1
+ }
+}

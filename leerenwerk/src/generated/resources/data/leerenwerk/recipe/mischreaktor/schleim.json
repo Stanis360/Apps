@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "mischreaktor",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:biomasse"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "minecraft:lime_dye"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:slime_ball",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 80,
+ "fe": 60
+}

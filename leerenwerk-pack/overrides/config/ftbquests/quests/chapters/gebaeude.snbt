@@ -1,0 +1,825 @@
+{
+	autofocus_id: "6855CFB1241A33C5"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "gebaeude"
+	group: "5FDDF36B95E2D1E7"
+	icon: {
+		id: "luftschloss:blueprint"
+	}
+	id: "2A04AF8BF6E9105F"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			id: "6855CFB1241A33C5"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "024EA051FD235493"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4A3ACC9EB70E5001"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "4090BD8886C0A2BD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"67A1604190EA0B2F"
+			]
+			icon: {
+				id: "luftschloss:blueprint"
+			}
+		}
+		{
+			id: "6B96A84683052E77"
+			shape: "gear"
+			size: 1.0d
+			x: 0.0d
+			y: 2.5d
+			tasks: [
+				{
+					id: "61AFFFFC162DF86B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2C266A26F78C84E5"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"6855CFB1241A33C5"
+			]
+			icon: {
+				id: "minecraft:compass"
+			}
+			optional: true
+		}
+		{
+			id: "0E9D0BF7309B7545"
+			shape: "square"
+			size: 1.25d
+			x: 3.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "26DF30A784746F5B"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumrahmen"
+					}
+					type: "item"
+					count: 64L
+				}
+				{
+					id: "5421195598423579"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 64L
+				}
+				{
+					id: "72D59E69C17DBBD9"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumglas"
+					}
+					type: "item"
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "54DD2BBE9F497081"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "3D50EE616CCB5445"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"6855CFB1241A33C5"
+			]
+		}
+		{
+			id: "5139239E6075A0BB"
+			shape: "circle"
+			size: 1.0d
+			x: 3.0d
+			y: 2.5d
+			tasks: [
+				{
+					id: "2DE786306ABEB463"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "1530FB918E268EBD"
+					item: {
+						count: 1
+						id: "minecraft:chest"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"0E9D0BF7309B7545"
+			]
+			icon: {
+				id: "minecraft:chest"
+			}
+			optional: true
+		}
+		{
+			id: "2A28F0016EF2BD19"
+			shape: "gear"
+			size: 1.0d
+			x: 3.0d
+			y: -2.5d
+			tasks: [
+				{
+					id: "7F849EED997EFC33"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "7F56C944BFA9DE5D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"0E9D0BF7309B7545"
+			]
+			icon: {
+				id: "minecraft:recovery_compass"
+			}
+			optional: true
+		}
+		{
+			id: "7A72141134AD5DA7"
+			shape: "hexagon"
+			size: 2.0d
+			x: 6.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7CF7607A8AC4581D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2FC0CE37B7D0BD93"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "015EBD22BCF00A2B"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumglas"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "1BF0D029326B9297"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"0E9D0BF7309B7545"
+			]
+			icon: {
+				id: "leerenwerk:reinraumplatte"
+			}
+		}
+		{
+			id: "3EE666D9E33061AF"
+			shape: "gear"
+			size: 1.0d
+			x: 6.5d
+			y: -3.0d
+			tasks: [
+				{
+					id: "42970D565D4D9FED"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "6EDF05A576064F9B"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"7A72141134AD5DA7"
+			]
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+		}
+		{
+			id: "3B8CB332CBEADBB9"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "1074BF1B0B03D713"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0B005B0EFE0A93D3"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 48
+				}
+				{
+					id: "3DEB28ADD80593E9"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"7A72141134AD5DA7"
+			]
+			icon: {
+				id: "leerenwerk:leerenbohrer"
+			}
+			optional: true
+		}
+		{
+			id: "54047B8C665C9F19"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -3.0d
+			tasks: [
+				{
+					id: "3210C007E2DF0ED9"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "307691573FC5293F"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "4078D347871B1E51"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"7A72141134AD5DA7"
+			]
+			icon: {
+				id: "leerenwerk:brecher"
+			}
+			optional: true
+		}
+		{
+			id: "565093013322F70D"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "63A812C0DB04165D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "45A59B09B1FC09C1"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "525DF69A76021965"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"7A72141134AD5DA7"
+			]
+			icon: {
+				id: "minecraft:barrel"
+			}
+			optional: true
+		}
+		{
+			id: "3C6D0647F54731F9"
+			shape: "circle"
+			size: 1.0d
+			x: 13.0d
+			y: -3.0d
+			tasks: [
+				{
+					id: "0ACFD79C3846FC93"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "6C84E466F8EA5D15"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "58BF3DFEB6124491"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"54047B8C665C9F19"
+			]
+			icon: {
+				id: "leerenwerk:lichtbogenofen"
+			}
+			optional: true
+		}
+		{
+			id: "7D3DC1905512259B"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: -3.0d
+			tasks: [
+				{
+					id: "07FDBC582101B08D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "30856DA931E17547"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "7FE486CFB5F30C47"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"3C6D0647F54731F9"
+			]
+			icon: {
+				id: "leerenwerk:mischreaktor"
+			}
+			optional: true
+		}
+		{
+			id: "2DCC5B2C5CDF5061"
+			shape: "circle"
+			size: 1.0d
+			x: 19.0d
+			y: -3.0d
+			tasks: [
+				{
+					id: "7ADE571875B8E971"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "194768F429A119C5"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "54B69DF63FAA1E73"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"7D3DC1905512259B"
+			]
+			icon: {
+				id: "leerenwerk:lithograf"
+			}
+			optional: true
+		}
+		{
+			id: "02B938DFE052E677"
+			shape: "circle"
+			size: 1.0d
+			x: 22.0d
+			y: -3.0d
+			tasks: [
+				{
+					id: "78FB8E5C85D80A97"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "71F571AB93C8823F"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "509B31AB1D237819"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"2DCC5B2C5CDF5061"
+			]
+			icon: {
+				id: "leerenwerk:laserschneider"
+			}
+			optional: true
+		}
+		{
+			id: "2725C6B516D1F757"
+			shape: "circle"
+			size: 1.0d
+			x: 13.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "3D5F34CF827A4593"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4E8820901F47FA03"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "6E58DBE4C1176069"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"565093013322F70D"
+			]
+			icon: {
+				id: "ae2:controller"
+			}
+			optional: true
+		}
+		{
+			id: "7034F5C328261243"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "1F1F3E6196609DD3"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "08D58C8C53BBB27B"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "5D728B7081174F5D"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"2725C6B516D1F757"
+			]
+			icon: {
+				id: "ae2:crafting_unit"
+			}
+			optional: true
+		}
+		{
+			id: "22D58DB2742BED6B"
+			shape: "circle"
+			size: 1.0d
+			x: 13.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "71D880498F52CB7F"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "15D40A26EAFC4B7B"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "172A038050CF19D7"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"3B8CB332CBEADBB9"
+			]
+			icon: {
+				id: "leerenwerk:gasturbine"
+			}
+			optional: true
+		}
+		{
+			id: "56EB15E89B4BF939"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "34DE60482E34F40D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "51A8DDB252AA65E5"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "211D8CE66EF9D1B9"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"22D58DB2742BED6B"
+			]
+			icon: {
+				id: "leerenwerk:pflanzenkammer"
+			}
+			optional: true
+		}
+		{
+			id: "737232F13381ADAF"
+			shape: "circle"
+			size: 1.0d
+			x: 19.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "03A0FA7377D5E2B1"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2D4BC02FE33E876D"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "711545EE0A921B85"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"56EB15E89B4BF939"
+			]
+			icon: {
+				id: "minecraft:white_bed"
+			}
+			optional: true
+		}
+		{
+			id: "34F758D2FF18D427"
+			shape: "hexagon"
+			size: 2.0d
+			x: 20.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "3E52E44E135AD6F5"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0B46B77D69453865"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumglas"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "7FEF870112825475"
+					item: {
+						count: 1
+						id: "leerenwerk:motor"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "0F15F9F10DF0EEE5"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"7034F5C328261243"
+			]
+			icon: {
+				id: "minecraft:beacon"
+			}
+		}
+		{
+			id: "3AF25BDF21E4D7E7"
+			shape: "hexagon"
+			size: 2.0d
+			x: 24.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "4A2BA2C173240D69"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "76313C3A419735FF"
+					item: {
+						count: 1
+						id: "leerenwerk:leerenkristall"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "6659FCF5AAA6E599"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"34F758D2FF18D427"
+				"6FCF949BA82D1AEF"
+			]
+			icon: {
+				id: "leerenwerk:weltglas"
+			}
+		}
+	]
+}

@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PLP",
+  "ARA",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/steel"
+  },
+  "L": {
+   "item": "leerenwerk:linse"
+  },
+  "A": {
+   "tag": "c:wires/gold"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:pruefstand",
+  "count": 1
+ }
+}

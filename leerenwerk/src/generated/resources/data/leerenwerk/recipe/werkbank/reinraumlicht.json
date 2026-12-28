@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GPG",
+  "PLP",
+  "GPG"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "P": {
+   "item": "leerenwerk:reinraumplatte"
+  },
+  "L": {
+   "tag": "c:dusts/glowstone"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:reinraumlicht",
+  "count": 8
+ }
+}

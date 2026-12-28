@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "STS",
+  "TRT",
+  "CSC"
+ ],
+ "key": {
+  "S": {
+   "item": "leerenwerk:supraspule"
+  },
+  "T": {
+   "item": "leerenwerk:strahlrohr"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_4"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_4"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:teilchenring",
+  "count": 1
+ }
+}

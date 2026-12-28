@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "kristallzuechter",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:diamantstaub"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:graphit"
+   },
+   "anzahl": 2
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:methan",
+   "menge": 250
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:diamond",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 400,
+ "fe": 40
+}

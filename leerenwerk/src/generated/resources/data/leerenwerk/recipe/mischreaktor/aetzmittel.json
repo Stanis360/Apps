@@ -1,0 +1,28 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "mischreaktor",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:fluorit"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:salzsaeure",
+   "menge": 200
+  }
+ ],
+ "ausgaben": [],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:aetzmittel",
+   "menge": 400
+  }
+ ],
+ "ticks": 100,
+ "fe": 60
+}

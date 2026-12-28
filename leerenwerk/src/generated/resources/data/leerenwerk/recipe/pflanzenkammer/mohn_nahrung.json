@@ -1,0 +1,26 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "pflanzenkammer",
+ "eingaben": [],
+ "proben": [
+  {
+   "item": "minecraft:poppy"
+  }
+ ],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:naehrloesung",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:poppy",
+   "anzahl": 12,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 160,
+ "fe": 30
+}

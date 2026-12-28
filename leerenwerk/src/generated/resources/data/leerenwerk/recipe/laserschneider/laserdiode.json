@@ -1,0 +1,42 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "laserschneider",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:chip_2"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:linse"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/gold"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:amethyst_shard"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:laserdiode",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 160,
+ "fe": 200
+}

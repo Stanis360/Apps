@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "trennsaeule",
+ "eingaben": [],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:leerennebel",
+   "menge": 1000
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:leerenstaub",
+   "anzahl": 1,
+   "chance": 0.01
+  }
+ ],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:stickstoff",
+   "menge": 500
+  },
+  {
+   "fluid": "leerenwerk:argon",
+   "menge": 200
+  },
+  {
+   "fluid": "leerenwerk:helium",
+   "menge": 100
+  }
+ ],
+ "ticks": 100,
+ "fe": 60
+}

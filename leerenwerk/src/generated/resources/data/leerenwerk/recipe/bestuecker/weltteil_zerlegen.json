@@ -1,0 +1,53 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "bestuecker",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:plates/void_steel"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:nullkern"
+   },
+   "anzahl": 16
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:diamantstaub"
+   },
+   "anzahl": 256
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:motor"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:schaltkreis_4"
+   },
+   "anzahl": 128
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:salzsaeure",
+   "menge": 4000
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:weltteil_zerlegen",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 12000,
+ "fe": 200000
+}

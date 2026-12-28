@@ -1,0 +1,41 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "kristallzuechter",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "ae2:charged_certus_quartz_crystal"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/redstone"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:gems/quartz"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 50
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "ae2:fluix_crystal",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 100,
+ "fe": 40
+}

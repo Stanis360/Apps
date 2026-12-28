@@ -1,0 +1,25 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "mischreaktor",
+ "eingaben": [],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:chlor",
+   "menge": 300
+  },
+  {
+   "fluid": "leerenwerk:wasserstoff",
+   "menge": 300
+  }
+ ],
+ "ausgaben": [],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:salzsaeure",
+   "menge": 600
+  }
+ ],
+ "ticks": 80,
+ "fe": 60
+}

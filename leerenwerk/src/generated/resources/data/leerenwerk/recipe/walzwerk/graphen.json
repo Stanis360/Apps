@@ -1,0 +1,29 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "walzwerk",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:graphit"
+   },
+   "anzahl": 4
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:argon",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:graphen",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 200,
+ "fe": 160
+}

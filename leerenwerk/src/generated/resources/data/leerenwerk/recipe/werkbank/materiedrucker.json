@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LKL",
+  "QRQ",
+  "CLC"
+ ],
+ "key": {
+  "L": {
+   "item": "leerenwerk:laserdiode"
+  },
+  "K": {
+   "item": "leerenwerk:kolbenarm"
+  },
+  "Q": {
+   "item": "leerenwerk:quantenkern"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_4"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_4"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:materiedrucker",
+  "count": 1
+ }
+}

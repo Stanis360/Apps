@@ -1,0 +1,29 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "waferschneider",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:wafer_4"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:reinstwasser",
+   "menge": 50
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:chip_4",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 240,
+ "fe": 400
+}

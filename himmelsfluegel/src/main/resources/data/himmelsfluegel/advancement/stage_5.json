@@ -1,0 +1,26 @@
+{
+  "parent": "himmelsfluegel:stage_4",
+  "display": {
+    "icon": {
+      "id": "himmelsfluegel:wings",
+      "components": {
+        "himmelsfluegel:wings": {
+          "stage": 5,
+          "look": 3
+        }
+      }
+    },
+    "title": {
+      "translate": "advancement.himmelsfluegel.stage_5"
+    },
+    "description": {
+      "translate": "advancement.himmelsfluegel.stage_5.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

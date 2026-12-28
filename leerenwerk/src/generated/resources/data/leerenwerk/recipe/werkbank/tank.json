@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PGP",
+  "G G",
+  "PGP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:tank",
+  "count": 2
+ }
+}

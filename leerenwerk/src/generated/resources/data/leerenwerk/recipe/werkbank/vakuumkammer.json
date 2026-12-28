@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PUP",
+  "URU",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/titanium_steel"
+  },
+  "U": {
+   "item": "leerenwerk:pumpe"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_3"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_3"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:vakuumkammer",
+  "count": 1
+ }
+}

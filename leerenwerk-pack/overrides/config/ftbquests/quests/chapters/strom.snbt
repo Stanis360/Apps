@@ -1,0 +1,650 @@
+{
+	autofocus_id: "21A8F8D7E2724FE9"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "strom"
+	group: "5FDDF36B95E2D1E7"
+	icon: {
+		id: "leerenwerk:schwungrad"
+	}
+	id: "66EED6D11F88AC8B"
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			id: "21A8F8D7E2724FE9"
+			shape: "gear"
+			size: 1.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "0868AC30D6F87D25"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "7D28DCDB3EFA669D"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "76C6AE3D713ABE99"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"06C50FFEA601C0FD"
+			]
+			icon: {
+				id: "minecraft:redstone"
+			}
+			optional: true
+		}
+		{
+			id: "184AF6F682B8F4D7"
+			shape: "square"
+			size: 1.25d
+			x: 3.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "3C1BF45EBFE32F21"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "451EB777CD7438E5"
+					item: {
+						count: 1
+						id: "minecraft:coal_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "69010FAC389ABC4D"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"21A8F8D7E2724FE9"
+				"2E91365493B93377"
+			]
+			icon: {
+				id: "minecraft:coal"
+			}
+		}
+		{
+			id: "487F41ECD9409FED"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "32125AAAC8DE84CF"
+					item: {
+						count: 1
+						id: "leerenwerk:akku"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2B5BA1D907800213"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "70B130021A826DE5"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"184AF6F682B8F4D7"
+				"7B4FA29966780029"
+			]
+		}
+		{
+			id: "3879AC5CF7071741"
+			shape: "square"
+			size: 1.25d
+			x: 9.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "6F2E27FCAA6C78DD"
+					item: {
+						count: 1
+						id: "leerenwerk:spiegelturm"
+					}
+					type: "item"
+				}
+				{
+					id: "176080A52F1FD07F"
+					item: {
+						count: 1
+						id: "leerenwerk:heliostat"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "6E48DACBB81DF64D"
+					item: {
+						count: 1
+						id: "leerenwerk:heliostat"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "30AC36E85A0129A7"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"487F41ECD9409FED"
+				"7821CC166878CEF3"
+				"623108BDFB63DACB"
+				"6797194F348C4883"
+				"38B03FFC94829FC3"
+			]
+		}
+		{
+			id: "3D99AB3C83E17577"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "3549C49FE8C84933"
+					item: {
+						count: 1
+						id: "leerenwerk:heliostat"
+					}
+					type: "item"
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "224E8B946808EE01"
+					item: {
+						count: 1
+						id: "leerenwerk:heliostat"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3762CF67534B1839"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"3879AC5CF7071741"
+				"5A1AC81E42EF90F1"
+			]
+			optional: true
+		}
+		{
+			id: "655C38A05A6EB2E5"
+			shape: "circle"
+			size: 1.0d
+			x: 9.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "1D8BCC44F8EBA8B9"
+					item: {
+						count: 1
+						id: "leerenwerk:schwungrad"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "14871AEAE484DDA1"
+					item: {
+						count: 1
+						id: "minecraft:coal_block"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "7536E37D27D18777"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"487F41ECD9409FED"
+			]
+			optional: true
+		}
+		{
+			id: "3A3C4391DFD5F3DF"
+			shape: "hexagon"
+			size: 2.0d
+			x: 12.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "6FC22F6A8B05BAEB"
+					item: {
+						count: 1
+						id: "leerenwerk:gasturbine"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "37E403C134B94229"
+					item: {
+						count: 1
+						id: "leerenwerk:eimer_biooel"
+					}
+					type: "item"
+				}
+				{
+					id: "0601180303DAF437"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"655C38A05A6EB2E5"
+				"34BF04BCBCB5A56D"
+				"772ACF79CAB1C045"
+				"5259A93AA16E119F"
+			]
+		}
+		{
+			id: "210FEAC0AE6F7AC7"
+			shape: "gear"
+			size: 1.0d
+			x: 12.0d
+			y: 4.75d
+			tasks: [
+				{
+					id: "691F817DA5DD5BE7"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "5A6284F22FF6B9CB"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"3A3C4391DFD5F3DF"
+			]
+			icon: {
+				id: "leerenwerk:eimer_ethylen"
+			}
+			optional: true
+		}
+		{
+			id: "447AB11A311784C1"
+			shape: "circle"
+			size: 1.0d
+			x: 15.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "31F7AA7631FC9455"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_dust"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "37408FA6D3A5A88B"
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3F8886490CA17E8B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"487F41ECD9409FED"
+			]
+			optional: true
+		}
+		{
+			id: "1969184D0DAB12FF"
+			shape: "hexagon"
+			size: 2.0d
+			x: 18.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "6507FEB6369032BF"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_plug"
+					}
+					type: "item"
+				}
+				{
+					id: "5D2104AE95619B15"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_point"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "69EDD27DA6195C65"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_point"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "79771D974482F7A7"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"447AB11A311784C1"
+				"47373B6999A72C77"
+			]
+		}
+		{
+			id: "5A565F01B4AFDB7B"
+			shape: "circle"
+			size: 1.0d
+			x: 21.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "723D807D52779A85"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_controller"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "11AAFCC61E3F3E97"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_core"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "42FB94B08FDC10AB"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"1969184D0DAB12FF"
+			]
+			optional: true
+		}
+		{
+			id: "6A6CED6149E8DE39"
+			shape: "circle"
+			size: 1.0d
+			x: 18.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "17094B61CACDD06F"
+					item: {
+						count: 1
+						id: "appflux:fe_4k_cell"
+					}
+					type: "item"
+				}
+				{
+					id: "6E1DABFD9DA29181"
+					item: {
+						count: 1
+						id: "appflux:flux_accessor"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3F13BFE76B700F6B"
+					item: {
+						count: 1
+						id: "appflux:energy_processor"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "35341B5D18F0E83D"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"447AB11A311784C1"
+				"0546FEEC1A73C7CF"
+				"5A85CA46AFC63059"
+			]
+			optional: true
+		}
+		{
+			id: "7F6DAF8CEBC14FF5"
+			shape: "hexagon"
+			size: 2.0d
+			x: 24.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "5A92F05693C68421"
+					item: {
+						count: 1
+						id: "leerenwerk:plasmakraftwerk"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "66FBEF4F9C35B673"
+					item: {
+						count: 1
+						id: "leerenwerk:supraspule"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "449C85739702D0EF"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"1969184D0DAB12FF"
+				"41AB5BE216D01B81"
+				"02C83136A5D4CF03"
+				"48F136F077A24F7D"
+				"6E2E2DC7536CE645"
+			]
+		}
+		{
+			id: "0994BC3B9B11C6B1"
+			shape: "diamond"
+			size: 1.25d
+			x: 27.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "3B51607D3D472EE5"
+					item: {
+						count: 1
+						id: "leerenwerk:plasmakraftwerk"
+					}
+					type: "item"
+					count: 2L
+				}
+				{
+					id: "469B1AB34B274651"
+					item: {
+						count: 1
+						id: "leerenwerk:ausbau_5"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "697A51768BE6A5A1"
+					item: {
+						count: 1
+						id: "leerenwerk:nullkern"
+					}
+					type: "item"
+				}
+				{
+					id: "7FE9D99E1C49344F"
+					type: "xp"
+					xp: 2000
+				}
+			]
+			dependencies: [
+				"7F6DAF8CEBC14FF5"
+				"776E409464804311"
+			]
+			icon: {
+				id: "leerenwerk:ausbau_5"
+			}
+			optional: true
+		}
+		{
+			id: "188AB8B5E664DF17"
+			shape: "square"
+			size: 1.25d
+			x: 9.0d
+			y: 4.75d
+			tasks: [
+				{
+					id: "6FA3262B2786A17B"
+					item: {
+						count: 1
+						id: "leerenwerk:erdwaerme"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "74DC46EBF3FD166D"
+					item: {
+						count: 1
+						id: "leerenwerk:bohrgestaenge"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "7B9267EFB8DE3541"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"487F41ECD9409FED"
+				"623108BDFB63DACB"
+				"18BCB610EE53B3E5"
+			]
+		}
+		{
+			id: "64F24E48ABFAD5FF"
+			shape: "hexagon"
+			size: 2.0d
+			x: 21.0d
+			y: 2.5d
+			tasks: [
+				{
+					id: "668908407D55AF45"
+					item: {
+						count: 1
+						id: "leerenwerk:leerenkraftwerk"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6AE03F294C859FFF"
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "11112275EAE90873"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"0546FEEC1A73C7CF"
+				"024EA4267DD2FB97"
+				"5A7DB34210554207"
+				"15CC52458122CAA3"
+			]
+			hide_dependency_lines: true
+		}
+	]
+}

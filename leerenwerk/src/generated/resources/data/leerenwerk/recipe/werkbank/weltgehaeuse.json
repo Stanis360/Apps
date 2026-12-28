@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PRP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/void_steel"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_4"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:weltgehaeuse",
+  "count": 8
+ }
+}

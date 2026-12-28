@@ -1,0 +1,280 @@
+{
+	autofocus_id: "47A352EAC107BEFF"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "sterne"
+	group: "31B206639D21F9AB"
+	icon: {
+		id: "leerenwerk:versandrampe"
+	}
+	id: "2D0345FEFE0263B7"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			id: "47A352EAC107BEFF"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "255A124252968773"
+					item: {
+						count: 1
+						id: "leerenwerk:versandrampe"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0820FE5B449DAA3B"
+					item: {
+						count: 1
+						id: "leerenwerk:laserdiode"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "650CD540E23D1665"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"15527E635D58BB41"
+				"6E2E2DC7536CE645"
+				"53E062E514293B9D"
+				"48F136F077A24F7D"
+			]
+		}
+		{
+			id: "7840C5A6A554E48D"
+			shape: "square"
+			size: 1.25d
+			x: 3.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "1363A1A75EBC0201"
+					item: {
+						count: 1
+						id: "leerenwerk:sternsiegel"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "6DCB4189FD5FC65D"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"47A352EAC107BEFF"
+			]
+		}
+		{
+			id: "1A901B196180BD13"
+			shape: "square"
+			size: 1.25d
+			x: 7.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "09C0D257A80EC175"
+					item: {
+						count: 1
+						id: "leerenwerk:sternsiegel"
+					}
+					type: "item"
+					count: 12L
+				}
+			]
+			rewards: [
+				{
+					id: "58C60A7A8C064933"
+					type: "xp"
+					xp: 2000
+				}
+			]
+			dependencies: [
+				"7840C5A6A554E48D"
+			]
+		}
+		{
+			id: "7166D4DD63CEC6F7"
+			shape: "circle"
+			size: 1.0d
+			x: 7.0d
+			y: -3.0d
+			tasks: [
+				{
+					id: "1119F36278F98861"
+					item: {
+						count: 1
+						id: "leerenwerk:modul_stern"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "228166D1EAE1CACF"
+					item: {
+						count: 1
+						id: "leerenwerk:modul_tempo"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "088AF8ED80BA6E53"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"7840C5A6A554E48D"
+			]
+			optional: true
+		}
+		{
+			id: "191B7DC7292829C7"
+			shape: "circle"
+			size: 1.0d
+			x: 7.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "3A71044CDB7677EF"
+					item: {
+						count: 1
+						id: "leerenwerk:sternakku"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "299CA3870A1781B5"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"7840C5A6A554E48D"
+				"7B8539885A19ADB5"
+			]
+			optional: true
+			hide_dependency_lines: true
+		}
+		{
+			id: "21B010691EA569D5"
+			shape: "circle"
+			size: 1.0d
+			x: 3.5d
+			y: 3.0d
+			tasks: [
+				{
+					id: "63CE8A827D3D2FCB"
+					item: {
+						count: 1
+						id: "leerenwerk:sternplatte"
+					}
+					type: "item"
+					count: 32L
+				}
+				{
+					id: "10FECCF1CA995DE9"
+					item: {
+						count: 1
+						id: "leerenwerk:sternlicht"
+					}
+					type: "item"
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "1BD1E7B87FD31BC3"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"7840C5A6A554E48D"
+			]
+			optional: true
+		}
+		{
+			id: "650278C6B70FBD53"
+			shape: "square"
+			size: 1.25d
+			x: 11.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "6044653479FD087B"
+					item: {
+						count: 1
+						id: "leerenwerk:leerenstern"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7C727A7CE7F6F7C9"
+					type: "xp"
+					xp: 5000
+				}
+			]
+			dependencies: [
+				"1A901B196180BD13"
+			]
+		}
+		{
+			id: "14229F546725D81F"
+			shape: "hexagon"
+			size: 2.0d
+			x: 15.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "517147CDC58807DD"
+					item: {
+						count: 1
+						id: "leerenwerk:sternenherz"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "033DF3F50549A7A3"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "6871677419C94919"
+					type: "xp"
+					xp: 10000
+				}
+			]
+			dependencies: [
+				"650278C6B70FBD53"
+				"3E99F6463AB3C099"
+				"487F41ECD9409FED"
+			]
+		}
+	]
+}

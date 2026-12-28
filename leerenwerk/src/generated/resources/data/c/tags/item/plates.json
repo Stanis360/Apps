@@ -1,0 +1,27 @@
+{
+ "values": [
+  "#c:plates/iron",
+  "#c:plates/copper",
+  "#c:plates/gold",
+  "#c:plates/tin",
+  "#c:plates/lead",
+  "#c:plates/silver",
+  "#c:plates/nickel",
+  "#c:plates/aluminum",
+  "#c:plates/lithium",
+  "#c:plates/cobalt",
+  "#c:plates/titanium",
+  "#c:plates/tungsten",
+  "#c:plates/niobium",
+  "#c:plates/iridium",
+  "#c:plates/bronze",
+  "#c:plates/steel",
+  "#c:plates/solder",
+  "#c:plates/electrum",
+  "#c:plates/invar",
+  "#c:plates/titanium_steel",
+  "#c:plates/tungsten_carbide",
+  "#c:plates/superconductor",
+  "#c:plates/void_steel"
+ ]
+}

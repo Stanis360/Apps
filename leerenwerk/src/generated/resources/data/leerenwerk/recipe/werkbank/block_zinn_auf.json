@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "leerenwerk:block_zinn"
+  }
+ ],
+ "result": {
+  "id": "leerenwerk:barren_zinn",
+  "count": 9
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PSP",
+  "MRM",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/titanium_steel"
+  },
+  "S": {
+   "item": "leerenwerk:obsidianstaub"
+  },
+  "M": {
+   "item": "leerenwerk:magnetspule"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_3"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_3"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:leerenkraftwerk",
+  "count": 1
+ }
+}

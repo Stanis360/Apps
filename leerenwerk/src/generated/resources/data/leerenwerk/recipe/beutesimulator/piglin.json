@@ -1,0 +1,38 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "beutesimulator",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:zellkultur"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [
+  {
+   "item": "minecraft:golden_carrot"
+  }
+ ],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "minecraft:gold_nugget",
+   "anzahl": 6,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:crying_obsidian",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:soul_sand",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 240,
+ "fe": 120
+}

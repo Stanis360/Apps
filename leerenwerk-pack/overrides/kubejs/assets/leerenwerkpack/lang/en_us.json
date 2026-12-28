@@ -1,0 +1,15 @@
+{
+  "machine.leerenwerkpack.kammer": "Compact Room: Chamber",
+  "machine.leerenwerkpack.stube": "Compact Room: Parlour",
+  "machine.leerenwerkpack.halle": "Compact Room: Hall",
+  "machine.leerenwerkpack.garten": "Compact Room: Garden",
+  "machine.leerenwerkpack.palast": "Compact Room: Palace",
+  "insel.leerenwerkpack.forschungsplattform": "Research Platform",
+  "insel.leerenwerkpack.forschungsplattform.text": "Clean tiles, plenty of room",
+  "insel.leerenwerkpack.allein_im_nichts": "Alone in the Void",
+  "insel.leerenwerkpack.allein_im_nichts.text": "One tree, a patch of dirt and nothing else",
+  "insel.leerenwerkpack.verlassene_station": "Abandoned Station",
+  "insel.leerenwerkpack.verlassene_station.text": "Rust, cracks, an old store room",
+  "insel.leerenwerkpack.gruene_kuppel": "Green Dome",
+  "insel.leerenwerkpack.gruene_kuppel.text": "A garden under glass"
+}

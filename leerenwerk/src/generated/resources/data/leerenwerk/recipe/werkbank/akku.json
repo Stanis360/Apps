@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PRP",
+  "BMB",
+  "PRP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "R": {
+   "tag": "c:dusts/redstone"
+  },
+  "B": {
+   "tag": "c:plates/lead"
+  },
+  "M": {
+   "item": "leerenwerk:rahmen_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:akku",
+  "count": 1
+ }
+}

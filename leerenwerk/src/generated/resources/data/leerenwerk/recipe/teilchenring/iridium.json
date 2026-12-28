@@ -1,0 +1,40 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "teilchenring",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:ingots/tungsten"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "minecraft:gold_ingot"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:wasserstoff",
+   "menge": 200
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:barren_iridium",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "id": "leerenwerk:staub_niob",
+   "anzahl": 1,
+   "chance": 0.2
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 400,
+ "fe": 2000
+}

@@ -1,0 +1,41 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "bestuecker",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:staub_lithium"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:graphit"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/aluminum"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:schwefelsaeure",
+   "menge": 50
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:batterie",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 140,
+ "fe": 60
+}

@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "leerenwerk:barren_kobalt"
+  }
+ ],
+ "result": {
+  "id": "leerenwerk:klumpen_kobalt",
+  "count": 9
+ }
+}

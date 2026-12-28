@@ -1,0 +1,122 @@
+{
+  // The default offset from 0, 0 to generate the islands
+  // Can be used to generate them in the middle of .mca files
+  // This applies on top of the "offset" defined in each template
+  "defaultOffset": 0,
+  
+  // The template which will be used for spawn only
+  // Example: 
+  // {
+  //     "name": "default",
+  //     "desc": "",
+  //     "file": "default.nbt",
+  //     "spawns": "default",
+  //     "offset": [ 0, 0, 0 ],
+  //     "surroundingBlocks": "default"
+  // }
+  "mainSpawnIsland": null,
+  
+  // A list of spreads to place around the nether portal on a team's first nether visit.
+  // Requires to_nether.[s]nbt to be configured.
+  // Uses the same format as a direct spreads definition (a JSON array of spread entries).
+  // Example: 
+  // {
+  //     "file": "nether_island.nbt",
+  //     "offset": [ 0, 8, 0 ],
+  //     "origin": "center"
+  // }
+  "netherSpreads": [],
+  
+  // A list of possible spawn points.
+  // You may also directly use these in the template config, or use a reference created here.
+  "spawnPointReferences": {
+    "forschungsplattform": {
+      "south": [
+        [
+          14,
+          15,
+          14
+        ]
+      ],
+      "west": [],
+      "north": [],
+      "east": []
+    },
+    "allein_im_nichts": {
+      "south": [
+        [
+          6,
+          10,
+          5
+        ]
+      ],
+      "west": [],
+      "north": [],
+      "east": []
+    },
+    "verlassene_station": {
+      "south": [
+        [
+          17,
+          13,
+          14
+        ]
+      ],
+      "west": [],
+      "north": [],
+      "east": []
+    },
+    "gruene_kuppel": {
+      "south": [
+        [
+          15,
+          14,
+          15
+        ]
+      ],
+      "west": [],
+      "north": [],
+      "east": []
+    }
+  },
+  "spreadReferences": {
+    "default": []
+  },
+  "surroundingBlockReferences": {
+    "default": {}
+  },
+  "templateList": [
+    {
+      "name": "{insel.leerenwerkpack.forschungsplattform}",
+      "desc": "{insel.leerenwerkpack.forschungsplattform.text}",
+      "file": "forschungsplattform.nbt",
+      "spawns": "forschungsplattform",
+      "surroundingBlocks": "default",
+      "spreads": "default"
+    },
+    {
+      "name": "{insel.leerenwerkpack.allein_im_nichts}",
+      "desc": "{insel.leerenwerkpack.allein_im_nichts.text}",
+      "file": "allein_im_nichts.nbt",
+      "spawns": "allein_im_nichts",
+      "surroundingBlocks": "default",
+      "spreads": "default"
+    },
+    {
+      "name": "{insel.leerenwerkpack.verlassene_station}",
+      "desc": "{insel.leerenwerkpack.verlassene_station.text}",
+      "file": "verlassene_station.nbt",
+      "spawns": "verlassene_station",
+      "surroundingBlocks": "default",
+      "spreads": "default"
+    },
+    {
+      "name": "{insel.leerenwerkpack.gruene_kuppel}",
+      "desc": "{insel.leerenwerkpack.gruene_kuppel.text}",
+      "file": "gruene_kuppel.nbt",
+      "spawns": "gruene_kuppel",
+      "surroundingBlocks": "default",
+      "spreads": "default"
+    }
+  ]
+}

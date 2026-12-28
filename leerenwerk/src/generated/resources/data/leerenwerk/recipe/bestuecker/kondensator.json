@@ -1,0 +1,30 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "bestuecker",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:plates/aluminum"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:kunststoffplatte"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:kondensator",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 80,
+ "fe": 60
+}

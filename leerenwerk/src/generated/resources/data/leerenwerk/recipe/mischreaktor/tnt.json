@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "mischreaktor",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:kohlenstaub"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:schwefel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:stickstoff",
+   "menge": 250
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:gunpowder",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 100,
+ "fe": 60
+}

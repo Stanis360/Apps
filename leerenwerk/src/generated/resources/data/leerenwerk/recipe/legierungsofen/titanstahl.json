@@ -1,0 +1,41 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "legierungsofen",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:ingots/titanium"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/steel"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/cobalt"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:argon",
+   "menge": 200
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:barren_titanstahl",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 300,
+ "fe": 120
+}

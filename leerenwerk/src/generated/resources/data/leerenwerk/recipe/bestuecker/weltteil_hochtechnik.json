@@ -1,0 +1,53 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "bestuecker",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:laserdiode"
+   },
+   "anzahl": 256
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:nullkern"
+   },
+   "anzahl": 16
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:strahlrohr"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:supraspule"
+   },
+   "anzahl": 128
+  },
+  {
+   "zutat": {
+    "item": "minecraft:nether_star"
+   },
+   "anzahl": 4
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:fluessigstickstoff",
+   "menge": 4000
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:weltteil_hochtechnik",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 12000,
+ "fe": 200000
+}

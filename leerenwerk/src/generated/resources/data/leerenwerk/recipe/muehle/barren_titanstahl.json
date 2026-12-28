@@ -1,0 +1,25 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "muehle",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:ingots/titanium_steel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:staub_titanstahl",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 60,
+ "fe": 30,
+ "ertrag": false
+}

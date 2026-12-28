@@ -1,0 +1,39 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "lithograf",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:wafer_4"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/superconductor"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:fotolack",
+   "menge": 100
+  },
+  {
+   "fluid": "leerenwerk:nullfluid",
+   "menge": 50
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:wafer_5",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 400,
+ "fe": 3000
+}

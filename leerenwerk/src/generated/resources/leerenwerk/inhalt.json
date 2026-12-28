@@ -1,0 +1,1901 @@
+{
+ "bohrer": [
+  {
+   "tiefe": 0,
+   "funde": [
+    {
+     "id": "minecraft:raw_iron",
+     "gewicht": 30
+    },
+    {
+     "id": "minecraft:raw_copper",
+     "gewicht": 22
+    },
+    {
+     "id": "minecraft:coal",
+     "gewicht": 18
+    },
+    {
+     "id": "leerenwerk:roh_zinn",
+     "gewicht": 12
+    },
+    {
+     "id": "minecraft:redstone",
+     "gewicht": 10
+    },
+    {
+     "id": "minecraft:cobblestone",
+     "gewicht": 12
+    }
+   ]
+  },
+  {
+   "tiefe": 16,
+   "funde": [
+    {
+     "id": "leerenwerk:roh_blei",
+     "gewicht": 16
+    },
+    {
+     "id": "leerenwerk:roh_nickel",
+     "gewicht": 14
+    },
+    {
+     "id": "leerenwerk:roh_silber",
+     "gewicht": 11
+    },
+    {
+     "id": "minecraft:raw_gold",
+     "gewicht": 11
+    },
+    {
+     "id": "minecraft:quartz",
+     "gewicht": 14
+    },
+    {
+     "id": "ae2:certus_quartz_crystal",
+     "gewicht": 14
+    },
+    {
+     "id": "minecraft:lapis_lazuli",
+     "gewicht": 7
+    },
+    {
+     "id": "leerenwerk:schwefel",
+     "gewicht": 11
+    },
+    {
+     "id": "leerenwerk:steinsalz",
+     "gewicht": 10
+    }
+   ]
+  },
+  {
+   "tiefe": 48,
+   "funde": [
+    {
+     "id": "leerenwerk:roh_aluminium",
+     "gewicht": 26
+    },
+    {
+     "id": "minecraft:diamond",
+     "gewicht": 10
+    },
+    {
+     "id": "leerenwerk:roh_lithium",
+     "gewicht": 16
+    },
+    {
+     "id": "minecraft:emerald",
+     "gewicht": 6
+    },
+    {
+     "id": "ae2:sky_stone_block",
+     "gewicht": 14
+    },
+    {
+     "id": "leerenwerk:roh_kobalt",
+     "gewicht": 14
+    },
+    {
+     "id": "leerenwerk:fluorit",
+     "gewicht": 14
+    }
+   ]
+  },
+  {
+   "tiefe": 96,
+   "funde": [
+    {
+     "id": "leerenwerk:roh_titan",
+     "gewicht": 45
+    },
+    {
+     "id": "leerenwerk:roh_wolfram",
+     "gewicht": 32
+    },
+    {
+     "id": "leerenwerk:roh_niob",
+     "gewicht": 23
+    }
+   ]
+  },
+  {
+   "tiefe": 192,
+   "funde": [
+    {
+     "id": "leerenwerk:roh_iridium",
+     "gewicht": 60
+    },
+    {
+     "id": "minecraft:ancient_debris",
+     "gewicht": 30
+    },
+    {
+     "id": "leerenwerk:leerenkristall",
+     "gewicht": 10
+    }
+   ]
+  }
+ ],
+ "kran": [
+  {
+   "id": "leerenwerk:schrott",
+   "gewicht": 50
+  },
+  {
+   "id": "leerenwerk:wrackteil",
+   "gewicht": 14
+  },
+  {
+   "id": "leerenwerk:altelektronik",
+   "gewicht": 6
+  },
+  {
+   "id": "minecraft:bone",
+   "gewicht": 5
+  },
+  {
+   "id": "minecraft:string",
+   "gewicht": 5
+  },
+  {
+   "id": "minecraft:glass",
+   "gewicht": 4
+  },
+  {
+   "id": "minecraft:dirt",
+   "gewicht": 5
+  },
+  {
+   "id": "minecraft:oak_sapling",
+   "gewicht": 2
+  },
+  {
+   "id": "minecraft:spruce_sapling",
+   "gewicht": 1
+  },
+  {
+   "id": "minecraft:birch_sapling",
+   "gewicht": 1
+  },
+  {
+   "id": "minecraft:wheat_seeds",
+   "gewicht": 2
+  },
+  {
+   "id": "minecraft:sugar_cane",
+   "gewicht": 1
+  },
+  {
+   "id": "minecraft:leather",
+   "gewicht": 1.5
+  },
+  {
+   "id": "minecraft:rotten_flesh",
+   "gewicht": 2
+  },
+  {
+   "id": "minecraft:gunpowder",
+   "gewicht": 1
+  },
+  {
+   "id": "minecraft:ender_pearl",
+   "gewicht": 0.5
+  },
+  {
+   "id": "minecraft:blaze_rod",
+   "gewicht": 0.1
+  }
+ ],
+ "auftraege": [
+  {
+   "id": "leuchtturm",
+   "rang": 1,
+   "siegel": 2,
+   "posten": [
+    {
+     "id": "leerenwerk:linse",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:glasfaser",
+     "menge": 6000
+    },
+    {
+     "id": "minecraft:glowstone_dust",
+     "menge": 2000
+    }
+   ]
+  },
+  {
+   "id": "funknetz",
+   "rang": 1,
+   "siegel": 2,
+   "posten": [
+    {
+     "id": "leerenwerk:schaltkreis_2",
+     "menge": 3000
+    },
+    {
+     "id": "leerenwerk:draht_kupfer",
+     "menge": 8000
+    },
+    {
+     "id": "leerenwerk:sensor",
+     "menge": 2000
+    }
+   ]
+  },
+  {
+   "id": "werft",
+   "rang": 1,
+   "siegel": 2,
+   "posten": [
+    {
+     "id": "leerenwerk:platte_stahl",
+     "menge": 8000
+    },
+    {
+     "id": "leerenwerk:motor",
+     "menge": 1000
+    },
+    {
+     "id": "leerenwerk:gummi",
+     "menge": 2000
+    }
+   ]
+  },
+  {
+   "id": "kolonie",
+   "rang": 1,
+   "siegel": 2,
+   "posten": [
+    {
+     "id": "leerenwerk:heizspule",
+     "menge": 6000
+    },
+    {
+     "id": "leerenwerk:batterie",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:reinraumplatte",
+     "menge": 8000
+    }
+   ]
+  },
+  {
+   "id": "baeckerei",
+   "rang": 1,
+   "siegel": 2,
+   "posten": [
+    {
+     "id": "minecraft:wheat",
+     "menge": 20000
+    },
+    {
+     "id": "minecraft:egg",
+     "menge": 8000
+    },
+    {
+     "id": "minecraft:sugar_cane",
+     "menge": 8000
+    }
+   ]
+  },
+  {
+   "id": "rechenzentrum",
+   "rang": 1,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "leerenwerk:schaltkreis_3",
+     "menge": 2000
+    },
+    {
+     "id": "leerenwerk:chip_2",
+     "menge": 3000
+    },
+    {
+     "id": "minecraft:redstone",
+     "menge": 4000
+    }
+   ]
+  },
+  {
+   "id": "aufzug",
+   "rang": 2,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "leerenwerk:kohlefaser",
+     "menge": 6000
+    },
+    {
+     "id": "leerenwerk:platte_titan",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:schwungrad",
+     "menge": 600
+    }
+   ]
+  },
+  {
+   "id": "krankenhaus",
+   "rang": 2,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "leerenwerk:zellkultur",
+     "menge": 5000
+    },
+    {
+     "id": "leerenwerk:kunststoffplatte",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:sensor",
+     "menge": 1500
+    }
+   ]
+  },
+  {
+   "id": "solarfarm",
+   "rang": 2,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "leerenwerk:heliostat",
+     "menge": 2000
+    },
+    {
+     "id": "leerenwerk:platte_aluminium",
+     "menge": 6000
+    },
+    {
+     "id": "leerenwerk:siliziumstab",
+     "menge": 4000
+    }
+   ]
+  },
+  {
+   "id": "bahn",
+   "rang": 2,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "leerenwerk:magnetspule",
+     "menge": 3000
+    },
+    {
+     "id": "leerenwerk:platte_stahl",
+     "menge": 10000
+    },
+    {
+     "id": "leerenwerk:schaltkreis_3",
+     "menge": 1500
+    }
+   ]
+  },
+  {
+   "id": "zoo",
+   "rang": 2,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "leerenwerk:zellkultur",
+     "menge": 6000
+    },
+    {
+     "id": "minecraft:white_wool",
+     "menge": 10000
+    },
+    {
+     "id": "minecraft:kelp",
+     "menge": 10000
+    }
+   ]
+  },
+  {
+   "id": "goldrausch",
+   "rang": 2,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "minecraft:gold_ingot",
+     "menge": 20000
+    },
+    {
+     "id": "leerenwerk:barren_elektrum",
+     "menge": 5000
+    },
+    {
+     "id": "leerenwerk:linse",
+     "menge": 2000
+    }
+   ]
+  },
+  {
+   "id": "satelliten",
+   "rang": 3,
+   "siegel": 4,
+   "posten": [
+    {
+     "id": "leerenwerk:schaltkreis_3",
+     "menge": 2000
+    },
+    {
+     "id": "leerenwerk:platte_titanstahl",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:batterie",
+     "menge": 3000
+    }
+   ]
+  },
+  {
+   "id": "tiefsee",
+   "rang": 3,
+   "siegel": 4,
+   "posten": [
+    {
+     "id": "leerenwerk:reinraumglas",
+     "menge": 10000
+    },
+    {
+     "id": "leerenwerk:platte_titan",
+     "menge": 5000
+    },
+    {
+     "id": "leerenwerk:pumpe",
+     "menge": 1500
+    }
+   ]
+  },
+  {
+   "id": "laserschau",
+   "rang": 3,
+   "siegel": 4,
+   "posten": [
+    {
+     "id": "leerenwerk:laserdiode",
+     "menge": 3000
+    },
+    {
+     "id": "leerenwerk:linse",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:schaltkreis_4",
+     "menge": 1000
+    }
+   ]
+  },
+  {
+   "id": "winterspiele",
+   "rang": 3,
+   "siegel": 4,
+   "posten": [
+    {
+     "id": "leerenwerk:barren_supraleiter",
+     "menge": 3000
+    },
+    {
+     "id": "leerenwerk:pumpe",
+     "menge": 2000
+    },
+    {
+     "id": "leerenwerk:platte_invar",
+     "menge": 6000
+    }
+   ]
+  },
+  {
+   "id": "bibliothek",
+   "rang": 3,
+   "siegel": 4,
+   "posten": [
+    {
+     "id": "minecraft:paper",
+     "menge": 30000
+    },
+    {
+     "id": "leerenwerk:schaltkreis_4",
+     "menge": 2000
+    },
+    {
+     "id": "leerenwerk:chip_3",
+     "menge": 4000
+    }
+   ]
+  },
+  {
+   "id": "diamanten",
+   "rang": 4,
+   "siegel": 5,
+   "posten": [
+    {
+     "id": "minecraft:diamond",
+     "menge": 20000
+    },
+    {
+     "id": "minecraft:emerald",
+     "menge": 10000
+    },
+    {
+     "id": "leerenwerk:barren_elektrum",
+     "menge": 5000
+    }
+   ]
+  },
+  {
+   "id": "teleskop",
+   "rang": 4,
+   "siegel": 5,
+   "posten": [
+    {
+     "id": "leerenwerk:linse",
+     "menge": 8000
+    },
+    {
+     "id": "leerenwerk:supraspule",
+     "menge": 3000
+    },
+    {
+     "id": "leerenwerk:schaltkreis_4",
+     "menge": 2000
+    }
+   ]
+  },
+  {
+   "id": "generationenschiff",
+   "rang": 5,
+   "siegel": 6,
+   "posten": [
+    {
+     "id": "leerenwerk:platte_hartmetall",
+     "menge": 20000
+    },
+    {
+     "id": "leerenwerk:zellkultur",
+     "menge": 8000
+    },
+    {
+     "id": "leerenwerk:schaltkreis_4",
+     "menge": 3000
+    }
+   ]
+  },
+  {
+   "id": "kuenstler",
+   "rang": 5,
+   "siegel": 6,
+   "posten": [
+    {
+     "id": "leerenwerk:leerenkristall",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:graphen",
+     "menge": 8000
+    },
+    {
+     "id": "leerenwerk:laserdiode",
+     "menge": 3000
+    }
+   ]
+  },
+  {
+   "id": "gehirn",
+   "rang": 6,
+   "siegel": 7,
+   "posten": [
+    {
+     "id": "leerenwerk:schaltkreis_5",
+     "menge": 1500
+    },
+    {
+     "id": "leerenwerk:chip_5",
+     "menge": 3000
+    },
+    {
+     "id": "leerenwerk:quantenkern",
+     "menge": 1000
+    }
+   ]
+  },
+  {
+   "id": "ringwelt",
+   "rang": 7,
+   "siegel": 8,
+   "posten": [
+    {
+     "id": "leerenwerk:platte_nullstahl",
+     "menge": 20000
+    },
+    {
+     "id": "leerenwerk:supraspule",
+     "menge": 2000
+    },
+    {
+     "id": "leerenwerk:nullkern",
+     "menge": 300
+    }
+   ]
+  },
+  {
+   "id": "sternwarte",
+   "rang": 8,
+   "siegel": 9,
+   "posten": [
+    {
+     "id": "leerenwerk:nullkern",
+     "menge": 500
+    },
+    {
+     "id": "leerenwerk:leerenkristall",
+     "menge": 6000
+    },
+    {
+     "id": "minecraft:nether_star",
+     "menge": 3000
+    }
+   ]
+  },
+  {
+   "id": "zweite_welt",
+   "rang": 9,
+   "siegel": 10,
+   "posten": [
+    {
+     "id": "leerenwerk:weltteil_leben",
+     "menge": 10
+    },
+    {
+     "id": "leerenwerk:weltteil_chemie",
+     "menge": 10
+    },
+    {
+     "id": "leerenwerk:nullkern",
+     "menge": 1000
+    }
+   ]
+  }
+ ],
+ "items": [
+  "bruch_eisen",
+  "rohstaub_eisen",
+  "reinstaub_eisen",
+  "salz_eisen",
+  "konzentrat_eisen",
+  "kristall_eisen",
+  "klumpen_kupfer",
+  "bruch_kupfer",
+  "rohstaub_kupfer",
+  "reinstaub_kupfer",
+  "salz_kupfer",
+  "konzentrat_kupfer",
+  "kristall_kupfer",
+  "bruch_gold",
+  "rohstaub_gold",
+  "reinstaub_gold",
+  "salz_gold",
+  "konzentrat_gold",
+  "kristall_gold",
+  "roh_zinn",
+  "barren_zinn",
+  "klumpen_zinn",
+  "bruch_zinn",
+  "rohstaub_zinn",
+  "reinstaub_zinn",
+  "salz_zinn",
+  "konzentrat_zinn",
+  "kristall_zinn",
+  "roh_blei",
+  "barren_blei",
+  "klumpen_blei",
+  "bruch_blei",
+  "rohstaub_blei",
+  "reinstaub_blei",
+  "salz_blei",
+  "konzentrat_blei",
+  "kristall_blei",
+  "roh_silber",
+  "barren_silber",
+  "klumpen_silber",
+  "bruch_silber",
+  "rohstaub_silber",
+  "reinstaub_silber",
+  "salz_silber",
+  "konzentrat_silber",
+  "kristall_silber",
+  "roh_nickel",
+  "barren_nickel",
+  "klumpen_nickel",
+  "bruch_nickel",
+  "rohstaub_nickel",
+  "reinstaub_nickel",
+  "salz_nickel",
+  "konzentrat_nickel",
+  "kristall_nickel",
+  "roh_aluminium",
+  "barren_aluminium",
+  "klumpen_aluminium",
+  "bruch_aluminium",
+  "rohstaub_aluminium",
+  "reinstaub_aluminium",
+  "salz_aluminium",
+  "konzentrat_aluminium",
+  "kristall_aluminium",
+  "roh_lithium",
+  "barren_lithium",
+  "klumpen_lithium",
+  "bruch_lithium",
+  "rohstaub_lithium",
+  "reinstaub_lithium",
+  "salz_lithium",
+  "konzentrat_lithium",
+  "kristall_lithium",
+  "roh_kobalt",
+  "barren_kobalt",
+  "klumpen_kobalt",
+  "bruch_kobalt",
+  "rohstaub_kobalt",
+  "reinstaub_kobalt",
+  "salz_kobalt",
+  "konzentrat_kobalt",
+  "kristall_kobalt",
+  "roh_titan",
+  "barren_titan",
+  "klumpen_titan",
+  "bruch_titan",
+  "rohstaub_titan",
+  "reinstaub_titan",
+  "salz_titan",
+  "konzentrat_titan",
+  "kristall_titan",
+  "roh_wolfram",
+  "barren_wolfram",
+  "klumpen_wolfram",
+  "bruch_wolfram",
+  "rohstaub_wolfram",
+  "reinstaub_wolfram",
+  "salz_wolfram",
+  "konzentrat_wolfram",
+  "kristall_wolfram",
+  "roh_niob",
+  "barren_niob",
+  "klumpen_niob",
+  "bruch_niob",
+  "rohstaub_niob",
+  "reinstaub_niob",
+  "salz_niob",
+  "konzentrat_niob",
+  "kristall_niob",
+  "roh_iridium",
+  "barren_iridium",
+  "klumpen_iridium",
+  "bruch_iridium",
+  "rohstaub_iridium",
+  "reinstaub_iridium",
+  "salz_iridium",
+  "konzentrat_iridium",
+  "kristall_iridium",
+  "barren_bronze",
+  "klumpen_bronze",
+  "barren_stahl",
+  "klumpen_stahl",
+  "barren_lot",
+  "klumpen_lot",
+  "barren_elektrum",
+  "klumpen_elektrum",
+  "barren_invar",
+  "klumpen_invar",
+  "barren_titanstahl",
+  "klumpen_titanstahl",
+  "barren_hartmetall",
+  "klumpen_hartmetall",
+  "barren_supraleiter",
+  "klumpen_supraleiter",
+  "barren_nullstahl",
+  "klumpen_nullstahl",
+  "staub_eisen",
+  "platte_eisen",
+  "staub_kupfer",
+  "platte_kupfer",
+  "draht_kupfer",
+  "staub_gold",
+  "platte_gold",
+  "draht_gold",
+  "staub_zinn",
+  "platte_zinn",
+  "staub_blei",
+  "platte_blei",
+  "staub_silber",
+  "platte_silber",
+  "draht_silber",
+  "staub_nickel",
+  "platte_nickel",
+  "staub_aluminium",
+  "platte_aluminium",
+  "draht_aluminium",
+  "staub_lithium",
+  "platte_lithium",
+  "staub_kobalt",
+  "platte_kobalt",
+  "staub_titan",
+  "platte_titan",
+  "staub_wolfram",
+  "platte_wolfram",
+  "draht_wolfram",
+  "staub_niob",
+  "platte_niob",
+  "draht_niob",
+  "staub_iridium",
+  "platte_iridium",
+  "staub_bronze",
+  "platte_bronze",
+  "staub_stahl",
+  "platte_stahl",
+  "staub_lot",
+  "platte_lot",
+  "staub_elektrum",
+  "platte_elektrum",
+  "draht_elektrum",
+  "staub_invar",
+  "platte_invar",
+  "staub_titanstahl",
+  "platte_titanstahl",
+  "staub_hartmetall",
+  "platte_hartmetall",
+  "staub_supraleiter",
+  "platte_supraleiter",
+  "draht_supraleiter",
+  "staub_nullstahl",
+  "platte_nullstahl",
+  "schwefel",
+  "steinsalz",
+  "fluorit",
+  "graphit",
+  "leerenkristall",
+  "leerenstaub",
+  "diamantstaub",
+  "quarzstaub",
+  "kohlenstaub",
+  "obsidianstaub",
+  "schrott",
+  "altelektronik",
+  "wrackteil",
+  "glasfaser",
+  "kunststoff",
+  "kunststoffplatte",
+  "gummi",
+  "kohlefaser",
+  "graphen",
+  "motor",
+  "pumpe",
+  "kolbenarm",
+  "heizspule",
+  "kuehlspirale",
+  "magnetspule",
+  "sensor",
+  "linse",
+  "laserdiode",
+  "vakuumroehre",
+  "supraspule",
+  "strahlrohr",
+  "quantenkern",
+  "nullkern",
+  "widerstand",
+  "kondensator",
+  "transistor",
+  "batterie",
+  "biomasse",
+  "naehrsubstrat",
+  "zellkultur",
+  "bohrgestaenge",
+  "heliostatspiegel",
+  "siliziumstab",
+  "wafer",
+  "wafer_1",
+  "chip_1",
+  "wafer_2",
+  "chip_2",
+  "wafer_3",
+  "chip_3",
+  "wafer_4",
+  "chip_4",
+  "wafer_5",
+  "chip_5",
+  "platine_1",
+  "platine_2",
+  "platine_3",
+  "schaltkreis_1",
+  "schaltkreis_2",
+  "schaltkreis_3",
+  "schaltkreis_4",
+  "schaltkreis_5",
+  "schaltkreis_4_roh",
+  "schaltkreis_5_roh",
+  "rahmen_1",
+  "rahmen_2",
+  "rahmen_3",
+  "rahmen_4",
+  "rahmen_5",
+  "ausbau_2",
+  "ausbau_3",
+  "ausbau_4",
+  "ausbau_5",
+  "modul_tempo",
+  "modul_spar",
+  "modul_ertrag",
+  "modul_ueberlauf",
+  "datenkarte",
+  "leittablett",
+  "weltteil_zerlegen",
+  "weltteil_schmelzen",
+  "weltteil_chemie",
+  "weltteil_elektronik",
+  "weltteil_hochtechnik",
+  "weltteil_leben",
+  "akkubohrer",
+  "reinraumhelm",
+  "reinraumjacke",
+  "reinraumhose",
+  "reinraumstiefel",
+  "zusatzakku",
+  "anzugmodul_nachtsicht",
+  "anzugmodul_atmung",
+  "anzugmodul_werkstattblick",
+  "anzugmodul_versorger",
+  "anzugmodul_kraftschild",
+  "anzugmodul_rueckenlader",
+  "anzugmodul_reichweite",
+  "anzugmodul_hitzeschutz",
+  "anzugmodul_tempo",
+  "anzugmodul_stufensteiger",
+  "anzugmodul_sprung",
+  "anzugmodul_daempfer",
+  "bohrermodul_glueck",
+  "bohrermodul_behutsam",
+  "bohrermodul_me_sender",
+  "sternakku",
+  "sternsiegel",
+  "leerenstern",
+  "modul_stern"
+ ],
+ "gruppen": {
+  "bruch_eisen": "erz",
+  "rohstaub_eisen": "erz",
+  "reinstaub_eisen": "erz",
+  "salz_eisen": "erz",
+  "konzentrat_eisen": "erz",
+  "kristall_eisen": "erz",
+  "klumpen_kupfer": "metall",
+  "bruch_kupfer": "erz",
+  "rohstaub_kupfer": "erz",
+  "reinstaub_kupfer": "erz",
+  "salz_kupfer": "erz",
+  "konzentrat_kupfer": "erz",
+  "kristall_kupfer": "erz",
+  "bruch_gold": "erz",
+  "rohstaub_gold": "erz",
+  "reinstaub_gold": "erz",
+  "salz_gold": "erz",
+  "konzentrat_gold": "erz",
+  "kristall_gold": "erz",
+  "roh_zinn": "erz",
+  "barren_zinn": "metall",
+  "klumpen_zinn": "metall",
+  "bruch_zinn": "erz",
+  "rohstaub_zinn": "erz",
+  "reinstaub_zinn": "erz",
+  "salz_zinn": "erz",
+  "konzentrat_zinn": "erz",
+  "kristall_zinn": "erz",
+  "roh_blei": "erz",
+  "barren_blei": "metall",
+  "klumpen_blei": "metall",
+  "bruch_blei": "erz",
+  "rohstaub_blei": "erz",
+  "reinstaub_blei": "erz",
+  "salz_blei": "erz",
+  "konzentrat_blei": "erz",
+  "kristall_blei": "erz",
+  "roh_silber": "erz",
+  "barren_silber": "metall",
+  "klumpen_silber": "metall",
+  "bruch_silber": "erz",
+  "rohstaub_silber": "erz",
+  "reinstaub_silber": "erz",
+  "salz_silber": "erz",
+  "konzentrat_silber": "erz",
+  "kristall_silber": "erz",
+  "roh_nickel": "erz",
+  "barren_nickel": "metall",
+  "klumpen_nickel": "metall",
+  "bruch_nickel": "erz",
+  "rohstaub_nickel": "erz",
+  "reinstaub_nickel": "erz",
+  "salz_nickel": "erz",
+  "konzentrat_nickel": "erz",
+  "kristall_nickel": "erz",
+  "roh_aluminium": "erz",
+  "barren_aluminium": "metall",
+  "klumpen_aluminium": "metall",
+  "bruch_aluminium": "erz",
+  "rohstaub_aluminium": "erz",
+  "reinstaub_aluminium": "erz",
+  "salz_aluminium": "erz",
+  "konzentrat_aluminium": "erz",
+  "kristall_aluminium": "erz",
+  "roh_lithium": "erz",
+  "barren_lithium": "metall",
+  "klumpen_lithium": "metall",
+  "bruch_lithium": "erz",
+  "rohstaub_lithium": "erz",
+  "reinstaub_lithium": "erz",
+  "salz_lithium": "erz",
+  "konzentrat_lithium": "erz",
+  "kristall_lithium": "erz",
+  "roh_kobalt": "erz",
+  "barren_kobalt": "metall",
+  "klumpen_kobalt": "metall",
+  "bruch_kobalt": "erz",
+  "rohstaub_kobalt": "erz",
+  "reinstaub_kobalt": "erz",
+  "salz_kobalt": "erz",
+  "konzentrat_kobalt": "erz",
+  "kristall_kobalt": "erz",
+  "roh_titan": "erz",
+  "barren_titan": "metall",
+  "klumpen_titan": "metall",
+  "bruch_titan": "erz",
+  "rohstaub_titan": "erz",
+  "reinstaub_titan": "erz",
+  "salz_titan": "erz",
+  "konzentrat_titan": "erz",
+  "kristall_titan": "erz",
+  "roh_wolfram": "erz",
+  "barren_wolfram": "metall",
+  "klumpen_wolfram": "metall",
+  "bruch_wolfram": "erz",
+  "rohstaub_wolfram": "erz",
+  "reinstaub_wolfram": "erz",
+  "salz_wolfram": "erz",
+  "konzentrat_wolfram": "erz",
+  "kristall_wolfram": "erz",
+  "roh_niob": "erz",
+  "barren_niob": "metall",
+  "klumpen_niob": "metall",
+  "bruch_niob": "erz",
+  "rohstaub_niob": "erz",
+  "reinstaub_niob": "erz",
+  "salz_niob": "erz",
+  "konzentrat_niob": "erz",
+  "kristall_niob": "erz",
+  "roh_iridium": "erz",
+  "barren_iridium": "metall",
+  "klumpen_iridium": "metall",
+  "bruch_iridium": "erz",
+  "rohstaub_iridium": "erz",
+  "reinstaub_iridium": "erz",
+  "salz_iridium": "erz",
+  "konzentrat_iridium": "erz",
+  "kristall_iridium": "erz",
+  "barren_bronze": "metall",
+  "klumpen_bronze": "metall",
+  "barren_stahl": "metall",
+  "klumpen_stahl": "metall",
+  "barren_lot": "metall",
+  "klumpen_lot": "metall",
+  "barren_elektrum": "metall",
+  "klumpen_elektrum": "metall",
+  "barren_invar": "metall",
+  "klumpen_invar": "metall",
+  "barren_titanstahl": "metall",
+  "klumpen_titanstahl": "metall",
+  "barren_hartmetall": "metall",
+  "klumpen_hartmetall": "metall",
+  "barren_supraleiter": "metall",
+  "klumpen_supraleiter": "metall",
+  "barren_nullstahl": "metall",
+  "klumpen_nullstahl": "metall",
+  "staub_eisen": "metall",
+  "platte_eisen": "metall",
+  "staub_kupfer": "metall",
+  "platte_kupfer": "metall",
+  "draht_kupfer": "metall",
+  "staub_gold": "metall",
+  "platte_gold": "metall",
+  "draht_gold": "metall",
+  "staub_zinn": "metall",
+  "platte_zinn": "metall",
+  "staub_blei": "metall",
+  "platte_blei": "metall",
+  "staub_silber": "metall",
+  "platte_silber": "metall",
+  "draht_silber": "metall",
+  "staub_nickel": "metall",
+  "platte_nickel": "metall",
+  "staub_aluminium": "metall",
+  "platte_aluminium": "metall",
+  "draht_aluminium": "metall",
+  "staub_lithium": "metall",
+  "platte_lithium": "metall",
+  "staub_kobalt": "metall",
+  "platte_kobalt": "metall",
+  "staub_titan": "metall",
+  "platte_titan": "metall",
+  "staub_wolfram": "metall",
+  "platte_wolfram": "metall",
+  "draht_wolfram": "metall",
+  "staub_niob": "metall",
+  "platte_niob": "metall",
+  "draht_niob": "metall",
+  "staub_iridium": "metall",
+  "platte_iridium": "metall",
+  "staub_bronze": "metall",
+  "platte_bronze": "metall",
+  "staub_stahl": "metall",
+  "platte_stahl": "metall",
+  "staub_lot": "metall",
+  "platte_lot": "metall",
+  "staub_elektrum": "metall",
+  "platte_elektrum": "metall",
+  "draht_elektrum": "metall",
+  "staub_invar": "metall",
+  "platte_invar": "metall",
+  "staub_titanstahl": "metall",
+  "platte_titanstahl": "metall",
+  "staub_hartmetall": "metall",
+  "platte_hartmetall": "metall",
+  "staub_supraleiter": "metall",
+  "platte_supraleiter": "metall",
+  "draht_supraleiter": "metall",
+  "staub_nullstahl": "metall",
+  "platte_nullstahl": "metall",
+  "schwefel": "mineral",
+  "steinsalz": "mineral",
+  "fluorit": "mineral",
+  "graphit": "mineral",
+  "leerenkristall": "mineral",
+  "leerenstaub": "mineral",
+  "diamantstaub": "mineral",
+  "quarzstaub": "mineral",
+  "kohlenstaub": "mineral",
+  "obsidianstaub": "mineral",
+  "schrott": "mineral",
+  "altelektronik": "mineral",
+  "wrackteil": "mineral",
+  "glasfaser": "bauteil",
+  "kunststoff": "bauteil",
+  "kunststoffplatte": "bauteil",
+  "gummi": "bauteil",
+  "kohlefaser": "bauteil",
+  "graphen": "bauteil",
+  "motor": "bauteil",
+  "pumpe": "bauteil",
+  "kolbenarm": "bauteil",
+  "heizspule": "bauteil",
+  "kuehlspirale": "bauteil",
+  "magnetspule": "bauteil",
+  "sensor": "bauteil",
+  "linse": "bauteil",
+  "laserdiode": "bauteil",
+  "vakuumroehre": "bauteil",
+  "supraspule": "bauteil",
+  "strahlrohr": "bauteil",
+  "quantenkern": "bauteil",
+  "nullkern": "bauteil",
+  "widerstand": "bauteil",
+  "kondensator": "bauteil",
+  "transistor": "bauteil",
+  "batterie": "bauteil",
+  "biomasse": "bauteil",
+  "naehrsubstrat": "bauteil",
+  "zellkultur": "bauteil",
+  "bohrgestaenge": "bauteil",
+  "heliostatspiegel": "bauteil",
+  "siliziumstab": "elektronik",
+  "wafer": "elektronik",
+  "wafer_1": "elektronik",
+  "chip_1": "elektronik",
+  "wafer_2": "elektronik",
+  "chip_2": "elektronik",
+  "wafer_3": "elektronik",
+  "chip_3": "elektronik",
+  "wafer_4": "elektronik",
+  "chip_4": "elektronik",
+  "wafer_5": "elektronik",
+  "chip_5": "elektronik",
+  "platine_1": "elektronik",
+  "platine_2": "elektronik",
+  "platine_3": "elektronik",
+  "schaltkreis_1": "elektronik",
+  "schaltkreis_2": "elektronik",
+  "schaltkreis_3": "elektronik",
+  "schaltkreis_4": "elektronik",
+  "schaltkreis_5": "elektronik",
+  "schaltkreis_4_roh": "elektronik",
+  "schaltkreis_5_roh": "elektronik",
+  "rahmen_1": "technik",
+  "rahmen_2": "technik",
+  "rahmen_3": "technik",
+  "rahmen_4": "technik",
+  "rahmen_5": "technik",
+  "ausbau_2": "technik",
+  "ausbau_3": "technik",
+  "ausbau_4": "technik",
+  "ausbau_5": "technik",
+  "modul_tempo": "technik",
+  "modul_spar": "technik",
+  "modul_ertrag": "technik",
+  "modul_ueberlauf": "technik",
+  "datenkarte": "technik",
+  "leittablett": "technik",
+  "weltteil_zerlegen": "welt",
+  "weltteil_schmelzen": "welt",
+  "weltteil_chemie": "welt",
+  "weltteil_elektronik": "welt",
+  "weltteil_hochtechnik": "welt",
+  "weltteil_leben": "welt",
+  "akkubohrer": "ausruestung",
+  "reinraumhelm": "ausruestung",
+  "reinraumjacke": "ausruestung",
+  "reinraumhose": "ausruestung",
+  "reinraumstiefel": "ausruestung",
+  "zusatzakku": "ausruestung",
+  "anzugmodul_nachtsicht": "ausruestung",
+  "anzugmodul_atmung": "ausruestung",
+  "anzugmodul_werkstattblick": "ausruestung",
+  "anzugmodul_versorger": "ausruestung",
+  "anzugmodul_kraftschild": "ausruestung",
+  "anzugmodul_rueckenlader": "ausruestung",
+  "anzugmodul_reichweite": "ausruestung",
+  "anzugmodul_hitzeschutz": "ausruestung",
+  "anzugmodul_tempo": "ausruestung",
+  "anzugmodul_stufensteiger": "ausruestung",
+  "anzugmodul_sprung": "ausruestung",
+  "anzugmodul_daempfer": "ausruestung",
+  "bohrermodul_glueck": "ausruestung",
+  "bohrermodul_behutsam": "ausruestung",
+  "bohrermodul_me_sender": "ausruestung",
+  "sternakku": "ausruestung",
+  "sternsiegel": "welt",
+  "leerenstern": "welt",
+  "modul_stern": "welt"
+ },
+ "bloecke": [
+  {
+   "id": "reinraumplatte",
+   "art": "platte",
+   "licht": 0
+  },
+  {
+   "id": "reinraumfliese",
+   "art": "platte",
+   "licht": 0
+  },
+  {
+   "id": "reinraumrahmen",
+   "art": "platte",
+   "licht": 0
+  },
+  {
+   "id": "reinraumglas",
+   "art": "glas",
+   "licht": 0
+  },
+  {
+   "id": "reinraumlicht",
+   "art": "platte",
+   "licht": 15
+  },
+  {
+   "id": "reinraumlichtstreifen",
+   "art": "platte",
+   "licht": 10
+  },
+  {
+   "id": "reinraumgitter",
+   "art": "gitter",
+   "licht": 0
+  },
+  {
+   "id": "warnstreifen",
+   "art": "platte",
+   "licht": 0
+  },
+  {
+   "id": "weltgehaeuse",
+   "art": "platte",
+   "licht": 6
+  },
+  {
+   "id": "weltglas",
+   "art": "glas",
+   "licht": 6
+  },
+  {
+   "id": "sternplatte",
+   "art": "platte",
+   "licht": 0
+  },
+  {
+   "id": "sternglas",
+   "art": "glas",
+   "licht": 0
+  },
+  {
+   "id": "sternlicht",
+   "art": "platte",
+   "licht": 15
+  },
+  {
+   "id": "block_zinn",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_blei",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_silber",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_nickel",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_aluminium",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_lithium",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_kobalt",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_titan",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_wolfram",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_niob",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_iridium",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_bronze",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_stahl",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_lot",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_elektrum",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_invar",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_titanstahl",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_hartmetall",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_supraleiter",
+   "art": "metall",
+   "licht": 0
+  },
+  {
+   "id": "block_nullstahl",
+   "art": "metall",
+   "licht": 0
+  }
+ ],
+ "fluessig": [
+  {
+   "id": "schwefelsaeure",
+   "farbe": 15261754,
+   "gas": false,
+   "brennwert": 0
+  },
+  {
+   "id": "salzsaeure",
+   "farbe": 11989098,
+   "gas": false,
+   "brennwert": 0
+  },
+  {
+   "id": "saeurerest",
+   "farbe": 9079626,
+   "gas": false,
+   "brennwert": 4
+  },
+  {
+   "id": "reinstwasser",
+   "farbe": 11134207,
+   "gas": false,
+   "brennwert": 0
+  },
+  {
+   "id": "sauerstoff",
+   "farbe": 10275071,
+   "gas": true,
+   "brennwert": 0
+  },
+  {
+   "id": "wasserstoff",
+   "farbe": 15004415,
+   "gas": true,
+   "brennwert": 1
+  },
+  {
+   "id": "stickstoff",
+   "farbe": 9084159,
+   "gas": true,
+   "brennwert": 0
+  },
+  {
+   "id": "argon",
+   "farbe": 13798655,
+   "gas": true,
+   "brennwert": 0
+  },
+  {
+   "id": "helium",
+   "farbe": 16769192,
+   "gas": true,
+   "brennwert": 0
+  },
+  {
+   "id": "chlor",
+   "farbe": 13625946,
+   "gas": true,
+   "brennwert": 2
+  },
+  {
+   "id": "leerennebel",
+   "farbe": 7230920,
+   "gas": true,
+   "brennwert": 0
+  },
+  {
+   "id": "fluessigstickstoff",
+   "farbe": 8370431,
+   "gas": false,
+   "brennwert": 0
+  },
+  {
+   "id": "fluessighelium",
+   "farbe": 16773320,
+   "gas": false,
+   "brennwert": 0
+  },
+  {
+   "id": "biooel",
+   "farbe": 7232028,
+   "gas": false,
+   "brennwert": 90
+  },
+  {
+   "id": "ethylen",
+   "farbe": 15784128,
+   "gas": true,
+   "brennwert": 160
+  },
+  {
+   "id": "methan",
+   "farbe": 15902298,
+   "gas": true,
+   "brennwert": 120
+  },
+  {
+   "id": "naehrloesung",
+   "farbe": 5952106,
+   "gas": false,
+   "brennwert": 0
+  },
+  {
+   "id": "fotolack",
+   "farbe": 15760048,
+   "gas": false,
+   "brennwert": 0
+  },
+  {
+   "id": "aetzmittel",
+   "farbe": 4902320,
+   "gas": false,
+   "brennwert": 0
+  },
+  {
+   "id": "harz",
+   "farbe": 14197322,
+   "gas": false,
+   "brennwert": 0
+  },
+  {
+   "id": "plasma",
+   "farbe": 16738016,
+   "gas": true,
+   "brennwert": 0
+  },
+  {
+   "id": "nullfluid",
+   "farbe": 8011007,
+   "gas": false,
+   "brennwert": 0
+  },
+  {
+   "id": "dampf",
+   "farbe": 14478322,
+   "gas": true,
+   "brennwert": 8
+  }
+ ],
+ "maschinen": [
+  {
+   "id": "brecher",
+   "familie": "zerlegen",
+   "fe": 20,
+   "ein": 1,
+   "proben": 0,
+   "aus": 4,
+   "fluessig_ein": 0,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "muehle",
+   "familie": "zerlegen",
+   "fe": 30,
+   "ein": 1,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 0,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "magnetabscheider",
+   "familie": "zerlegen",
+   "fe": 40,
+   "ein": 1,
+   "proben": 0,
+   "aus": 2,
+   "fluessig_ein": 0,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "saeurebad",
+   "familie": "zerlegen",
+   "fe": 40,
+   "ein": 1,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 1,
+   "fluessig_aus": 1
+  },
+  {
+   "id": "zentrifuge",
+   "familie": "zerlegen",
+   "fe": 80,
+   "ein": 1,
+   "proben": 0,
+   "aus": 5,
+   "fluessig_ein": 0,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "lichtbogenofen",
+   "familie": "schmelzen",
+   "fe": 30,
+   "ein": 2,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 0,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "legierungsofen",
+   "familie": "schmelzen",
+   "fe": 40,
+   "ein": 3,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 1,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "giesserei",
+   "familie": "schmelzen",
+   "fe": 40,
+   "ein": 3,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 1,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "walzwerk",
+   "familie": "schmelzen",
+   "fe": 20,
+   "ein": 2,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 1,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "drahtzieher",
+   "familie": "schmelzen",
+   "fe": 20,
+   "ein": 1,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 0,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "mischreaktor",
+   "familie": "chemie",
+   "fe": 60,
+   "ein": 3,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 2,
+   "fluessig_aus": 1
+  },
+  {
+   "id": "trennsaeule",
+   "familie": "chemie",
+   "fe": 60,
+   "ein": 0,
+   "proben": 0,
+   "aus": 2,
+   "fluessig_ein": 1,
+   "fluessig_aus": 3
+  },
+  {
+   "id": "elektrolysebad",
+   "familie": "chemie",
+   "fe": 90,
+   "ein": 2,
+   "proben": 0,
+   "aus": 2,
+   "fluessig_ein": 1,
+   "fluessig_aus": 2
+  },
+  {
+   "id": "kristallzuechter",
+   "familie": "chemie",
+   "fe": 40,
+   "ein": 3,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 1,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "gasverfluessiger",
+   "familie": "chemie",
+   "fe": 120,
+   "ein": 1,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 2,
+   "fluessig_aus": 2
+  },
+  {
+   "id": "waferschneider",
+   "familie": "elektronik",
+   "fe": 50,
+   "ein": 2,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 1,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "lithograf",
+   "familie": "elektronik",
+   "fe": 120,
+   "ein": 3,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 2,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "bestuecker",
+   "familie": "elektronik",
+   "fe": 60,
+   "ein": 5,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 1,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "chipfertigung",
+   "familie": "elektronik",
+   "fe": 80,
+   "ein": 6,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 1,
+   "fluessig_aus": 1
+  },
+  {
+   "id": "pruefstand",
+   "familie": "elektronik",
+   "fe": 100,
+   "ein": 3,
+   "proben": 0,
+   "aus": 2,
+   "fluessig_ein": 0,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "laserschneider",
+   "familie": "hochtechnik",
+   "fe": 200,
+   "ein": 4,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 0,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "vakuumkammer",
+   "familie": "hochtechnik",
+   "fe": 160,
+   "ein": 3,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 1,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "kaeltekammer",
+   "familie": "hochtechnik",
+   "fe": 200,
+   "ein": 3,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 1,
+   "fluessig_aus": 1
+  },
+  {
+   "id": "teilchenring",
+   "familie": "hochtechnik",
+   "fe": 2000,
+   "ein": 3,
+   "proben": 0,
+   "aus": 2,
+   "fluessig_ein": 2,
+   "fluessig_aus": 1
+  },
+  {
+   "id": "materiedrucker",
+   "familie": "hochtechnik",
+   "fe": 1500,
+   "ein": 0,
+   "proben": 1,
+   "aus": 1,
+   "fluessig_ein": 1,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "pflanzenkammer",
+   "familie": "leben",
+   "fe": 30,
+   "ein": 0,
+   "proben": 1,
+   "aus": 2,
+   "fluessig_ein": 1,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "baumkammer",
+   "familie": "leben",
+   "fe": 30,
+   "ein": 0,
+   "proben": 1,
+   "aus": 3,
+   "fluessig_ein": 1,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "naehrstoffmischer",
+   "familie": "leben",
+   "fe": 20,
+   "ein": 2,
+   "proben": 0,
+   "aus": 1,
+   "fluessig_ein": 1,
+   "fluessig_aus": 1
+  },
+  {
+   "id": "zelltank",
+   "familie": "leben",
+   "fe": 60,
+   "ein": 3,
+   "proben": 1,
+   "aus": 3,
+   "fluessig_ein": 2,
+   "fluessig_aus": 0
+  },
+  {
+   "id": "beutesimulator",
+   "familie": "leben",
+   "fe": 120,
+   "ein": 1,
+   "proben": 1,
+   "aus": 4,
+   "fluessig_ein": 0,
+   "fluessig_aus": 0
+  }
+ ]
+}

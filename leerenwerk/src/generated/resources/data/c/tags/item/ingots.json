@@ -1,0 +1,24 @@
+{
+ "values": [
+  "#c:ingots/tin",
+  "#c:ingots/lead",
+  "#c:ingots/silver",
+  "#c:ingots/nickel",
+  "#c:ingots/aluminum",
+  "#c:ingots/lithium",
+  "#c:ingots/cobalt",
+  "#c:ingots/titanium",
+  "#c:ingots/tungsten",
+  "#c:ingots/niobium",
+  "#c:ingots/iridium",
+  "#c:ingots/bronze",
+  "#c:ingots/steel",
+  "#c:ingots/solder",
+  "#c:ingots/electrum",
+  "#c:ingots/invar",
+  "#c:ingots/titanium_steel",
+  "#c:ingots/tungsten_carbide",
+  "#c:ingots/superconductor",
+  "#c:ingots/void_steel"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "zelltank",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:zellkultur"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [
+  {
+   "item": "minecraft:feather"
+  }
+ ],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:naehrloesung",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:chicken",
+   "anzahl": 3,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:feather",
+   "anzahl": 3,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:egg",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 200,
+ "fe": 60
+}

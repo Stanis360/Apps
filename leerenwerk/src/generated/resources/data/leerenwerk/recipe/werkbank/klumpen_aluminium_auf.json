@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "leerenwerk:barren_aluminium"
+  }
+ ],
+ "result": {
+  "id": "leerenwerk:klumpen_aluminium",
+  "count": 9
+ }
+}

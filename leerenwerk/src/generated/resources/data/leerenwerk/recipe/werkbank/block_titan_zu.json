@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "AAA",
+  "AAA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:ingots/titanium"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:block_titan",
+  "count": 1
+ }
+}

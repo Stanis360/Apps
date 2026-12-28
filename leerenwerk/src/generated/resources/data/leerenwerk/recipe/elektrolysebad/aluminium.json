@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "elektrolysebad",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:staub_aluminium"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:fluorit"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:barren_aluminium",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:sauerstoff",
+   "menge": 100
+  }
+ ],
+ "ticks": 160,
+ "fe": 90
+}

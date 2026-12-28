@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "leerenwerk:barren_elektrum"
+  }
+ ],
+ "result": {
+  "id": "leerenwerk:klumpen_elektrum",
+  "count": 9
+ }
+}

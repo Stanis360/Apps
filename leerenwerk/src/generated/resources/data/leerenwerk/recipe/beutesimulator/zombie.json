@@ -1,0 +1,38 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "beutesimulator",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:zellkultur"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [
+  {
+   "item": "minecraft:rotten_flesh"
+  }
+ ],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "minecraft:rotten_flesh",
+   "anzahl": 4,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:iron_ingot",
+   "anzahl": 1,
+   "chance": 0.1
+  },
+  {
+   "id": "minecraft:potato",
+   "anzahl": 1,
+   "chance": 0.05
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 240,
+ "fe": 120
+}

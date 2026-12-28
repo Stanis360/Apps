@@ -1,0 +1,20 @@
+{
+  "parent": "himmelsfluegel:stage_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:slime_ball"
+    },
+    "title": {
+      "translate": "advancement.himmelsfluegel.caught"
+    },
+    "description": {
+      "translate": "advancement.himmelsfluegel.caught.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

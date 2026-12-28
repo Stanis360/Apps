@@ -1,0 +1,58 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "chipfertigung",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:platine_3"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:chip_4"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:kondensator"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:transistor"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:schaltkreis_3"
+   },
+   "anzahl": 2
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:fluessigstickstoff",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:schaltkreis_4_roh",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:stickstoff",
+   "menge": 80
+  }
+ ],
+ "ticks": 320,
+ "fe": 1000
+}

@@ -1,0 +1,41 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "teilchenring",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:quantenkern"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/void_steel"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:leerenkristall"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:plasma",
+   "menge": 1000
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:nullkern",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 600,
+ "fe": 8000
+}

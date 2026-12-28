@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LNL",
+  "PRP",
+  "PCP"
+ ],
+ "key": {
+  "L": {
+   "item": "leerenwerk:laserdiode"
+  },
+  "N": {
+   "item": "leerenwerk:nullkern"
+  },
+  "P": {
+   "tag": "c:plates/tungsten_carbide"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_4"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_4"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:versandrampe",
+  "count": 1
+ }
+}

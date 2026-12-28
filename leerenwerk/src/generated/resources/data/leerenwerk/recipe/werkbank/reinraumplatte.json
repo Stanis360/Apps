@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "SES",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:white_concrete"
+  },
+  "E": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:reinraumplatte",
+  "count": 16
+ }
+}

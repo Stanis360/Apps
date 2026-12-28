@@ -1,0 +1,31 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "baumkammer",
+ "eingaben": [],
+ "proben": [
+  {
+   "item": "minecraft:cherry_sapling"
+  }
+ ],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:naehrloesung",
+   "menge": 250
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:cherry_log",
+   "anzahl": 20,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:cherry_leaves",
+   "anzahl": 16,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 240,
+ "fe": 30
+}

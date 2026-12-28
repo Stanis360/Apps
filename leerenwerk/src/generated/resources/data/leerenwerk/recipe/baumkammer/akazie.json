@@ -1,0 +1,31 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "baumkammer",
+ "eingaben": [],
+ "proben": [
+  {
+   "item": "minecraft:acacia_sapling"
+  }
+ ],
+ "fluessig_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:acacia_log",
+   "anzahl": 6,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:acacia_leaves",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 300,
+ "fe": 30
+}

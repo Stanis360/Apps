@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SAS",
+  "ALA",
+  "SRS"
+ ],
+ "key": {
+  "S": {
+   "item": "leerenwerk:sternsiegel"
+  },
+  "A": {
+   "item": "leerenwerk:akku"
+  },
+  "L": {
+   "item": "leerenwerk:leerenstern"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_5"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:sternenherz",
+  "count": 1
+ }
+}

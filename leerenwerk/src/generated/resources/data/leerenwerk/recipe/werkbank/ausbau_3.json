@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PCP",
+  "MRM",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/titanium_steel"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_3"
+  },
+  "M": {
+   "item": "leerenwerk:kolbenarm"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_3"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:ausbau_3",
+  "count": 1
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PSP",
+  "MCM",
+  "PSP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/titanium"
+  },
+  "S": {
+   "item": "minecraft:diamond"
+  },
+  "M": {
+   "item": "leerenwerk:sensor"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_3"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:modul_ertrag",
+  "count": 1
+ }
+}

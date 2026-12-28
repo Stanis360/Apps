@@ -1,0 +1,46 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "kaeltekammer",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:schaltkreis_4"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:supraspule"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:leerenkristall"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:fluessighelium",
+   "menge": 500
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:quantenkern",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:helium",
+   "menge": 400
+  }
+ ],
+ "ticks": 400,
+ "fe": 1500
+}

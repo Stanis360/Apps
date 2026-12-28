@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PLP",
+  "GRG",
+  "PHP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/steel"
+  },
+  "L": {
+   "item": "leerenwerk:linse"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "H": {
+   "item": "leerenwerk:heizspule"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:spiegelturm",
+  "count": 1
+ }
+}

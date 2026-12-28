@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "legierungsofen",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:ingots/iron"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:graphit"
+   },
+   "anzahl": 2
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:sauerstoff",
+   "menge": 250
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:barren_stahl",
+   "anzahl": 5,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 120,
+ "fe": 40
+}

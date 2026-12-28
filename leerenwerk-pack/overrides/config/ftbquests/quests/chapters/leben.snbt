@@ -1,0 +1,621 @@
+{
+	autofocus_id: "4E512B25973999E7"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "leben"
+	group: "5FDDF36B95E2D1E7"
+	icon: {
+		id: "leerenwerk:zellkultur"
+	}
+	id: "52357EBE4CCEB103"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			id: "4E512B25973999E7"
+			shape: "gear"
+			size: 1.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "3598A6D5B04A7CD7"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "084C72FBB9D176E1"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "1B591B267E2C2A85"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"53A6D4FC8C5C3E49"
+			]
+			icon: {
+				id: "minecraft:egg"
+			}
+			optional: true
+		}
+		{
+			id: "6BECFE20AE53749D"
+			shape: "square"
+			size: 1.25d
+			x: 3.0d
+			y: -1.5d
+			tasks: [
+				{
+					id: "013474F7B17BDDB7"
+					item: {
+						count: 1
+						id: "leerenwerk:baumkammer"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1B47715D065876FD"
+					item: {
+						count: 1
+						id: "minecraft:spruce_sapling"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "3EF9B4C29CB6EE39"
+					item: {
+						count: 1
+						id: "minecraft:birch_sapling"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "6B84A1A8FABBBF01"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"4E512B25973999E7"
+			]
+		}
+		{
+			id: "21ED7FFD7647F025"
+			shape: "square"
+			size: 1.25d
+			x: 3.0d
+			y: 1.5d
+			tasks: [
+				{
+					id: "2F0424EB85B5334D"
+					item: {
+						count: 1
+						id: "leerenwerk:pflanzenkammer"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "55AFC52C190BF9C9"
+					item: {
+						count: 1
+						id: "minecraft:sugar_cane"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "2453471859903197"
+					item: {
+						count: 1
+						id: "minecraft:carrot"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "1B0337D223D09C27"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"4E512B25973999E7"
+			]
+		}
+		{
+			id: "507360865F8B1799"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7C8971081F3232BF"
+					item: {
+						count: 1
+						id: "leerenwerk:eimer_naehrloesung"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0960D1A3A8E5D281"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "45769AB726BE4F0F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"6BECFE20AE53749D"
+				"21ED7FFD7647F025"
+				"62A290C2A3BB3CD7"
+			]
+		}
+		{
+			id: "45289B889A46164D"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -2.75d
+			tasks: [
+				{
+					id: "4377287160994249"
+					item: {
+						count: 1
+						id: "leerenwerk:biomasse"
+					}
+					type: "item"
+					count: 64L
+				}
+			]
+			rewards: [
+				{
+					id: "2238DC2F5EBD2637"
+					item: {
+						count: 1
+						id: "leerenwerk:biomasse"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "436D73E718285597"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"507360865F8B1799"
+			]
+			optional: true
+		}
+		{
+			id: "41D579B7D7BDFE15"
+			shape: "hexagon"
+			size: 2.0d
+			x: 9.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "4B418F398A85927D"
+					item: {
+						count: 1
+						id: "leerenwerk:zelltank"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "454AC643ADF3A0C3"
+					item: {
+						count: 1
+						id: "minecraft:egg"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "50C3C7DFFB097EE5"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"507360865F8B1799"
+				"5A1AC81E42EF90F1"
+				"0C14F625538C4C11"
+			]
+		}
+		{
+			id: "1CF3732398E86B8F"
+			shape: "circle"
+			size: 1.0d
+			x: 9.0d
+			y: -2.75d
+			tasks: [
+				{
+					id: "58B45D906120AD3D"
+					item: {
+						count: 1
+						id: "minecraft:egg"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "22886C5DB4A35CA3"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "593C720BB35D8055"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"41D579B7D7BDFE15"
+			]
+			optional: true
+		}
+		{
+			id: "78A8B036CAFD7D5F"
+			shape: "square"
+			size: 1.25d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "34ACED9A11F54C8B"
+					item: {
+						count: 1
+						id: "leerenwerk:zellkultur"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "41BE3DCE57287F21"
+					item: {
+						count: 1
+						id: "leerenwerk:zellkultur"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "123960E0D9CCFA95"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"41D579B7D7BDFE15"
+			]
+		}
+		{
+			id: "0670D8CE24A5299F"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: 2.75d
+			tasks: [
+				{
+					id: "7728510421C1299F"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+					count: 16L
+				}
+				{
+					id: "54727E00A3A38823"
+					item: {
+						count: 1
+						id: "minecraft:beef"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "2F11EDA77040FFA1"
+					item: {
+						count: 1
+						id: "minecraft:slime_ball"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "06BA3A228D8D8C15"
+					item: {
+						count: 1
+						id: "minecraft:honeycomb"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "16515D7C01BFBE0F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"78A8B036CAFD7D5F"
+			]
+			optional: true
+		}
+		{
+			id: "66EAD0AB7046D477"
+			shape: "hexagon"
+			size: 2.0d
+			x: 15.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "768A9A2195A51DFD"
+					item: {
+						count: 1
+						id: "leerenwerk:beutesimulator"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "272B5E892380B2B3"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "637CD0B395F2132F"
+					item: {
+						count: 1
+						id: "minecraft:string"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "7B6C0F6CDD50A56B"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"78A8B036CAFD7D5F"
+			]
+		}
+		{
+			id: "505D6AD53F8D5057"
+			shape: "circle"
+			size: 1.0d
+			x: 15.0d
+			y: -2.75d
+			tasks: [
+				{
+					id: "5B579FF610EF8C75"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "4E11E37C0F19622B"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "53F74CF6BA55C8E7"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"66EAD0AB7046D477"
+			]
+			optional: true
+		}
+		{
+			id: "47373B6999A72C77"
+			shape: "square"
+			size: 1.25d
+			x: 15.0d
+			y: 2.75d
+			tasks: [
+				{
+					id: "36C1A340B41A202B"
+					item: {
+						count: 1
+						id: "minecraft:blaze_rod"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "4440A1C9FD4498FF"
+					item: {
+						count: 1
+						id: "minecraft:blaze_powder"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "0B9E1D6F7D317105"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"66EAD0AB7046D477"
+			]
+		}
+		{
+			id: "674F9E1BD0F622D1"
+			shape: "diamond"
+			size: 1.25d
+			x: 18.0d
+			y: 2.75d
+			tasks: [
+				{
+					id: "2383043F2AFF1797"
+					item: {
+						count: 1
+						id: "minecraft:wither_skeleton_skull"
+					}
+					type: "item"
+					count: 3L
+				}
+			]
+			rewards: [
+				{
+					id: "4DDC9F1AC51AAC4D"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "7EEA34BF74667E01"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"47373B6999A72C77"
+			]
+			optional: true
+		}
+		{
+			id: "3656A1203F412827"
+			shape: "circle"
+			size: 1.0d
+			x: 18.0d
+			y: -2.75d
+			tasks: [
+				{
+					id: "41A1674F5AD0A73D"
+					item: {
+						count: 1
+						id: "minecraft:chorus_fruit"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "53E356C044B83393"
+					item: {
+						count: 1
+						id: "minecraft:purple_dye"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "1DFEC072B4F98033"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"505D6AD53F8D5057"
+			]
+			optional: true
+		}
+		{
+			id: "2D25CE7B766D88C7"
+			shape: "hexagon"
+			size: 2.0d
+			x: 21.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "1DEFFA64DEDCBFA3"
+					item: {
+						count: 1
+						id: "minecraft:shulker_shell"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "71B0601E85530025"
+					item: {
+						count: 1
+						id: "minecraft:shulker_shell"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "3FF99D0DE2CFC11B"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"3656A1203F412827"
+				"39CADEEAB59BF753"
+				"5A85CA46AFC63059"
+			]
+		}
+	]
+}

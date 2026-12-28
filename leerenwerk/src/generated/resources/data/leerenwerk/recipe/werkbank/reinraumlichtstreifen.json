@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "BLB",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "leerenwerk:reinraumplatte"
+  },
+  "B": {
+   "item": "minecraft:light_blue_dye"
+  },
+  "L": {
+   "item": "minecraft:torch"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:reinraumlichtstreifen",
+  "count": 8
+ }
+}

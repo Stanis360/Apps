@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PMP",
+  "TRT",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/bronze"
+  },
+  "M": {
+   "item": "leerenwerk:motor"
+  },
+  "T": {
+   "item": "minecraft:cauldron"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:mischreaktor",
+  "count": 1
+ }
+}

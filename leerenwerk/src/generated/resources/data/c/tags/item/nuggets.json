@@ -1,0 +1,25 @@
+{
+ "values": [
+  "#c:nuggets/copper",
+  "#c:nuggets/tin",
+  "#c:nuggets/lead",
+  "#c:nuggets/silver",
+  "#c:nuggets/nickel",
+  "#c:nuggets/aluminum",
+  "#c:nuggets/lithium",
+  "#c:nuggets/cobalt",
+  "#c:nuggets/titanium",
+  "#c:nuggets/tungsten",
+  "#c:nuggets/niobium",
+  "#c:nuggets/iridium",
+  "#c:nuggets/bronze",
+  "#c:nuggets/steel",
+  "#c:nuggets/solder",
+  "#c:nuggets/electrum",
+  "#c:nuggets/invar",
+  "#c:nuggets/titanium_steel",
+  "#c:nuggets/tungsten_carbide",
+  "#c:nuggets/superconductor",
+  "#c:nuggets/void_steel"
+ ]
+}

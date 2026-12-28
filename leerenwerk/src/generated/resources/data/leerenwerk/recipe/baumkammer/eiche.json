@@ -1,0 +1,36 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "baumkammer",
+ "eingaben": [],
+ "proben": [
+  {
+   "item": "minecraft:oak_sapling"
+  }
+ ],
+ "fluessig_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:oak_log",
+   "anzahl": 6,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:oak_leaves",
+   "anzahl": 8,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:apple",
+   "anzahl": 1,
+   "chance": 0.2
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 300,
+ "fe": 30
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "himmelsfluegel:worn",
+  "display": {
+    "icon": {
+      "id": "himmelsfluegel:wings",
+      "components": {
+        "himmelsfluegel:wings": {
+          "stage": 2,
+          "look": 3
+        }
+      }
+    },
+    "title": {
+      "translate": "advancement.himmelsfluegel.stage_2"
+    },
+    "description": {
+      "translate": "advancement.himmelsfluegel.stage_2.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "P P",
+  "PRP",
+  "BKB"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "B": {
+   "item": "minecraft:brick"
+  },
+  "K": {
+   "item": "minecraft:cauldron"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:giesserei",
+  "count": 1
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "waferschneider",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:siliziumstab"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:diamantstaub"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:reinstwasser",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:wafer",
+   "anzahl": 20,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 200,
+ "fe": 50
+}

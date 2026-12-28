@@ -1,0 +1,38 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "elektrolysebad",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:steinsalz"
+   },
+   "anzahl": 2
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 500
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:staub_lithium",
+   "anzahl": 1,
+   "chance": 0.05
+  }
+ ],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:chlor",
+   "menge": 300
+  },
+  {
+   "fluid": "leerenwerk:wasserstoff",
+   "menge": 300
+  }
+ ],
+ "ticks": 120,
+ "fe": 90
+}

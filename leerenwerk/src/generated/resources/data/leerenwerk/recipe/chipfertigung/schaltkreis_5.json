@@ -1,0 +1,58 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "chipfertigung",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:platine_3"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:chip_5"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:quantenkern"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:schaltkreis_4"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/superconductor"
+   },
+   "anzahl": 4
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:fluessighelium",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:schaltkreis_5_roh",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:helium",
+   "menge": 80
+  }
+ ],
+ "ticks": 400,
+ "fe": 6000
+}

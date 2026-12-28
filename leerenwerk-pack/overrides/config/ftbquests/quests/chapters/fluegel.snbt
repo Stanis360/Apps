@@ -1,0 +1,544 @@
+{
+	autofocus_id: "51C5C4D5F52CDAC7"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "fluegel"
+	group: "5FDDF36B95E2D1E7"
+	icon: {
+		id: "himmelsfluegel:wings"
+	}
+	id: "58FC8453F003C8E3"
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			id: "51C5C4D5F52CDAC7"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:worn"
+					criterion: ""
+					id: "390156911470829F"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5BB97980094AFD35"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "647DC5598FC98379"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"7B4FA29966780029"
+			]
+			icon: {
+				id: "himmelsfluegel:wings"
+			}
+		}
+		{
+			id: "4C16F3CC3DE821D3"
+			shape: "hexagon"
+			size: 2.0d
+			x: 3.5d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:stage_2"
+					criterion: ""
+					id: "0D21DA7034C0BBDF"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "4768EC0E3683EFA5"
+					item: {
+						count: 1
+						id: "minecraft:string"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "5BD2D1B2FA57E213"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"51C5C4D5F52CDAC7"
+			]
+			icon: {
+				id: "minecraft:feather"
+			}
+		}
+		{
+			id: "79AE0DEFB8300FB1"
+			shape: "circle"
+			size: 1.0d
+			x: 3.5d
+			y: -2.5d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:dashed"
+					criterion: ""
+					id: "71B7CA2C46DF054F"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "6061EC2031D6F539"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"4C16F3CC3DE821D3"
+			]
+			icon: {
+				id: "minecraft:wind_charge"
+			}
+			optional: true
+		}
+		{
+			id: "74ED19C9B82D64BD"
+			shape: "square"
+			size: 1.25d
+			x: 7.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:stage_3"
+					criterion: ""
+					id: "58F4FEADB00B1CDB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "01F0667DBEC31603"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"4C16F3CC3DE821D3"
+				"15A306A7AC1F9F8D"
+			]
+			icon: {
+				id: "leerenwerk:barren_titan"
+			}
+		}
+		{
+			id: "1B8CFCDDC318F08B"
+			shape: "square"
+			size: 1.25d
+			x: 10.5d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:stage_4"
+					criterion: ""
+					id: "7C544990F53CD551"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "7BF77A44F70F6F71"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"74ED19C9B82D64BD"
+				"2C73DF925E39F809"
+			]
+			icon: {
+				id: "leerenwerk:barren_hartmetall"
+			}
+		}
+		{
+			id: "168CBBC227E85A5F"
+			shape: "hexagon"
+			size: 2.0d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:stage_5"
+					criterion: ""
+					id: "13C1FC22A3EE9EAF"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "36E0FF9BA3651455"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"1B8CFCDDC318F08B"
+				"547C6294779EEA35"
+			]
+			icon: {
+				id: "leerenwerk:barren_nullstahl"
+			}
+		}
+		{
+			id: "69A1A59479ED80EF"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 4.5d
+			tasks: [
+				{
+					id: "5D198D852119F46B"
+					item: {
+						count: 1
+						id: "leerenwerk:akkubohrer"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "122FDB47B789F293"
+					item: {
+						count: 1
+						id: "leerenwerk:bohrgestaenge"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "64F9AB2F8756D7CD"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"51C5C4D5F52CDAC7"
+				"623108BDFB63DACB"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "6872D8EA6B20FDB5"
+			shape: "circle"
+			size: 1.0d
+			x: 3.5d
+			y: 4.5d
+			tasks: [
+				{
+					id: "009B36D6147271B3"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "20CBD36A784165EF"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"69A1A59479ED80EF"
+				"5A1AC81E42EF90F1"
+			]
+			icon: {
+				id: "leerenwerk:ausbau_2"
+			}
+			optional: true
+		}
+		{
+			id: "7B8539885A19ADB5"
+			shape: "circle"
+			size: 1.0d
+			x: 7.0d
+			y: 3.25d
+			tasks: [
+				{
+					id: "6FA582233B745DA1"
+					item: {
+						count: 1
+						id: "leerenwerk:zusatzakku"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6C383C93CC25AC1B"
+					item: {
+						count: 1
+						id: "leerenwerk:batterie"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "47441320C39E4E3D"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"6872D8EA6B20FDB5"
+				"392C5D9829A07F8D"
+			]
+			optional: true
+		}
+		{
+			id: "202932E572356921"
+			shape: "circle"
+			size: 1.0d
+			x: 10.5d
+			y: 3.25d
+			tasks: [
+				{
+					id: "3B9AB90B37D3A3A9"
+					item: {
+						count: 1
+						id: "leerenwerk:bohrermodul_me_sender"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "40FD4777D70388B7"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"7B8539885A19ADB5"
+				"13F01B866C71A141"
+				"15CC52458122CAA3"
+			]
+			optional: true
+		}
+		{
+			id: "31FAE6F15F154E99"
+			shape: "hexagon"
+			size: 2.0d
+			x: 3.5d
+			y: 7.0d
+			tasks: [
+				{
+					id: "46D0A8718B1272ED"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumhelm"
+					}
+					type: "item"
+				}
+				{
+					id: "2C8B2E02694275B7"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumjacke"
+					}
+					type: "item"
+				}
+				{
+					id: "772BA264186277DF"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumhose"
+					}
+					type: "item"
+				}
+				{
+					id: "19EE9FD969CC63FB"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumstiefel"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "167176C1B16E338F"
+					item: {
+						count: 1
+						id: "leerenwerk:batterie"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "630A316174A15F2F"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"69A1A59479ED80EF"
+				"392C5D9829A07F8D"
+				"7722818F07F791F3"
+				"772ACF79CAB1C045"
+			]
+		}
+		{
+			id: "3CBCCABE32B043BF"
+			shape: "circle"
+			size: 1.0d
+			x: 7.0d
+			y: 5.75d
+			tasks: [
+				{
+					id: "3634E64AD5CDAC5B"
+					item: {
+						count: 1
+						id: "leerenwerk:anzugmodul_werkstattblick"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0A3D954DA3A8171D"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"31FAE6F15F154E99"
+				"5C7B910B1BF34775"
+			]
+			optional: true
+		}
+		{
+			id: "5B64DB389A737441"
+			shape: "circle"
+			size: 1.0d
+			x: 7.0d
+			y: 8.25d
+			tasks: [
+				{
+					id: "1AF21391BA6D4851"
+					item: {
+						count: 1
+						id: "leerenwerk:anzugmodul_tempo"
+					}
+					type: "item"
+				}
+				{
+					id: "363FFB841CD69671"
+					item: {
+						count: 1
+						id: "leerenwerk:anzugmodul_stufensteiger"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "129F975E4559C00D"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"31FAE6F15F154E99"
+			]
+			optional: true
+		}
+		{
+			id: "5F04B1770D8B236F"
+			shape: "circle"
+			size: 1.0d
+			x: 10.5d
+			y: 5.75d
+			tasks: [
+				{
+					id: "629BFFA23DBFA9EF"
+					item: {
+						count: 1
+						id: "leerenwerk:anzugmodul_versorger"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4305104C0A0C298F"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "37DFBBF3435BC3FF"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"3CBCCABE32B043BF"
+				"15CC52458122CAA3"
+				"78A8B036CAFD7D5F"
+			]
+			optional: true
+		}
+		{
+			id: "66FE146EA41DDF65"
+			shape: "circle"
+			size: 1.0d
+			x: 10.5d
+			y: 8.25d
+			tasks: [
+				{
+					id: "4B7446AC987E6AE7"
+					item: {
+						count: 1
+						id: "leerenwerk:anzugmodul_kraftschild"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "61FEFF7DCB6233EF"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "23EFD340C7144F4B"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"5B64DB389A737441"
+				"15CC52458122CAA3"
+			]
+			optional: true
+		}
+	]
+}

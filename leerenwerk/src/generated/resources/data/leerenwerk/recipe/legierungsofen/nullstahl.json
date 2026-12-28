@@ -1,0 +1,41 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "legierungsofen",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:ingots/tungsten_carbide"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/iridium"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:leerenstaub"
+   },
+   "anzahl": 2
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:nullfluid",
+   "menge": 250
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:barren_nullstahl",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 600,
+ "fe": 2000
+}

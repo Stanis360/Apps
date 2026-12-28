@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AGA",
+  "KRK",
+  "PCP"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/silver"
+  },
+  "G": {
+   "item": "leerenwerk:graphit"
+  },
+  "K": {
+   "tag": "c:wires/copper"
+  },
+  "P": {
+   "tag": "c:plates/steel"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_2"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_2"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:elektrolysebad",
+  "count": 1
+ }
+}

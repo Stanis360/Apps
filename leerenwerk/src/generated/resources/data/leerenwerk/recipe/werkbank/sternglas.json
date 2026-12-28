@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PSP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "leerenwerk:reinraumglas"
+  },
+  "S": {
+   "item": "leerenwerk:sternsiegel"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:sternglas",
+  "count": 32
+ }
+}

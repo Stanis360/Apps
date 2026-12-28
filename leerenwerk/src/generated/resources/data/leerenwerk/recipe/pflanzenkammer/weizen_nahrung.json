@@ -1,0 +1,31 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "pflanzenkammer",
+ "eingaben": [],
+ "proben": [
+  {
+   "item": "minecraft:wheat_seeds"
+  }
+ ],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:naehrloesung",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:wheat",
+   "anzahl": 9,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:wheat_seeds",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 160,
+ "fe": 30
+}
