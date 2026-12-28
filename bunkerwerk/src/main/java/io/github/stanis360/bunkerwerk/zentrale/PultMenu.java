@@ -3,6 +3,7 @@ package io.github.stanis360.bunkerwerk.zentrale;
 import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
+import io.github.stanis360.bunkerwerk.net.WerksMenu;
 import io.github.stanis360.bunkerwerk.me.WerksBE;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -259,7 +260,7 @@ public final class PultMenu extends AbstractContainerMenu {
             case "oeffnen" -> {
                 WerksBE g = geraet(t.getString("k"));
                 if (g != null) {
-                    g.oeffnen(p);
+                    WerksMenu.oeffnen(p, g, true);
                     return;
                 }
             }

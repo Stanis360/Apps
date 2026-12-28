@@ -99,7 +99,11 @@ public final class WerksMenu extends AbstractContainerMenu {
     }
 
     public static void oeffnen(ServerPlayer p, WerksBE be) {
-        boolean fern = !p.canInteractWithBlock(be.getBlockPos(), 4);
+        oeffnen(p, be, false);
+    }
+
+    /** @param fern vom Kontrollzentrum aus: gilt auf jede Entfernung, und das Menü hat einen Knopf zurück zum Pult */
+    public static void oeffnen(ServerPlayer p, WerksBE be, boolean fern) {
         CompoundTag t = new CompoundTag();
         be.menueDaten(t);
         p.openMenu(new SimpleMenuProvider((id, inv, q) -> new WerksMenu(id, inv, be, fern), be.name()), b -> b.writeBlockPos(be.getBlockPos()).writeVarInt(Block.getId(be.getBlockState())).writeBoolean(fern).writeNbt(t));

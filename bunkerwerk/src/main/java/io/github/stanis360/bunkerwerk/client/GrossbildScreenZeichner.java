@@ -138,6 +138,12 @@ public final class GrossbildScreenZeichner implements BlockEntityRenderer<Grossb
         }
     }
 
+    /** Etwas klemmt, aber noch nicht lang genug für eine Störung. */
+    private static boolean wartet(CompoundTag d) {
+        int[] zahl = d.getIntArray("zahl");
+        return zahl.length > 2 && zahl[2] > 0;
+    }
+
     private void kopf(GrossbildschirmBE be, CompoundTag d, GrossbildschirmBE.Ansicht a) {
         s.ebene(1);
         s.rect(0, 0, w, 13, 0x17212C);
@@ -146,12 +152,13 @@ public final class GrossbildScreenZeichner implements BlockEntityRenderer<Grossb
         long uhr = (be.getLevel().getDayTime() + 6000) % 24000;
         s.rechtsbuendig(f(String.format("%02d:%02d", uhr / 1000, uhr % 1000 * 60 / 1000)), w - 5, 3, ScreenStift.TEXT, 1);
         int n = d.getInt("stoerungen");
-        Component lage = n == 0 ? t("wand.alles_gut") : t("wand.zahl_stoerungen", n);
+        boolean wartet = wartet(d);
+        Component lage = n == 0 ? t(wartet ? "wand.wartet" : "wand.alles_gut") : t("wand.zahl_stoerungen", n);
         float x = w - 40;
         boolean blink = n > 0 && be.getLevel().getGameTime() / 10 % 2 == 0;
-        s.rechtsbuendig(lage, x, 3, n == 0 ? ScreenStift.GRUEN : ScreenStift.GELB, 1);
+        s.rechtsbuendig(lage, x, 3, n == 0 && !wartet ? ScreenStift.GRUEN : ScreenStift.GELB, 1);
         s.ebene(2);
-        s.rect(x - s.schrift.width(lage) - 9, 4, 5, 5, n == 0 ? ScreenStift.GRUEN : blink ? ScreenStift.ROT : 0x5A2A28);
+        s.rect(x - s.schrift.width(lage) - 9, 4, 5, 5, n == 0 ? wartet ? ScreenStift.GELB : ScreenStift.GRUEN : blink ? ScreenStift.ROT : 0x5A2A28);
         // Welche Ansicht das ist, als kleine Punkte
         float px = s.schrift.width(a.text()) + 14;
         for (int i = 0; i < GrossbildschirmBE.Ansicht.values().length; i++) {
@@ -190,9 +197,9 @@ public final class GrossbildScreenZeichner implements BlockEntityRenderer<Grossb
         float zeile = 10 * g;
         s.ebene(3);
         s.rect(x + 4, y + 4 + g, 4 * g, 4 * g, ScreenStift.GRUEN);
-        s.eingepasst(t("wand.erzeugt", ScreenStift.menge(plus)), x + 6 + 5 * g, y + 4, b / 2 - 12, ScreenStift.TEXT, g);
+        s.eingepasst(kurz(t("wand.erzeugt", ScreenStift.menge(plus)), "+" + ScreenStift.menge(plus), (b / 2 - 12) / g), x + 6 + 5 * g, y + 4, b / 2 - 12, ScreenStift.TEXT, g);
         s.rect(x + b / 2 + 2, y + 4 + g, 4 * g, 4 * g, ScreenStift.ORANGE);
-        s.eingepasst(t("wand.verbraucht", ScreenStift.menge(minus)), x + b / 2 + 4 + 5 * g, y + 4, b / 2 - 12, ScreenStift.TEXT, g);
+        s.eingepasst(kurz(t("wand.verbraucht", ScreenStift.menge(minus)), "-" + ScreenStift.menge(minus), (b / 2 - 12) / g), x + b / 2 + 4 + 5 * g, y + 4, b / 2 - 12, ScreenStift.TEXT, g);
         float unten = zeile + 4;
         s.kurve(x + 4, y + zeile + 6, b - 8, hoch - zeile - unten - 10, d.getLongArray("plus"), d.getLongArray("minus"), w > 230 ? 2 : 1.5f, ganz ? 1 : 0.75f);
         float by = y + hoch - unten;
@@ -201,7 +208,12 @@ public final class GrossbildScreenZeichner implements BlockEntityRenderer<Grossb
         double a = max == 0 ? 0 : (double) da / max;
         s.ebene(3);
         s.rect(x + 4, by, (float) ((b - 8) * a), zeile, a < 0.1 ? 0x9A3328 : 0x245F8C);
-        s.mittig(s.passend(max == 0 ? t("pult.kein_akku") : t("wand.speicher", ScreenStift.menge(da), ScreenStift.menge(max), ScreenStift.prozent(a)), (b - 10) / g), x + b / 2, by + g, ScreenStift.TEXT, g);
+        s.mittig(s.passend(max == 0 ? t("pult.kein_akku") : kurz(t("wand.speicher", ScreenStift.menge(da), ScreenStift.menge(max), ScreenStift.prozent(a)), ScreenStift.menge(da) + ", " + ScreenStift.prozent(a), (b - 10) / g), (b - 10) / g), x + b / 2, by + g, ScreenStift.TEXT, g);
+    }
+
+    /** Auf kleinen Wänden nur die Zahl. */
+    private Component kurz(Component lang, String kurz, float platz) {
+        return s.schrift.width(lang) * 0.75f <= platz ? lang : Component.literal(kurz);
     }
 
     private void zahlen(CompoundTag d, float x, float y, float b, float hoch) {
@@ -225,24 +237,27 @@ public final class GrossbildScreenZeichner implements BlockEntityRenderer<Grossb
         ListTag l = d.getList("liste", Tag.TAG_COMPOUND);
         kachel(x, y, b, hoch);
         if (l.isEmpty()) {
-            s.mittig(t("wand.keine_stoerung"), x + b / 2, y + hoch / 2 - 4, ScreenStift.GRUEN, spalten > 1 ? 1.5f : 1);
+            s.mittig(t(wartet(d) ? "wand.wartet" : "wand.keine_stoerung"), x + b / 2, y + hoch / 2 - 4, wartet(d) ? ScreenStift.GELB : ScreenStift.GRUEN, spalten > 1 ? 1.5f : 1);
             return;
         }
-        if (b / spalten < 130) {
+        int reihen = Math.max(1, (int) ((hoch - 2) / 12));
+        if (b / spalten < 130 || l.size() <= reihen) {
             spalten = 1;
         }
-        int reihen = Math.max(1, (int) ((hoch - 2) / 12));
         float sb = b / spalten;
         for (int i = 0; i < reihen * spalten && i < l.size(); i++) {
             CompoundTag e = l.getCompound(i);
             float ex = x + i / reihen * sb;
             float ey = y + 2 + i % reihen * 12;
             s.item(bild(e.getInt("b")), ex + 4, ey, 10);
-            Component text = Component.translatable(e.getString("t"));
+            Component text = Component.Serializer.fromJson(e.getString("t"), net.minecraft.client.Minecraft.getInstance().level.registryAccess());
+            text = text == null ? Component.empty() : text;
             Component name = Component.Serializer.fromJson(e.getString("n"), net.minecraft.client.Minecraft.getInstance().level.registryAccess());
-            float tb = Math.min(s.schrift.width(text), sb * 0.45f);
+            float nb = name == null ? 0 : Math.min(s.schrift.width(name), sb * 0.42f);
+            float tb = Math.min(s.schrift.width(text), sb - nb - 27);
             s.eingepasst(name == null ? Component.empty() : name, ex + 17, ey + 1, sb - tb - 27, ScreenStift.TEXT, 1);
-            s.rechtsbuendig(s.passend(text, tb), ex + sb - 5, ey + 1, ScreenStift.lesbar(e.getInt("c")), 1);
+            float g = Math.max(0.7f, Math.min(1, tb / s.schrift.width(text)));
+            s.rechtsbuendig(s.passend(text, tb / g), ex + sb - 5, ey + 1, ScreenStift.lesbar(e.getInt("c")), g);
         }
     }
 
@@ -354,13 +369,15 @@ public final class GrossbildScreenZeichner implements BlockEntityRenderer<Grossb
             }
             ListTag waren = e.getList("waren", Tag.TAG_COMPOUND);
             float sb = (kb - 10) / Math.max(1, Math.min(4, waren.size()));
-            float ig = Math.min(14, kh - 15);
+            // Bei vier Waren bleibt neben dem Bild kein Platz, dann kleinere Bilder und Zahlen
+            float ig = Math.min(sb < 34 ? 9 : 14, kh - 15);
+            float zg = sb < 34 ? 0.7f : 1;
             for (int k = 0; k < waren.size() && k < 4; k++) {
                 CompoundTag v = waren.getCompound(k);
                 float ix = x + 7 + k * sb;
                 long fehlt = v.getLong("fehlt");
                 s.item(bild(v.getInt("b")), ix, ky + 12, ig);
-                s.eingepasst(fehlt == 0 ? f("✔") : f(ScreenStift.menge(fehlt)), ix + ig + 1, ky + 12 + (ig - 7) / 2, sb - ig - 1, fehlt == 0 ? ScreenStift.GRUEN : ScreenStift.TEXT, 1);
+                s.eingepasst(fehlt == 0 ? f("✔") : f(ScreenStift.menge(fehlt)), ix + ig + 1, ky + 12 + (ig - 7) / 2, sb - ig - 1, fehlt == 0 ? ScreenStift.GRUEN : ScreenStift.TEXT, zg);
             }
             s.ebene(3);
             s.rect(x + 3, ky + kh - 2, kb - 3, 2, ScreenStift.TIEF);

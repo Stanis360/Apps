@@ -1,4 +1,7 @@
 {
+ "text.bunkerwerk.passt_nicht": ["Passt zu keinem Rezept", "Fits no recipe"],
+ "text.bunkerwerk.pult.wartet": ["Maschinen, die gerade warten: %1$s", "Machines waiting right now: %1$s"],
+ "text.bunkerwerk.wand.wartet": ["Etwas wartet", "Something waits"],
  "text.bunkerwerk.fehlt": ["Es fehlt: %1$s", "Missing: %1$s"],
  "text.bunkerwerk.menue.suche": ["Suchen …", "Search …"],
  "text.bunkerwerk.menue.nichts": ["Nichts gefunden", "Nothing found"],

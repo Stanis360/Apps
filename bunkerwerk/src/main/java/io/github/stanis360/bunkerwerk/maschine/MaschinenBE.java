@@ -482,7 +482,7 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
     /** Nennt die erste Zutat, die dem gewählten Rezept fehlt, sonst dem, für das am meisten daliegt. */
     private Component fehlend() {
         RecipeHolder<Rezept> g = Rezepte.finde(level, gewaehlt);
-        Component bester = zustand.text();
+        Component bester = Component.translatable("text.bunkerwerk.passt_nicht");
         int meiste = 0;
         for (RecipeHolder<Rezept> h : g != null ? List.of(g) : Rezepte.von(level, art().id())) {
             int da = 0;

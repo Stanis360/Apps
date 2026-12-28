@@ -256,8 +256,9 @@ public final class PultScreen extends WerksScreen<PultMenu> {
         ueberschrift(t("pult.stoerungen"), 8, 137, 160);
         mulde(6, 148, 236, 84);
         if (l.isEmpty()) {
-            zeichen(Zeichen.HAKEN, 118, 170, ScreenStift.GRUEN);
-            s.mittig(t("pult.alles_gut"), 124, 186, ScreenStift.LEISE, 1);
+            int wartet = menu.daten.getIntArray("zahl").length > 2 ? menu.daten.getIntArray("zahl")[2] : 0;
+            zeichen(wartet > 0 ? Zeichen.UHR : Zeichen.HAKEN, 118, 170, wartet > 0 ? ScreenStift.GELB : ScreenStift.GRUEN);
+            s.mittig(wartet > 0 ? t("pult.wartet", wartet) : t("pult.alles_gut"), 124, 186, ScreenStift.LEISE, 1);
             return;
         }
         int oben = rollen(rolleStoerung, 7, 149, 234, 20, 4, l.size());
@@ -278,7 +279,7 @@ public final class PultScreen extends WerksScreen<PultMenu> {
         s.item(bild(t.getInt("b")), x + 5, y + 2, 16);
         int platz = b - (k.isEmpty() ? 60 : 98);
         s.eingepasst(lesen(t.getString("n")), x + 25, y + 2, platz, vorbei ? ScreenStift.LEISE : ScreenStift.TEXT, 1);
-        s.eingepasst(Component.translatable(t.getString("t")), x + 25, y + 11, platz, vorbei ? 0x66717D : ScreenStift.lesbar(t.getInt("c")), 0.85f);
+        s.eingepasst(lesen(t.getString("t")), x + 25, y + 11, platz, vorbei ? 0x66717D : ScreenStift.lesbar(t.getInt("c")), 0.85f);
         int rechts = x + b - (k.isEmpty() ? 4 : 42);
         Component seit = vorbei ? t("pult.dauerte", ScreenStift.dauer(t.getInt("seit") - t.getInt("bis"))) : t("pult.seit", ScreenStift.dauer(t.getInt("seit")));
         s.rechtsbuendig(seit, rechts, y + 3, ScreenStift.LEISE, 0.75f);

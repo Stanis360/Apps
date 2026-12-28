@@ -150,6 +150,14 @@ public final class ZentralenClient {
 
     @EventBusSubscriber(modid = Bunkerwerk.ID, value = Dist.CLIENT)
     static final class ImSpiel {
+        /** Sortierknöpfe anderer Mods richten sich nach den Inventarplätzen. Am Pult sind die meist ausgeblendet, der Knopf läge mitten im Bild. */
+        @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+        static void knoepfe(net.neoforged.neoforge.client.event.ScreenEvent.Init.Post e) {
+            if (e.getScreen() instanceof PultScreen) {
+                java.util.List.copyOf(e.getListenersList()).stream().filter(k -> k.getClass().getName().startsWith("invtweaks.")).forEach(e::removeListener);
+            }
+        }
+
         private ImSpiel() {}
 
         @SubscribeEvent

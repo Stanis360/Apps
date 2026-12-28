@@ -96,6 +96,10 @@ public final class GeraeteScreen extends WerksScreen<WerksMenu> {
         ListTag waren = d.getList("waren", Tag.TAG_COMPOUND);
         Component meldung = lesen(d.getString("meldung"));
         boolean mitMeldung = !meldung.getString().isEmpty() && !meldung.getString().equals(Zustand.values()[d.getInt("zustand")].text().getString());
+        // Manche Geräte melden dasselbe, was schon im Balken steht
+        for (Tag e : balken) {
+            mitMeldung &= !lesen(((CompoundTag) e).getString("text")).getString().equals(meldung.getString());
+        }
         int spalten = waren.size() > 1 ? 2 : 1;
         int hoehe = balken.size() * 14 + zeilen.size() * 11 + (waren.size() + spalten - 1) / spalten * 21 + (mitMeldung ? 12 : 0);
         int platz = unten - oben;

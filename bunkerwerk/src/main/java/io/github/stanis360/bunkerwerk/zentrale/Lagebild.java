@@ -58,6 +58,8 @@ public final class Lagebild {
         final Item bild;
         final Component name;
         final String text;
+        /** Genauer als {@link #text}, etwa welche Zutat fehlt. Ändert sich, solange die Störung offen ist. */
+        Component genau;
         final int farbe;
         final long seit;
         long bis;
@@ -67,6 +69,7 @@ public final class Lagebild {
             this.bild = bild;
             this.name = name;
             this.text = text;
+            this.genau = Component.translatable(text);
             this.farbe = farbe;
             this.seit = seit;
         }
@@ -78,7 +81,7 @@ public final class Lagebild {
             }
             t.putInt("b", BuiltInRegistries.ITEM.getId(bild));
             t.putString("n", Component.Serializer.toJson(name, p));
-            t.putString("t", text);
+            t.putString("t", Component.Serializer.toJson(genau, p));
             t.putInt("c", farbe);
             // Sekunden, damit nicht jeder Tick etwas Neues ist
             t.putInt("seit", (int) ((jetzt - seit) / 20));
@@ -214,6 +217,12 @@ public final class Lagebild {
                     neu.add(s);
                     gemeldet.put(p, jetzt);
                 }
+            }
+        }
+        for (WerksBE be : geraete) {
+            Stoerung s = offen.get(ort(be));
+            if (s != null && be.zustand() == Zustand.FEHLT) {
+                s.genau = be.meldung();
             }
         }
         klemmt.keySet().retainAll(da);

@@ -254,7 +254,10 @@ public abstract class WerksScreen<M extends AbstractContainerMenu> extends Abstr
 
     /** Kleine Zahl unten rechts über einem 16×16-Bild. */
     protected void anzahl(String n, int x, int y, int farbe) {
-        float g = Math.clamp(16f / font.width(n), 0.6f, 0.8f);
+        // Nur Größen, bei denen ein Schriftpunkt ganze Bildpunkte füllt, sonst verschwimmt die Zahl
+        double f = minecraft.getWindow().getGuiScale();
+        double teile = Math.max(1, Math.floor(f * Math.min(0.8, 17.0 / font.width(n)) + 0.01));
+        float g = f < 2 ? 0.75f : (float) (teile / f);
         s.g.pose().pushPose();
         s.g.pose().translate(0, 0, 200);
         float tx = x + 17 - font.width(n) * g;
