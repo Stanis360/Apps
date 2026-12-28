@@ -241,7 +241,7 @@ public final class KraftwerkTests {
                     double mehr = 1 + 0.15 * ertrag;
                     double strom = (double) r.ticks() * r.fe() * Stufe.verbrauch(stufe) * Math.pow(0.75, 4 - ertrag) * Math.pow(1.4, ertrag);
                     double ein = r.eingaben().stream().mapToDouble(z -> z.anzahl() * billigster(level, z.zutat())).sum();
-                    double aus = r.ausgaben().stream().mapToDouble(a -> a.anzahl() * a.chance() * Leerenwert.steckt(level, a.item())).sum() * mehr;
+                    double aus = r.ausgaben().stream().mapToDouble(a -> a.anzahl() * a.chance() * Leerenwert.aufwand(level, a.item())).sum() * mehr;
                     double gas = r.fluessigAus().stream().mapToDouble(f -> f.menge() * Leerenwert.brennwert(f.fluid())).sum() * mehr;
                     double gasEin = r.fluessigEin().stream().mapToDouble(f -> f.menge() * Leerenwert.brennwert(f.fluid())).sum();
                     geprueft++;
@@ -256,20 +256,20 @@ public final class KraftwerkTests {
         // Werkbank und Ofen dürfen den Wert auch nicht vermehren, sonst ließe er sich dort hochtreiben.
         for (var halter : level.getRecipeManager().getRecipes()) {
             ItemStack aus = halter.value() instanceof Rezept ? ItemStack.EMPTY : halter.value().getResultItem(level.registryAccess());
-            double w = aus.isEmpty() ? 0 : Leerenwert.steckt(level, aus.getItem());
+            double w = aus.isEmpty() ? 0 : Leerenwert.aufwand(level, aus.getItem());
             double ein = halter.value().getIngredients().stream().filter(i -> !i.isEmpty()).mapToDouble(i -> billigster(level, i)).sum();
             if (w > 1 && !halter.value().getIngredients().isEmpty() && aus.getCount() * w > ein * 1.001 + 0.01) {
                 schlecht.add(halter.id() + ": " + aus.getCount() * w + " aus " + ein);
             }
         }
         Leerenwert.funde((item, fe) -> {
-            if (Leerenwert.steckt(level, item) > fe * 1.001) {
+            if (Leerenwert.aufwand(level, item) > fe * 1.001) {
                 schlecht.add("Fund " + item);
             }
         });
         for (Item i : BuiltInRegistries.ITEM) {
-            double w = Leerenwert.steckt(level, i);
-            if (!(w > 0) || w > Leerenwert.GROESSTER || w * zurueck >= WeltmaschineBE.preis(i)) {
+            double w = Leerenwert.aufwand(level, i);
+            if (!(w > 0) || w * zurueck >= WeltmaschineBE.preis(level, i)) {
                 schlecht.add("Weltmaschine " + i + ": " + w);
             }
         }
@@ -293,8 +293,8 @@ public final class KraftwerkTests {
     private static double billigster(Level level, Ingredient i) {
         return Arrays.stream(i.getItems()).mapToDouble(s -> {
             ItemStack rest = s.hasCraftingRemainingItem() ? s.getCraftingRemainingItem() : ItemStack.EMPTY;
-            double w = Leerenwert.steckt(level, s.getItem());
-            return rest.isEmpty() ? w : Math.max(0, w - Leerenwert.steckt(level, rest.getItem()));
+            double w = Leerenwert.aufwand(level, s.getItem());
+            return rest.isEmpty() ? w : Math.max(0, w - Leerenwert.aufwand(level, rest.getItem()));
         }).min().orElse(0);
     }
 }

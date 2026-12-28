@@ -531,7 +531,7 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
             }
             flaechen.add(new Flaeche(leftPos + x, topPos + y, 16, 16, b -> filterSetzen(nr, menu.getCarried())));
             if (id.isEmpty()) {
-                text(g, t("leere.filter"), x + 21, y + 4, Farben.FUGE, 80);
+                text(g, t("leere.filter.frei"), x + 21, y + 4, Farben.FUGE, 80);
                 hinweis(leftPos + x, topPos + y, 100, 16, t("leere.filter"), grau("leere.filter.leer"));
                 continue;
             }
@@ -614,8 +614,8 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
             Item i = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
             g.renderFakeItem(new ItemStack(i), leftPos + 88, topPos + 29);
             text(g, Component.literal(Farben.kurz(z.getLong("soll")) + "×"), 107, 28, Farben.TEXT, 50);
-            text(g, Component.literal(Farben.kurz(WeltmaschineBE.preis(i)) + " FE"), 107, 38, Farben.LEISE, 52);
-            hinweis(leftPos + 84, topPos + 24, 76, 26, i.getDescription(), grau("welt.preis", Farben.kurz(WeltmaschineBE.preis(i))));
+            text(g, Component.literal(Farben.kurz(WeltmaschineBE.preis(minecraft.level, i)) + " FE"), 107, 38, Farben.LEISE, 52);
+            hinweis(leftPos + 84, topPos + 24, 76, 26, i.getDescription(), grau("welt.preis", Farben.kurz(WeltmaschineBE.preis(minecraft.level, i))));
         }
         liegend(g, 84, 52, 76, 5, z.getFloat("fortschritt"), Farben.BLAU);
         int v = z.getInt("vorrat");
@@ -627,7 +627,7 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
         zeile(g, 24, 119, 194, t(z.getBoolean("netz") ? "welt.offen" : "anlage.netz.aus"), z.getBoolean("netz") ? Farben.kurz(z.getLong("offen")) : "", z.getBoolean("netz") ? Farben.BLAU : Farben.LEISE);
         ItemStack da = minecraft.player.containerMenu.getCarried();
         if (!da.isEmpty() && ueber(leftPos + 24, topPos + 34, 54, 54)) {
-            hinweis = List.of(WeltmaschineBE.erlaubt(da) ? grau("welt.preis", Farben.kurz(WeltmaschineBE.preis(da.getItem()))) : t("welt.verboten").withStyle(ChatFormatting.RED));
+            hinweis = List.of(WeltmaschineBE.erlaubt(da) ? grau("welt.preis", Farben.kurz(WeltmaschineBE.preis(minecraft.level, da.getItem()))) : t("welt.verboten").withStyle(ChatFormatting.RED));
         } else {
             hinweis(leftPos + 24, topPos + 22, 54, 10, t("welt.vorlagen"), grau("welt.vorlagen.hinweis"));
         }

@@ -14,7 +14,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
+import net.minecraft.Util;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,6 +30,9 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
 /**
  * Was ein Gegenstand im Leerenkraftwerk wert ist: der Strom, der auf dem billigsten Weg zu ihm mindestens in ihm steckt.
@@ -39,8 +44,10 @@ import net.minecraft.world.level.material.Fluid;
 public final class Leerenwert {
     /** FE für Bruchstein und alles, was weder Herkunft noch Nutzen in einem Rezept hat. */
     public static final double KLEINSTER = 10;
-    /** Mehr zählt nie. Die Weltmaschine verlangt für jedes Stück mindestens so viel. */
+    /** Mehr bringt kein einzelnes Stück. */
     public static final double GROESSTER = 1_000_000;
+    /** Grenze der Rechnung, damit auch die Weltmaschine noch in Long rechnen kann. */
+    private static final double UNENDLICH = 1e15;
     /** Höchste Stufe mit vier Sparmodulen. */
     public static final double SPARSAM = Stufe.verbrauch(Stufe.HOECHSTE) * Math.pow(0.75, 4);
     /** Zwei Ertragsmodule. */
@@ -56,7 +63,7 @@ public final class Leerenwert {
     private static final Set<DataComponentType<?>> HARMLOS = Set.of(DataComponents.DAMAGE, DataComponents.ENCHANTMENTS, DataComponents.STORED_ENCHANTMENTS, DataComponents.CUSTOM_NAME, DataComponents.REPAIR_COST, DataComponents.TRIM,
             DataComponents.POTION_CONTENTS, DataComponents.DYED_COLOR, DataComponents.LORE, DataComponents.UNBREAKABLE, DataComponents.SUSPICIOUS_STEW_EFFECTS);
 
-    private record Stand(Object quelle, int anzahl, double[] wert, long[] geprueft) {}
+    public record Stand(Object quelle, int anzahl, CompletableFuture<double[]> wert, long[] geprueft) {}
 
     private static final Map<RecipeManager, Stand> MERKER = new WeakHashMap<>();
 
@@ -70,9 +77,14 @@ public final class Leerenwert {
     /** Ein Rezept auf Zahlen gebracht: je Zutat die möglichen Gegenstände, was von ihnen übrig bleibt, und was herauskommt. */
     private record Weg(int[][] zutaten, int[][] reste, double[] mengen, int[] aus, double[] ausMengen, double stueck, double strom) {}
 
-    /** FE, die in einem Stück stecken. */
+    /** FE, die ein Stück für das Leerenkraftwerk wert ist. */
     public static double steckt(Level level, Item item) {
-        double[] w = stand(level).wert;
+        return Math.min(GROESSTER, aufwand(level, item));
+    }
+
+    /** Dasselbe ohne Grenze. Neunfach gepresste Blöcke kommen hier weit über die Million, und das müssen sie, denn man kann sie wieder zerlegen. */
+    public static double aufwand(Level level, Item item) {
+        double[] w = stand(level).wert.join();
         int i = BuiltInRegistries.ITEM.getId(item);
         return i < w.length ? w[i] : KLEINSTER;
     }
@@ -84,7 +96,18 @@ public final class Leerenwert {
         return s.getComponentsPatch().entrySet().stream().allMatch(e -> HARMLOS.contains(e.getKey()));
     }
 
-    private static synchronized Stand stand(Level level) {
+    /** In einem großen Pack dauert die Rechnung eine Sekunde. Darum läuft sie nach dem Laden der Rezepte nebenher und nicht erst beim ersten Zugriff. */
+    public static void anmelden() {
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> stand(e.getServer().overworld()));
+        NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent e) -> {
+            if (e.getPlayer() == null) {
+                stand(e.getPlayerList().getServer().overworld());
+            }
+        });
+    }
+
+    /** Fängt mit der Rechnung an, wenn es neue Rezepte gibt. */
+    public static synchronized Stand stand(Level level) {
         RecipeManager m = level.getRecipeManager();
         Stand s = MERKER.get(m);
         long jetzt = level.getGameTime() / 100;
@@ -95,10 +118,13 @@ public final class Leerenwert {
         Object quelle = unsere.isEmpty() ? null : unsere.getFirst();
         int anzahl = m.getRecipes().size();
         if (s == null || s.quelle != quelle || s.anzahl != anzahl) {
-            long start = System.nanoTime();
-            s = new Stand(quelle, anzahl, rechnen(level, m), new long[1]);
+            s = new Stand(quelle, anzahl, CompletableFuture.supplyAsync(() -> {
+                long start = System.nanoTime();
+                double[] w = rechnen(level, m);
+                Leerenwerk.LOG.info("Leerenwerte aus {} Rezepten in {} ms berechnet", anzahl, (System.nanoTime() - start) / 1_000_000);
+                return w;
+            }, Util.backgroundExecutor()), new long[1]);
             MERKER.put(m, s);
-            Leerenwerk.LOG.info("Leerenwerte aus {} Rezepten in {} ms berechnet", anzahl, (System.nanoTime() - start) / 1_000_000);
         }
         s.geprueft[0] = jetzt;
         return s;
@@ -108,7 +134,12 @@ public final class Leerenwert {
         int n = BuiltInRegistries.ITEM.size();
         double[] w = new double[n];
         Arrays.fill(w, Double.POSITIVE_INFINITY);
-        BuiltInRegistries.ITEM.getTagOrEmpty(BILLIG).forEach(h -> w[nr(h.value())] = KLEINSTER);
+        // Bruchstein gibt es umsonst und in jeder Menge. Er behält seinen Wert, auch wenn ein fremdes Rezept ihn noch billiger macht.
+        boolean[] fest = new boolean[n];
+        BuiltInRegistries.ITEM.getTagOrEmpty(BILLIG).forEach(h -> {
+            w[nr(h.value())] = KLEINSTER;
+            fest[nr(h.value())] = true;
+        });
         funde((item, fe) -> w[nr(item)] = Math.min(w[nr(item)], fe));
         List<Weg> wege = new ArrayList<>();
         for (RecipeHolder<?> h : m.getRecipes()) {
@@ -122,7 +153,7 @@ public final class Leerenwert {
                 Leerenwerk.LOG.debug("Rezept {} übersprungen", h.id(), e);
             }
         }
-        verteilen(wege, w);
+        verteilen(wege, w, fest);
         // Was nun noch offen ist, entsteht aus nichts Bekanntem: Erze, Beute, Pflanzen. Das ist so viel wert wie das, was man daraus machen kann.
         boolean[] offen = new boolean[n];
         for (int i = 0; i < n; i++) {
@@ -150,7 +181,7 @@ public final class Leerenwert {
                     if (Arrays.stream(r.zutaten[i]).allMatch(z -> offen[z] || w[z] * 1.001 >= soll)) {
                         for (int j = 0; j < r.zutaten[i].length; j++) {
                             int z = r.zutaten[i][j];
-                            double mitRest = Math.min(GROESSTER, soll + (r.reste[i][j] < 0 || r.reste[i][j] == z ? 0 : w[r.reste[i][j]]));
+                            double mitRest = Math.min(UNENDLICH, soll + (r.reste[i][j] < 0 || r.reste[i][j] == z ? 0 : w[r.reste[i][j]]));
                             if (offen[z] && w[z] < mitRest) {
                                 w[z] = mitRest;
                                 neu = true;
@@ -164,7 +195,7 @@ public final class Leerenwert {
     }
 
     /** Senkt die Werte so lange, bis kein Rezept mehr einen billigeren Weg zeigt. */
-    private static void verteilen(List<Weg> wege, double[] w) {
+    private static void verteilen(List<Weg> wege, double[] w, boolean[] fest) {
         boolean neu = true;
         for (int runde = 0; neu && runde < RUNDEN; runde++) {
             neu = false;
@@ -173,10 +204,10 @@ public final class Leerenwert {
                 for (int i = 0; i < r.zutaten.length && summe < Double.POSITIVE_INFINITY; i++) {
                     summe += r.mengen[i] * kleinster(r.zutaten[i], r.reste[i], w);
                 }
-                double je = Math.clamp(summe / r.stueck, 1, GROESSTER);
+                double je = Math.clamp(summe / r.stueck, 1, UNENDLICH);
                 if (summe < Double.POSITIVE_INFINITY) {
                     for (int a : r.aus) {
-                        if (je < w[a]) {
+                        if (je < w[a] && !fest[a]) {
                             neu |= je < w[a] * 0.9999;
                             w[a] = je;
                         }

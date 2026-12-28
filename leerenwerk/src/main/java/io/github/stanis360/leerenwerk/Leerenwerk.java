@@ -15,6 +15,7 @@ public final class Leerenwerk {
 
     public Leerenwerk(IEventBus bus) {
         Register.anmelden(bus);
+        io.github.stanis360.leerenwerk.kraftwerk.Leerenwert.anmelden();
         Leben.anmelden(bus);
         bus.addListener(Netz::anmelden);
         bus.addListener(Faehigkeiten::anmelden);
