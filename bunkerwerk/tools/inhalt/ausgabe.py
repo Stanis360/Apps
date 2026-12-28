@@ -127,7 +127,7 @@ def main(ziel, schreib):
         raus(f"bunkerwerk/recipe/{pfad}.json", r)
     for (art, tag), werte in tags().items():
         ns, p = tag.split(":")
-        raus(f"{ns}/tags/{art}/{p}.json", {"values": [{"id": w, "required": False} if "chorus" in w or w.startswith("#c:seeds") else w for w in werte]})
+        raus(f"{ns}/tags/{art}/{p}.json", {"values": [{"id": w, "required": False} if w == "#c:seeds" else w for w in werte]})
     for n, liste in WUCHS.items():
         raus(f"lebendeswerkzeug/tags/item/growth_{n}.json", {"values": [{"id": f"#c:ingots/{x}", "required": False} for x in liste]})
     raus("lebendeswerkzeug/data_maps/item/food.json", {"replace": False, "values": {

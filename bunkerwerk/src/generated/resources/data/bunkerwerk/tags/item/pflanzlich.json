@@ -25,10 +25,7 @@
   "minecraft:pink_petals",
   "minecraft:vine",
   "minecraft:cocoa_beans",
-  {
-   "id": "minecraft:chorus_fruit",
-   "required": false
-  },
+  "minecraft:chorus_fruit",
   "bunkerwerk:algen"
  ]
 }
