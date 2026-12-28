@@ -104,11 +104,11 @@ def bloecke():
         t = f"{ID}block/{name}"
         m = {"parent": "minecraft:block/cube_all", "textures": {"all": t}}
         rund = "down up north south west east".split()
-        if name == "reinraumglas" or name == "weltglas":
+        if name in ("reinraumglas", "weltglas", "sternglas"):
             m["render_type"] = "minecraft:translucent"
         elif art == "gitter":
             m["render_type"] = "minecraft:cutout"
-        elif name == "reinraumlicht":
+        elif name in ("reinraumlicht", "sternlicht"):
             m = {"parent": "minecraft:block/block", "textures": {"particle": t, "all": t}, "elements": [leucht("#all", rund)]}
         elif name == "reinraumlichtstreifen":
             m = {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": {"particle": t, "all": t, "leucht": t + "_leucht"}, "elements": [wuerfel("#all"), leucht("#leucht", rund)]}

@@ -54,6 +54,8 @@ public final class Anlagen {
         anlage("akku", AkkuBE::new);
         anlage("tank", TankBE::new);
         anlage("weltmaschine", WeltmaschineBE::new);
+        anlage("versandrampe", io.github.stanis360.leerenwerk.versand.VersandrampeBE::new);
+        anlage("sternenherz", io.github.stanis360.leerenwerk.versand.SternenherzBE::new);
         anlage("erdwaerme", ErdwaermeBE::new);
         anlage("leerenkraftwerk", LeerenkraftwerkBE::new);
     }

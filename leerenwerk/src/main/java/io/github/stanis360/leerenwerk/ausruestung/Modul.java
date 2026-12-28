@@ -11,7 +11,9 @@ public enum Modul {
     TEMPO(Teil.HOSE), STUFENSTEIGER(Teil.STIEFEL), SPRUNG(Teil.STIEFEL), DAEMPFER(Teil.STIEFEL),
     GLUECK(Teil.BOHRER), BEHUTSAM(Teil.BOHRER), ME_SENDER(Teil.BOHRER),
     /** Vergrößert nur den Speicher und darf darum mehrfach hinein. */
-    ZUSATZAKKU(Teil.HELM, Teil.JACKE, Teil.HOSE, Teil.STIEFEL, Teil.BOHRER);
+    ZUSATZAKKU(Teil.HELM, Teil.JACKE, Teil.HOSE, Teil.STIEFEL, Teil.BOHRER),
+    /** Belohnung der Großaufträge: Der Strom geht nie aus. */
+    STERNAKKU(Teil.HELM, Teil.JACKE, Teil.HOSE, Teil.STIEFEL, Teil.BOHRER);
 
     public enum Teil {
         HELM, JACKE, HOSE, STIEFEL, BOHRER;
@@ -35,12 +37,17 @@ public enum Modul {
         return this == ZUSATZAKKU;
     }
 
+    /** Akkus wirken immer, da gibt es nichts umzuschalten. */
+    public boolean schaltbar() {
+        return this != ZUSATZAKKU && this != STERNAKKU;
+    }
+
     public String wort() {
         return name().toLowerCase(java.util.Locale.ROOT);
     }
 
     public String id() {
-        return this == ZUSATZAKKU ? "zusatzakku" : (teile.contains(Teil.BOHRER) ? "bohrermodul_" : "anzugmodul_") + wort();
+        return !schaltbar() ? wort() : (teile.contains(Teil.BOHRER) ? "bohrermodul_" : "anzugmodul_") + wort();
     }
 
     @Nullable

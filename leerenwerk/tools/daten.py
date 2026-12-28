@@ -40,7 +40,7 @@ def gegenstaende():
         aus += [(f"staub_{ident}", f"{de}staub", f"{en} Dust", "metall"), (f"platte_{ident}", f"{de}platte", f"{en} Plate", "metall")]
         if ident in I.DRAEHTE:
             aus.append((f"draht_{ident}", f"{de}draht", f"{en} Wire", "metall"))
-    for gruppe, liste in (("mineral", I.MINERALE), ("bauteil", I.BAUTEILE), ("elektronik", I.ELEKTRONIK), ("technik", I.TECHNIK), ("welt", I.WELTTEILE), ("ausruestung", I.AUSRUESTUNG)):
+    for gruppe, liste in (("mineral", I.MINERALE), ("bauteil", I.BAUTEILE), ("elektronik", I.ELEKTRONIK), ("technik", I.TECHNIK), ("welt", I.WELTTEILE), ("ausruestung", I.AUSRUESTUNG), ("welt", I.STERNE)):
         aus += [(*z, gruppe) for z in liste]
     return aus
 
@@ -166,7 +166,7 @@ def main():
     for b in metallbloecke() + [(x[0],) for x in I.BLOECKE] + [("leitwarte",)]:
         schreibe(DATEN / f"loot_table/blocks/{b[0]}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": voll(b[0])}],
                  "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
-    funde = [voll(f) for f, _ in I.KRAN] + [voll(f) for _, s in I.BOHRER for f, _ in s]
+    funde = [voll(zerlege(p)[1]) for a in I.AUFTRAEGE for p in a[5]] + [voll(f) for f, _ in I.KRAN] + [voll(f) for _, s in I.BOHRER for f, _ in s]
     # Jede verwendete Id muss es geben
     bekannt = {voll(i) for i in ids} | {voll(f[0]) for f in I.FLUESSIG}
     text = "\n".join(p.read_text() for p in DATEN.rglob("*.json"))
@@ -175,6 +175,7 @@ def main():
         raise SystemExit(f"Unbekannt: {sorted(fehlt)}")
     schreibe(ZIEL / "leerenwerk/inhalt.json", {
         "bohrer": [{"tiefe": t, "funde": [{"id": voll(f), "gewicht": g} for f, g in s]} for t, s in I.BOHRER], "kran": [{"id": voll(f), "gewicht": g} for f, g in I.KRAN],
+        "auftraege": [{"id": a[0], "rang": a[3], "siegel": a[4], "posten": [{"id": voll(zerlege(p)[1]), "menge": zerlege(p)[0]} for p in a[5]]} for a in I.AUFTRAEGE],
         "items": [d[0] for d in dinge], "gruppen": {d[0]: d[3] for d in dinge},
         "bloecke": [{"id": b[0], "art": b[3], "licht": b[4]} for b in I.BLOECKE] + [{"id": b[0], "art": "metall", "licht": 0} for b in metallbloecke()],
         "fluessig": [{"id": f[0], "farbe": f[3], "gas": bool(f[4]), "brennwert": I.BRENNWERT.get(f[0], 0)} for f in I.FLUESSIG],
@@ -197,6 +198,8 @@ def main():
         de[f"item.leerenwerk.eimer_{f[0]}"], en[f"item.leerenwerk.eimer_{f[0]}"] = f"{f[1]}-Eimer", f"{f[2]} Bucket"
     for ident, d, e in I.FAMILIEN:
         de[f"leerenwerk.familie.{ident}"], en[f"leerenwerk.familie.{ident}"] = d, e
+    for a in I.AUFTRAEGE:
+        de[f"leerenwerk.auftrag.{a[0]}"], en[f"leerenwerk.auftrag.{a[0]}"] = a[1], a[2]
     for k, (d, e) in extra.items():
         de[k], en[k] = d, e
     for code, texte in (("de_de", de), ("de_at", de), ("de_ch", de), ("en_us", en)):

@@ -137,7 +137,7 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
         if (s.is(Register.item("modul_ueberlauf"))) {
             return module(s.getItem()) < 1;
         }
-        return s.is(Register.item("modul_tempo")) || s.is(Register.item("modul_spar"));
+        return s.is(Register.item("modul_tempo")) || s.is(Register.item("modul_spar")) || s.is(Register.item("modul_stern"));
     }
 
     public int module(net.minecraft.world.item.Item item) {
@@ -149,7 +149,7 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
     }
 
     public double tempo() {
-        return Stufe.tempo(stufe()) * (1 + 0.5 * module(Register.item("modul_tempo")));
+        return Stufe.tempo(stufe()) * (1 + 0.5 * module(Register.item("modul_tempo")) + 2 * module(Register.item("modul_stern")));
     }
 
     /** Strom je Vorgang im Verhältnis zum Rezept. */

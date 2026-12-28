@@ -131,7 +131,7 @@ public abstract class AnlagenBE extends BlockEntity implements MenuProvider, IIn
     }
 
     protected boolean modulPasst(ItemStack s) {
-        return s.is(Register.item("modul_tempo")) || s.is(Register.item("modul_spar"));
+        return s.is(Register.item("modul_tempo")) || s.is(Register.item("modul_spar")) || s.is(Register.item("modul_stern"));
     }
 
     /** Kraftwerke geben von selbst an alle Seiten ab, ein Akku nur an die eingestellten. */
@@ -207,7 +207,7 @@ public abstract class AnlagenBE extends BlockEntity implements MenuProvider, IIn
     }
 
     protected double tempo() {
-        return 1 + 0.5 * modul("modul_tempo");
+        return 1 + 0.5 * modul("modul_tempo") + 2 * modul("modul_stern");
     }
 
     protected double verbrauch() {
@@ -551,7 +551,7 @@ public abstract class AnlagenBE extends BlockEntity implements MenuProvider, IIn
     public Betrieb betrieb() {
         return switch (lage) {
             case "laeuft", "bereit", "auslauf", "restwaerme", "ohnestrom" -> Betrieb.LAEUFT;
-            case "wartet", "leer", "stromvoll", "tankvoll", "nacht" -> Betrieb.WARTET;
+            case "auswahl", "ware", "wartet", "leer", "stromvoll", "tankvoll", "nacht" -> Betrieb.WARTET;
             default -> Betrieb.STEHT;
         };
     }

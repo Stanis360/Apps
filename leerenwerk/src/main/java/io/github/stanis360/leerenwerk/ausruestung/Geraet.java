@@ -57,7 +57,7 @@ public interface Geraet extends IAEItemPowerStorage {
     // ------------------------------------------------------------ Strom
 
     static int strom(ItemStack s) {
-        return s.getOrDefault(Ausruestung.STROM.get(), 0);
+        return einbau(s).zahl(Modul.STERNAKKU) > 0 ? speicher(s) : s.getOrDefault(Ausruestung.STROM.get(), 0);
     }
 
     static int speicher(ItemStack s) {
@@ -65,6 +65,9 @@ public interface Geraet extends IAEItemPowerStorage {
     }
 
     static void setzen(ItemStack s, int menge) {
+        if (einbau(s).zahl(Modul.STERNAKKU) > 0) {
+            return;
+        }
         if (menge <= 0) {
             s.remove(Ausruestung.STROM.get());
         } else {

@@ -98,7 +98,7 @@ final class AusruestungScreen extends Screen {
             if (m == null) {
                 continue;
             }
-            boolean fest = m == Modul.ZUSATZAKKU;
+            boolean fest = !m.schaltbar();
             boolean ueber = drin(mx, my, fx, y + 5, 23, 24);
             g.fill(fx, y + 5, fx + 23, y + 29, ueber && !fest ? Farben.BLAU : Farben.RAND);
             g.fill(fx + 1, y + 6, fx + 22, y + 28, p.an() ? Farben.PLATTE_HELL : Farben.VERTIEFT);

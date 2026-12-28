@@ -624,6 +624,18 @@ s = (X + Y) % 16
 setze(p, s < 8, rgb(0x2B2F36) * (1 + (R16()[s < 8] - .5) * .08)[:, None])
 setze(p, s == 8, 0xFFDB6B)
 B["warnstreifen"] = p
+GOLDLINIE = 0xE7B33A
+p = B["reinraumplatte"].copy()
+setze(p, RAND, GOLDLINIE)
+setze(p, (np.abs(X - 7.5) + np.abs(Y - 7.5) < 3.2) | ((np.abs(X - 7.5) < 1) & (np.abs(Y - 7.5) < 5)) | ((np.abs(Y - 7.5) < 1) & (np.abs(X - 7.5) < 5)), GOLDLINIE)
+B["sternplatte"] = p
+p = B["reinraumglas"].copy()
+setze(p, RAND, GOLDLINIE)
+B["sternglas"] = p
+p = B["reinraumlicht"].copy()
+setze(p, RAND, GOLDLINIE)
+setze(p, rechteck(1, 1, 14, 14) & ~rechteck(2, 2, 13, 13), 0xFFF0C2)
+B["sternlicht"] = p
 B["weltgehaeuse"] = T["weltplatte"]
 p = leer()
 p[...] = [*rgb(0x7A4CF0), 60]

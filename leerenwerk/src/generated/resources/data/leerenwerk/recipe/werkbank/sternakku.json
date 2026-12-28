@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SBS",
+  "BNB",
+  "SBS"
+ ],
+ "key": {
+  "S": {
+   "item": "leerenwerk:sternsiegel"
+  },
+  "B": {
+   "item": "leerenwerk:zusatzakku"
+  },
+  "N": {
+   "item": "leerenwerk:nullkern"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:sternakku",
+  "count": 1
+ }
+}

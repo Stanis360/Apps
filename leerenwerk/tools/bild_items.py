@@ -830,6 +830,35 @@ def modul_ueberlauf():
     return modul(0xF0563C, "3.4554.3\n3..54..3\n3.5443.3\n3..43..3\n3......3\n33333333")
 
 
+def stern5(cx, cy, aussen, innen):
+    w = [np.pi / 5 * i - np.pi / 2 for i in range(10)]
+    return vieleck(*[(cx + (aussen if i % 2 == 0 else innen) * np.cos(a), cy + (aussen if i % 2 == 0 else innen) * np.sin(a)) for i, a in enumerate(w)])
+
+
+@m
+def modul_stern():
+    return modul(0xFFC933, "...55...\n..5555..\n55555555\n.544445.\n.44..44.\n.4....4.")
+
+
+@m
+def sternakku():
+    b = Bild().form(rechteck(5, 0, 10, 2), GOLD).form(rechteck(2, 2, 13, 15), 0x3A2A63)
+    b.fuell(stern5(7.5, 8.6, 5.2, 2.3), 0xFFC933).fuell(stern5(7.5, 8.6, 3, 1.3), 0xFFF3C0)
+    return b.fuell(rechteck(3, 3, 12, 3), 0xFFE08A)
+
+
+@m
+def sternsiegel():
+    b = Bild().form(ellipse(7.5, 7.5, 7), rampe(GOLD)).fuell(ellipse(7.5, 7.5, 5.4), 0x3A2A63)
+    return b.fuell(stern5(7.5, 7.8, 5, 2.2), 0xFFC933).fuell(stern5(7.5, 7.8, 2.8, 1.2), 0xFFF3C0)
+
+
+@m
+def leerenstern():
+    b = Bild().form(stern5(7.5, 8, 8, 3.4), 0x7A3CFF).fuell(stern5(7.5, 8, 5.4, 2.4), 0xE07BFF).fuell(stern5(7.5, 8, 3.2, 1.5), 0xFFFFFF)
+    return b.punkt(0x7BF0FF, (1, 2), (14, 3), (2, 13), (13, 14))
+
+
 @m
 def datenkarte():
     b = Bild().form(vieleck((0, 2), (13, 2), (15, 4), (15, 13), (0, 13)), WEISS).fuell(rechteck(1, 3, 13, 4), 0x2FB4F2)

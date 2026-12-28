@@ -1050,6 +1050,38 @@ def leerenkraftwerk(b):
     lichtband(b, 1.4)
 
 
+@anlage
+def versandrampe(b):
+    """Startplatz mit vier Leitschienen. Die Kiste zeichnet der Renderer."""
+    sockel(b)
+    b.k("huelle", 0, 1, 0, 16, 6, 16)
+    b.k("trim", 1, 6, 1, 15, 6.8, 15).k("dunkel", 3, 6.8, 3, 13, 7.2, 13)
+    b.f("*orange", "oben", 4, 4, 12, 12, 7.24).f("dunkel", "oben", 5, 5, 11, 11, 7.27).f("*licht", "oben", 6.5, 6.5, 9.5, 9.5, 7.3)
+    for x in (0, 13.4):
+        for z in (0, 13.4):
+            b.k("huelle", x, 6, z, x + 2.6, 22, z + 2.6).k("akzent", x, 22, z, x + 2.6, 23, z + 2.6)
+            ix = x + 2.6 if x == 0 else x
+            b.k("*licht", min(ix, ix + (.3 if x == 0 else -.3)), 8, z + .9, max(ix, ix + (.3 if x == 0 else -.3)), 21, z + 1.7)
+    for q in ((2.6, 19, .6, 13.4, 20, 1.8), (2.6, 19, 14.2, 13.4, 20, 15.4), (.6, 19, 2.6, 1.8, 20, 13.4), (14.2, 19, 2.6, 15.4, 20, 13.4)):
+        b.k("stahl", *q)
+    b.f("warn", "vorn", 0, 4.6, 16, 5.8, 16).f("warn", "hinten", 0, 4.6, 16, 5.8, 0).f("warn", "links", 0, 4.6, 16, 5.8, 0).f("warn", "rechts", 0, 4.6, 16, 5.8, 16)
+    tafel(b, 6, 1, 16, 4, 3)
+    lichtband(b)
+
+
+@anlage
+def sternenherz(b):
+    """Offener Käfig, der Stern darin kommt vom Renderer."""
+    b.k("weltplatte", 0, 0, 0, 16, 3, 16).k("messing", 2, 3, 2, 14, 3.8, 14).k("!orange", 5, 3.8, 5, 11, 4, 11)
+    for x in (0, 13.6):
+        for z in (0, 13.6):
+            b.k("weltplatte", x, 3, z, x + 2.4, 16, z + 2.4).k("messing", x, 9, z, x + 2.4, 10, z + 2.4)
+    for q in ((2.4, 14, 0, 13.6, 16, 2.4), (2.4, 14, 13.6, 13.6, 16, 16), (0, 14, 2.4, 2.4, 16, 13.6), (13.6, 14, 2.4, 16, 16, 13.6)):
+        b.k("weltplatte", *q)
+    for s in ("vorn", "hinten", "links", "rechts"):
+        b.f("!orange", s, 2, 1, 14, 1.8, 16 if s in ("vorn", "rechts") else 0)
+
+
 # ================================================================ Teile für die Renderer, Mitte bei 8,8,8
 @teil
 def schwungrad_rad(b):
@@ -1197,8 +1229,30 @@ def leeren_ring(b):
     b.ring("!violett", 8, 8, 8, 5.7, .3, .8, "y")
 
 
+@teil
+def versand_kiste(b):
+    b.k("huelle", 4.6, 4.6, 4.6, 11.4, 11.4, 11.4)
+    for y in (4.2, 10.8):
+        b.k("trim", 4.2, y, 4.2, 11.8, y + 1, 11.8)
+    for x in (4.2, 10.8):
+        for z in (4.2, 10.8):
+            b.k("akzent_4", x, 5.2, z, x + 1, 10.8, z + 1)
+    b.k("!licht", 6.6, 7.4, 4.5, 9.4, 8.6, 11.5).k("!licht", 4.5, 7.4, 6.6, 11.5, 8.6, 9.4)
+    b.z("!orange", 8, 3.6, 8, 1.8, 1.2)
+
+
+@teil
+def stern_kern(b):
+    m = (8, 8, 8)
+    b.k("!weiss", 6.2, 6.2, 6.2, 9.8, 9.8, 9.8)
+    for a, q in enumerate(((3, 7.2, 7.2, 13, 8.8, 8.8), (7.2, 3, 7.2, 8.8, 13, 8.8), (7.2, 7.2, 3, 8.8, 8.8, 13))):
+        b.k("!orange", *q)
+
+
 # Wie die Teile im Inventarbild sitzen: Teil, Versatz x y z, Maßstab, Drehung
 MIT_TEIL = {
+    "versandrampe": [("versand_kiste", 0, 6, 0, 1, None)],
+    "sternenherz": [("stern_kern", 0, 2, 0, 1, None)],
     "schwungrad": [("schwungrad_rad", 0, 13.6, 0, .44, None)],
     "leerenbohrer": [("bohrer_kopf", 0, -15.4, 0, .9, None)],
     "magnetkran": [("kran_magnet", 0, -14, 0, .8, None)],

@@ -208,6 +208,483 @@
    "gewicht": 0.1
   }
  ],
+ "auftraege": [
+  {
+   "id": "leuchtturm",
+   "rang": 1,
+   "siegel": 2,
+   "posten": [
+    {
+     "id": "leerenwerk:linse",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:glasfaser",
+     "menge": 6000
+    },
+    {
+     "id": "minecraft:glowstone_dust",
+     "menge": 2000
+    }
+   ]
+  },
+  {
+   "id": "funknetz",
+   "rang": 1,
+   "siegel": 2,
+   "posten": [
+    {
+     "id": "leerenwerk:schaltkreis_2",
+     "menge": 3000
+    },
+    {
+     "id": "leerenwerk:draht_kupfer",
+     "menge": 8000
+    },
+    {
+     "id": "leerenwerk:sensor",
+     "menge": 2000
+    }
+   ]
+  },
+  {
+   "id": "werft",
+   "rang": 1,
+   "siegel": 2,
+   "posten": [
+    {
+     "id": "leerenwerk:platte_stahl",
+     "menge": 8000
+    },
+    {
+     "id": "leerenwerk:motor",
+     "menge": 1000
+    },
+    {
+     "id": "leerenwerk:gummi",
+     "menge": 2000
+    }
+   ]
+  },
+  {
+   "id": "kolonie",
+   "rang": 1,
+   "siegel": 2,
+   "posten": [
+    {
+     "id": "leerenwerk:heizspule",
+     "menge": 6000
+    },
+    {
+     "id": "leerenwerk:batterie",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:reinraumplatte",
+     "menge": 8000
+    }
+   ]
+  },
+  {
+   "id": "baeckerei",
+   "rang": 1,
+   "siegel": 2,
+   "posten": [
+    {
+     "id": "minecraft:wheat",
+     "menge": 20000
+    },
+    {
+     "id": "minecraft:egg",
+     "menge": 8000
+    },
+    {
+     "id": "minecraft:sugar_cane",
+     "menge": 8000
+    }
+   ]
+  },
+  {
+   "id": "rechenzentrum",
+   "rang": 1,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "leerenwerk:schaltkreis_3",
+     "menge": 2000
+    },
+    {
+     "id": "leerenwerk:chip_2",
+     "menge": 3000
+    },
+    {
+     "id": "minecraft:redstone",
+     "menge": 4000
+    }
+   ]
+  },
+  {
+   "id": "aufzug",
+   "rang": 2,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "leerenwerk:kohlefaser",
+     "menge": 6000
+    },
+    {
+     "id": "leerenwerk:platte_titan",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:schwungrad",
+     "menge": 600
+    }
+   ]
+  },
+  {
+   "id": "krankenhaus",
+   "rang": 2,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "leerenwerk:zellkultur",
+     "menge": 5000
+    },
+    {
+     "id": "leerenwerk:kunststoffplatte",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:sensor",
+     "menge": 1500
+    }
+   ]
+  },
+  {
+   "id": "solarfarm",
+   "rang": 2,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "leerenwerk:heliostat",
+     "menge": 2000
+    },
+    {
+     "id": "leerenwerk:platte_aluminium",
+     "menge": 6000
+    },
+    {
+     "id": "leerenwerk:siliziumstab",
+     "menge": 4000
+    }
+   ]
+  },
+  {
+   "id": "bahn",
+   "rang": 2,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "leerenwerk:magnetspule",
+     "menge": 3000
+    },
+    {
+     "id": "leerenwerk:platte_stahl",
+     "menge": 10000
+    },
+    {
+     "id": "leerenwerk:schaltkreis_3",
+     "menge": 1500
+    }
+   ]
+  },
+  {
+   "id": "zoo",
+   "rang": 2,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "leerenwerk:zellkultur",
+     "menge": 6000
+    },
+    {
+     "id": "minecraft:white_wool",
+     "menge": 10000
+    },
+    {
+     "id": "minecraft:kelp",
+     "menge": 10000
+    }
+   ]
+  },
+  {
+   "id": "goldrausch",
+   "rang": 2,
+   "siegel": 3,
+   "posten": [
+    {
+     "id": "minecraft:gold_ingot",
+     "menge": 20000
+    },
+    {
+     "id": "leerenwerk:barren_elektrum",
+     "menge": 5000
+    },
+    {
+     "id": "leerenwerk:linse",
+     "menge": 2000
+    }
+   ]
+  },
+  {
+   "id": "satelliten",
+   "rang": 3,
+   "siegel": 4,
+   "posten": [
+    {
+     "id": "leerenwerk:schaltkreis_3",
+     "menge": 2000
+    },
+    {
+     "id": "leerenwerk:platte_titanstahl",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:batterie",
+     "menge": 3000
+    }
+   ]
+  },
+  {
+   "id": "tiefsee",
+   "rang": 3,
+   "siegel": 4,
+   "posten": [
+    {
+     "id": "leerenwerk:reinraumglas",
+     "menge": 10000
+    },
+    {
+     "id": "leerenwerk:platte_titan",
+     "menge": 5000
+    },
+    {
+     "id": "leerenwerk:pumpe",
+     "menge": 1500
+    }
+   ]
+  },
+  {
+   "id": "laserschau",
+   "rang": 3,
+   "siegel": 4,
+   "posten": [
+    {
+     "id": "leerenwerk:laserdiode",
+     "menge": 3000
+    },
+    {
+     "id": "leerenwerk:linse",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:schaltkreis_4",
+     "menge": 1000
+    }
+   ]
+  },
+  {
+   "id": "winterspiele",
+   "rang": 3,
+   "siegel": 4,
+   "posten": [
+    {
+     "id": "leerenwerk:barren_supraleiter",
+     "menge": 3000
+    },
+    {
+     "id": "leerenwerk:pumpe",
+     "menge": 2000
+    },
+    {
+     "id": "leerenwerk:platte_invar",
+     "menge": 6000
+    }
+   ]
+  },
+  {
+   "id": "bibliothek",
+   "rang": 3,
+   "siegel": 4,
+   "posten": [
+    {
+     "id": "minecraft:paper",
+     "menge": 30000
+    },
+    {
+     "id": "leerenwerk:schaltkreis_4",
+     "menge": 2000
+    },
+    {
+     "id": "leerenwerk:chip_3",
+     "menge": 4000
+    }
+   ]
+  },
+  {
+   "id": "diamanten",
+   "rang": 4,
+   "siegel": 5,
+   "posten": [
+    {
+     "id": "minecraft:diamond",
+     "menge": 20000
+    },
+    {
+     "id": "minecraft:emerald",
+     "menge": 10000
+    },
+    {
+     "id": "leerenwerk:barren_elektrum",
+     "menge": 5000
+    }
+   ]
+  },
+  {
+   "id": "teleskop",
+   "rang": 4,
+   "siegel": 5,
+   "posten": [
+    {
+     "id": "leerenwerk:linse",
+     "menge": 8000
+    },
+    {
+     "id": "leerenwerk:supraspule",
+     "menge": 3000
+    },
+    {
+     "id": "leerenwerk:schaltkreis_4",
+     "menge": 2000
+    }
+   ]
+  },
+  {
+   "id": "generationenschiff",
+   "rang": 5,
+   "siegel": 6,
+   "posten": [
+    {
+     "id": "leerenwerk:platte_hartmetall",
+     "menge": 20000
+    },
+    {
+     "id": "leerenwerk:zellkultur",
+     "menge": 8000
+    },
+    {
+     "id": "leerenwerk:schaltkreis_4",
+     "menge": 3000
+    }
+   ]
+  },
+  {
+   "id": "kuenstler",
+   "rang": 5,
+   "siegel": 6,
+   "posten": [
+    {
+     "id": "leerenwerk:leerenkristall",
+     "menge": 4000
+    },
+    {
+     "id": "leerenwerk:graphen",
+     "menge": 8000
+    },
+    {
+     "id": "leerenwerk:laserdiode",
+     "menge": 3000
+    }
+   ]
+  },
+  {
+   "id": "gehirn",
+   "rang": 6,
+   "siegel": 7,
+   "posten": [
+    {
+     "id": "leerenwerk:schaltkreis_5",
+     "menge": 1500
+    },
+    {
+     "id": "leerenwerk:chip_5",
+     "menge": 3000
+    },
+    {
+     "id": "leerenwerk:quantenkern",
+     "menge": 1000
+    }
+   ]
+  },
+  {
+   "id": "ringwelt",
+   "rang": 7,
+   "siegel": 8,
+   "posten": [
+    {
+     "id": "leerenwerk:platte_nullstahl",
+     "menge": 20000
+    },
+    {
+     "id": "leerenwerk:supraspule",
+     "menge": 2000
+    },
+    {
+     "id": "leerenwerk:nullkern",
+     "menge": 300
+    }
+   ]
+  },
+  {
+   "id": "sternwarte",
+   "rang": 8,
+   "siegel": 9,
+   "posten": [
+    {
+     "id": "leerenwerk:nullkern",
+     "menge": 500
+    },
+    {
+     "id": "leerenwerk:leerenkristall",
+     "menge": 6000
+    },
+    {
+     "id": "minecraft:nether_star",
+     "menge": 3000
+    }
+   ]
+  },
+  {
+   "id": "zweite_welt",
+   "rang": 9,
+   "siegel": 10,
+   "posten": [
+    {
+     "id": "leerenwerk:weltteil_leben",
+     "menge": 10
+    },
+    {
+     "id": "leerenwerk:weltteil_chemie",
+     "menge": 10
+    },
+    {
+     "id": "leerenwerk:nullkern",
+     "menge": 1000
+    }
+   ]
+  }
+ ],
  "items": [
   "bruch_eisen",
   "rohstaub_eisen",
@@ -504,7 +981,11 @@
   "anzugmodul_daempfer",
   "bohrermodul_glueck",
   "bohrermodul_behutsam",
-  "bohrermodul_me_sender"
+  "bohrermodul_me_sender",
+  "sternakku",
+  "sternsiegel",
+  "leerenstern",
+  "modul_stern"
  ],
  "gruppen": {
   "bruch_eisen": "erz",
@@ -802,7 +1283,11 @@
   "anzugmodul_daempfer": "ausruestung",
   "bohrermodul_glueck": "ausruestung",
   "bohrermodul_behutsam": "ausruestung",
-  "bohrermodul_me_sender": "ausruestung"
+  "bohrermodul_me_sender": "ausruestung",
+  "sternakku": "ausruestung",
+  "sternsiegel": "welt",
+  "leerenstern": "welt",
+  "modul_stern": "welt"
  },
  "bloecke": [
   {
@@ -854,6 +1339,21 @@
    "id": "weltglas",
    "art": "glas",
    "licht": 6
+  },
+  {
+   "id": "sternplatte",
+   "art": "platte",
+   "licht": 0
+  },
+  {
+   "id": "sternglas",
+   "art": "glas",
+   "licht": 0
+  },
+  {
+   "id": "sternlicht",
+   "art": "platte",
+   "licht": 15
   },
   {
    "id": "block_zinn",

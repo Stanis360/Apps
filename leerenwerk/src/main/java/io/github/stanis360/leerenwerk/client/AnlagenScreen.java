@@ -17,6 +17,9 @@ import io.github.stanis360.leerenwerk.kraftwerk.ErdwaermeBE;
 import io.github.stanis360.leerenwerk.kraftwerk.LeerenkraftwerkBE;
 import io.github.stanis360.leerenwerk.kraftwerk.Leerenwert;
 import io.github.stanis360.leerenwerk.maschine.Seite;
+import io.github.stanis360.leerenwerk.versand.Auftragsliste;
+import io.github.stanis360.leerenwerk.versand.SternenherzBE;
+import io.github.stanis360.leerenwerk.versand.VersandrampeBE;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -115,6 +118,11 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
             case WeltmaschineBE b -> welt(g, z);
             case ErdwaermeBE b -> erdwaerme(g, z, reg);
             case LeerenkraftwerkBE b -> leere(g, z, reg);
+            case VersandrampeBE b -> versand(g, z);
+            case SternenherzBE b -> {
+                text(g, t("herz.text"), 60, 40, Farben.ORANGE, 150);
+                text(g, t("herz.hinweis"), 9, 56, Farben.LEISE, 210);
+            }
             default -> { }
         }
         lage(g, z);
@@ -124,7 +132,7 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
         String l = z.getString("lage");
         int farbe = switch (l) {
             case "laeuft", "bereit" -> Farben.GRUEN;
-            case "anwaermen", "wenigwasser", "futter", "schluckt", "auslauf", "ohnestrom", "restwaerme", "stromvoll", "wartet", "leer", "nacht" -> Farben.ORANGE;
+            case "auswahl", "ware", "anwaermen", "wenigwasser", "futter", "schluckt", "auslauf", "ohnestrom", "restwaerme", "stromvoll", "wartet", "leer", "nacht" -> Farben.ORANGE;
             default -> Farben.ROT;
         };
         g.fill(leftPos + 9, topPos + 107, leftPos + 14, topPos + 112, farbe);
@@ -166,6 +174,58 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
         chancen.entrySet().stream().sorted(Map.Entry.<Item, Double>comparingByValue().reversed()).limit(hoechstens).forEach(e -> aus.add(
                 Component.literal(String.format(Locale.GERMAN, "%5.1f %%  ", e.getValue() * 100)).withStyle(ChatFormatting.AQUA).append(e.getKey().getDescription().copy().withStyle(ChatFormatting.WHITE))));
         return aus;
+    }
+
+    // ------------------------------------------------------------ Versandrampe
+
+    private void versand(GuiGraphics g, CompoundTag z) {
+        int erledigt = z.getInt("erledigt");
+        int rang = Auftragsliste.rang(erledigt);
+        text(g, t("versand.rang", rang, t("versand.rang." + rang)), 9, 20, Farben.TEXT, 108);
+        liegend(g, 9, 30, 108, 5, rang == Auftragsliste.RAENGE ? 1 : (erledigt % Auftragsliste.JE_RANG) / (double) Auftragsliste.JE_RANG, 0xFFE7B33A);
+        hinweis(leftPos + 9, topPos + 19, 108, 17, t("versand.rang.hinweis", erledigt));
+        knopf(g, 120, 20, 60, 14, t("versand.inventar").getString(), false, b -> senden("inventar", "", 0), t("versand.inventar"), grau("versand.inventar.hinweis"));
+        var liste = z.getList("plaetze", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        for (int i = 0; i < liste.size(); i++) {
+            CompoundTag c = liste.getCompound(i);
+            Auftragsliste.Auftrag a = Auftragsliste.von(c.getString("id"));
+            if (a != null) {
+                auftrag(g, c, a, i, 38 + i * 22);
+            }
+        }
+        unten(g, t(z.getBoolean("netz") ? "anlage.netz.an" : "anlage.netz.aus"), z.getBoolean("netz") ? Farben.BLAU : Farben.LEISE);
+        strom(g, 214, 106, 6, 24, z.getLong("strom"), z.getLong("stromMax"));
+    }
+
+    private void auftrag(GuiGraphics g, CompoundTag c, Auftragsliste.Auftrag a, int i, int y) {
+        int rang = c.getInt("rang");
+        boolean an = c.getBoolean("an");
+        Farben.feld(g, leftPos + 8, topPos + y, 212, 21);
+        g.fill(leftPos + 9, topPos + y + 1, leftPos + 11, topPos + y + 20, an ? Farben.GRUEN : Farben.FUGE);
+        Component name = t("auftrag." + a.id());
+        int siegel = Auftragsliste.siegel(a, rang);
+        text(g, name, 14, y + 2, Farben.TEXT, 102);
+        g.drawString(font, "\u2605 " + siegel, leftPos + 14, topPos + y + 11, 0xFFB07A10, false);
+        hinweis(leftPos + 12, topPos + y, 104, 21, name, t("versand.siegel", siegel).withStyle(ChatFormatting.GOLD));
+        int[] da = c.getIntArray("da");
+        for (int k = 0; k < a.posten().size(); k++) {
+            int soll = Auftragsliste.menge(a.posten().get(k), rang);
+            int ist = k < da.length ? da[k] : 0;
+            int x = 120 + k * 20;
+            ItemStack s = new ItemStack(a.posten().get(k).item());
+            g.renderFakeItem(s, leftPos + x, topPos + y + 1);
+            klein(g, ist >= soll ? "\u2714" : Farben.kurz(soll - ist), leftPos + x + 17, topPos + y + 17);
+            g.fill(leftPos + x, topPos + y + 18, leftPos + x + 16, topPos + y + 20, Farben.RAND);
+            g.fill(leftPos + x, topPos + y + 18, leftPos + x + (int) (16L * ist / soll), topPos + y + 20, Farben.GRUEN);
+            hinweis(leftPos + x, topPos + y, 17, 21, s.getHoverName(), grau("versand.stand", zahl(ist), zahl(soll)), grau("versand.fehlt", zahl(soll - ist)));
+        }
+        knopf(g, 182, y + 1, 22, 19, t(an ? "versand.an" : "versand.aus").getString(), an, b -> senden("liefern", "", i), t("versand.liefern"), grau("versand.liefern.hinweis"));
+        int pause = c.getInt("pause");
+        knopf(g, 205, y + 1, 14, 19, pause > 0 ? "-" : "\u21bb", false, b -> senden("tauschen", "", i), t("versand.tauschen"), pause > 0 ? grau("versand.pause", (pause + 19) / 20) : grau("versand.tauschen.hinweis"));
+    }
+
+    private static String zahl(int n) {
+        return String.format(Locale.GERMAN, "%,d", n);
     }
 
     // ------------------------------------------------------------ Leerenbohrer und Magnetkran

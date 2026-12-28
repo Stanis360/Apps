@@ -36,7 +36,7 @@ public abstract class FoerderBE extends AnlagenBE {
 
     @Override
     protected boolean modulPasst(ItemStack s) {
-        return istModul(s, "modul_tempo", "modul_spar") || istModul(s, "modul_ertrag") && modul("modul_ertrag") < 2 || istModul(s, "modul_ueberlauf") && modul("modul_ueberlauf") < 1;
+        return istModul(s, "modul_tempo", "modul_spar", "modul_stern") || istModul(s, "modul_ertrag") && modul("modul_ertrag") < 2 || istModul(s, "modul_ueberlauf") && modul("modul_ueberlauf") < 1;
     }
 
     protected int feJeTick() {

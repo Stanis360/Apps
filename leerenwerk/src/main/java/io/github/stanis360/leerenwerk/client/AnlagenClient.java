@@ -48,6 +48,8 @@ final class AnlagenClient {
         anmelden(e, "weltmaschine", new AnlagenRenderer.Welt());
         anmelden(e, "erdwaerme", new KraftwerkRenderer.Erdwaerme());
         anmelden(e, "leerenkraftwerk", new KraftwerkRenderer.Leere());
+        anmelden(e, "versandrampe", new VersandRenderer.Rampe());
+        anmelden(e, "sternenherz", new VersandRenderer.Herz());
     }
 
     @SuppressWarnings("unchecked")

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "STS",
+  "TNT",
+  "STS"
+ ],
+ "key": {
+  "S": {
+   "item": "leerenwerk:sternsiegel"
+  },
+  "T": {
+   "item": "leerenwerk:modul_tempo"
+  },
+  "N": {
+   "item": "leerenwerk:nullkern"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:modul_stern",
+  "count": 1
+ }
+}

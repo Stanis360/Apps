@@ -201,9 +201,12 @@ public final class WeltmaschineBE extends AnlagenBE implements ICraftingProvider
     // ------------------------------------------------------------ Preis
 
     /** Gegenstände mit eigenen Daten, etwa gefüllte Behälter, lassen sich nicht kopieren. */
+    /** Die Belohnungen der Großaufträge muss man sich verdienen. */
+    private static final java.util.Set<String> STERNE = java.util.Set.of("sternsiegel", "leerenstern", "sternenherz", "sternakku", "modul_stern");
+
     public static boolean erlaubt(ItemStack s) {
         String id = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
-        return !s.isEmpty() && s.getComponentsPatch().isEmpty() && !(s.getItem() instanceof GameMasterBlockItem) && !id.contains("creative") && !id.equals("bedrock") && !id.equals("weltmaschine");
+        return !s.isEmpty() && s.getComponentsPatch().isEmpty() && !(s.getItem() instanceof GameMasterBlockItem) && !id.contains("creative") && !id.equals("bedrock") && !id.equals("weltmaschine") && !STERNE.contains(id);
     }
 
     /** FE für ein Stück. Nie weniger, als an Strom darin steckt, sonst würden gepresste Blöcke im Leerenkraftwerk zur Stromquelle. */

@@ -94,6 +94,10 @@ AUSRUESTUNG += [(f"anzugmodul_{i}", f"Anzugmodul: {d}", f"Suit Module: {e}") for
     ("tempo", "Tempo", "Speed"), ("stufensteiger", "Stufensteiger", "Step Assist"), ("sprung", "Sprung", "Jump"), ("daempfer", "Dämpfer", "Damper"))]
 AUSRUESTUNG += [(f"bohrermodul_{i}", f"Bohrermodul: {d}", f"Drill Module: {e}") for i, d, e in (("glueck", "Glück", "Fortune"), ("behutsam", "Behutsam", "Silk Touch"), ("me_sender", "ME-Sender", "ME Sender"))]
 
+AUSRUESTUNG += [("sternakku", "Modul: Sternakku", "Module: Star Battery")]
+# ---------------------------------------------------------------- Belohnungen der Großaufträge
+STERNE = [("sternsiegel", "Sternsiegel", "Star Seal"), ("leerenstern", "Leerenstern", "Void Star"), ("modul_stern", "Modul: Sternantrieb", "Module: Star Drive")]
+
 # ---------------------------------------------------------------- Flüssigkeiten: id, deutsch, englisch, Farbe, Gas
 FLUESSIG = [
     ("schwefelsaeure", "Schwefelsäure", "Sulfuric Acid", 0xE8E03A, 0), ("salzsaeure", "Salzsäure", "Hydrochloric Acid", 0xB6F06A, 0),
@@ -141,6 +145,7 @@ ANLAGEN = [
     ("gasturbine", "Gasturbine", "Gas Turbine"), ("plasmakraftwerk", "Plasmakraftwerk", "Plasma Reactor"),
     ("akku", "Akku", "Battery"), ("tank", "Tank", "Tank"), ("weltmaschine", "Weltmaschine", "World Machine"),
     ("leitwarte", "Leitwarte", "Control Room Screen"),
+    ("versandrampe", "Versandrampe", "Shipping Pad"), ("sternenherz", "Sternenherz", "Star Heart"),
     ("erdwaerme", "Tiefenwärmekraftwerk", "Deep Heat Plant"), ("leerenkraftwerk", "Leerenkraftwerk", "Void Reactor"),
 ]
 # Gibt es ohne Strom in jeder Menge. Im Leerenkraftwerk zählt das immer nur den kleinsten Wert, auch wenn eine Maschine es teurer herstellt.
@@ -165,6 +170,36 @@ BLOECKE = [
     ("reinraumlicht", "Reinraumlicht", "Cleanroom Light", "platte", 15), ("reinraumlichtstreifen", "Reinraum-Lichtstreifen", "Cleanroom Light Strip", "platte", 10),
     ("reinraumgitter", "Reinraumgitter", "Cleanroom Grate", "gitter", 0), ("warnstreifen", "Warnstreifen", "Hazard Stripes", "platte", 0),
     ("weltgehaeuse", "Weltgehäuse", "World Casing", "platte", 6), ("weltglas", "Weltglas", "World Glass", "glas", 6),
+    ("sternplatte", "Sternplatte", "Star Panel", "platte", 0), ("sternglas", "Sternglas", "Star Glass", "glas", 0), ("sternlicht", "Sternlicht", "Star Light", "platte", 15),
+]
+
+# Großaufträge der Versandrampe: id, deutsch, englisch, ab Rang, Siegel, Waren mit Menge auf Rang 1. Jeder Rang verlangt die Hälfte mehr.
+AUFTRAEGE = [
+    ("leuchtturm", "Der letzte Leuchtturm", "The Last Lighthouse", 1, 2, ["4000 linse", "6000 glasfaser", "2000 minecraft:glowstone_dust"]),
+    ("funknetz", "Funknetz am Rand der Leere", "Radio Network at the Edge", 1, 2, ["3000 schaltkreis_2", "8000 draht_kupfer", "2000 sensor"]),
+    ("werft", "Werft Morgenrot", "Dawn Shipyard", 1, 2, ["8000 platte_stahl", "1000 motor", "2000 gummi"]),
+    ("kolonie", "Neue Kolonie, erster Winter", "New Colony, First Winter", 1, 2, ["6000 heizspule", "4000 batterie", "8000 reinraumplatte"]),
+    ("baeckerei", "Die größte Bäckerei der Welt", "The Biggest Bakery in the World", 1, 2, ["20000 minecraft:wheat", "8000 minecraft:egg", "8000 minecraft:sugar_cane"]),
+    ("rechenzentrum", "Rechenzentrum Wolke Sieben", "Cloud Nine Data Center", 1, 3, ["2000 schaltkreis_3", "3000 chip_2", "4000 minecraft:redstone"]),
+    ("aufzug", "Aufzug zu den Sternen", "Elevator to the Stars", 2, 3, ["6000 kohlefaser", "4000 platte_titan", "600 schwungrad"]),
+    ("krankenhaus", "Krankenhaus für alle", "A Hospital for Everyone", 2, 3, ["5000 zellkultur", "4000 kunststoffplatte", "1500 sensor"]),
+    ("solarfarm", "Spiegelfeld in der Wüste", "Mirror Field in the Desert", 2, 3, ["2000 heliostat", "6000 platte_aluminium", "4000 siliziumstab"]),
+    ("bahn", "Schwebebahn rund um die Welt", "Maglev Around the World", 2, 3, ["3000 magnetspule", "10000 platte_stahl", "1500 schaltkreis_3"]),
+    ("zoo", "Zoo der vergessenen Tiere", "Zoo of Forgotten Animals", 2, 3, ["6000 zellkultur", "10000 minecraft:white_wool", "10000 minecraft:kelp"]),
+    ("goldrausch", "Eine Kuppel aus Gold", "A Dome of Gold", 2, 3, ["20000 minecraft:gold_ingot", "5000 barren_elektrum", "2000 linse"]),
+    ("satelliten", "Tausend Satelliten", "A Thousand Satellites", 3, 4, ["2000 schaltkreis_3", "4000 platte_titanstahl", "3000 batterie"]),
+    ("tiefsee", "Stadt unter dem Meer", "City Under the Sea", 3, 4, ["10000 reinraumglas", "5000 platte_titan", "1500 pumpe"]),
+    ("laserschau", "Die große Lichterschau", "The Great Light Show", 3, 4, ["3000 laserdiode", "4000 linse", "1000 schaltkreis_4"]),
+    ("winterspiele", "Kältekammer für einen ganzen Mond", "Cold Storage for a Whole Moon", 3, 4, ["3000 barren_supraleiter", "2000 pumpe", "6000 platte_invar"]),
+    ("bibliothek", "Bibliothek des Wissens", "Library of Knowledge", 3, 4, ["30000 minecraft:paper", "2000 schaltkreis_4", "4000 chip_3"]),
+    ("diamanten", "Hochzeit des Jahrhunderts", "Wedding of the Century", 4, 5, ["20000 minecraft:diamond", "10000 minecraft:emerald", "5000 barren_elektrum"]),
+    ("teleskop", "Teleskop so groß wie eine Insel", "A Telescope the Size of an Island", 4, 5, ["8000 linse", "3000 supraspule", "2000 schaltkreis_4"]),
+    ("generationenschiff", "Schiff für tausend Jahre", "Ship for a Thousand Years", 5, 6, ["20000 platte_hartmetall", "8000 zellkultur", "3000 schaltkreis_4"]),
+    ("kuenstler", "Ein Denkmal aus Leerenkristall", "A Monument of Void Crystal", 5, 6, ["4000 leerenkristall", "8000 graphen", "3000 laserdiode"]),
+    ("gehirn", "Ein Gehirn für den Planeten", "A Brain for the Planet", 6, 7, ["1500 schaltkreis_5", "3000 chip_5", "1000 quantenkern"]),
+    ("ringwelt", "Erster Bogen der Ringwelt", "First Arc of the Ring World", 7, 8, ["20000 platte_nullstahl", "2000 supraspule", "300 nullkern"]),
+    ("sternwarte", "Ein neuer Stern am Himmel", "A New Star in the Sky", 8, 9, ["500 nullkern", "6000 leerenkristall", "3000 minecraft:nether_star"]),
+    ("zweite_welt", "Eine zweite Welt", "A Second World", 9, 10, ["10 weltteil_leben", "10 weltteil_chemie", "1000 nullkern"]),
 ]
 
 # ================================================================ Rezepte
@@ -544,3 +579,12 @@ modulrezept("anzugmodul_hitzeschutz", TI, 3, "kuehlspirale", "obsidianstaub")
 modulrezept("bohrermodul_glueck", TI, 3, "sensor", "minecraft:diamond")
 modulrezept("bohrermodul_behutsam", TI, 3, "kolbenarm", "kunststoffplatte")
 modulrezept("bohrermodul_me_sender", TI, 3, "ae2:wireless_receiver", "#c:gems/fluix")
+
+# ---------------------------------------------------------------- Großaufträge und ihre Belohnungen
+w("versandrampe", ["LNL", "PRP", "PCP"], L="laserdiode", N="nullkern", P=P("hartmetall"), R="rahmen_4", C="schaltkreis_4")
+w("modul_stern", ["STS", "TNT", "STS"], S="sternsiegel", T="modul_tempo", N="nullkern")
+w("sternakku", ["SBS", "BNB", "SBS"], S="sternsiegel", B="zusatzakku", N="nullkern")
+w("sternenherz", ["SAS", "ALA", "SRS"], S="sternsiegel", A="akku", L="leerenstern", R="rahmen_5")
+w("32 sternplatte", ["PPP", "PSP", "PPP"], P="reinraumplatte", S="sternsiegel")
+w("32 sternglas", ["PPP", "PSP", "PPP"], P="reinraumglas", S="sternsiegel")
+w("32 sternlicht", ["PPP", "PSP", "PPP"], P="reinraumlicht", S="sternsiegel")
