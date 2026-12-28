@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/plasmaschneider_rohr","art":"drehen","achse":"y","drehpunkt":[10.4,14,8.6],"tempo":-50,"weg":0,"phase":0,"leuchtet":false,"modell_aus":"bunkerwerk:block/teil/plasmaschneider_rohr_aus"},{"modell":"bunkerwerk:block/teil/plasmaschneider_plasma","art":"fest","achse":"y","drehpunkt":[8,8,8],"tempo":90,"weg":0,"phase":0,"leuchtet":true}]

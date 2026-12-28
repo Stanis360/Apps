@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/laserschneider_platte","art":"heben","achse":"x","drehpunkt":[8,7,9],"tempo":8,"weg":3,"phase":0,"leuchtet":false,"modell_aus":"bunkerwerk:block/teil/laserschneider_platte_aus"},{"modell":"bunkerwerk:block/teil/laserschneider_strahl","art":"fest","achse":"y","drehpunkt":[8,8,8],"tempo":90,"weg":0,"phase":0,"leuchtet":true}]

@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/magnetpresse_spule","art":"heben","achse":"y","drehpunkt":[8,18,8.8],"tempo":18,"weg":-2.4,"phase":0,"leuchtet":false},{"modell":"bunkerwerk:block/teil/magnetpresse_feld","art":"fest","achse":"y","drehpunkt":[8,8,8],"tempo":90,"weg":0,"phase":0,"leuchtet":true}]
