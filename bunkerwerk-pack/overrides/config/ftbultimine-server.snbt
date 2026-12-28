@@ -1,0 +1,6 @@
+{
+	costs_limits: {
+		exhaustion_per_block: 5.0d
+		max_blocks: 256
+	}
+}

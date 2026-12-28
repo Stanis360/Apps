@@ -1,0 +1,2 @@
+# Keine Abfragen nach neuen Mod-Fassungen beim Start: das Pack gibt die Fassungen vor.
+versionCheck = false

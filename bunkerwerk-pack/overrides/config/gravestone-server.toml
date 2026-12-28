@@ -1,0 +1,6 @@
+# Der Grabstein bewahrt alles auf. Ducken hebt ihn auf, niemand sonst kommt heran, und es erscheint kein Geist (im Pack gibt es keine Monster).
+sneak_pickup = true
+break_pickup = true
+only_owners_can_break = true
+spawn_ghost = false
+enable_obituary = true

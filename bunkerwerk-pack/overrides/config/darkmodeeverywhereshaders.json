@@ -1,0 +1,21 @@
+{
+  "shaders": [
+    null,
+    {
+      "texShaderLocation": { "namespace": "darkmodeeverywhere", "path": "dark_position_tex" },
+      "texColorShaderLocation": { "namespace": "darkmodeeverywhere", "path": "dark_position_tex_color" },
+      "displayName": { "translate": "gui.darkmodeeverywhere.perfect_dark" },
+      "divideFactor": 1.0,
+      "darkColorReplacement": 14737115
+    },
+    {
+      "texShaderLocation": { "namespace": "darkmodeeverywhere", "path": "dark_position_tex" },
+      "texColorShaderLocation": { "namespace": "darkmodeeverywhere", "path": "dark_position_tex_color" },
+      "displayName": { "translate": "gui.darkmodeeverywhere.less_perfect_dark" },
+      "divideFactor": 0.6,
+      "darkColorReplacement": 14737115
+    }
+  ],
+  "version": 2,
+  "selectedShaderIndex": 1
+}

@@ -1,0 +1,32 @@
+[sorting]
+	# In diesen Fenstern räumt der Sortierknopf nichts um: Dort haben die Plätze eine feste Bedeutung oder ihre eigene Ordnung.
+	[[sorting.containerOverrides]]
+		containerClass = "io.github.stanis360.*"
+		sortRange = ""
+	[[sorting.containerOverrides]]
+		containerClass = "appeng.client.gui.implementations.*Screen"
+		sortRange = ""
+	[[sorting.containerOverrides]]
+		containerClass = "appeng.client.gui.me.items.*Screen"
+		sortRange = ""
+	[[sorting.containerOverrides]]
+		containerClass = "de.mari_023.ae2wtlib.wct.*Screen"
+		sortRange = ""
+	[[sorting.containerOverrides]]
+		containerClass = "de.mari_023.ae2wtlib.wet.*Screen"
+		sortRange = ""
+	[[sorting.containerOverrides]]
+		containerClass = "com.glodblock.github.extendedae.client.gui.*"
+		sortRange = ""
+	[[sorting.containerOverrides]]
+		containerClass = "gripe._90.megacells.menu.MEGAInterfaceMenu"
+		sortRange = ""
+	[[sorting.containerOverrides]]
+		containerClass = "net.pedroksl.advanced_ae.client.gui.*"
+		sortRange = ""
+	[[sorting.containerOverrides]]
+		containerClass = "net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContainer"
+		sortRange = ""
+	[[sorting.containerOverrides]]
+		containerClass = "net.p3pp3rf1y.sophisticatedstorage.common.gui.StorageContainerMenu"
+		sortRange = ""

@@ -1,0 +1,10 @@
+[general]
+	#Flux-Staub kommt im Pack aus der Werkbank, siehe kubejs/server_scripts/rezepte.js
+	enableFluxRecipe = false
+	enableChunkLoading = true
+[energy]
+	#Die späten Kraftwerke liefern weit mehr als die üblichen 800.000 FE je Tick.
+	defaultLimit = 100000000
+	basicTransfer = 200000
+	herculeanTransfer = 4000000
+	gargantuanTransfer = 100000000

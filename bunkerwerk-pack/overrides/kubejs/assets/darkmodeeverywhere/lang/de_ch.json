@@ -1,0 +1,7 @@
+{
+  "gui.darkmodeeverywhere.dark_mode": "Dunkel",
+  "gui.darkmodeeverywhere.light_mode": "Hell",
+  "gui.darkmodeeverywhere.perfect_dark": "Dunkler Stahl",
+  "gui.darkmodeeverywhere.less_perfect_dark": "Heller Stahl",
+  "gui.tooltip.darkmodeeverywhere.shader_switch_tooltip": " * Mit Umschalttaste direkt zu „Hell“"
+}

@@ -1,0 +1,8 @@
+# Alle zwei Stunden eine vollständige Sicherung, still und mit Obergrenze. Sie liegen im Ordner simplebackups.
+enabled = true
+backupType = "FULL_BACKUPS"
+timer = 120
+backupsToKeep = 8
+maxDiskSize = "10 GB"
+noPlayerBackups = false
+sendMessages = false

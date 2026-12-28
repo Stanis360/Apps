@@ -1,0 +1,6 @@
+tutorialStep:none
+telemetryOptInExtra:false
+renderDistance:10
+simulationDistance:8
+skipMultiplayerWarning:true
+joinedFirstServer:true

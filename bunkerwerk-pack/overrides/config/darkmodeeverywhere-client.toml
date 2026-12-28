@@ -1,0 +1,11 @@
+# Hier bleibt der dunkle Filter weg: Anzeige im Spiel, Himmel, Weltbilder, FTB (schon dunkel) und unsere eigenen Menüs.
+METHOD_SHADER_BLACKLIST = ["mezz.jei.common.render.FluidTankRenderer:drawTextureWithMasking", "mezz.jei.library.render.FluidTankRenderer:drawTextureWithMasking", "renderCrosshair", "renderSky", "renderHotbar", "setupOverlayRenderState", "renderFood", "renderExperienceBar", "renderLogo", "net.minecraft.client.gui.Gui", "renderDirtBackground", "OnlineServerEntry:drawIcon", "WorldSelectionList$WorldListEntry:render", "CubeMap:render", "squeek.appleskin.client.HUDOverlayHandler", "io.github.stanis360", "dev.ftb.mods"]
+
+["Inventory Button"]
+	#Unten links, rechts neben den Knöpfen von JEI
+	X = 130
+	Y = 2
+
+["Main Menu Button"]
+	#Im Hauptmenü stört der Knopf nur, umschalten geht im Inventar.
+	SHOW = false

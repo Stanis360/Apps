@@ -1,0 +1,6 @@
+# Tragen lassen sich nur Behälter und einfache Öfen. Maschinen, Türen und Netzteile bleiben, wo sie sind.
+[settings]
+	useWhitelistBlocks = true
+	slownessInCreative = false
+[whitelist]
+	allowedBlocks = ["minecraft:chest", "minecraft:trapped_chest", "minecraft:barrel", "minecraft:*shulker_box", "minecraft:furnace", "minecraft:blast_furnace", "minecraft:smoker", "minecraft:hopper", "minecraft:dropper", "minecraft:dispenser", "minecraft:beehive", "minecraft:bee_nest", "functionalstorage:*", "sophisticatedstorage:*"]

@@ -1,0 +1,13 @@
+# Wegsteine sind hier eine Bequemlichkeit im eigenen Bunker: Reisen kostet nichts, und im massiven Stein stehen keine wilden herum.
+[general]
+	defaultVisibility = "ACTIVATION"
+	restrictedWaystones = ["PLAYER"]
+	warpStoneUseTime = 16
+[worldGen]
+	chunksBetweenWildWaystones = 0
+	spawnInVillages = "DISABLED"
+[teleports]
+	enableCosts = false
+	enableCooldowns = false
+	enableDurability = false
+	transportPets = "ENABLED"
