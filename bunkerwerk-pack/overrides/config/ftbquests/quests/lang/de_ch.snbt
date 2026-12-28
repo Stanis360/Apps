@@ -1297,7 +1297,7 @@
 		""
 		"In Leben züchtet der Zelltank das Leder. In Baustoffe webt es die Webmaschine. In Recycling fischt der Sortierer beides aus dem Restmüll."
 		""
-		"&7Zuerst: „5 Leben – Bauplan Leben“ oder „6 Baustoffe – Bauplan Baustoffe“ oder „7 Recycling – Bauplan Recycling“&r"
+		"&7Zuerst: „5 Leben – Bauplan Leben“, „6 Baustoffe – Bauplan Baustoffe“ oder „7 Recycling – Bauplan Recycling“&r"
 	]
 	"quest.62AF061130F9E284.title": "Leder ohne Kuh"
 	"quest.6336F73824E9F291.quest_desc": [
@@ -1605,7 +1605,7 @@
 		""
 		"Hängst du die Tür an dein ME-Netz, nimmt sie sich die Ware selbst aus dem Lager."
 		""
-		"&7Zuerst: „4 Chemie – Tür zur Halle Chemie“ und „5 Leben – Tür zur Halle Leben“ und „6 Baustoffe – Tür zur Halle Baustoffe“ und „7 Recycling – Tür zur Halle Recycling“ und „4 Chemie – Kunststoff für die Elektronik“ und „5 Leben – Nährsubstrat für die Elektronik“ und „6 Baustoffe – Reinraumglas für die Elektronik“ und „7 Recycling – Altkupfer für die Elektronik“&r"
+		"&7Zuerst: „4 Chemie – Tür zur Halle Chemie“, „5 Leben – Tür zur Halle Leben“, „6 Baustoffe – Tür zur Halle Baustoffe“, „7 Recycling – Tür zur Halle Recycling“, „4 Chemie – Kunststoff für die Elektronik“, „5 Leben – Nährsubstrat für die Elektronik“, „6 Baustoffe – Reinraumglas für die Elektronik“ und „7 Recycling – Altkupfer für die Elektronik“&r"
 	]
 	"quest.7505E8A49501A167.title": "Tür zur Halle Elektronik"
 	"quest.751021BA936605D6.quest_desc": [
@@ -1657,7 +1657,7 @@
 		""
 		"Fotolack mischst du im Mischreaktor aus Kunstharz und Alkohol."
 		""
-		"&7Zuerst: „4 Chemie – Mischreaktor“ und „5 Leben – Gärtank“ und „4 Chemie – Filterpresse“&r"
+		"&7Zuerst: „4 Chemie – Mischreaktor“, „5 Leben – Gärtank“ und „4 Chemie – Filterpresse“&r"
 	]
 	"quest.77C67B3B28BB39B4.title": "Lithograf"
 	"quest.7809010B23846C47.quest_desc": [

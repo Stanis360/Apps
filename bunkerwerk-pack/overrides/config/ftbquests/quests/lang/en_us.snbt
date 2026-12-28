@@ -1297,7 +1297,7 @@
 		""
 		"In Life the cell tank grows the leather. In Building Materials the weaving machine makes it. In Recycling the sorter picks both out of residual waste."
 		""
-		"&7First: “5 Life – Life Blueprint” or “6 Building Materials – Building Materials Blueprint” or “7 Recycling – Recycling Blueprint”&r"
+		"&7First: “5 Life – Life Blueprint”, “6 Building Materials – Building Materials Blueprint” or “7 Recycling – Recycling Blueprint”&r"
 	]
 	"quest.62AF061130F9E284.title": "Leather Without Cows"
 	"quest.6336F73824E9F291.quest_desc": [
@@ -1605,7 +1605,7 @@
 		""
 		"If you connect the door to your ME network, it takes the goods from storage by itself."
 		""
-		"&7First: “4 Chemistry – Door to the Chemistry Hall” and “5 Life – Door to the Life Hall” and “6 Building Materials – Door to the Building Materials Hall” and “7 Recycling – Door to the Recycling Hall” and “4 Chemistry – Plastic for Electronics” and “5 Life – Substrate for Electronics” and “6 Building Materials – Cleanroom Glass for Electronics” and “7 Recycling – Salvaged Copper for Electronics”&r"
+		"&7First: “4 Chemistry – Door to the Chemistry Hall”, “5 Life – Door to the Life Hall”, “6 Building Materials – Door to the Building Materials Hall”, “7 Recycling – Door to the Recycling Hall”, “4 Chemistry – Plastic for Electronics”, “5 Life – Substrate for Electronics”, “6 Building Materials – Cleanroom Glass for Electronics” and “7 Recycling – Salvaged Copper for Electronics”&r"
 	]
 	"quest.7505E8A49501A167.title": "Door to the Electronics Hall"
 	"quest.751021BA936605D6.quest_desc": [
@@ -1657,7 +1657,7 @@
 		""
 		"You mix photoresist in the mixing reactor from resin and alcohol."
 		""
-		"&7First: “4 Chemistry – Mixing Reactor” and “5 Life – Fermenter” and “4 Chemistry – Filter Press”&r"
+		"&7First: “4 Chemistry – Mixing Reactor”, “5 Life – Fermenter” and “4 Chemistry – Filter Press”&r"
 	]
 	"quest.77C67B3B28BB39B4.title": "Lithography Unit"
 	"quest.7809010B23846C47.quest_desc": [

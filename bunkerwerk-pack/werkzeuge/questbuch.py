@@ -158,7 +158,7 @@ class Kapitel:
 ALLE: list[Kapitel] = []
 
 
-def reihe(teile, und):
+def aufzaehlung(teile, und):
     """„a, b und c“"""
     return und.join([", ".join(teile[:-1]), teile[-1]] if teile[1:] else teile)
 
@@ -177,7 +177,7 @@ def tuerpreis(halle):
             raum, name = p["item"].split(":")
             wort = vanille[name][s] if raum == "minecraft" else worte.get(f"item.{raum}.{name}") or worte[f"block.{raum}.{name}"]
             teile.append(f"&6{p['anzahl']}× {wort}&r")
-        aus.append(reihe(teile, und))
+        aus.append(aufzaehlung(teile, und))
     return tuple(aus)
 
 
@@ -333,7 +333,7 @@ def schreibe(ziel, wo):
         fremd = [wo[v] for v in q.nach if wo[v][0] is not k]
         if not fremd:
             return [], []
-        return tuple(["", f"&7{vor} " + reihe([f"„{a.titel[s]} – {b.titel[s]}“" if s == 0 else f"“{a.titel[s]} – {b.titel[s]}”" for a, b in fremd], wort) + "&r"]
+        return tuple(["", f"&7{vor} " + aufzaehlung([f"„{a.titel[s]} – {b.titel[s]}“" if s == 0 else f"“{a.titel[s]} – {b.titel[s]}”" for a, b in fremd], wort) + "&r"]
                      for s, (vor, wort) in enumerate((("Zuerst:", " oder " if q.eine_reicht else " und "), ("First:", " or " if q.eine_reicht else " and "))))
 
     gruppen = list(dict.fromkeys(k.gruppe for k in ALLE))
