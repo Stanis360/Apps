@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","render_type":"minecraft:solid","textures":{"particle":"bunkerwerk:block/m/partikel_recycling","0":"bunkerwerk:block/m/restofen"},"elements":[{"from":[6.6,27.05,10],"to":[9.4,27.3,12.8],"faces":{"up":{"uv":[12.5,5.5,13.25,7.0],"texture":"#0"}}}]}
