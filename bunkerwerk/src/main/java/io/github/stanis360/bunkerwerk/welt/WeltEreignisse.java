@@ -64,6 +64,13 @@ public final class WeltEreignisse {
     }
 
     @SubscribeEvent
+    static void beendet(net.neoforged.neoforge.event.server.ServerStoppedEvent e) {
+        io.github.stanis360.bunkerwerk.me.Werksnetz.vergessen();
+        io.github.stanis360.bunkerwerk.zentrale.Lagebild.vergessen();
+        Bunker.umbauVergessen();
+    }
+
+    @SubscribeEvent
     static void betreten(PlayerEvent.PlayerLoggedInEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) {
             var a = p.server.getAdvancements().get(Bunkerwerk.id("start"));
