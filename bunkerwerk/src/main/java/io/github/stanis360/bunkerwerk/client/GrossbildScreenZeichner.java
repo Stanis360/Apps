@@ -197,9 +197,16 @@ public final class GrossbildScreenZeichner implements BlockEntityRenderer<Grossb
         float zeile = 10 * g;
         s.ebene(3);
         s.rect(x + 4, y + 4 + g, 4 * g, 4 * g, ScreenStift.GRUEN);
-        s.eingepasst(kurz(t("wand.erzeugt", ScreenStift.menge(plus)), "+" + ScreenStift.menge(plus), (b / 2 - 12) / g), x + 6 + 5 * g, y + 4, b / 2 - 12, ScreenStift.TEXT, g);
+        // Beide lang oder beide kurz
+        Component hin = t("wand.erzeugt", ScreenStift.menge(plus));
+        Component weg = t("wand.verbraucht", ScreenStift.menge(minus));
+        if (Math.max(s.schrift.width(hin), s.schrift.width(weg)) * 0.75f > (b / 2 - 12) / g) {
+            hin = Component.literal("+" + ScreenStift.menge(plus));
+            weg = Component.literal("-" + ScreenStift.menge(minus));
+        }
+        s.eingepasst(hin, x + 6 + 5 * g, y + 4, b / 2 - 12, ScreenStift.TEXT, g);
         s.rect(x + b / 2 + 2, y + 4 + g, 4 * g, 4 * g, ScreenStift.ORANGE);
-        s.eingepasst(kurz(t("wand.verbraucht", ScreenStift.menge(minus)), "-" + ScreenStift.menge(minus), (b / 2 - 12) / g), x + b / 2 + 4 + 5 * g, y + 4, b / 2 - 12, ScreenStift.TEXT, g);
+        s.eingepasst(weg, x + b / 2 + 4 + 5 * g, y + 4, b / 2 - 12, ScreenStift.TEXT, g);
         float unten = zeile + 4;
         s.kurve(x + 4, y + zeile + 6, b - 8, hoch - zeile - unten - 10, d.getLongArray("plus"), d.getLongArray("minus"), w > 230 ? 2 : 1.5f, ganz ? 1 : 0.75f);
         float by = y + hoch - unten;

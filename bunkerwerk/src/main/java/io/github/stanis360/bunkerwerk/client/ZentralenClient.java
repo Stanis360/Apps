@@ -154,7 +154,9 @@ public final class ZentralenClient {
         @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
         static void knoepfe(net.neoforged.neoforge.client.event.ScreenEvent.Init.Post e) {
             if (e.getScreen() instanceof PultScreen) {
-                java.util.List.copyOf(e.getListenersList()).stream().filter(k -> k.getClass().getName().startsWith("invtweaks.")).forEach(e::removeListener);
+                // Die Knopfleiste von FTB liegt links oben, auf kleinen Bildschirmen also auf dem Pult
+                boolean eng = e.getScreen().width < 376 + 2 * 72;
+                java.util.List.copyOf(e.getListenersList()).stream().filter(k -> k.getClass().getName().startsWith("invtweaks.") || eng && k.getClass().getName().startsWith("dev.ftb.mods.ftblibrary.")).forEach(e::removeListener);
             }
         }
 

@@ -193,7 +193,7 @@ public final class PultScreen extends WerksScreen<PultMenu> {
     private void uebersicht(CompoundTag d) {
         ueberschrift(t("pult.strom"), 8, 43, 60);
         legende(238, 43, "pult.verbrauch", d.getLong("verbraucht"), ScreenStift.ORANGE);
-        legende(238 - 88, 43, "pult.erzeugung", d.getLong("erzeugt"), ScreenStift.GRUEN);
+        legende(238 - 100, 43, "pult.erzeugung", d.getLong("erzeugt"), ScreenStift.GRUEN);
         mulde(6, 54, 236, 76);
         s.kurve(7, 55, 234, 74, d.getLongArray("plus"), d.getLongArray("minus"), 1, 0.75f);
         // Speicher
@@ -247,7 +247,7 @@ public final class PultScreen extends WerksScreen<PultMenu> {
 
     private void legende(int rechts, int y, String was, long n, int farbe) {
         Component c = t(was).append(" " + ScreenStift.menge(n));
-        FormattedText p = s.passend(c, 78);
+        FormattedText p = s.passend(c, 90);
         s.rechtsbuendig(p, rechts, y, ScreenStift.TEXT, 1);
         s.rect(rechts - font.width(p) - 7, y + 2, 5, 4, farbe);
     }
@@ -666,7 +666,7 @@ public final class PultScreen extends WerksScreen<PultMenu> {
         }
         ware(gewaehlt, 184, 162);
         s.eingepasst(gewaehlt.getDisplayName(), 204, 166, 162, ScreenStift.TEXT, 1);
-        s.text(t("pult.halte"), 184, 182, ScreenStift.LEISE, 0.9f);
+        s.eingepasst(t("pult.halte"), 184, 182, 46, ScreenStift.LEISE, 1);
         mulde(232, 178, 76, 14);
         s.text(t(gewaehlt instanceof AEFluidKey ? "pult.eimer" : "pult.stueck"), 312, 182, ScreenStift.LEISE, 0.9f);
         int[] plus = {-64, -10, -1, 1, 10, 64};
