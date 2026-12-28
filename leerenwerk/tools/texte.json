@@ -3,7 +3,11 @@
 "Leerenwerk",
 "Leerenwerk"
 ],
-"leerenwerk.alle": [
+"leerenwerk.alle.hinweis": [
+  "Hakt alle Rezepte an. Rohmetall direkt schmelzen bleibt aus, denn über den Brecher gibt es doppelt so viel.",
+  "Ticks every recipe. Smelting raw metal directly stays off, because crushing it first gives twice as much."
+ ],
+ "leerenwerk.alle": [
 "Alle",
 "All"
 ],
@@ -164,8 +168,8 @@
 "%s patterns offered to the network"
 ],
 "leerenwerk.netz.an": [
-"ME-Netz: %s Muster angeboten, %s Aufträge offen",
-"ME network: %s patterns offered, %s jobs open"
+"ME-Netz: %s Muster, %s Aufträge",
+"ME network: %s patterns, %s jobs"
 ],
 "leerenwerk.netz.aus": [
 "Kein ME-Netz angeschlossen",

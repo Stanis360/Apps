@@ -139,7 +139,7 @@ def kapitel(Kapitel):
         Two tubes, two magnet coils and two titanium steel plates make one beam tube.
         """, nach="supraspule", lohn=[("leerenwerk:vakuumroehre", 2), 100], art="haupt")
     q("reinst", "Mehr Wafer aus weniger Silizium|More Wafers from Less Silicon", 17.5, 15, [("haken", "Gut zu wissen|Good to know")], """
-        Mit Argon wird aus acht Silizium in der Vakuumkammer sechs Stäbe statt zwei. Und mit Diamantstaub schneidet der Waferschneider aus zwei Stäben 20 Wafer statt zwölf.
+        Mit Argon werden aus acht Silizium in der Vakuumkammer sechs Stäbe statt zwei. Und mit Diamantstaub schneidet der Waferschneider aus zwei Stäben 20 Wafer statt zwölf.
         Hak bei großen Aufträgen nur eines der Rezepte an, dann nimmt das Netz immer das gute.
         """, """
         With argon the vacuum chamber turns eight silicon into six rods instead of two. And with diamond dust the wafer cutter gets 20 wafers from two rods instead of twelve.

@@ -48,7 +48,10 @@ public final class MaschinenScreen extends GrossScreen<MaschinenMenu> {
     @Override
     protected void init() {
         super.init();
-        suche = new EditBox(font, leftPos + 9, topPos + 38, 90, 12, Component.translatable("leerenwerk.suche"));
+        suche = new EditBox(font, leftPos + 12, topPos + 40, 86, 10, Component.translatable("leerenwerk.suche"));
+        suche.setBordered(false);
+        suche.setTextColor(0xFFFFFF & Farben.TEXT);
+        suche.setTextShadow(false);
         suche.setHint(Component.translatable("leerenwerk.suche").withStyle(ChatFormatting.GRAY));
         suche.setResponder(s -> filtern());
         suche.setMaxLength(40);
@@ -82,9 +85,18 @@ public final class MaschinenScreen extends GrossScreen<MaschinenMenu> {
 
     static void bild(GuiGraphics g, Rezept r, int x, int y) {
         if (r.ausgaben().isEmpty()) {
-            Farben.fluessig(g, new FluidStack(r.fluessigAus().getFirst().fluid(), 1000), x, y, 16, 16);
+            Farben.fluessig(g, new FluidStack(r.fluessigAus().getFirst().fluid(), 1000), x + 1, y + 1, 14, 13);
         } else {
             g.renderItem(r.symbol(), x, y);
+        }
+    }
+
+    private static void zutat(GuiGraphics g, Rezept r, int x, int y) {
+        ItemStack[] s = !r.eingaben().isEmpty() ? r.eingaben().getFirst().zutat().getItems() : r.proben().isEmpty() ? new ItemStack[0] : r.proben().getFirst().getItems();
+        if (s.length > 0) {
+            g.renderItem(s[0], x, y);
+        } else if (!r.fluessigEin().isEmpty()) {
+            Farben.fluessig(g, new FluidStack(r.fluessigEin().getFirst().fluid(), 1000), x + 1, y + 1, 14, 13);
         }
     }
 
@@ -132,7 +144,7 @@ public final class MaschinenScreen extends GrossScreen<MaschinenMenu> {
             int j = i;
             tank(g, einX + i * MaschinenMenu.TANK - 1, 23, 13, 54, FluidStack.parseOptional(reg, z.getCompound("ein").getCompound("t" + i)), platz, () -> senden("leeren", "", j));
         }
-        int ausX = MaschinenMenu.ausX(art) + Math.min(2, art.faecherAus()) * 18;
+        int ausX = MaschinenMenu.ausX(art) + MaschinenMenu.ausSpalten(art) * 18;
         for (int i = 0; i < art.fluessig_aus(); i++) {
             int j = i + 3;
             tank(g, ausX + i * MaschinenMenu.TANK, 23, 13, 54, FluidStack.parseOptional(reg, z.getCompound("aus").getCompound("t" + i)), platz, () -> senden("leeren", "", j));
@@ -204,9 +216,10 @@ public final class MaschinenScreen extends GrossScreen<MaschinenMenu> {
 
     private void rezepte(GuiGraphics g, CompoundTag z) {
         String[] arten = {"auto", "eigene", "provider"};
+        int[] breiten = {68, 82, 56};
         for (int i = 0; i < 3; i++) {
             int j = i;
-            knopf(g, 9 + i * 70, 21, 68, 13, Component.translatable("leerenwerk.muster." + arten[i]).getString(), art() == i, b -> senden("art", "", j),
+            knopf(g, i == 0 ? 9 : i == 1 ? 79 : 163, 21, breiten[i], 13, Component.translatable("leerenwerk.muster." + arten[i]).getString(), art() == i, b -> senden("art", "", j),
                     Component.translatable("leerenwerk.muster." + arten[i]), Component.translatable("leerenwerk.muster." + arten[i] + ".hinweis").withStyle(ChatFormatting.GRAY));
         }
         if (art() != 0) {
@@ -217,10 +230,11 @@ public final class MaschinenScreen extends GrossScreen<MaschinenMenu> {
             }
             return;
         }
+        Farben.feld(g, leftPos + 9, topPos + 38, 91, 12);
         int buendel = Math.max(1, z.getInt("buendel"));
         knopf(g, 103, 38, 38, 12, "×" + buendel, false, b -> senden("buendel", "", b == 1 ? Math.max(1, buendel / 4) : buendel >= 256 ? 1 : buendel * 4),
                 Component.translatable("leerenwerk.buendel"), Component.translatable("leerenwerk.buendel.hinweis").withStyle(ChatFormatting.GRAY));
-        knopf(g, 143, 38, 36, 12, Component.translatable("leerenwerk.alle").getString(), false, b -> senden("alle", "", 1));
+        knopf(g, 143, 38, 36, 12, Component.translatable("leerenwerk.alle").getString(), false, b -> senden("alle", "", 1), Component.translatable("leerenwerk.alle.hinweis"));
         knopf(g, 181, 38, 38, 12, Component.translatable("leerenwerk.keine").getString(), false, b -> senden("alle", "", 0));
         Set<String> an = new HashSet<>();
         for (Tag t : z.getList("angehakt", Tag.TAG_STRING)) {
@@ -237,17 +251,13 @@ public final class MaschinenScreen extends GrossScreen<MaschinenMenu> {
             boolean haken = an.contains(id);
             boolean fest = id.equals(z.getString("fest"));
             g.fill(sx, sy, sx + 203, sy + 15, ueber(sx, sy, 203, 15) ? Farben.PLATTE_HELL : i % 2 == 0 ? 0xFFDCE4EA : 0xFFE4EAEF);
-            g.pose().pushPose();
-            g.pose().translate(sx + 13, sy, 0);
-            g.pose().scale(0.9f, 0.9f, 1);
-            if (r.value().ausgaben().isEmpty()) {
-                g.pose().popPose();
-                bild(g, r.value(), sx + 13, sy);
-            } else {
-                g.renderItem(r.value().symbol(), 0, 0);
-                g.pose().popPose();
-            }
-            g.drawString(font, Farben.kuerzen(font, name(r.value()).getString(), 106), sx + 31, sy + 4, Farben.TEXT, false);
+            // Links die wichtigste Zutat, damit man gleichnamige Rezepte auseinanderhält
+            zutat(g, r.value(), sx + 13, sy);
+            g.fill(sx + 30, sy + 7, sx + 34, sy + 8, Farben.LEISE);
+            g.fill(sx + 32, sy + 5, sx + 33, sy + 10, Farben.LEISE);
+            g.fill(sx + 33, sy + 6, sx + 34, sy + 9, Farben.LEISE);
+            bild(g, r.value(), sx + 35, sy);
+            g.drawString(font, Farben.kuerzen(font, name(r.value()).getString(), 84), sx + 53, sy + 4, Farben.TEXT, false);
             // Erst die Zeile, dann die Knöpfe: Der Hinweis der Knöpfe überschreibt den der Zeile.
             hinweis(sx + 13, sy, 126, 15, beschreibung(r.value()));
             knopf(g, 11, y + 2, 11, 11, haken ? "✔" : "", haken, b -> senden("haken", id, haken ? 0 : 1), Component.translatable("leerenwerk.haken"), Component.translatable("leerenwerk.haken.hinweis").withStyle(ChatFormatting.GRAY));

@@ -9,11 +9,11 @@ def kapitel(Kapitel):
     q("willkommen", "Willkommen im Nichts|Welcome to the Void", 0, 0, [("haken", "Verstanden|Understood")], """
         Unter dir ist nichts. Kein Boden, keine Höhlen, keine Dörfer. Alles, was du brauchst, holst du mit Maschinen aus der Leere.
         Dieses Buch führt dich durch das ganze Pack. Große und eckige Symbole sind der Hauptweg. Runde Symbole sind freiwillig, aber oft nützlich.
-        Hast du eine Quest geschafft, klick hier rechts auf die Belohnung, um sie abzuholen.
+        Hast du eine Quest geschafft, klick hier rechts auf die Belohnung, um sie abzuholen. Zeig mit der Maus ganz an den linken Rand, dann öffnet sich die Liste aller Kapitel.
         """, """
         There is nothing below you. No ground, no caves, no villages. Everything you need comes out of the void with machines.
         This book guides you through the whole pack. Large and square icons are the main path. Round icons are optional but often useful.
-        When a quest is done, click its reward here to collect it.
+        When a quest is done, click its reward here to collect it. Move the mouse to the far left edge to open the list of all chapters.
         """, lohn=[("minecraft:bread", 6), 10], art="haupt", symbol="minecraft:compass")
     q("jei", "Rezepte nachschlagen|Looking Up Recipes", 0, -2.5, [("haken", "Gut zu wissen|Good to know")], """
         Rechts neben deinem Inventar stehen alle Gegenstände. Zeig auf einen und drück &lR&r, dann siehst du, wie man ihn herstellt. Mit &lU&r siehst du, wofür man ihn braucht.
@@ -179,13 +179,13 @@ def kapitel(Kapitel):
         The drill has a slot called “Search Sample”. Put an ore in it and the drill finds it five times as often. It is not used up.
         Put raw iron in it, that is what you need most right now.
         """, nach="erstes_erz", lohn=[("minecraft:raw_iron", 8)], symbol="minecraft:raw_iron")
-    q("mehr_strom", "Zwei Räder sind besser|Two Wheels Are Better", 17.5, 4.5, [("leerenwerk:schwungrad", 2)], """
+    q("mehr_strom", "Ein Rad für jede Maschine|A Wheel for Every Machine", 11, 4.5, [("leerenwerk:schwungrad", 2)], """
         Ein Schwungrad schafft 60 FE je Tick. Der Bohrer braucht 20, ein Brecher auch, der Lichtbogenofen 30. Rechne kurz nach, dann weißt du, wann es knapp wird.
-        Bau zwei weitere Räder und stell sie neben die Maschinen. Reicht der Strom nicht, geht nichts kaputt, es läuft nur langsamer.
+        Ein Rad versorgt nur Maschinen, die es berührt. Bau zwei weitere Räder und stell eines hinter den Brecher und eines hinter den Lichtbogenofen. Stoß sie an und gib ihnen Kohle.
         """, """
         One flywheel makes 60 FE per tick. The drill needs 20, so does a crusher, and the arc furnace needs 30. Add it up and you know when it gets tight.
-        Build two more wheels and place them next to your machines. If there is too little power nothing breaks, it only runs slower.
-        """, nach="erstes_erz", lohn=[("minecraft:coal", 16)])
+        A wheel only powers machines it touches. Build two more wheels and place one behind the crusher and one behind the arc furnace. Push them and give them coal.
+        """, nach="brecher", lohn=[("minecraft:coal", 16)], art="haupt")
     q("brecher", "Der Brecher|The Crusher", 15, 7, ["leerenwerk:brecher"], """
         Der Brecher zerkleinert ein Roherz zu &lzwei&r Brocken. Jeder Brocken wird im Ofen zu einem Barren. Du hast also sofort doppelt so viel Metall.
         Jedes Erz läuft später durch immer mehr Maschinen. Die Ausbeute steigt dabei von 1 auf 2, 3, 5 und am Ende 8 Barren je Erz.
@@ -210,16 +210,16 @@ def kapitel(Kapitel):
         A machine keeps its tier, its contents and all settings when you break it. You can move house at any time.
         """, nach="brecher", lohn=[10], art="info", symbol="leerenwerk:rahmen_1")
     q("kette", "Eine Kette ganz ohne Rohre|A Chain Without Pipes", 9.5, 7, [("haken", "Bohrer, Brecher und Ofen arbeiten von allein|Drill, crusher and furnace work on their own"), ("minecraft:iron_ingot", 16)], """
-        Stell nebeneinander auf: Bohrer, Brecher, Lichtbogenofen, Kiste.
+        Stell nebeneinander auf: Bohrer, Brecher, Lichtbogenofen, Kiste. Jede der drei Maschinen berührt ein Schwungrad.
         Öffne den Bohrer und geh auf „Seiten“. Klick auf die Seite, an der der Brecher steht, bis sie auf &l„Auswerfen“&r steht. Mach das Gleiche beim Brecher in Richtung Ofen und beim Ofen in Richtung Kiste.
-        Links und rechts gelten so, wie du sie siehst, wenn du vor der Maschine stehst. Trifft es nicht, probier einfach die andere Seite.
+        Links und rechts gelten so, wie du sie siehst, wenn du vor der Maschine stehst. L ist links, R ist rechts, H ist hinten.
         Was der Brecher nicht annimmt, zum Beispiel Kohle, bleibt im Bohrer. Stell dort auf eine zweite Seite eine Kiste, die auch auf „Auswerfen“ steht. Oder leg Eisen ins Suchmuster und hol den Rest ab und zu heraus.
         """, """
-        Place these in a row: drill, crusher, arc furnace, chest.
+        Place these in a row: drill, crusher, arc furnace, chest. Each of the three machines touches a flywheel.
         Open the drill and go to “Sides”. Click the side facing the crusher until it says &l“Eject”&r. Do the same on the crusher towards the furnace and on the furnace towards the chest.
-        Left and right are as you see them when standing in front of the machine. If it does not work, simply try the other side.
+        Left and right are as you see them when standing in front of the machine. The letters on the buttons stand for the sides.
         Whatever the crusher does not accept, such as coal, stays in the drill. Put a chest on a second side and set that to “Eject” too. Or put iron in the search sample and empty the rest now and then.
-        """, nach="lichtbogenofen", lohn=[("leerenwerk:rahmen_1", 1), 50], art="ziel", symbol="minecraft:chest")
+        """, nach=["lichtbogenofen", "mehr_strom"], lohn=[("leerenwerk:rahmen_1", 1), 50], art="ziel", symbol="minecraft:chest")
     q("rohre", "Schleichrohre|Creeping Pipes", 9.5, 10, [("schleichrohre:pipe", 16), "schleichrohre:wrench"], """
         Wenn zwei Maschinen nicht nebeneinander stehen können, hilft ein Schleichrohr. Es trägt Gegenstände, Flüssigkeiten und Strom, alles in einem.
         Klick rechts, um es flach an eine Fläche zu legen. Mit gedrückter Schleichtaste verschwindet es in der Wand.

@@ -3,6 +3,8 @@ package io.github.stanis360.leerenwerk.me;
 import appeng.api.config.Actionable;
 import appeng.api.crafting.IPatternDetails;
 import appeng.api.crafting.PatternDetailsHelper;
+import appeng.api.implementations.blockentities.ICraftingMachine;
+import appeng.api.implementations.blockentities.PatternContainerGroup;
 import appeng.api.networking.GridHelper;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.IGridNode;
@@ -28,6 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -46,7 +49,7 @@ import org.jetbrains.annotations.Nullable;
  * Hängt eine Maschine ohne Schnittstelle und ohne Kanal ans ME-Netz. Sie bietet dort Muster an, nimmt Aufträge an, legt Ergebnisse ab und hält auf Wunsch
  * von selbst einen Vorrat.
  */
-public final class MeAnschluss implements ICraftingProvider, IActionHost {
+public final class MeAnschluss implements ICraftingProvider, IActionHost, ICraftingMachine {
     /** Woher die Muster kommen. */
     public enum Musterart {
         /** Die Maschine schreibt sie selbst, für jedes angehakte Rezept eins. */
@@ -396,6 +399,29 @@ public final class MeAnschluss implements ICraftingProvider, IActionHost {
     @Override
     public boolean isBusy() {
         return !be.hatPlatzFuerAuftrag();
+    }
+
+    // ------------------------------------------------------------ Pattern Provider daneben
+
+    /** Am Netz nimmt die Maschine von einem Pattern Provider nur, was sie wirklich herstellt. Sonst landen Zutaten beim falschen Nachbarn. */
+    @Override
+    public boolean acceptsPlans() {
+        return verbunden();
+    }
+
+    @Override
+    public boolean pushPattern(IPatternDetails d, KeyCounter[] zutaten, Direction seite) {
+        Angebot a = isBusy() ? null : zuordnen(d);
+        if (a == null || !be.probenDa(Rezepte.finde(be.getLevel(), be.art().id(), a.rezept()).value())) {
+            return false;
+        }
+        be.auftrag(a.rezept(), a.vielfaches());
+        return true;
+    }
+
+    @Override
+    public PatternContainerGroup getCraftingMachineInfo() {
+        return new PatternContainerGroup(AEItemKey.of(be.getBlockState().getBlock()), be.getDisplayName(), List.of());
     }
 
     // ------------------------------------------------------------ Einstellungen

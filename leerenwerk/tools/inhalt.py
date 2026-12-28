@@ -192,7 +192,7 @@ for i, _, _, _, _, neben in METALLE:
     r("lichtbogenofen", f"bruch_{i}", f"bruch_{i}", form("barren", i), 100 * f)
     r("muehle", f"bruch_{i}", f"bruch_{i}", f"rohstaub_{i}", 60 * f)
     r("lichtbogenofen", f"rohstaub_{i}", f"rohstaub_{i}", form("barren", i), 100 * f)
-    r("magnetabscheider", f"rohstaub_{i}", f"2 rohstaub_{i}", [f"3 reinstaub_{i}", f"staub_{neben} 8%"], 100 * f)
+    r("magnetabscheider", f"rohstaub_{i}", f"2 rohstaub_{i}", [f"3 reinstaub_{i}", f"staub_{neben} 15%"], 100 * f)
     r("lichtbogenofen", f"reinstaub_{i}", f"reinstaub_{i}", form("barren", i), 80 * f)
     r("lichtbogenofen", f"staub_{i}", tag("staub", i), form("barren", i), 80 * f)
     saeure = "salzsaeure" if i in HART else "schwefelsaeure"
@@ -229,7 +229,7 @@ r("brecher", "sand", "#c:gravels", ["minecraft:sand", "minecraft:flint 15%"], 60
 r("brecher", "stein", "#c:stones", "minecraft:cobblestone", 40)
 r("brecher", "glowstone", "minecraft:glowstone", "4 minecraft:glowstone_dust", 60)
 r("brecher", "schrott", "schrott", ["3 minecraft:iron_nugget", "klumpen_kupfer 60%", "klumpen_zinn 40%", "klumpen_blei 30%"], 60)
-r("brecher", "wrackteil", "wrackteil", ["2 staub_stahl", "staub_aluminium 50%", "staub_titan 15%"], 120)
+r("brecher", "wrackteil", "wrackteil", ["2 staub_stahl", "staub_aluminium 50%", "staub_titan 35%"], 120)
 r("zentrifuge", "altelektronik", "altelektronik", ["2 staub_kupfer", "staub_gold 40%", "schaltkreis_1 10%", "quarzstaub 50%", "schaltkreis_2 2%"], 160)
 r("zentrifuge", "erde", ["8 #minecraft:dirt"], ["2 minecraft:clay_ball", "4 minecraft:sand", "biomasse 50%"], 160)
 r("kristallzuechter", "quarz", ["4 quarzstaub", "100mb reinstwasser"], "4 minecraft:quartz", 200)

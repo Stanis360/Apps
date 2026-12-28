@@ -283,7 +283,7 @@
 	"quest.0E9D0BF7309B7545.quest_desc": [
 		"Every block costs exactly itself. The tab &l“Material”&r lists what is needed and what you already have."
 		""
-		"The halls are made of cleanroom blocks. They are cheap: eight white concrete and one iron make 16 panels."
+		"The halls are mostly made of frames, panels and glass. Eight blocks around an iron ingot always make 16 of them: light gray concrete for frames, white concrete for panels, plain glass for cleanroom glass."
 		""
 		"If something is missing, the construction site waits. Add the material and it continues by itself."
 	]
@@ -550,11 +550,11 @@
 	]
 	"quest.1FFEB08B28C1DFD7.title": "Gripper Arms"
 	"quest.2006E1474BF34DB1.quest_desc": [
-		"Place these in a row: drill, crusher, arc furnace, chest."
+		"Place these in a row: drill, crusher, arc furnace, chest. Each of the three machines touches a flywheel."
 		""
 		"Open the drill and go to “Sides”. Click the side facing the crusher until it says &l“Eject”&r. Do the same on the crusher towards the furnace and on the furnace towards the chest."
 		""
-		"Left and right are as you see them when standing in front of the machine. If it does not work, simply try the other side."
+		"Left and right are as you see them when standing in front of the machine. The letters on the buttons stand for the sides."
 		""
 		"Whatever the crusher does not accept, such as coal, stays in the drill. Put a chest on a second side and set that to “Eject” too. Or put iron in the search sample and empty the rest now and then."
 		""
@@ -653,7 +653,7 @@
 	]
 	"quest.2990E633130BA0B7.title": "Crafting from Storage"
 	"quest.2A28F0016EF2BD19.quest_desc": [
-		"The menu has an “Undo” button. It takes down your last building and gives back all the material. This works for your last five buildings."
+		"The menu has an “Undo” button. It takes down your last building and gives back all the material. This works for your last five buildings, even for a site still waiting for material."
 		""
 		"Chests and machines in the way are never built over. So you cannot break anything."
 		""
@@ -719,7 +719,7 @@
 	]
 	"quest.2E91365493B93377.title": "The Void Drill"
 	"quest.2EB62411FB707903.quest_desc": [
-		"A thousand cleanroom panels are more than enough for a starter hall. They cost little more than gravel, sand and dye."
+		"Eight stacks of frames and eight stacks of panels are more than enough for a starter hall. They cost little more than gravel, sand and dye."
 		""
 		"&6Only turns green after:&r “Show What Your Factory Can Do” and “Preparing Material” (Buildings at the Push of a Button)."
 	]
@@ -1120,9 +1120,9 @@
 	"quest.49F7E116E4B7062F.quest_desc": [
 		"One flywheel makes 60 FE per tick. The drill needs 20, so does a crusher, and the arc furnace needs 30. Add it up and you know when it gets tight."
 		""
-		"Build two more wheels and place them next to your machines. If there is too little power nothing breaks, it only runs slower."
+		"A wheel only powers machines it touches. Build two more wheels and place one behind the crusher and one behind the arc furnace. Push them and give them coal."
 	]
-	"quest.49F7E116E4B7062F.title": "Two Wheels Are Better"
+	"quest.49F7E116E4B7062F.title": "A Wheel for Every Machine"
 	"quest.4A0163E8D8A97B61.quest_desc": [
 		"The small repair talisman slowly mends everything you carry. It only has to be in your inventory."
 		""
@@ -1189,7 +1189,7 @@
 		""
 		"This book guides you through the whole pack. Large and square icons are the main path. Round icons are optional but often useful."
 		""
-		"When a quest is done, click its reward here to collect it."
+		"When a quest is done, click its reward here to collect it. Move the mouse to the far left edge to open the list of all chapters."
 		""
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
@@ -1734,7 +1734,7 @@
 	"quest.7A72141134AD5DA7.quest_desc": [
 		"{image:leerenwerkpack:textures/bild/clean_starter.png width:192 height:108 align:center}"
 		""
-		"13 by 11 blocks, about 800 blocks of material. That is just right for your first chain."
+		"15 by 14 blocks on the outside, about 800 blocks of material. That is just right for your first chain."
 		""
 		"The white spots with hazard stripes are meant for machines. Below the dark grates in the floor there is a duct: remove the grates, put in cables or pipes, put the grates back."
 		""

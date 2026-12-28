@@ -180,7 +180,7 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
                 g.fill(x, sy, x + 82, sy + h, 0x30FFFFFF);
             }
             g.fill(x, sy + h - 1, x + 82, sy + h, 0x40000000);
-            g.drawString(font, Farben.kuerzen(font, t("schicht." + (i + 1)).getString(), 58), x + 22, sy + 4, geht ? 0xFFFFFFFF : 0xFFE4E9ED, false);
+            g.drawString(font, Farben.kuerzen(font, t("schicht." + (i + 1)).getString(), 66), x + 14, sy + 4, geht ? 0xFFFFFFFF : 0xFFE4E9ED, false);
             if (gewaehlt) {
                 g.renderOutline(x, sy, 82, h, 0xFF62D8F0);
             }
@@ -199,12 +199,12 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
         int von = schichten.get(jetzt).tiefe();
         int bis = jetzt < 4 ? schichten.get(jetzt + 1).tiefe() : 256;
         int kopf = (int) (jetzt * 15 + (jetzt > 0 ? 2 : 0) + 3 + 9 * Math.clamp((tiefe - von) / (bis - von), 0, 1));
-        g.fill(x + 8, y, x + 12, y + kopf, 0xFFD5DDE3);
+        g.fill(x + 4, y, x + 8, y + kopf, 0xFFD5DDE3);
         for (int i = (int) (System.currentTimeMillis() / 120 % 4); i < kopf; i += 4) {
-            g.fill(x + 8, y + i, x + 12, y + i + 1, z.getString("lage").equals("laeuft") ? 0xFF7C8B97 : 0xFFB4C0CA);
+            g.fill(x + 4, y + i, x + 8, y + i + 1, z.getString("lage").equals("laeuft") ? 0xFF7C8B97 : 0xFFB4C0CA);
         }
-        g.fill(x + 6, y + kopf, x + 14, y + kopf + 2, Farben.ORANGE);
-        g.fill(x + 8, y + kopf + 2, x + 12, y + kopf + 4, Farben.ORANGE);
+        g.fill(x + 2, y + kopf, x + 10, y + kopf + 2, Farben.ORANGE);
+        g.fill(x + 4, y + kopf + 2, x + 8, y + kopf + 4, Farben.ORANGE);
         if (tipp != null) {
             hinweis = tipp;
         }

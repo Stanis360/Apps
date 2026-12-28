@@ -84,7 +84,7 @@
 					id: "26DF30A784746F5B"
 					item: {
 						count: 1
-						id: "minecraft:white_concrete"
+						id: "leerenwerk:reinraumrahmen"
 					}
 					type: "item"
 					count: 64L
@@ -93,16 +93,16 @@
 					id: "5421195598423579"
 					item: {
 						count: 1
-						id: "minecraft:iron_ingot"
+						id: "leerenwerk:reinraumplatte"
 					}
 					type: "item"
-					count: 8L
+					count: 64L
 				}
 				{
 					id: "72D59E69C17DBBD9"
 					item: {
 						count: 1
-						id: "minecraft:glass"
+						id: "leerenwerk:reinraumglas"
 					}
 					type: "item"
 					count: 32L
@@ -782,7 +782,7 @@
 				"7034F5C328261243"
 			]
 			icon: {
-				id: "leerenwerk:reinraumlicht"
+				id: "minecraft:beacon"
 			}
 		}
 		{

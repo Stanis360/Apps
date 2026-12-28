@@ -283,7 +283,7 @@
 	"quest.0E9D0BF7309B7545.quest_desc": [
 		"Jeder Block kostet genau sich selbst. Der Reiter &l„Material“&r zählt auf, was gebraucht wird und was du schon hast."
 		""
-		"Die Hallen bestehen aus Reinraumblöcken. Die sind billig: Acht weißer Beton und ein Eisen ergeben 16 Platten."
+		"Die Hallen bestehen vor allem aus Rahmen, Platten und Glas. Acht Blöcke rund um einen Eisenbarren ergeben immer 16 Stück: hellgrauer Beton für Rahmen, weißer Beton für Platten, normales Glas für Reinraumglas."
 		""
 		"Fehlt etwas, wartet die Baustelle. Leg das Material nach, dann geht es von selbst weiter."
 	]
@@ -484,7 +484,7 @@
 	]
 	"quest.1969184D0DAB12FF.title": "Strom ohne Kabel"
 	"quest.19EA4D877882397B.quest_desc": [
-		"Mit Argon wird aus acht Silizium in der Vakuumkammer sechs Stäbe statt zwei. Und mit Diamantstaub schneidet der Waferschneider aus zwei Stäben 20 Wafer statt zwölf."
+		"Mit Argon werden aus acht Silizium in der Vakuumkammer sechs Stäbe statt zwei. Und mit Diamantstaub schneidet der Waferschneider aus zwei Stäben 20 Wafer statt zwölf."
 		""
 		"Hak bei großen Aufträgen nur eines der Rezepte an, dann nimmt das Netz immer das gute."
 		""
@@ -550,11 +550,11 @@
 	]
 	"quest.1FFEB08B28C1DFD7.title": "Greifarme"
 	"quest.2006E1474BF34DB1.quest_desc": [
-		"Stell nebeneinander auf: Bohrer, Brecher, Lichtbogenofen, Kiste."
+		"Stell nebeneinander auf: Bohrer, Brecher, Lichtbogenofen, Kiste. Jede der drei Maschinen berührt ein Schwungrad."
 		""
 		"Öffne den Bohrer und geh auf „Seiten“. Klick auf die Seite, an der der Brecher steht, bis sie auf &l„Auswerfen“&r steht. Mach das Gleiche beim Brecher in Richtung Ofen und beim Ofen in Richtung Kiste."
 		""
-		"Links und rechts gelten so, wie du sie siehst, wenn du vor der Maschine stehst. Trifft es nicht, probier einfach die andere Seite."
+		"Links und rechts gelten so, wie du sie siehst, wenn du vor der Maschine stehst. L ist links, R ist rechts, H ist hinten."
 		""
 		"Was der Brecher nicht annimmt, zum Beispiel Kohle, bleibt im Bohrer. Stell dort auf eine zweite Seite eine Kiste, die auch auf „Auswerfen“ steht. Oder leg Eisen ins Suchmuster und hol den Rest ab und zu heraus."
 		""
@@ -653,7 +653,7 @@
 	]
 	"quest.2990E633130BA0B7.title": "Bauen direkt aus dem Lager"
 	"quest.2A28F0016EF2BD19.quest_desc": [
-		"Im Menü gibt es den Knopf „Rückgängig“. Er baut dein letztes Gebäude wieder ab und gibt dir alles Material zurück. Das geht für die letzten fünf Gebäude."
+		"Im Menü gibt es den Knopf „Rückgängig“. Er baut dein letztes Gebäude wieder ab und gibt dir alles Material zurück. Das geht für die letzten fünf Gebäude, auch für eine Baustelle, die noch auf Material wartet."
 		""
 		"Kisten und Maschinen, die im Weg stehen, werden nie überbaut. Du kannst also nichts kaputt machen."
 		""
@@ -719,7 +719,7 @@
 	]
 	"quest.2E91365493B93377.title": "Der Leerenbohrer"
 	"quest.2EB62411FB707903.quest_desc": [
-		"Tausend Reinraumplatten reichen für mehr als eine Starterhalle. Der Baustoff kostet fast nur Kies, Sand und Farbe."
+		"Acht Stapel Rahmen und acht Stapel Platten reichen für mehr als eine Starterhalle. Der Baustoff kostet fast nur Kies, Sand und Farbe."
 		""
 		"&6Wird erst grün nach:&r „Zeig, was deine Fabrik kann“ und „Material bereitlegen“ (Gebäude auf Knopfdruck)."
 	]
@@ -1120,9 +1120,9 @@
 	"quest.49F7E116E4B7062F.quest_desc": [
 		"Ein Schwungrad schafft 60 FE je Tick. Der Bohrer braucht 20, ein Brecher auch, der Lichtbogenofen 30. Rechne kurz nach, dann weißt du, wann es knapp wird."
 		""
-		"Bau zwei weitere Räder und stell sie neben die Maschinen. Reicht der Strom nicht, geht nichts kaputt, es läuft nur langsamer."
+		"Ein Rad versorgt nur Maschinen, die es berührt. Bau zwei weitere Räder und stell eines hinter den Brecher und eines hinter den Lichtbogenofen. Stoß sie an und gib ihnen Kohle."
 	]
-	"quest.49F7E116E4B7062F.title": "Zwei Räder sind besser"
+	"quest.49F7E116E4B7062F.title": "Ein Rad für jede Maschine"
 	"quest.4A0163E8D8A97B61.quest_desc": [
 		"Der kleine Reparatur-Talisman flickt langsam alles, was du bei dir trägst. Er muss nur in deinem Inventar liegen."
 		""
@@ -1189,7 +1189,7 @@
 		""
 		"Dieses Buch führt dich durch das ganze Pack. Große und eckige Symbole sind der Hauptweg. Runde Symbole sind freiwillig, aber oft nützlich."
 		""
-		"Hast du eine Quest geschafft, klick hier rechts auf die Belohnung, um sie abzuholen."
+		"Hast du eine Quest geschafft, klick hier rechts auf die Belohnung, um sie abzuholen. Zeig mit der Maus ganz an den linken Rand, dann öffnet sich die Liste aller Kapitel."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
@@ -1734,7 +1734,7 @@
 	"quest.7A72141134AD5DA7.quest_desc": [
 		"{image:leerenwerkpack:textures/bild/clean_starter.png width:192 height:108 align:center}"
 		""
-		"13 mal 11 Blöcke, rund 800 Blöcke Material. Das reicht genau für deine erste Kette."
+		"Außen 15 mal 14 Blöcke groß, rund 800 Blöcke Material. Das reicht genau für deine erste Kette."
 		""
 		"Die weißen Plätze mit Warnstreifen sind für Maschinen gedacht. Unter den dunklen Gittern im Boden liegt ein Kanal: Gitter abbauen, Kabel oder Rohre hineinlegen, Gitter wieder darauf."
 		""

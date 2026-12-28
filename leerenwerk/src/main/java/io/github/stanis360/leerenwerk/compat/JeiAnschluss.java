@@ -11,6 +11,7 @@ import io.github.stanis360.leerenwerk.maschine.Rezepte;
 import io.github.stanis360.leerenwerk.net.Netz;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -25,6 +26,7 @@ import mezz.jei.api.gui.handlers.IGuiClickableArea;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusFactory;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
@@ -37,6 +39,7 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
+import mezz.jei.api.runtime.IRecipesGui;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.Rect2i;
@@ -83,7 +86,9 @@ public final class JeiAnschluss implements IModPlugin {
     @Override
     public void registerRecipes(IRecipeRegistration r) {
         for (Inhalt.Maschine m : Inhalt.ALLES.maschinen()) {
-            r.addRecipes(TYPEN.get(m.id()), Rezepte.von(Minecraft.getInstance().level, m.id()));
+            // Das Einfachste zuerst, die Weltteile ganz hinten.
+            r.addRecipes(TYPEN.get(m.id()), Rezepte.von(Minecraft.getInstance().level, m.id()).stream()
+                    .sorted(Comparator.comparingLong(h -> (long) h.value().ticks() * h.value().fe())).toList());
         }
         List<Funde> schichten = new ArrayList<>();
         for (int i = 0; i < Bohrplan.schichten().size(); i++) {
@@ -100,12 +105,30 @@ public final class JeiAnschluss implements IModPlugin {
         r.addRecipeCatalyst(Register.item("magnetkran"), KRAN);
     }
 
+    /** Den Hinweis zeigt das Menü selbst, JEI würde seinen eigenen darüberlegen. */
+    private record Pfeil(RecipeType<?> typ) implements IGuiClickableArea {
+        @Override
+        public Rect2i getArea() {
+            return new Rect2i(MaschinenScreen.PFEIL_X - 1, 38, 26, 14);
+        }
+
+        @Override
+        public boolean isTooltipEnabled() {
+            return false;
+        }
+
+        @Override
+        public void onClick(IFocusFactory fokus, IRecipesGui gui) {
+            gui.showTypes(List.of(typ));
+        }
+    }
+
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration r) {
         r.addGuiContainerHandler(MaschinenScreen.class, new IGuiContainerHandler<>() {
             @Override
             public Collection<IGuiClickableArea> getGuiClickableAreas(MaschinenScreen s, double mx, double my) {
-                return s.getMenu().reiter == MaschinenMenu.ARBEIT ? List.of(IGuiClickableArea.createBasic(MaschinenScreen.PFEIL_X - 1, 38, 26, 14, TYPEN.get(s.getMenu().art.id()))) : List.of();
+                return s.getMenu().reiter == MaschinenMenu.ARBEIT ? List.of(new Pfeil(TYPEN.get(s.getMenu().art.id()))) : List.of();
             }
 
             @Override

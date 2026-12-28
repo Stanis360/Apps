@@ -81,7 +81,7 @@
 "leerenwerk.turm.karte.gut": ["leuchtet auf diesen Turm", "shines on this tower"],
 "leerenwerk.turm.karte.zuviel": ["zu viele für diese Stufe", "too many for this tier"],
 "leerenwerk.turm.karte.schatten": ["kein freier Himmel", "no open sky"],
-"leerenwerk.turm.hinweis": ["Spiegel gelten im Umkreis von 12 Blöcken.", "Mirrors count within 12 blocks."],
+"leerenwerk.turm.hinweis": ["Spiegel zählen bis 12 Blöcke weit.", "Mirrors count within 12 blocks."],
 "leerenwerk.heliostat.turm": ["Dieser Spiegel leuchtet auf den Turm bei %s %s %s, Abstand %s Blöcke.", "This mirror shines on the tower at %s %s %s, %s blocks away."],
 "leerenwerk.heliostat.frei": ["Kein Spiegelturm benutzt diesen Spiegel. Er muss höchstens 12 Blöcke entfernt sein.", "No solar tower uses this mirror. It must be within 12 blocks."],
 "leerenwerk.heliostat.himmel": ["Dieser Spiegel sieht keinen freien Himmel.", "This mirror has no open sky."],

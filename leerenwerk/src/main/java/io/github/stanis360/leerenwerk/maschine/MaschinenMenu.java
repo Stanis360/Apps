@@ -46,7 +46,7 @@ public final class MaschinenMenu extends GrossMenu {
             addSlot(new Fach(be.me().muster, i, 33 + i * 18, 58, true, () -> reiter == REZEPTE && zustand.getInt("musterart") == Musterart.EIGENE.ordinal()));
         }
         for (int i = 0; i < art.faecherAus(); i++) {
-            addSlot(new Fach(be.raus, i, ausX + i % 2 * 18, fachY(art.faecherAus(), i), false, () -> reiter == ARBEIT));
+            addSlot(new Fach(be.raus, i, ausX + i % ausSpalten(art) * 18, fachY(art.faecherAus() * 2 / ausSpalten(art), i * 2 / ausSpalten(art)), false, () -> reiter == ARBEIT));
         }
         spielerFaecher(inv, 33, 140);
     }
@@ -60,7 +60,12 @@ public final class MaschinenMenu extends GrossMenu {
     }
 
     public static int ausX(Inhalt.Maschine m) {
-        return 180 - (m.fluessig_aus() * TANK + spalten(m.faecherAus()) * 18 - 2) / 2;
+        return 180 - (m.fluessig_aus() * TANK + ausSpalten(m) * 18 - 2) / 2;
+    }
+
+    /** Neben drei Tanks ist nur für eine Reihe Fächer Platz. */
+    public static int ausSpalten(Inhalt.Maschine m) {
+        return m.fluessig_aus() == 3 && m.faecherAus() <= 3 ? 1 : spalten(m.faecherAus());
     }
 
     private static int spalten(int faecher) {
@@ -69,6 +74,11 @@ public final class MaschinenMenu extends GrossMenu {
 
     private static int fachY(int faecher, int i) {
         return 24 + (3 - (faecher + 1) / 2) * 9 + i / 2 * 18;
+    }
+
+    /** Rohmetall direkt zu schmelzen bringt nur einen Barren statt zwei, und das Netz nimmt sonst irgendeinen der Wege. */
+    private boolean roh(Rezept r) {
+        return art.familie().equals("schmelzen") && r.eingaben().stream().flatMap(z -> java.util.Arrays.stream(z.zutat().getItems())).anyMatch(s -> s.is(net.neoforged.neoforge.common.Tags.Items.RAW_MATERIALS));
     }
 
     private MaschinenBE maschine() {
@@ -94,7 +104,7 @@ public final class MaschinenMenu extends GrossMenu {
                     m.me().anhaken(id, wert != 0);
                 }
             }
-            case "alle" -> Rezepte.von(m.getLevel(), art.id()).forEach(r -> m.me().anhaken(r.id(), wert != 0));
+            case "alle" -> Rezepte.von(m.getLevel(), art.id()).forEach(r -> m.me().anhaken(r.id(), wert != 0 && !roh(r.value())));
             case "vorrat" -> {
                 if (rezept) {
                     m.me().vorrat(id, Math.min(wert, 1_000_000_000));

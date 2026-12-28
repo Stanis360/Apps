@@ -871,9 +871,9 @@
 		}
 		{
 			id: "49F7E116E4B7062F"
-			shape: "circle"
-			size: 1.0d
-			x: 17.5d
+			shape: "square"
+			size: 1.25d
+			x: 11.0d
 			y: 4.5d
 			tasks: [
 				{
@@ -898,9 +898,8 @@
 				}
 			]
 			dependencies: [
-				"5A9E85E366959975"
+				"685CC81BDCF8A3D7"
 			]
-			optional: true
 		}
 		{
 			id: "685CC81BDCF8A3D7"
@@ -1039,6 +1038,7 @@
 			]
 			dependencies: [
 				"5741165A99D87B95"
+				"49F7E116E4B7062F"
 			]
 			icon: {
 				id: "minecraft:chest"

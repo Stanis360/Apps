@@ -15,6 +15,7 @@ final class Faehigkeiten {
         e.registerBlockEntity(Capabilities.FluidHandler.BLOCK, be, (b, d) -> b.fluidAussen(d));
         e.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, be, (b, d) -> b.stromAussen(d));
         e.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, be, (b, v) -> b);
+        e.registerBlockEntity(AECapabilities.CRAFTING_MACHINE, be, (b, d) -> b.me());
         Anlagen.faehigkeiten(e);
     }
 }

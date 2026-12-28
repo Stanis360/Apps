@@ -22,13 +22,13 @@ def kapitel(Kapitel):
         A right-click pins the preview, the next one starts building. A left-click releases it again or hides it.
         It may stick out over the edge of your island. The floor is simply built along with it.
         """, nach="bau_menue", lohn=[10], art="info", symbol="minecraft:compass")
-    q("bau_material", "Material bereitlegen|Preparing Material", 3, 0, [("minecraft:white_concrete", 64), ("minecraft:iron_ingot", 8), ("minecraft:glass", 32)], """
+    q("bau_material", "Material bereitlegen|Preparing Material", 3, 0, [("leerenwerk:reinraumrahmen", 64), ("leerenwerk:reinraumplatte", 64), ("leerenwerk:reinraumglas", 32)], """
         Jeder Block kostet genau sich selbst. Der Reiter &l„Material“&r zählt auf, was gebraucht wird und was du schon hast.
-        Die Hallen bestehen aus Reinraumblöcken. Die sind billig: Acht weißer Beton und ein Eisen ergeben 16 Platten.
+        Die Hallen bestehen vor allem aus Rahmen, Platten und Glas. Acht Blöcke rund um einen Eisenbarren ergeben immer 16 Stück: hellgrauer Beton für Rahmen, weißer Beton für Platten, normales Glas für Reinraumglas.
         Fehlt etwas, wartet die Baustelle. Leg das Material nach, dann geht es von selbst weiter.
         """, """
         Every block costs exactly itself. The tab &l“Material”&r lists what is needed and what you already have.
-        The halls are made of cleanroom blocks. They are cheap: eight white concrete and one iron make 16 panels.
+        The halls are mostly made of frames, panels and glass. Eight blocks around an iron ingot always make 16 of them: light gray concrete for frames, white concrete for panels, plain glass for cleanroom glass.
         If something is missing, the construction site waits. Add the material and it continues by itself.
         """, nach="bau_menue", lohn=[("leerenwerk:reinraumplatte", 64), ("leerenwerk:reinraumlicht", 16)], art="haupt")
     q("bau_lager", "Aus der Kiste bauen|Building from a Chest", 3, 2.5, [("haken", "Der Bauplan ist mit einer Kiste oder dem ME-Netz verbunden|The blueprint is linked to a chest or the ME network")], """
@@ -39,18 +39,18 @@ def kapitel(Kapitel):
         Later you click a device of your ME network instead. Then you build straight from your whole storage.
         """, nach="bau_material", lohn=[("minecraft:chest", 2)], symbol="minecraft:chest")
     q("bau_zurueck", "Doch nicht so|Changed Your Mind", 3, -2.5, [("haken", "Gut zu wissen|Good to know")], """
-        Im Menü gibt es den Knopf „Rückgängig“. Er baut dein letztes Gebäude wieder ab und gibt dir alles Material zurück. Das geht für die letzten fünf Gebäude.
+        Im Menü gibt es den Knopf „Rückgängig“. Er baut dein letztes Gebäude wieder ab und gibt dir alles Material zurück. Das geht für die letzten fünf Gebäude, auch für eine Baustelle, die noch auf Material wartet.
         Kisten und Maschinen, die im Weg stehen, werden nie überbaut. Du kannst also nichts kaputt machen.
         """, """
-        The menu has an “Undo” button. It takes down your last building and gives back all the material. This works for your last five buildings.
+        The menu has an “Undo” button. It takes down your last building and gives back all the material. This works for your last five buildings, even for a site still waiting for material.
         Chests and machines in the way are never built over. So you cannot break anything.
         """, nach="bau_material", lohn=[10], art="info", symbol="minecraft:recovery_compass")
     q("halle_start", "Die Starterhalle|The Starter Hall", 6.5, 0, [("haken", "Die Starterhalle steht|The starter hall is built")], """
-        13 mal 11 Blöcke, rund 800 Blöcke Material. Das reicht genau für deine erste Kette.
+        Außen 15 mal 14 Blöcke groß, rund 800 Blöcke Material. Das reicht genau für deine erste Kette.
         Die weißen Plätze mit Warnstreifen sind für Maschinen gedacht. Unter den dunklen Gittern im Boden liegt ein Kanal: Gitter abbauen, Kabel oder Rohre hineinlegen, Gitter wieder darauf.
         Die Kanäle verbinden alle Plätze und enden an der Haustür. Setzt du dort das nächste Gebäude an, gehen die Kabel einfach weiter.
         """, """
-        13 by 11 blocks, about 800 blocks of material. That is just right for your first chain.
+        15 by 14 blocks on the outside, about 800 blocks of material. That is just right for your first chain.
         The white spots with hazard stripes are meant for machines. Below the dark grates in the floor there is a duct: remove the grates, put in cables or pipes, put the grates back.
         The ducts connect all spots and end at the front door. If you attach the next building there, the cables simply go on.
         """, nach="bau_material", lohn=[("leerenwerk:reinraumplatte", 64), ("leerenwerk:reinraumglas", 32), 100], art="ziel", symbol="leerenwerk:reinraumplatte", bild="clean_starter")
@@ -138,7 +138,7 @@ def kapitel(Kapitel):
         """, """
         95 by 95 blocks and about 31,500 blocks of material: halls, corridors, yards and storage as one single complex.
         It is best to build it from the ME network and to stock up on panels and glass first. Choose the place well, your whole factory will stand here.
-        """, nach="halle_crafting", lohn=[("leerenwerk:reinraumglas", 64), ("leerenwerk:motor", 16), 1000], art="ziel", symbol="leerenwerk:reinraumlicht", bild="clean_complex")
+        """, nach="halle_crafting", lohn=[("leerenwerk:reinraumglas", 64), ("leerenwerk:motor", 16), 1000], art="ziel", symbol="minecraft:beacon", bild="clean_complex")
     q("halle_world", "Halle der Weltmaschine|Hall of the World Machine", 24, 0, [("haken", "Die Halle der Weltmaschine steht|The hall of the World Machine is built")], """
         Der richtige Rahmen für das letzte Projekt. In der Mitte sind 15 mal 15 Blöcke frei und 20 Blöcke Höhe. Der Würfel der Weltmaschine passt mit viel Abstand hinein.
         """, """

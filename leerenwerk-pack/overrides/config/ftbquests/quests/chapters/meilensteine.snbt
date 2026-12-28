@@ -123,10 +123,19 @@
 					id: "73E8A00A141E5FD9"
 					item: {
 						count: 1
+						id: "leerenwerk:reinraumrahmen"
+					}
+					type: "item"
+					count: 512L
+				}
+				{
+					id: "2D745C244D073E53"
+					item: {
+						count: 1
 						id: "leerenwerk:reinraumplatte"
 					}
 					type: "item"
-					count: 1000L
+					count: 512L
 				}
 			]
 			rewards: [

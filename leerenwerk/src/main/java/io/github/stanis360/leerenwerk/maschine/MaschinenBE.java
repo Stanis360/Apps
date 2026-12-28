@@ -59,6 +59,8 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
 
     @Nullable
     private ResourceLocation laeuft;
+    @Nullable
+    private ResourceLocation zuletzt;
     private int menge;
     private boolean fuersNetz;
     private double fortschritt;
@@ -212,20 +214,34 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
             beginnen(r, n, true);
             return;
         }
+        RecipeHolder<Rezept> naechstes = null;
         for (RecipeHolder<Rezept> r : Rezepte.von(level, art.id())) {
             if (fest != null && !r.id().equals(fest)) {
                 continue;
             }
-            int n = moeglich(r.value());
-            if (n > 0 && !hatPlatz(r.value())) {
+            // Rezepte mit mehr Zutaten gehen vor, gleichrangige wechseln sich ab.
+            if (naechstes != null && r.value().zutaten() < naechstes.value().zutaten()) {
+                break;
+            }
+            boolean dran = zuletzt != null && r.id().toString().compareTo(zuletzt.toString()) > 0;
+            if (naechstes != null && !dran || moeglich(r.value()) == 0) {
+                continue;
+            }
+            if (!hatPlatz(r.value())) {
                 // Ein volles Fach hält nur dieses Rezept auf, nicht die anderen.
                 lage = Lage.VOLL;
-            } else if (n > 0) {
-                n = Math.min(n, Stufe.gleichzeitig(stufe()));
-                verbrauchen(r.value(), n);
-                beginnen(r, n, false);
-                return;
+                continue;
             }
+            naechstes = r;
+            if (dran) {
+                break;
+            }
+        }
+        if (naechstes != null) {
+            int n = Math.min(moeglich(naechstes.value()), Stufe.gleichzeitig(stufe()));
+            verbrauchen(naechstes.value(), n);
+            beginnen(naechstes, n, false);
+            zuletzt = naechstes.id();
         }
     }
 

@@ -396,7 +396,7 @@ def verlassene_station():
         if hole(x, BODEN, z):
             setze(x, BODEN + 1, z, "lantern", hanging="false")
     unterbau(kern, 11, erde=("dirt", "coarse_dirt"), fels=("stone", "tuff", "deepslate", "cobbled_deepslate", "andesite"))
-    return [13, BODEN + 1, 14]
+    return [17, BODEN + 1, 14]
 
 
 def gruene_kuppel():

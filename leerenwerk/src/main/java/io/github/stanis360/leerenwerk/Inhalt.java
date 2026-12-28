@@ -15,8 +15,9 @@ public record Inhalt(List<String> items, Map<String, String> gruppen, List<Block
 
     /** ein, proben, aus und so weiter: wie viele Fächer und Tanks die Rezepte dieser Maschine höchstens brauchen. */
     public record Maschine(String id, String familie, int fe, int ein, int proben, int aus, int fluessig_ein, int fluessig_aus) {
+        /** Mit einer oder zwei Zutaten hängt die Maschine oft direkt am Bohrer, dann kommen viele Sorten auf einmal. */
         public int faecherEin() {
-            return ein == 0 ? 0 : Math.min(6, ein + 1);
+            return ein == 0 ? 0 : ein == 1 ? 6 : Math.min(6, Math.max(4, ein + 1));
         }
 
         public int faecherProben() {

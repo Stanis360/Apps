@@ -175,6 +175,20 @@ public final class MaschinenTests {
         });
     }
 
+    /** Direkt am Bohrer kommen viele Sorten auf einmal: Alle passen hinein, und keine wartet ewig auf die andere. */
+    @GameTest(template = "anlagen", timeoutTicks = 600)
+    public static void sortenWechseln(GameTestHelper h) {
+        MaschinenBE be = setze(h, M, "brecher", 1);
+        for (Item i : List.of(Items.RAW_IRON, Items.RAW_COPPER, Items.RAW_GOLD)) {
+            pruefe(be.rein.dazu(new ItemStack(i, 60), false).isEmpty(), i + " passt nicht hinein");
+        }
+        h.succeedWhen(() -> {
+            for (Item i : List.of(Items.RAW_IRON, Items.RAW_COPPER, Items.RAW_GOLD)) {
+                pruefe(zahl(be.rein, i) < 60, i + " kommt nicht dran");
+            }
+        });
+    }
+
     /** Stufe 5 mit vollen Fächern: 256 gleichzeitig, und nichts geht beim Speichern oder Abbauen verloren. */
     @GameTest(template = "anlagen", timeoutTicks = 400)
     public static void grosseMengenUndAbbau(GameTestHelper h) {
@@ -335,6 +349,28 @@ public final class MaschinenTests {
             }
             pruefe(auftrag[0].getAsBoolean(), "Auftrag läuft noch");
             pruefe(be.zustand(h.getLevel().registryAccess()).getInt("unbrauchbar") == 1, "Das falsche Muster muss auffallen");
+        });
+    }
+
+    /** Ein Pattern Provider zwischen zwei Maschinen, die beide Kupferbarren nehmen: Nur die richtige bekommt sie. */
+    @GameTest(template = "anlagen", timeoutTicks = 900)
+    public static void providerTrifftDieRichtige(GameTestHelper h) {
+        MaschinenBE walze = setze(h, M, "walzwerk", 1);
+        BlockPos p = M.south();
+        h.setBlock(p, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("ae2:pattern_provider")));
+        MaschinenBE draht = setze(h, p.south(), "drahtzieher", 1);
+        netz(h, M.east());
+        appeng.blockentity.crafting.PatternProviderBlockEntity provider = h.getBlockEntity(p);
+        provider.getLogic().getPatternInv().addItems(MeAnschluss.schreiben(Rezepte.finde(h.getLevel(), "drahtzieher", rezept("drahtzieher/draht_kupfer")).value(), 1));
+        BooleanSupplier[] auftrag = new BooleanSupplier[1];
+        h.succeedWhen(() -> {
+            pruefe(walze.me().verbunden() && draht.me().verbunden(), "Netz noch nicht bereit");
+            if (auftrag[0] == null) {
+                lager(walze).insert(AEItemKey.of(Items.COPPER_INGOT), 5, Actionable.MODULATE, IActionSource.empty());
+                auftrag[0] = bestellen(h, walze, Register.item("draht_kupfer"), 10);
+            }
+            pruefe(auftrag[0].getAsBoolean(), "Auftrag läuft noch");
+            pruefe(da(walze, Register.item("platte_kupfer")) == 0, "Das Walzwerk hat mitgenascht");
         });
     }
 

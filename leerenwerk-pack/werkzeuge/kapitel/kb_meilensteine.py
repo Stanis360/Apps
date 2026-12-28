@@ -23,10 +23,10 @@ def kapitel(Kapitel):
         """, """
         Copper is in every wire and every motor. If you have enough of it you rarely have to wait.
         """, nach="mei_start", lohn=[("leerenwerk:motor", 8), 300], art="haupt")
-    q("mei_beton", "Baustoff für eine Halle|Enough for a Hall", 3, 2.5, [("leerenwerk:reinraumplatte", 1000)], """
-        Tausend Reinraumplatten reichen für mehr als eine Starterhalle. Der Baustoff kostet fast nur Kies, Sand und Farbe.
+    q("mei_beton", "Baustoff für eine Halle|Enough for a Hall", 3, 2.5, [("leerenwerk:reinraumrahmen", 512), ("leerenwerk:reinraumplatte", 512)], """
+        Acht Stapel Rahmen und acht Stapel Platten reichen für mehr als eine Starterhalle. Der Baustoff kostet fast nur Kies, Sand und Farbe.
         """, """
-        A thousand cleanroom panels are more than enough for a starter hall. They cost little more than gravel, sand and dye.
+        Eight stacks of frames and eight stacks of panels are more than enough for a starter hall. They cost little more than gravel, sand and dye.
         """, nach=["mei_start", "bau_material"], lohn=[("leerenwerk:reinraumlicht", 32), 300], art="haupt")
     q("mei_stahl", "Tausend Stahl|A Thousand Steel", 6, -2.5, [("leerenwerk:barren_stahl", 1000)], """
         Jetzt rechnen die Legierungsöfen. Ein paar Ausbausätze oder ein zweiter Ofen helfen sehr.
