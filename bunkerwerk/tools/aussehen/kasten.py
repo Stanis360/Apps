@@ -338,7 +338,7 @@ def _(w, h, c, farbe=BLECH):
 def _(w, h, c, farbe=BLECH):
     r = rampe(farbe); b = Bild(w, h)
     for y in range(h):
-        for x in range(w): b.px(x, y, r[(4, 2, 0)[(x + 2 * y) % 3]])
+        for x in range(w): b.px(x, y, r[(4, 2, 0)[(x // 2 + y) % 3]])
     return b
 
 @material('glas', offen=True)
@@ -478,8 +478,9 @@ def _motiv(b, art, f, i, n, rng, w, h):
     if W < 1 or H < 1: return
     if art == 'kurve':
         for x in range(W):
-            y = round((H - 1) / 2 * (1 + math.sin((x + i) * math.tau / n)))
-            b.px(x0 + x, y0 + y, f2 if x == W - 1 else f)
+            per = n if W < 10 else n * 1.0; s = lambda t: round((H - 1) / 2 * (1 + math.sin(t * math.tau / per)))
+            y, z = s(x + i), s(x + i + 1); o, u = min(y, z), max(y, z) - (1 if y != z else 0)
+            b.v_(x0 + x, y0 + (o if y <= z else o + 1), max(1, u - o + 1), f2 if x == W - 1 else f)
     elif art == 'balken':
         for k, x in enumerate(range(0, W, 2)):
             t = 1 + round((H - 1) * (.5 + .5 * math.sin(k * 2.1 + i * math.tau / n)))
@@ -502,7 +503,8 @@ def _motiv(b, art, f, i, n, rng, w, h):
         for y in range(0, H, 2):
             for x in range(0, W, 2): b.px(x0 + x, y0 + y, f2 if (x * 5 + y * 3 + i) % 7 == 0 else misch(f, '#0a0c14', .45))
     elif art == 'blatt':
-        for x, y in ((0, 0), (0, 1), (0, 2), (-1, 0), (1, -1), (-1, -1), (2, -2), (-2, -1)): b.px(w // 2 + x, h // 2 + y, f2 if i % 4 == 0 and y < 0 else f)
+        for x, y in ((0, 0), (0, 1), (0, 2), (-1, 0), (1, -1), (-1, -1), (2, -2), (-2, -1)):
+            if 0 < w // 2 + x < w - 1 and 0 < h // 2 + y < h - 1: b.px(w // 2 + x, h // 2 + y, f2 if i % 4 == 0 and y < 0 else f)
     elif art == 'atom':
         for k in range(8):
             a = k * math.tau / 8; b.px(round((w - 1) / 2 + W / 2.2 * math.cos(a)), round((h - 1) / 2 + H / 2.6 * math.sin(a)), f2 if k == i % 8 else misch(f, '#000000', .35))
@@ -535,6 +537,9 @@ def _(w, h, c):
 def _(w, h, c):
     """Rundes Manometer."""
     r = rampe(STAHL); b = Bild(w, h, r[2]); b.kante(r)
+    if min(w, h) <= 5:
+        b.rect(1, 0, w - 2, h, '#ece6d2'); b.rect(0, 1, w, h - 2, '#ece6d2'); b.px(w // 2, h // 2, '#20222a'); b.px(w // 2 - 1, h // 2 - 1, ROT)
+        return b
     cx, cy, R = (w - 1) / 2, (h - 1) / 2, min(w, h) / 2 - .4
     for y in range(h):
         for x in range(w):
@@ -637,11 +642,13 @@ def _(w, h, c, farbe='#a8543a'):
 @material('brocken')
 def _(w, h, c, a='#8b8e94', b2='#c06a3c', c2='#5c6068'):
     """Schüttgut aus Brocken in drei Farben."""
-    fs = [rampe(a), rampe(b2), rampe(c2)]; b = Bild(w, h)
+    fs = [rampe(a), rampe(b2), rampe(c2)]; b = Bild(w, h); g = random.Random(w * 17 + h * 5 + len(a + b2))
+    kerne = [(x + g.uniform(-.9, .9) + (y % 2) * 1.4, y * 2.6 + g.uniform(-.7, .7), g.randrange(3)) for y in range(-1, int(h / 2.6) + 2) for x in np.arange(-2, w + 3, 2.9)]
+    nah = [[min(range(len(kerne)), key=lambda k: (kerne[k][0] - x) ** 2 + (kerne[k][1] - y) ** 2) for x in range(-1, w + 1)] for y in range(-1, h + 1)]
     for y in range(h):
         for x in range(w):
-            r = fs[((x + (y // 2) % 2) // 2 * 2 + (y // 2) * 5 + (x // 3)) % 3]
-            b.px(x, y, r[3 if y % 2 == 0 else 1] if (x + (y // 2) % 2) % 2 == 0 else r[2 if y % 2 == 0 else 0])
+            k = nah[y + 1][x + 1]; r = fs[kerne[k][2]]
+            b.px(x, y, r[4] if nah[y][x + 1] != k else r[0] if nah[y + 2][x + 1] != k else r[1] if nah[y + 1][x + 2] != k else r[2])
     return b
 
 @material('platine')
@@ -814,7 +821,8 @@ class Maschine(Gruppe):
         t.item = item; self.teile.append(t); return t
 
     def pult(self, x, y, z=0, w=6, schirm='kurve', h=4, tiefe=3, mat='stahl'):
-        """Schräges Bedienpult vorn: Schirm, Tasten, Statuslampe, Ausbauleiste. Belegt w breit, h+3 hoch."""
+        """Schräges Bedienpult vorn: Schirm, Tasten, Statuslampe, Ausbauleiste. Belegt w breit, h+4 hoch (h >= 1)."""
+        h = max(1, h)
         self.q((x, y, z + .5), (x + w, y + h, z + tiefe), mat, n='glatt:' + STAHL)
         self.q((x + 1, y + h - 1, z), (x + w - 1, y + h, z + .5), 'stufe', ohne='s')
         self.q((x, y + h, z + tiefe - 1), (x + w, y + h + 4, z + tiefe), 'stahl', n='schirm:' + schirm)
@@ -827,6 +835,19 @@ class Maschine(Gruppe):
         self.q((x, y, z - d), (x + w, y + h, z), 'stahl', ohne='s', n='schirm:' + schirm)
         self.q((x, y - 1, z - d - .2), (x + w - 2, y, z), 'stufe', ohne='s')
         self.q((x + w - 1, y - 1, z - d - .2), (x + w, y, z), 'statuslampe', ohne='s')
+        return self
+
+    def spiegle(self):
+        """Spiegelt die ganze Maschine links/rechts, samt Bewegung (als letzten Schritt aufrufen)."""
+        for g in [self, *self.teile]:
+            for e in g.el:
+                e['a'], e['b'] = [16 - e['b'][0], *e['a'][1:]], [16 - e['a'][0], *e['b'][1:]]
+                e['s'] = {{'w': 'e', 'e': 'w'}.get(k, k): v for k, v in e['s'].items()}
+                if e['dreh']: a, w, o = e['dreh']; e['dreh'] = (a, w if a == 'x' else -w, (16 - o[0], *o[1:]))
+        for t in self.teile:
+            b = t.bewegung; b['drehpunkt'][0] = _r(16 - b['drehpunkt'][0])
+            if b['art'] == 'drehen' and b['achse'] != 'x': b['tempo'] *= -1
+            if b['art'] == 'heben' and b['achse'] == 'x' or b['art'] == 'schwenken' and b['achse'] != 'x': b['weg'] *= -1
         return self
 
     # --- Textur
@@ -941,7 +962,9 @@ class Maschine(Gruppe):
                 fl[SEITEN[s]] = d
             el = {'from': [_r(v) for v in e['a']], 'to': [_r(v) for v in e['b']]}
             if e['dreh']: el['rotation'] = {'origin': [_r(v) for v in e['dreh'][2]], 'axis': e['dreh'][0], 'angle': e['dreh'][1]}
-            el['faces'] = fl; aus.append(el)
+            el['faces'] = fl
+            if all('neoforge_data' in d for d in fl.values()): el['shade'] = False
+            aus.append(el)
         return aus
 
     def _hat_loch(self, gruppen):
@@ -983,7 +1006,10 @@ class Maschine(Gruppe):
         schreibe_json(f'models/block/maschine/{i}.json', self.modell([self], False))
         if not self.stumpf: schreibe_json(f'models/block/maschine/{i}_an.json', self.modell([self], True))
         for t in self.teile:
-            if t.el: schreibe_json(f'models/block/teil/{i}_{t.name}.json', self.modell([t], True))
+            if not t.el: continue
+            an, aus = self.modell([t], True), self.modell([t], False); schreibe_json(f'models/block/teil/{i}_{t.name}.json', an)
+            if t.bewegung['art'] != 'fest' and an != aus:          # im Stand ohne Leuchten: eigenes Modell
+                schreibe_json(f'models/block/teil/{i}_{t.name}_aus.json', aus); t.bewegung['modell_aus'] = t.bewegung['modell'] + '_aus'
         schreibe_json(f'models/item/{i}.json', self.modell([self, *[t for t in self.teile if t.item]], True, item=True))
         v = {}
         for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
@@ -1117,6 +1143,232 @@ def pruefe(ids, ordner=ASSETS):
         try:
             for b in L(f'bewegung/{i}.json'):
                 modell('models/' + b['modell'].split(':')[1] + '.json', i)
+                if 'modell_aus' in b: modell('models/' + b['modell_aus'].split(':')[1] + '.json', i)
                 if b['art'] not in ('drehen', 'heben', 'schwenken', 'fest'): F.append(f'{i}: Bewegung {b["art"]}')
         except Exception as x: F.append(f'{i}: Bewegung {x}')
     return F
+
+
+# ---------------------------------------------------------------- weitere Materialien
+@material('ring_licht', leuchtet=True, offen=True)
+def _(w, h, c, farbe='#ffffff'):
+    """Sich ausbreitende Lichtringe auf durchsichtigem Grund."""
+    bilder = []; cx, cy = (w - 1) / 2, (h - 1) / 2
+    for i in range(4 if c.an else 1):
+        b = Bild(w, h)
+        for y in range(h):
+            for x in range(w):
+                if (math.hypot(x - cx, y - cy) - i) % 4 < 1: b.px(x, y, farbe)
+        bilder.append(b)
+    return (bilder, 2) if len(bilder) > 1 else bilder[0]
+
+@material('schaum')
+def _(w, h, c, farbe='#d8d2b8'):
+    """Blasiger Schaum, wandert langsam."""
+    r = rampe(farbe); bilder = []
+    for i in range(4 if c.an else 1):
+        b = Bild(w, h, r[2])
+        for y in range(h):
+            for x in range(w):
+                k = (x * 3 + (y + i) * 5 + ((y + i) % 4) * x) % 9
+                b.px(x, y, r[4] if k < 2 else r[1] if k == 3 else r[3] if k < 6 else r[2])
+        bilder.append(b)
+    return (bilder, 5) if len(bilder) > 1 else bilder[0]
+
+@material('blitz', leuchtet=True, offen=True, immer=True)
+def _(w, h, c, farbe='#bfe4ff'):
+    """Zuckender Lichtbogen."""
+    bilder = []
+    for i in range(6):
+        b = Bild(w, h); g = random.Random(i * 7 + 3); x = w // 2
+        for y in range(h):
+            b.px(x, y, '#ffffff'); b.px(x + g.choice([-1, 1]), y, farbe); x = max(0, min(w - 1, x + g.choice([-1, 0, 1])))
+        bilder.append(b)
+    return bilder, 1
+
+@material('funken', leuchtet=True, offen=True, immer=True)
+def _(w, h, c, farbe='#ffc84a'):
+    bilder = []
+    for i in range(6):
+        b = Bild(w, h); g = random.Random(i * 13 + 5)
+        for _i in range(max(3, w * h // 5)): b.px(g.randrange(w), g.randrange(h), g.choice([farbe, '#fff4c0', '#ff8a2a']))
+        bilder.append(b)
+    return bilder, 1
+
+@material('lochblech')
+def _(w, h, c, farbe=BLECH):
+    r = rampe(farbe); b = Bild(w, h, r[2]); b.kante(r)
+    for y in range(2, h - 2, 3):
+        for x in range(2, w - 2, 3): b.rect(x, y, 2, 2, '#17191e'); b.h_(x, y + 2, 2, r[4]) if y + 2 < h - 1 else None
+    return b
+
+@material('leiter', offen=True)
+def _(w, h, c, farbe=BLECH):
+    r = rampe(farbe); b = Bild(w, h); b.v_(0, 0, h, r[3]); b.v_(w - 1, 0, h, r[2])
+    for y in range(1, h, 2): b.h_(0, y, w, r[2])
+    return b
+
+@material('kristall', leuchtet=True)
+def _(w, h, c, farbe='#a050f0'):
+    """Facetten in klaren Flächen."""
+    f = farbe if c.an else misch(farbe, '#241a3a', .35); r = rampe(f); b = Bild(w, h, r[2])
+    b.rect(0, 0, max(1, w // 4), h, r[3]); b.rect(w - max(1, w // 4), 0, w, h, r[1]); b.h_(0, 0, w, r[4])
+    for y in range(2, h, 4): b.px(w // 2, y, '#ffffff' if c.an else r[4]); b.px(w // 2 - 1, y + 1, r[4])
+    return b
+
+@material('reif')
+def _(w, h, c, farbe='#cfd8e2'):
+    """Tankblech mit Reif, der von oben herabwächst."""
+    r = rampe(farbe); b = Bild(w, h, r[2]); b.v_(w - 1, 0, h, r[1])
+    for x in range(w):
+        t = 1 + (x * 5 + 2) % 4
+        for y in range(t): b.px(x, y, '#ffffff' if y < t - 1 else '#a8dcf4')
+    return b
+
+@material('gewebe', leuchtet=True)
+def _(w, h, c, farbe='#f07a94'):
+    f = farbe if c.an else misch(farbe, '#301020', .3); r = rampe(f); b = Bild(w, h, r[2])
+    for y in range(h):
+        for x in range(w):
+            k = (x * 3 + y * 5 + x * y) % 11
+            if k < 2: b.px(x, y, r[4])
+            elif k in (4, 5): b.px(x, y, r[1])
+    return b
+
+@material('holo', leuchtet=True, offen=True, immer=True)
+def _(w, h, c, farbe=None):
+    """Lichtbild: Zeilen mit Lücken, Rand hell."""
+    f = farbe or c.licht; bilder = []
+    for i in range(4):
+        b = Bild(w, h)
+        for y in range(h):
+            if (y + i) % 4 != 3: b.h_(0, y, w, misch(f, '#0c2018', .25) if (y + i) % 2 else f)
+        b.h_(0, 0, w, misch(f, '#ffffff', .6)); b.v_(0, 0, h, misch(f, '#ffffff', .4)); bilder.append(b)
+    return bilder, 4
+
+@material('hut')
+def _(w, h, c, farbe='#d8342a'):
+    r = rampe(farbe); b = Bild(w, h, r[2]); b.h_(0, 0, w, r[3]); b.h_(0, h - 1, w, r[1] if h > 1 else r[3])
+    for x, y in ((0, 0), (2, 1), (1, 3), (3, 2)):
+        if x < w and y < h: b.px(x, y, '#f4ecd8')
+    return b
+
+@material('nebel', offen=True)
+def _(w, h, c):
+    b = Bild(w, h)
+    for y in range(h):
+        for x in range(w):
+            if (x * 3 + y * 5) % 23 == 0: b.px(x, y, '#dfeaf0')
+    return b
+
+@material('daube')
+def _(w, h, c, farbe='#9a6a38'):
+    """Fassdauben längs."""
+    r = rampe(farbe); b = Bild(w, h, r[2]); laengs = h > w
+    for i in range(0, w if laengs else h, 2):
+        if laengs: b.v_(i, 0, h, r[1 if i % 4 else 3])
+        else: b.h_(0, i, w, r[1 if i % 4 else 3])
+    return b
+
+@material('fliese')
+def _(w, h, c, farbe='#3a80b8'):
+    r = rampe(farbe); b = Bild(w, h, r[2]); b.kante(r) if min(w, h) > 2 else b.h_(0, 0, w, r[3])
+    if min(w, h) >= 4: b.rect(w // 2 - 1, h // 2 - 1, 2, 2, r[4]); 
+    return b
+
+@material('tuch')
+def _(w, h, c, farbe='#e0364a'):
+    """Hängende Bahn mit Falten."""
+    r = rampe(farbe); b = Bild(w, h, r[2])
+    for x in range(w): b.v_(x, 0, h, r[(3, 2, 1)[x % 3]])
+    b.h_(0, h - 1, w, r[4]); b.h_(0, h - 2, w, r[1]) if h > 3 else None
+    return b
+
+@material('faeden_rolle')
+def _(w, h, c, farbe='#ece6d8'):
+    r = rampe(farbe); b = Bild(w, h)
+    for x in range(w): b.v_(x, 0, h, r[(3, 1)[x % 2]])
+    return b
+
+@material('laser', leuchtet=True, offen=True)
+def _(w, h, c, farbe=None):
+    """Lichtvorhang aus einzelnen Strahlen."""
+    f = farbe or c.licht; b = Bild(w, h)
+    for x in range(0, w, 2): b.v_(x, 0, h, f)
+    return b
+
+@material('ballen')
+def _(w, h, c):
+    """Gepresste Dosen und Bleche."""
+    fs = ['#9aa3ad', '#c06a3c', '#3a9a90', '#c8b04a', '#7a828e', '#b84a42']; b = Bild(w, h)
+    for y in range(h):
+        for x in range(w):
+            z = y // 2; k = (x + z) // 3; r = rampe(fs[(k * 5 + z * 7) % 6]); b.px(x, y, r[3] if y % 2 == 0 else r[1] if (x + z) % 3 == 2 else r[2])
+    return b
+
+@material('sieb')
+def _(w, h, c, farbe='#d8dde2'):
+    r = rampe(farbe); b = Bild(w, h)
+    for y in range(h):
+        for x in range(w): b.px(x, y, r[3] if (x + y) % 2 else r[1])
+    return b
+
+@material('rinne', leuchtet=True)
+def _(w, h, c, farbe='#58c8e8'):
+    """Wasserlauf mit dunklem Ascheband, fließt."""
+    r = rampe(farbe if c.an else misch(farbe, '#203038', .4)); a = rampe('#5c5e66'); bilder = []; laengs = h > w
+    for i in range(4 if c.an else 1):
+        b = Bild(w, h, r[2])
+        for y in range(h):
+            for x in range(w):
+                q, l = (x, y) if laengs else (y, x)
+                if q in (1, 2): b.px(x, y, a[2 if (l + i) % 3 else 3])
+                elif (l + i + q) % 4 == 0: b.px(x, y, r[4])
+        bilder.append(b)
+    return (bilder, 3) if len(bilder) > 1 else bilder[0]
+
+@material('roste', leuchtet=True)
+def _(w, h, c):
+    """Ofentür: Glut hinter senkrechten Stäben."""
+    b = Bild(w, h); s = rampe(STAHL); g = ['#ffcf3a', '#f57a12'] if c.an else ['#5a2a1c', '#3a2320']
+    for y in range(h):
+        for x in range(w): b.px(x, y, s[2 if x % 2 == 0 else 1] if x % 2 == 0 or y in (0, h - 1) else g[(y + x) % 3 == 0])
+    b.h_(0, 0, w, s[4])
+    return b
+
+@material('fenster', leuchtet=True)
+def _(w, h, c, farbe='#ffd23a'):
+    """Weiße Wand mit warm leuchtendem Fensterband."""
+    b = _platte(w, h, '#e6ebf2', c, nieten=False, fuge=False); f = farbe if c.an else misch(farbe, '#22242c', .6)
+    y = max(1, h // 4); b.rect(1, y, w - 2, max(2, h // 3), '#2a2e38'); b.rect(1, y + 1, w - 2, max(1, h // 3 - 1), f)
+    for x in range(3, w - 1, 3): b.v_(x, y, max(2, h // 3), '#2a2e38')
+    return b
+
+@material('schnittblech', leuchtet=True)
+def _(w, h, c, farbe='#7cf4ff'):
+    """Stahlplatte mit ausgeschnittenen Umrissen, die nachglühen."""
+    b = _platte(w, h, BLECH, c, nieten=False, fuge=False); f = farbe if c.an else '#1d2028'
+    if min(w, h) < 5: return b
+    for y0 in (1, h // 2 + 1):
+        for x in range(2, w - 2): b.px(x, y0, f); b.px(x, min(h - 2, y0 + h // 2 - 3), f)
+        for y in range(y0, min(h - 1, y0 + h // 2 - 2)): b.px(2, y, f); b.px(w - 3, y, f)
+    return b
+
+@material('kabel')
+def _(w, h, c):
+    """Bunte Adern in Lagen."""
+    fs = ['#e8452c', '#e8452c', '#f0c020', '#f0c020', '#2fb0f0', '#2fb0f0']; b = Bild(w, h)
+    for y in range(h): b.h_(0, y, w, rampe(fs[y % 6])[3 if y % 2 == 0 else 1])
+    return b
+
+@material('feldlinien', leuchtet=True, offen=True, immer=True)
+def _(w, h, c, farbe=None):
+    f = farbe or c.licht; bilder = []
+    for i in range(4):
+        b = Bild(w, h)
+        for x in range(0, w, 2):
+            bauch = abs(x - (w - 1) / 2) / w
+            for y in range(h):
+                if (y + i + int(bauch * 8)) % 4 < 3: b.px(x + (1 if bauch > .2 and h * .3 < y < h * .7 and x > w / 2 else 0), y, misch(f, '#ffffff', .5) if (y + i) % 4 == 0 else f)
+        bilder.append(b)
+    return bilder, 2
