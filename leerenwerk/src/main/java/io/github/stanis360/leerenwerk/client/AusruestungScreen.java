@@ -77,7 +77,7 @@ final class AusruestungScreen extends Screen {
         }
         g.drawString(font, Component.translatable(((Geraet) s.getItem()).teil().text()), x + 26, y + 5, Farben.TEXT, false);
         for (int i = 0; i < 5; i++) {
-            g.fill(x + 26 + i * 8, y + 16, x + 32 + i * 8, y + 19, i < Geraet.stufe(s) ? Farben.BLAU : Farben.FUGE);
+            g.fill(x + 26 + i * 7, y + 16, x + 31 + i * 7, y + 19, i < Geraet.stufe(s) ? Farben.BLAU : Farben.FUGE);
         }
         // Strom als liegender Balken
         double anteil = (double) Geraet.strom(s) / Geraet.speicher(s);
@@ -122,9 +122,9 @@ final class AusruestungScreen extends Screen {
         }
         if (s.getItem() instanceof BohrerItem && BohrerItem.groessteFlaeche(s) > 0) {
             int n = 2 * BohrerItem.flaeche(s) + 1;
-            boolean ueber = drin(mx, my, x + 51, y + 4, 28, 12);
-            Farben.knopf(g, font, x + 51, y + 3, 28, 12, n + "x" + n, false, ueber);
-            flaechen.add(new Flaeche(x + 51, y + 3, 28, 12, () -> PacketDistributor.sendToServer(new Ausruestung.Schalten(Ausruestung.FLAECHE_WEITER, 1))));
+            boolean ueber = drin(mx, my, x + 61, y + 3, 22, 11);
+            Farben.knopf(g, font, x + 61, y + 3, 22, 11, n + "x" + n, false, ueber);
+            flaechen.add(new Flaeche(x + 61, y + 3, 22, 11, () -> PacketDistributor.sendToServer(new Ausruestung.Schalten(Ausruestung.FLAECHE_WEITER, 1))));
             if (ueber) {
                 hinweis = List.of(Component.translatable("leerenwerk.bohrer.flaeche", n, n), Component.translatable("leerenwerk.bohrer.hinweis.flaeche").withStyle(ChatFormatting.GRAY));
             }

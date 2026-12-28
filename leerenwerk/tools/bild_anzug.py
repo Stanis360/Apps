@@ -267,8 +267,9 @@ def bohrermodell(laeuft):
     q((5, 6, 5), (11, 12, 15), "weiss")
     q((5.5, 11.8, 6), (10.5, 12.8, 14), "grau")
     q((6.5, 12.6, 7), (9.5, 13.1, 13), "leucht", True)
-    q((4.6, 7.2, 6.5), (11.4, 9, 13.5), "marke", tint=1)
-    q((4.8, 9.8, 7), (11.2, 10.6, 13), "leucht", True)
+    q((4.7, 7, 6), (11.3, 7.9, 14), "marke", tint=1)
+    q((4.8, 9.6, 7), (11.2, 10.4, 11), "leucht", True)
+    q((4.8, 9.6, 12), (11.2, 10.4, 13), "marke", tint=1)
     q((5.5, 6.5, 15), (10.5, 11.5, 16.2), "dunkel")
     q((6.5, 7.5, 16), (9.5, 10.5, 16.6), "leucht", True)
     # Griff mit Akku am Fuß
@@ -288,10 +289,10 @@ def bohrermodell(laeuft):
                 "gui": {"rotation": [25, 125, 0], "translation": [1.4, .6, 0], "scale": [.66, .66, .66]},
                 "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [.45, .45, .45]},
                 "fixed": {"rotation": [0, 90, 0], "translation": [0, 1, 0], "scale": [.75, .75, .75]},
-                "thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [.7, .7, .7]},
-                "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [.7, .7, .7]},
-                "firstperson_righthand": {"rotation": [2, 6, 0], "translation": [0, 2.5, 0], "scale": [.62, .62, .62]},
-                "firstperson_lefthand": {"rotation": [2, -6, 0], "translation": [0, 2.5, 0], "scale": [.62, .62, .62]}}}
+                "thirdperson_righthand": {"rotation": [80, 0, 0], "translation": [0, 3.5, 3], "scale": [.7, .7, .7]},
+                "thirdperson_lefthand": {"rotation": [80, 0, 0], "translation": [0, 3.5, 3], "scale": [.7, .7, .7]},
+                "firstperson_righthand": {"rotation": [3, 8, 0], "translation": [-1.5, 3.4, -1.5], "scale": [.46, .46, .46]},
+                "firstperson_lefthand": {"rotation": [3, -8, 0], "translation": [-1.5, 3.4, -1.5], "scale": [.46, .46, .46]}}}
 
 
 # ---------------------------------------------------------------- Zeichen des Werkstattblicks: Strom, voll, fehlt, steht

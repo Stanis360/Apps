@@ -1,6 +1,7 @@
 package io.github.stanis360.leerenwerk.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -173,6 +174,12 @@ final class AusruestungClient {
         Vec3 richtung = new Vec3(e.getCamera().getLookVector());
         MultiBufferSource.BufferSource puffer = mc.renderBuffers().bufferSource();
         PoseStack p = e.getPoseStack();
+        // Die Schriftart "durch Wände" schaltet die Tiefenprüfung nicht selbst aus, sie verlässt sich darauf, dass sie aus ist.
+        puffer.endBatch();
+        RenderSystem.disableDepthTest();
+        // Nach der Welt ist die Blickrichtung nicht mehr eingestellt.
+        p.pushPose();
+        p.mulPose(e.getModelViewMatrix());
         // Was am nächsten an der Blickmitte liegt, nennt seinen Grund. Alle auf einmal würden sich überdecken.
         Werkstattblick.Halt ziel = null;
         double beste = 0.97;
@@ -193,6 +200,8 @@ final class AusruestungClient {
             marke(p, puffer, mc, e, ziel, k, true);
         }
         puffer.endBatch();
+        RenderSystem.enableDepthTest();
+        p.popPose();
     }
 
     private static void marke(PoseStack p, MultiBufferSource puffer, Minecraft mc, RenderLevelStageEvent e, Werkstattblick.Halt h, Vec3 k, boolean mitText) {
