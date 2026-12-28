@@ -7,12 +7,18 @@
     "tag": "c:plates/steel"
    },
    "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:rods/steel"
+   },
+   "anzahl": 1
   }
  ],
  "aus": [
   {
    "item": "bunkerwerk:gitterrost",
-   "anzahl": 8,
+   "anzahl": 12,
    "chance": 1.0
   }
  ],

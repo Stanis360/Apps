@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "beutesimulator",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:koeder"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:prismarine_shard"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:trident",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 160,
+ "netz": true
+}

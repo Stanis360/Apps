@@ -1,18 +1,18 @@
 {
  "type": "bunkerwerk:verarbeitung",
- "maschine": "faerbebad",
+ "maschine": "algentank",
  "ein": [
   {
    "zutat": {
-    "tag": "minecraft:wool"
+    "item": "minecraft:prismarine_crystals"
    },
-   "anzahl": 8
+   "anzahl": 1
   },
   {
    "zutat": {
-    "item": "minecraft:white_dye"
+    "item": "bunkerwerk:algen"
    },
-   "anzahl": 1
+   "anzahl": 2
   }
  ],
  "fluid_ein": [
@@ -23,12 +23,12 @@
  ],
  "aus": [
   {
-   "item": "minecraft:white_wool",
-   "anzahl": 8,
+   "item": "minecraft:wet_sponge",
+   "anzahl": 4,
    "chance": 1.0
   }
  ],
- "zeit": 80,
- "fe": 60,
+ "zeit": 120,
+ "fe": 80,
  "netz": false
 }

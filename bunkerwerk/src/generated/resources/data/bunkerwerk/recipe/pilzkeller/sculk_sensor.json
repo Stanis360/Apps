@@ -1,34 +1,34 @@
 {
  "type": "bunkerwerk:verarbeitung",
- "maschine": "baumkammer",
+ "maschine": "pilzkeller",
  "ein": [
   {
    "zutat": {
-    "item": "minecraft:oak_sapling"
+    "item": "minecraft:sculk"
    },
    "anzahl": 1
   },
   {
    "zutat": {
-    "item": "minecraft:sweet_berries"
+    "item": "minecraft:redstone"
    },
-   "anzahl": 1
+   "anzahl": 2
   }
  ],
  "fluid_ein": [
   {
-   "fluid": "minecraft:water",
+   "fluid": "bunkerwerk:naehrloesung",
    "menge": 100
   }
  ],
  "aus": [
   {
-   "item": "minecraft:spruce_sapling",
+   "item": "minecraft:sculk_sensor",
    "anzahl": 1,
    "chance": 1.0
   }
  ],
- "zeit": 80,
- "fe": 80,
- "netz": false
+ "zeit": 120,
+ "fe": 60,
+ "netz": true
 }

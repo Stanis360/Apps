@@ -4,7 +4,7 @@
  "ein": [
   {
    "zutat": {
-    "tag": "c:rods/iron"
+    "tag": "c:plates/iron"
    },
    "anzahl": 1
   },
@@ -18,7 +18,7 @@
  "aus": [
   {
    "item": "minecraft:tripwire_hook",
-   "anzahl": 2,
+   "anzahl": 4,
    "chance": 1.0
   }
  ],

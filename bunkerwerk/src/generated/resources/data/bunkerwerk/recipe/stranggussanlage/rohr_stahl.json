@@ -7,6 +7,12 @@
     "tag": "c:ingots/steel"
    },
    "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:gussform"
+   },
+   "anzahl": 1
   }
  ],
  "fluid_ein": [
@@ -18,7 +24,7 @@
  "aus": [
   {
    "item": "bunkerwerk:rohr_stahl",
-   "anzahl": 8,
+   "anzahl": 10,
    "chance": 1.0
   }
  ],

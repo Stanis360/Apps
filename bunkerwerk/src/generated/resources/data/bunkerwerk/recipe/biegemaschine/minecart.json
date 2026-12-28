@@ -7,6 +7,12 @@
     "tag": "c:plates/iron"
    },
    "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "c:rods/iron"
+   },
+   "anzahl": 1
   }
  ],
  "aus": [

@@ -33,6 +33,7 @@ WEIT = {0: 0, 1: 16, 2: 16, 3: 48, 4: 96, 5: 96, 6: 96, 7: 192, 8: 192, 9: 192}
 PFLICHT = """blaze_rod ender_pearl quartz netherite_ingot nether_star shulker_shell slime_ball leather string bone gunpowder feather ghast_tear
 nether_wart soul_sand netherrack end_stone chorus_fruit prismarine_shard prismarine_crystals phantom_membrane echo_shard dragon_breath wither_skeleton_skull
 totem_of_undying elytra heart_of_the_sea nautilus_shell egg honeycomb ink_sac glow_ink_sac rabbit_hide spider_eye turtle_scute sponge
+trident saddle name_tag netherite_upgrade_smithing_template milk_bucket honey_bottle experience_bottle skeleton_skull red_sand crying_obsidian vine
 dirt clay_ball wheat carrot potato beetroot melon_slice pumpkin sugar_cane cactus bamboo cocoa_beans sweet_berries kelp brown_mushroom red_mushroom
 crimson_stem warped_stem obsidian ice glowstone_dust diamond emerald lapis_lazuli""".split() + [
     f"{b}_log" for b in "oak spruce birch jungle acacia dark_oak mangrove cherry".split()] + [
@@ -203,6 +204,8 @@ def main():
         if all(z for z, _ in r.zutaten):
             R_.append(r)
 
+    werkbank_streit(roh, zut)
+
     # ---- gleiche Eingaben je Maschine ----
     teilmengen = 0
     for m, liste in gleich.items():
@@ -213,6 +216,8 @@ def main():
                     fehler.append(f"{m}: gleiche Eingaben in {a.name} und {b.name}")
                 else:
                     teilmengen += 1
+                    if "-v" in sys.argv:
+                        print("  Teilmenge:", klein.name[11:], "<", gross.name[11:])
     for m in maschinen:
         if len(gleich[m]) < 4:
             fehler.append(f"{m}: nur {len(gleich[m])} Rezepte")
@@ -365,6 +370,10 @@ def main():
     benutzt |= {MOD + f"ausbau_{n}" for n in range(2, 6)} | {MOD + "meister_" + h for h in hallen.HALLEN} | set(inhalt["brennwert"])
     fehler.extend(f"{x} wird nirgends gebraucht" for x in sorted(eigene_items | fluide) if x not in benutzt)
 
+    if "-v" in sys.argv:
+        print("  Ohne Netzrezept:", *sorted(x[11:] for x in eigene_items if x not in netz and "bauplan" not in x))
+        print("  Nicht erreichbar aus Minecraft:", *sorted(x[10:] for x in namen if x.startswith("minecraft:") and x not in s9))
+        print("  Nicht erreichbar aus AE2:", *sorted(x[4:] for x in namen if x.startswith("ae2:") and x not in s9))
     vermehrung(R_)
     kosten(R_, netz, maschinen, preise)
 
@@ -375,6 +384,22 @@ def main():
     m = [r for r in R_ if r.ort in maschinen]
     print(f"{len(m)} Maschinenrezepte, {len(netz)} im Netz, {len(eigene_items)} Gegenstände, {len(s9)} Dinge erreichbar, {len(set(fehler))} Fehler")
     sys.exit(bool(fehler))
+
+
+def werkbank_streit(roh, zut):
+    """Zwei Werkbankrezepte mit demselben Muster und überlappenden Zutaten, mindestens eines von uns."""
+    formen = defaultdict(list)
+    for name, j in roh.items():
+        if j["type"] == "minecraft:crafting_shaped":
+            zellen = tuple(zut(j["key"][c]) if c != " " else None for p in j["pattern"] for c in p)
+            formen[len(j["pattern"]), len(j["pattern"][0]), tuple(z is None for z in zellen)].append((name, zellen))
+        elif j["type"] == "minecraft:crafting_shapeless":
+            zellen = tuple(sorted((zut(z) for z in j["ingredients"]), key=sorted))
+            formen["frei", len(zellen)].append((name, zellen))
+    for liste in formen.values():
+        for (a, za), (b, zb) in itertools.combinations(liste, 2):
+            if (a.startswith(MOD) or b.startswith(MOD)) and all(x is None or x & y for x, y in zip(za, zb)):
+                fehler.append(f"Werkbank: {a} und {b} haben dasselbe Muster")
 
 
 def vermehrung(R_):

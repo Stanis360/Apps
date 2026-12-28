@@ -11,8 +11,8 @@
  ],
  "fluid_ein": [
   {
-   "fluid": "bunkerwerk:naehrloesung",
-   "menge": 50
+   "fluid": "minecraft:water",
+   "menge": 100
   }
  ],
  "aus": [

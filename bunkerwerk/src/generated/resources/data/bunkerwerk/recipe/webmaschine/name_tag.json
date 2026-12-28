@@ -6,23 +6,29 @@
    "zutat": {
     "item": "minecraft:string"
    },
-   "anzahl": 2
+   "anzahl": 1
   },
   {
    "zutat": {
-    "item": "minecraft:stick"
+    "item": "minecraft:paper"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:iron_nugget"
    },
    "anzahl": 1
   }
  ],
  "aus": [
   {
-   "item": "minecraft:painting",
+   "item": "minecraft:name_tag",
    "anzahl": 2,
    "chance": 1.0
   }
  ],
  "zeit": 100,
  "fe": 80,
- "netz": false
+ "netz": true
 }

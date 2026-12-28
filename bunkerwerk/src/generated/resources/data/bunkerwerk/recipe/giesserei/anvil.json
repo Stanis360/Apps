@@ -10,9 +10,9 @@
   },
   {
    "zutat": {
-    "tag": "c:ingots/iron"
+    "item": "minecraft:iron_block"
    },
-   "anzahl": 20
+   "anzahl": 2
   }
  ],
  "aus": [

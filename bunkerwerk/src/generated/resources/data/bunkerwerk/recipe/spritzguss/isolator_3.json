@@ -7,6 +7,12 @@
     "item": "bunkerwerk:epoxid"
    },
    "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_stein"
+   },
+   "anzahl": 1
   }
  ],
  "aus": [

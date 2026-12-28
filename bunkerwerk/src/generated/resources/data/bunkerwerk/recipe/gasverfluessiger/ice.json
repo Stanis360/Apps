@@ -5,12 +5,16 @@
   {
    "fluid": "minecraft:water",
    "menge": 1000
+  },
+  {
+   "fluid": "bunkerwerk:fluessigstickstoff",
+   "menge": 50
   }
  ],
  "aus": [
   {
    "item": "minecraft:ice",
-   "anzahl": 4,
+   "anzahl": 8,
    "chance": 1.0
   }
  ],

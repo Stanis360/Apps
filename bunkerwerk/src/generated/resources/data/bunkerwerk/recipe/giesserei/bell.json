@@ -12,7 +12,13 @@
    "zutat": {
     "tag": "c:ingots/gold"
    },
-   "anzahl": 4
+   "anzahl": 3
+  },
+  {
+   "zutat": {
+    "item": "minecraft:stick"
+   },
+   "anzahl": 1
   }
  ],
  "aus": [

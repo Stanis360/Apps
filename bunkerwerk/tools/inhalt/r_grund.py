@@ -8,15 +8,15 @@ def text():
     z = []
     p = z.append
     # ---- 1 Zerlegen ----
-    p("[brecher] 80")
+    p("[brecher] 50")
     for m in METALLE:
-        p(f"roh_{m} > 2 bruch_{m} : {80 * HART.get(m, 1)}")
+        p(f"roh_{m} > 2 bruch_{m} : {50 * HART.get(m, 1)}")
     p("""
-cobblestone > gravel : 40
-gravel > sand + flint@10 + erzsand@10 : 40
+cobblestone > gravel : 20
+gravel > sand + flint@10 + erzsand@10 : 20
 stone > cobblestone : 40 !
 #c:sandstone/blocks > 4 sand !
-#c:cobblestones/deepslate > gravel : 40 !
+deepslate > cobbled_deepslate : 40
 netherrack > gravel : 40 !
 raw_iron_block > 18 bruch_eisen : 500 !
 raw_copper_block > 18 bruch_kupfer : 500 !
@@ -82,14 +82,14 @@ kristallblock > 9 tiefenkristall !
 """)
     # ---- 2 Schmelzen ----
     p("[lichtbogenofen] 100")
-    for form, t in (("bruch", 100), ("roh", 160), ("rein", 100), ("konzentrat", 100), ("staub", 100)):
+    for form, t in (("bruch", 50), ("roh", 100), ("rein", 50), ("konzentrat", 50), ("staub", 50)):
         for m in METALLE:
             p(f"{form}_{m} > barren_{m} : {t * HART.get(m, 1)}")
     p("""
 2 staub_quarz + staub_kohle > 2 ae2:silicon
 4 cobblestone > 1000mb lava : 200
 schrottballen > 4 barren_eisen + 2 barren_kupfer + 2 schlacke : 300 !
-#c:sands/colorless > glass : 60
+#c:sands/colorless > glass : 30
 clay_ball > brick : 40 !
 [legierungsofen] 160
 3 schmelzgut_kupfer + schmelzgut_zinn > 4 barren_bronze
@@ -107,25 +107,26 @@ gussform + 4 barren_eisen + 2 ae2:silicon > ae2:silicon_press : 300
 gussform + 4 barren_eisen + 2 barren_gold > ae2:logic_processor_press : 300
 gussform + 4 barren_eisen + 2 ae2:certus_quartz_crystal > ae2:calculation_processor_press : 300
 gussform + 4 barren_eisen + 2 barren_bronze > ae2:engineering_processor_press : 300
-gussform + 5 barren_eisen > cauldron
-gussform + 20 barren_eisen > anvil : 400
-gussform + 4 barren_gold > bell
+gussform + 4 barren_eisen + brick > cauldron
+gussform + 2 iron_block > anvil : 400
+gussform + 3 barren_gold + stick > bell
 1000mb lava + 1000mb water > obsidian
+gussform + 4 diamond + 4 netherrack > netherite_upgrade_smithing_template : 400
 [walzwerk] 80""")
     for m in FORMEN["platte"][3]:
         if m not in ("hartmetall", "urstahl"):
-            p(f"barren_{m} > platte_{m} : {80 * HART.get(m, 2 if m == 'titanstahl' else 1)}")
+            p(f"barren_{m} > platte_{m} : {50 * HART.get(m, 2 if m == 'titanstahl' else 1)}")
     for m in FORMEN["folie"][3]:
         p(f"platte_{m} > 2 folie_{m} : 60")
     p("[drahtzieher] 80")
     for m in FORMEN["draht"][3]:
-        p(f"barren_{m} > 3 draht_{m} : {80 * HART.get(m, 4 if m == 'supraleiter' else 1)}")
+        p(f"barren_{m} > 3 draht_{m} : {50 * HART.get(m, 4 if m == 'supraleiter' else 1)}")
     p("""
 2 barren_eisen + clay_ball > 3 chain
 [hochofen] 160
 coal > koks : 100
 #minecraft:logs > charcoal + staub_kohle@25 : 80
-barren_eisen + koks > barren_stahl + schlacke@50
+barren_eisen + koks > barren_stahl + schlacke@50 : 80
 4 barren_eisen + koks + 200mb sauerstoff > 4 barren_stahl + schlacke : 200 !
 8 erzsand + koks > 2 barren_eisen + 2 schlacke !
 3 koks + staub_quarz > 2 graphit : 200
@@ -139,28 +140,28 @@ barren_hartmetall > platte_hartmetall : 300
 2 staub_eisen + 4 redstone > magnet !
 2 graphit + staub_kohle > 2 elektrode
 2 staub_kupfer + staub_zinn > 2 filter : 160
-4 staub_quarz + 2 clay_ball > schleifscheibe
+4 staub_quarz + 2 staub_stein > schleifscheibe
 2 staub_obsidian + clay_ball > 2 schleifscheibe !
 [stranggussanlage] 200""")
     for m in FORMEN["stab"][3]:
         p(f"4 barren_{m} + 250mb water > 12 stab_{m} : {160 * HART.get(m, 1)} !")
     for m in FORMEN["rohr"][3]:
-        p(f"4 barren_{m} + 250mb water > 8 rohr_{m} : {160 * HART.get(m, 1)} !")
+        p(f"4 barren_{m} + gussform + 250mb water > 10 rohr_{m} : {160 * HART.get(m, 1)} !")
     p("""
 6 barren_eisen + #minecraft:planks + 250mb water > 24 rail
-6 barren_eisen + 250mb water > 24 iron_bars
-2 barren_stahl + 250mb water > 8 stahltraeger
+6 barren_eisen + gussform + 250mb water > 32 iron_bars
+2 barren_stahl + 2 barren_eisen + 250mb water > 16 stahltraeger
 """)
     # ---- 3 Mechanik ----
     p("[stanze] 60")
     for m in FORMEN["zahnrad"][3]:
         p(f"platte_{m} > zahnrad_{m}")
     p("""
-2 platte_eisen > 8 riffelblech
+platte_eisen + schraube_eisen > 6 riffelblech
 platte_eisen + draht_stahl > 6 lueftungsgitter
-2 platte_stahl > 8 gitterrost
+2 platte_stahl + stab_stahl > 12 gitterrost
 platte_gold > light_weighted_pressure_plate !
-4 platte_eisen > iron_trapdoor !
+4 platte_eisen + stab_eisen > 2 iron_trapdoor !
 [drehbank] 80""")
     for m in FORMEN["stab"][3]:
         p(f"barren_{m} > 2 stab_{m} : {60 * HART.get(m, 1)}")
@@ -174,14 +175,13 @@ barren_bronze + schraube_eisen > 2 ventil
 2 folie_kupfer + #minecraft:planks > 2 leiterplatte
 barren_hartmetall + stab_stahl > fraeskopf : 240
 3 barren_stahl + 100mb schmierstoff > 2 bohrkopf !
-#minecraft:planks > 3 oak_button : 40 !
 [biegemaschine] 60""")
     for m in FORMEN["rohr"][3]:
         p(f"2 platte_{m} > 3 rohr_{m} : {60 * HART.get(m, 1)}")
     p("""
 draht_stahl > 2 feder_stahl
-2 platte_eisen > bucket !
-4 platte_eisen > minecart !
+2 platte_eisen + draht_stahl > bucket !
+4 platte_eisen + stab_eisen > minecart !
 4 platte_eisen + chest > hopper
 platte_eisen > 4 wellblech
 2 platte_kupfer + platte_eisen > 6 rohrwand
@@ -190,8 +190,7 @@ platte_eisen > 4 wellblech
         p(f"stab_{m} > 4 schraube_{m} : {40 * HART.get(m, 1)}")
     p("""
 2 rohr_kupfer + 2 schraube_eisen > 8 leitung
-stab_eisen + stick > 2 tripwire_hook !
-stab_eisen + redstone > 2 lever !
+platte_eisen + stick > 4 tripwire_hook !
 [schleifmaschine] 100
 barren_stahl > 2 lager
 2 barren_stahl + 200mb schmierstoff > 5 lager !
@@ -207,7 +206,7 @@ obsidian + schleifscheibe > 6 staub_obsidian : 120 !
 5 platte_titanstahl + 4 schraube_titan > gehaeuse_3 : 240
 4 platte_stahl + welle > turbinenrad
 platte_stahl + 4 cobblestone > 4 stahlwand : 80
-4 platte_stahl > 8 stahlboden : 80
+4 platte_stahl + 2 stab_stahl > 16 stahlboden : 80
 2 platte_blei + 4 cobblestone > 4 bleiwand : 80
 5 platte_eisen > 3 iron_door !
 [montagearm] 160

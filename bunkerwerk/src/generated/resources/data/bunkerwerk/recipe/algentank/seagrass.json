@@ -7,6 +7,12 @@
     "item": "bunkerwerk:algen"
    },
    "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:sand"
+   },
+   "anzahl": 1
   }
  ],
  "fluid_ein": [

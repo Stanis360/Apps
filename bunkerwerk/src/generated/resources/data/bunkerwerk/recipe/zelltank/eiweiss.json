@@ -10,13 +10,7 @@
   },
   {
    "zutat": {
-    "item": "minecraft:bone_meal"
-   },
-   "anzahl": 1
-  },
-  {
-   "zutat": {
-    "item": "minecraft:sugar"
+    "item": "bunkerwerk:biomasse"
    },
    "anzahl": 1
   }

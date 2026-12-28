@@ -1,6 +1,6 @@
 {
  "type": "bunkerwerk:verarbeitung",
- "maschine": "baumkammer",
+ "maschine": "pflanzenkammer",
  "ein": [
   {
    "zutat": {
@@ -10,9 +10,9 @@
   },
   {
    "zutat": {
-    "item": "minecraft:beetroot"
+    "item": "minecraft:sugar"
    },
-   "anzahl": 1
+   "anzahl": 2
   }
  ],
  "fluid_ein": [
@@ -23,12 +23,12 @@
  ],
  "aus": [
   {
-   "item": "minecraft:cherry_sapling",
+   "item": "minecraft:birch_sapling",
    "anzahl": 1,
    "chance": 1.0
   }
  ],
  "zeit": 80,
- "fe": 80,
+ "fe": 60,
  "netz": false
 }

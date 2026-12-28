@@ -1,6 +1,6 @@
 {
  "type": "bunkerwerk:verarbeitung",
- "maschine": "baumkammer",
+ "maschine": "pflanzenkammer",
  "ein": [
   {
    "zutat": {
@@ -10,7 +10,7 @@
   },
   {
    "zutat": {
-    "item": "minecraft:cactus"
+    "item": "minecraft:cocoa_beans"
    },
    "anzahl": 1
   }
@@ -23,12 +23,12 @@
  ],
  "aus": [
   {
-   "item": "minecraft:acacia_sapling",
+   "item": "minecraft:jungle_sapling",
    "anzahl": 1,
    "chance": 1.0
   }
  ],
  "zeit": 80,
- "fe": 80,
+ "fe": 60,
  "netz": false
 }

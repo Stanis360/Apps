@@ -6,13 +6,19 @@
    "zutat": {
     "item": "minecraft:string"
    },
-   "anzahl": 6
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "minecraft:slime_ball"
+   },
+   "anzahl": 1
   }
  ],
  "aus": [
   {
    "item": "minecraft:cobweb",
-   "anzahl": 1,
+   "anzahl": 2,
    "chance": 1.0
   }
  ],

@@ -6,7 +6,7 @@
    "zutat": {
     "item": "bunkerwerk:akkuzelle"
    },
-   "anzahl": 1
+   "anzahl": 12
   }
  ],
  "aus": [
@@ -19,11 +19,6 @@
    "item": "bunkerwerk:staub_kobalt",
    "anzahl": 1,
    "chance": 0.5
-  },
-  {
-   "item": "bunkerwerk:folie_kupfer",
-   "anzahl": 1,
-   "chance": 1.0
   }
  ],
  "zeit": 120,

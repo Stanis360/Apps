@@ -39,10 +39,10 @@ ae2:certus_quartz_crystal + 2 redstone > ae2:charged_certus_quartz_crystal : 80
 [gasverfluessiger] 120
 100mb water > 800mb stickstoff + 200mb sauerstoff
 1000mb stickstoff > 500mb fluessigstickstoff
-1000mb water > 4 ice
+1000mb water + 50mb fluessigstickstoff > 8 ice
 4 ice + 100mb fluessigstickstoff > 4 packed_ice !
 250mb fluessigstickstoff + staub_salz + 750mb water > 1000mb kuehlmittel
-500mb water + 50mb fluessigstickstoff > 8 snowball !
+ice + 200mb stickstoff > 8 snowball !
 [cracker] 120
 1000mb naphtha > 1200mb ethen + 300mb wasserstoff
 1000mb erdgas > 500mb ethen + 500mb wasserstoff !
@@ -73,7 +73,7 @@ ERNTE = """wheat_seeds: 4 wheat + 2 wheat_seeds
 carrot: 6 carrot
 potato: 6 potato
 beetroot_seeds: 4 beetroot + 2 beetroot_seeds
-melon_seeds: 3 melon + 2 melon_seeds
+melon_seeds: 2 melon + 12 melon_slice + 2 melon_seeds
 pumpkin_seeds: 3 pumpkin + 2 pumpkin_seeds
 sugar_cane: 6 sugar_cane
 cactus: 5 cactus
@@ -97,7 +97,9 @@ kelp: 3 cod + ink_sac
 seagrass: 2 turtle_scute + salmon
 2 sugar: 3 honeycomb
 sweet_berries: 3 rabbit + rabbit_hide + rabbit_foot@20
-glow_berries: 2 glow_ink_sac"""
+glow_berries: 2 glow_ink_sac
+bucket: milk_bucket
+4 glass_bottle: 4 honey_bottle"""
 BEUTE = """2 beef: 4 rotten_flesh + iron_nugget@50
 4 bone_meal: 4 bone + 2 arrow
 2 coal: 4 gunpowder
@@ -113,14 +115,18 @@ BEUTE = """2 beef: 4 rotten_flesh + iron_nugget@50
 2 clay_ball: 6 prismarine_shard + 3 prismarine_crystals
 2 leather: 2 phantom_membrane
 2 kelp: nautilus_shell + tropical_fish
-2 bone + 2 coal: wither_skeleton_skull"""
+2 bone + 4 soul_sand: wither_skeleton_skull
+2 bone_block: skeleton_skull
+4 prismarine_shard: trident
+2 poppy: 2 wither_rose"""
 
 LEBEN = """
 [naehrstoffmischer] 120
 4 staub_stein + biomasse > 4 dirt
 2 dirt + bone_meal + sugar + 250mb water > 4 naehrsubstrat
 2 biomasse + bone_meal + 1000mb water > 1000mb naehrloesung
-2 biomasse + staub_stein > 4 bone_meal
+6 #minecraft:leaves + 100mb water > 4 biomasse
+2 biomasse + gravel > 4 bone_meal
 dirt + 100mb water > mud : 40
 4 dirt + wheat_seeds > 4 grass_block
 2 mud + staub_stein > 4 clay_ball !
@@ -129,16 +135,17 @@ dirt + 100mb water > mud : 40
 [algentank] 120
 naehrsubstrat + 500mb naehrloesung > 8 algen
 2 algen + 250mb water > 4 kelp
-algen + 250mb water > 4 seagrass : 80
+algen + sand + 250mb water > 4 seagrass : 80
 algen + moss_block + 250mb water > 2 lily_pad + sea_pickle
 8 algen > 500mb biooel
 4 algen + 200mb biooel + 800mb water > 1000mb flotationsmittel !
-2 algen + 1000mb water > 500mb sauerstoff !
-prismarine_crystals + 2 algen + 250mb water > 4 sponge !
+2 algen + glowstone_dust + 1000mb water > 1000mb sauerstoff !
+2 algen + 2 bone_meal + 250mb water > 2 tube_coral_block + 2 brain_coral_block + 2 bubble_coral_block + 2 fire_coral_block
+prismarine_crystals + 2 algen + 250mb water > 4 wet_sponge !
 [pilzkeller] 120
 dirt + 2 biomasse > 2 brown_mushroom + red_mushroom
-brown_mushroom + 100mb naehrloesung > 4 brown_mushroom : 80 !
-red_mushroom + 100mb naehrloesung > 4 red_mushroom : 80
+brown_mushroom + 250mb water > 4 brown_mushroom : 80 !
+red_mushroom + 250mb water > 4 red_mushroom : 80
 soul_sand + 2 red_mushroom > 2 nether_wart
 nether_wart + 100mb naehrloesung > 4 nether_wart : 80 !
 2 biomasse + cobblestone > 4 moss_block
@@ -148,12 +155,14 @@ netherrack + brown_mushroom + 100mb naehrloesung > 2 warped_fungus
 crimson_fungus + 250mb naehrloesung > 10 crimson_stem + crimson_fungus + 4 nether_wart_block + 2 shroomlight
 warped_fungus + 250mb naehrloesung > 10 warped_stem + warped_fungus + 4 warped_wart_block + 2 shroomlight
 bone + moss_block + 250mb naehrloesung > 4 sculk + sculk_vein
+moss_block + 250mb water > 2 azalea + 4 vine + 2 hanging_roots + spore_blossom@25
+sculk + 2 redstone + 100mb naehrloesung > sculk_sensor
+sculk + 2 bone + 100mb naehrloesung > sculk_catalyst@50 + sculk_shrieker@50
 dirt + red_mushroom + brown_mushroom > 4 mycelium
 [gaertank] 160
 4 #bunkerwerk:pflanzlich > 4 biomasse : 80
 4 sugar + 500mb water > 500mb alkohol
 4 biomasse + 250mb water > 1000mb biogas
-4 potato + 500mb water > biomasse + 500mb alkohol !
 spider_eye + sugar + brown_mushroom > 2 fermented_spider_eye !
 4 biomasse + dirt > 4 podzol
 4 rotten_flesh > 2 leather + bone_meal !
@@ -171,21 +180,22 @@ def leben():
           "grass_block + 2 bone_meal + 250mb water > dandelion + poppy + cornflower@50 + short_grass@50 !",
           "sand + 2 bone_meal + 250mb water > cactus + bamboo@50 + sugar_cane@50 !"]
     for b, zusatz in BLUMEN.items():
-        z.append(f"{b} + 50mb naehrloesung > 4 {b} : 80" + ("" if not zusatz else " !"))
+        z.append(f"{b} + 100mb water > 4 {b} : 80" + ("" if not zusatz else " !"))
         if zusatz:
             z.append(f"poppy + {zusatz} + 50mb naehrloesung > 2 {b} : 80")
+    for b, zusatz in list(BAEUME.items())[1:]:
+        s = b + ("_propagule" if b == "mangrove" else "_sapling")
+        z.append(f"oak_sapling + {zusatz} + 100mb water > {s} : 80 !")
     z.append("[baumkammer] 200")
     for b, zusatz in BAEUME.items():
         s = b + ("_propagule" if b == "mangrove" else "_sapling")
         extra = " + 2 apple" if b == "oak" else " + 4 mangrove_roots" if b == "mangrove" else " + 4 pink_petals" if b == "cherry" else ""
         z.append(f"{s} + 500mb water > 12 {b}_log + 2 {s} + 8 {b}_leaves{extra}")
         z.append(f"{s} + 100mb naehrloesung > 24 {b}_log + 2 {s} + 16 {b}_leaves : 120 !")
-        if b != "oak":
-            z.append(f"oak_sapling + {zusatz} + 100mb water > {s} : 80 !")
     z.append("[zelltank] 200")
     z.append("naehrsubstrat + sugar + 250mb water > 4 zellkultur")
     z.append("2 zellkultur + naehrsubstrat + 250mb naehrloesung > 6 zellkultur !")
-    z.append("2 zellkultur + bone_meal + sugar + 250mb naehrloesung > 6 eiweiss")
+    z.append("2 zellkultur + biomasse + 250mb naehrloesung > 6 eiweiss")
     for e in ZELLEN.splitlines():
         a, b = e.split(": ")
         z.append(f"zellkultur + {a} + 250mb naehrloesung > {b}" + (" !" if "slime" in b else ""))
@@ -206,18 +216,18 @@ FARBSTOFF = {"white": "staub_quarz", "black": "staub_kohle", "red": "redstone", 
              "brown": "2 staub_holz", "green": "staub_kupfer", "gray": "4 staub_stein", "light_gray": "staub_zinn", "orange": "clay_ball",
              "cyan": "staub_kobalt", "purple": "amethyst_shard", "light_blue": "staub_aluminium", "lime": "glowstone_dust",
              "pink": "red_dye + white_dye", "magenta": "purple_dye + white_dye"}
-SAEGE = ["stone", "cobblestone", "smooth_stone", "stone_bricks", "andesite", "diorite", "granite", "blackstone", "sandstone", "bricks", "quartz_block"]
+SAEGE = ["stone", "cobblestone", "smooth_stone", "stone_bricks", "andesite", "diorite", "granite", "blackstone", "bricks", "quartz_block"]
 
 BAU = """
 [ziegelpresse] 100
 2 clay_ball + sand > 3 brick
-4 clay_ball + sand > 2 bricks
+2 clay + sand > 3 bricks
 2 clay_ball + staub_quarz + staub_stein > 4 feuerfestziegel !
 4 stone > 4 stone_bricks : 60 !
 2 mud + staub_holz > 4 mud_bricks : 60
 4 netherrack + clay_ball > 4 nether_bricks : 80
 4 cobblestone + zement > 8 werkbeton_ziegel
-4 clay_ball > 2 terracotta
+clay + staub_stein > 2 terracotta
 2 staub_quarz + clay_ball > 4 quartz_bricks : 80
 [glasblaeser] 100
 4 #c:sands/colorless + staub_salz > 6 glass !
@@ -231,22 +241,22 @@ BAU = """
 reinraumglas + staub_blei > 3 linse : 160 !
 [fliesenpresse] 100
 2 clay_ball + 2 staub_quarz + staub_aluminium > 4 keramik : 160
-2 clay_ball + staub_quarz > 8 fliese_weiss
+2 clay_ball + bone_meal > 8 fliese_weiss
 2 clay_ball + staub_kohle > 8 fliese_schwarz
 4 fliese_weiss + 4 fliese_schwarz > 8 fliese_schach : 60
 2 keramik + platte_aluminium > 8 reinraumwand
 4 werkbeton + clay_ball > 8 werkbeton_fliese : 60 !
 [spritzguss] 100
-pressmasse > 2 isolator
-kunststoff > 2 isolator !
-epoxid > 4 isolator !
-2 pressmasse > 8 wandpaneel
+pressmasse + staub_stein > 3 isolator
+kunststoff + staub_stein > 3 isolator !
+epoxid + staub_stein > 4 isolator !
+pressmasse > 4 wandpaneel
 pressmasse + 2 staub_holz > 8 akustikpaneel
 gummi > 6 gummiboden
 pressmasse + 2 staub_kohle > 8 gummiboden !
 pressmasse + 2 draht_kupfer > 8 kabelschacht
 2 kunststoff + 2 draht_kupfer > 16 kabelschacht !
-4 kunststoff > 2 chest !
+4 kunststoff + stab_eisen > 3 chest !
 [webmaschine] 100
 2 glasfaser > fasermatte
 4 fasermatte + staub_kohle > 4 filter !
@@ -254,9 +264,10 @@ pressmasse + 2 draht_kupfer > 8 kabelschacht
 3 string > white_wool !
 2 white_wool > 6 white_carpet !
 2 fasermatte + pressmasse > 2 leather !
+3 leather + 2 barren_eisen + string > saddle
+string + paper + iron_nugget > 2 name_tag
 kunststoff > 6 string !
-2 string + stick > 2 painting !
-6 string > cobweb
+4 string + slime_ball > 2 cobweb
 """
 
 
@@ -268,13 +279,14 @@ def bau():
     z += [f"zement + 8 sand + {f}_dye + 250mb water > 16 {f}_concrete" for f in FARBEN]
     z.append("[faerbebad] 80")
     z += [f"{q} + 100mb water > {3 if 'dye' in q else 2} {f}_dye !" for f, q in FARBSTOFF.items()]
-    z += [f"8 #minecraft:wool + {f}_dye + 250mb water > 8 {f}_wool" + (" !" if f == "white" else "") for f in FARBEN]
+    z += [f"8 white_wool + {f}_dye + 250mb water > 8 {f}_wool" for f in FARBEN[1:]]
     z += [f"16 glass + {f}_dye + 250mb water > 16 {f}_stained_glass" for f in FARBEN]
+    z += ["8 sand + orange_dye + 250mb water > 8 red_sand", "4 obsidian + purple_dye + 250mb water > 4 crying_obsidian"]
     z.append("[steinsaege] 40")
     for s in SAEGE:
         n = {"stone_bricks": "stone_brick", "bricks": "brick", "quartz_block": "quartz"}.get(s, s)
         z.append(f"2 {s} > 5 {n}_slab !")
-    z += ["werkbeton > werkbeton_glatt", "2 werkbeton > 2 werkbeton_saeule", "2 werkbeton_ziegel > 3 werkbeton_ziegel_treppe !",
+    z += ["werkbeton > werkbeton_glatt", "werkbeton_glatt > werkbeton_saeule", "2 werkbeton_ziegel > 3 werkbeton_ziegel_treppe !",
           "2 deepslate > 2 polished_deepslate !", "2 basalt > 2 smooth_basalt !"]
     return "\n".join(z) + BAU
 
@@ -284,14 +296,13 @@ RECYCLING = """
 blechschrott > 3 metallkorn
 altreifen > gummi + 2 draht_stahl + staub_schwefel@25 !
 2 altkabel > altkupfer + gummi@30 : 80
-2 altelektronik > 2 altplatine + blechschrott + altkabel + kunststoff@50
+2 altelektronik > 2 altplatine + blechschrott + altkabel + gummi@50
 8 rail > metallkorn !
 minecart > 3 metallkorn !
 iron_pickaxe > 2 metallkorn !
 iron_sword > metallkorn !
 [sortierer] 160
 8 schrott > 4 blechschrott + 2 altkabel + altelektronik + 2 restmuell
-schrottballen > 5 blechschrott + 3 altkabel + 2 altelektronik + altbatterie : 200 !
 4 restmuell > altglas + bone@40 + string@40 + leather@25 !
 8 altglas > 6 glass + glowstone_dust@30 + staub_quarz !
 8 metallkorn > 3 staub_kupfer + 3 staub_eisen + staub_zinn + staub_aluminium !
@@ -302,16 +313,15 @@ comparator > 2 redstone + quartz !
 repeater > 2 redstone !
 4 schaltkreis_1 > 2 altkupfer + 4 redstone@75 + 2 draht_loetzinn !
 [ballenpresse] 100
-9 schrott > schrottballen
-6 blechschrott > schrottballen !
+8 blechschrott > schrottballen
 4 schrott + platte_eisen > 8 schrottwand
-4 blechschrott > 16 rostblech
+4 blechschrott + staub_stein > 16 rostblech
 4 restmuell > coal !
 4 staub_holz > charcoal !
 2 staub_kohle > coal !
 9 #minecraft:leaves > 2 biomasse !
 [metallfilter] 160
-4 metallkorn > 2 staub_eisen + staub_kupfer + staub_aluminium@50 + staub_zinn@50 !
+4 metallkorn + staub_quarz > 2 staub_eisen + staub_kupfer + staub_aluminium@50 + staub_zinn@50 !
 4 metallkorn + staub_kohle > 2 staub_eisen + staub_nickel + staub_titan@50 + staub_kobalt@30 !
 4 metallkorn + staub_salz > staub_blei + staub_silber@60 + staub_gold@30 + staub_wolfram@40 !
 4 altkupfer > 4 barren_kupfer + staub_silber@25 + staub_gold@20 + staub_nickel@20 !
@@ -319,14 +329,14 @@ repeater > 2 redstone !
 [aschewaescher] 140
 4 asche + 500mb water > staub_salz + staub_titan@25 + staub_wolfram@20 + staub_iridium@4 + 500mb abwasser !
 4 asche + 100mb schwefelsaeure > 2 staub_salz + staub_titan@50 + staub_wolfram@40 + staub_iridium@10 !
-4 asche + bone_meal + 250mb water > naehrsubstrat + 2 staub_salz !
+4 asche + 2 gravel + 250mb abwasser > 2 dirt + 2 staub_salz !
 4 filterstaub + 500mb water > staub_zinn + staub_blei + staub_kobalt@25 + staub_iridium@3 + 500mb abwasser !
 4 schlacke + 250mb water > 2 staub_stein + staub_eisen + staub_lithium@20 + 250mb abwasser !
 [batterieoeffner] 120
-altbatterie > 2 staub_blei + staub_lithium@50 + staub_nickel@50 + 250mb schwefelsaeure !
+altbatterie + 100mb water > 2 staub_blei + staub_lithium@50 + staub_nickel@50 + 250mb schwefelsaeure !
 altbatterie + staub_salz > 2 staub_lithium + staub_kobalt@50 + staub_blei !
 2 altbatterie + koks > 3 barren_blei + graphit@50 + blechschrott !
-akkuzelle > staub_lithium + staub_kobalt@50 + folie_kupfer !
+12 akkuzelle > staub_lithium + staub_kobalt@50 !
 redstone_block > 9 redstone !
 [restofen] 160
 4 restmuell > 2 asche + filterstaub + schlacke@50

@@ -1,22 +1,22 @@
 {
  "type": "bunkerwerk:verarbeitung",
- "maschine": "fraese",
+ "maschine": "brecher",
  "ein": [
   {
    "zutat": {
-    "tag": "minecraft:planks"
+    "item": "minecraft:deepslate"
    },
    "anzahl": 1
   }
  ],
  "aus": [
   {
-   "item": "minecraft:oak_button",
-   "anzahl": 3,
+   "item": "minecraft:cobbled_deepslate",
+   "anzahl": 1,
    "chance": 1.0
   }
  ],
  "zeit": 40,
- "fe": 80,
- "netz": false
+ "fe": 20,
+ "netz": true
 }

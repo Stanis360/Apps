@@ -6,13 +6,13 @@
    "zutat": {
     "item": "bunkerwerk:pressmasse"
    },
-   "anzahl": 2
+   "anzahl": 1
   }
  ],
  "aus": [
   {
    "item": "bunkerwerk:wandpaneel",
-   "anzahl": 8,
+   "anzahl": 4,
    "chance": 1.0
   }
  ],

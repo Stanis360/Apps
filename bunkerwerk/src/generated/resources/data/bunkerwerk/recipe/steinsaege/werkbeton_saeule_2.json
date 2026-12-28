@@ -4,15 +4,15 @@
  "ein": [
   {
    "zutat": {
-    "item": "bunkerwerk:werkbeton"
+    "item": "bunkerwerk:werkbeton_glatt"
    },
-   "anzahl": 2
+   "anzahl": 1
   }
  ],
  "aus": [
   {
    "item": "bunkerwerk:werkbeton_saeule",
-   "anzahl": 2,
+   "anzahl": 1,
    "chance": 1.0
   }
  ],

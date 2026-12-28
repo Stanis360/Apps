@@ -7,12 +7,18 @@
     "item": "bunkerwerk:kunststoff"
    },
    "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "c:rods/iron"
+   },
+   "anzahl": 1
   }
  ],
  "aus": [
   {
    "item": "minecraft:chest",
-   "anzahl": 2,
+   "anzahl": 3,
    "chance": 1.0
   }
  ],

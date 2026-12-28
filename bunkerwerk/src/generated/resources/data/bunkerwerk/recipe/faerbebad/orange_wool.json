@@ -4,7 +4,7 @@
  "ein": [
   {
    "zutat": {
-    "tag": "minecraft:wool"
+    "item": "minecraft:white_wool"
    },
    "anzahl": 8
   },

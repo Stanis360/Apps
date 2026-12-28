@@ -34,14 +34,14 @@ walzwerk | 40 | Walzwerk | Rolling Mill | Walzt Barren zu Platten und Platten zu
 drahtzieher | 40 | Drahtzieher | Wire Drawer | Zieht aus einem Barren drei Drähte. | Draws three wires from one ingot.
 hochofen | 60 | Hochofen | Blast Furnace | Macht aus Eisen und Koks Stahl und aus Kohle Koks. | Turns iron and coke into steel, and coal into coke.
 sinterofen | 80 | Sinterofen | Sintering Furnace | Backt Pulver unter Hitze zu Hartmetall, Magneten und Feuerfestziegeln. | Bakes powder into carbide, magnets and refractory bricks.
-stranggussanlage | 80 | Stranggussanlage | Continuous Caster | Gießt Metall mit Wasserkühlung zu Stäben, Rohren und ganzen Blöcken. | Casts water-cooled metal into rods, pipes and whole blocks.
+stranggussanlage | 80 | Stranggussanlage | Continuous Caster | Gießt Metall mit Wasserkühlung zu Stäben, Rohren, Schienen und Trägern. | Casts water-cooled metal into rods, pipes, rails and girders.
 """,
 "mechanik": """
 stanze | 60 | Stanze | Stamping Press | Stanzt Zahnräder und Bleche aus Platten. | Stamps gears and sheet parts from plates.
 drehbank | 60 | Drehbank | Lathe | Dreht Barren zu Stäben, Wellen und Düsen. | Turns ingots into rods, shafts and nozzles.
 fraese | 80 | Fräse | Milling Machine | Fräst Bohrköpfe, Ventile und leere Leiterplatten. | Mills drill heads, valves and blank circuit boards.
 biegemaschine | 60 | Biegemaschine | Bending Machine | Biegt Platten zu Rohren und Draht zu Federn. | Bends plates into pipes and wire into springs.
-gewindeschneider | 60 | Gewindeschneider | Thread Cutter | Schneidet Gewinde und macht Schrauben und Anschlüsse. | Cuts threads for screws and fittings.
+gewindeschneider | 60 | Gewindeschneider | Thread Cutter | Schneidet Gewinde für Schrauben, Rohranschlüsse und Leitungen. | Cuts threads for screws, fittings and conduits.
 schleifmaschine | 60 | Schleifmaschine | Grinding Machine | Schleift Kugellager, Linsen und Sägeblätter genau auf Maß. | Grinds ball bearings, lenses and saw blades to size.
 schweissroboter | 100 | Schweißroboter | Welding Robot | Schweißt Platten zu Gehäusen, Turbinen und Trägern. | Welds plates into casings, turbines and beams.
 montagearm | 100 | Montagearm | Assembly Arm | Setzt Motoren, Pumpen und Schaltungen zusammen. | Assembles motors, pumps and circuits.
@@ -80,7 +80,7 @@ webmaschine | 80 | Webmaschine | Loom Machine | Webt Fasern zu Matten, Filtern, 
 schredder | 80 | Schredder | Shredder | Zerreißt Blech, Reifen und alte Werkzeuge zu Metallkorn. | Tears sheet metal, tyres and old tools into granules.
 sortierer | 80 | Sortierer | Sorter | Sortiert Mischschrott in brauchbare Haufen. | Sorts mixed scrap into useful piles.
 entloeter | 100 | Entlöter | Desoldering Station | Löst Bauteile, Lötzinn und Altkupfer von alten Platinen. | Removes parts, solder and copper from old boards.
-ballenpresse | 60 | Ballenpresse | Baler | Presst Schrott und Pflanzen zu dichten Ballen und Blöcken. | Presses scrap and plants into dense bales and blocks.
+ballenpresse | 60 | Ballenpresse | Baler | Presst Schrott und Reste zu Ballen, Kohle und Wänden. | Presses scrap and leftovers into bales, coal and walls.
 metallfilter | 100 | Metallfilter | Metal Filter | Schmilzt Metallkorn und trennt daraus die reinen Metalle. | Melts granules and separates the pure metals.
 aschewaescher | 80 | Aschewäscher | Ash Washer | Wäscht seltene Metalle und Salze aus Asche. | Washes rare metals and salts out of ash.
 batterieoeffner | 80 | Batterieöffner | Battery Opener | Öffnet alte Batterien und holt Blei, Lithium und Säure heraus. | Opens old batteries for lead, lithium and acid.
@@ -91,7 +91,7 @@ waferschneider | 240 | Waferschneider | Wafer Saw | Schneidet Kristalle in dünn
 lithograf | 320 | Lithograf | Lithography Unit | Belichtet Wafer mit dem Muster der Chips. | Exposes wafers with the chip pattern.
 bestuecker | 300 | Bestücker | Pick and Place Machine | Baut Kondensatoren, Widerstände und Prozessoren in Serie. | Makes capacitors, resistors and processors in series.
 chipfertigung | 400 | Chipfertigung | Chip Fab | Macht aus geätzten Wafern fertige Chips. | Turns etched wafers into finished chips.
-pruefstand | 300 | Prüfstand | Test Bench | Prüft und stellt Steuergeräte, Laser und Sensoren ein. | Tests and tunes control units, lasers and sensors.
+pruefstand | 300 | Prüfstand | Test Bench | Prüft und baut Steuereinheiten, Laser und Sensoren. | Tests and builds control units, lasers and sensors.
 aetzbad | 260 | Ätzbad | Etching Bath | Ätzt Leiterbahnen in Wafer und Platinen. | Etches traces into wafers and boards.
 loetstrasse | 320 | Lötstraße | Soldering Line | Lötet Chips und Bauteile zu Schaltkreisen. | Solders chips and parts into circuits.
 kabelwickler | 240 | Kabelwickler | Cable Winder | Wickelt Kabel, Spulen und Akkuzellen. | Winds cables, coils and battery cells.

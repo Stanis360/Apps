@@ -6,13 +6,19 @@
    "zutat": {
     "tag": "c:plates/iron"
    },
-   "anzahl": 2
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:screws/iron"
+   },
+   "anzahl": 1
   }
  ],
  "aus": [
   {
    "item": "bunkerwerk:riffelblech",
-   "anzahl": 8,
+   "anzahl": 6,
    "chance": 1.0
   }
  ],

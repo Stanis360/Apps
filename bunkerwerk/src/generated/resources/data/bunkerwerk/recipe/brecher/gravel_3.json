@@ -4,7 +4,7 @@
  "ein": [
   {
    "zutat": {
-    "item": "minecraft:netherrack"
+    "item": "bunkerwerk:schlacke"
    },
    "anzahl": 1
   }
@@ -14,9 +14,14 @@
    "item": "minecraft:gravel",
    "anzahl": 1,
    "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:erzsand",
+   "anzahl": 1,
+   "chance": 0.15
   }
  ],
- "zeit": 40,
+ "zeit": 60,
  "fe": 20,
  "netz": false
 }

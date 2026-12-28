@@ -4,7 +4,7 @@
  "ein": [
   {
    "zutat": {
-    "tag": "c:cobblestones/deepslate"
+    "item": "minecraft:netherrack"
    },
    "anzahl": 1
   }

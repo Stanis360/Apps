@@ -7,12 +7,18 @@
     "item": "bunkerwerk:pressmasse"
    },
    "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_stein"
+   },
+   "anzahl": 1
   }
  ],
  "aus": [
   {
    "item": "bunkerwerk:isolator",
-   "anzahl": 2,
+   "anzahl": 3,
    "chance": 1.0
   }
  ],

@@ -7,6 +7,12 @@
     "item": "bunkerwerk:algen"
    },
    "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "minecraft:glowstone_dust"
+   },
+   "anzahl": 1
   }
  ],
  "fluid_ein": [
@@ -18,7 +24,7 @@
  "fluid_aus": [
   {
    "fluid": "bunkerwerk:sauerstoff",
-   "menge": 500
+   "menge": 1000
   }
  ],
  "zeit": 120,

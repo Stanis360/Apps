@@ -7,6 +7,12 @@
     "tag": "c:ingots/iron"
    },
    "anzahl": 6
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:gussform"
+   },
+   "anzahl": 1
   }
  ],
  "fluid_ein": [
@@ -18,7 +24,7 @@
  "aus": [
   {
    "item": "minecraft:iron_bars",
-   "anzahl": 24,
+   "anzahl": 32,
    "chance": 1.0
   }
  ],

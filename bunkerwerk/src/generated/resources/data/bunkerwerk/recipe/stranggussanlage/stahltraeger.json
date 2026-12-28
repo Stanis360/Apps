@@ -7,6 +7,12 @@
     "tag": "c:ingots/steel"
    },
    "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/iron"
+   },
+   "anzahl": 2
   }
  ],
  "fluid_ein": [
@@ -18,7 +24,7 @@
  "aus": [
   {
    "item": "bunkerwerk:stahltraeger",
-   "anzahl": 8,
+   "anzahl": 16,
    "chance": 1.0
   }
  ],

@@ -1,18 +1,18 @@
 {
  "type": "bunkerwerk:verarbeitung",
- "maschine": "algentank",
+ "maschine": "faerbebad",
  "ein": [
   {
    "zutat": {
-    "item": "minecraft:prismarine_crystals"
+    "item": "minecraft:obsidian"
    },
-   "anzahl": 1
+   "anzahl": 4
   },
   {
    "zutat": {
-    "item": "bunkerwerk:algen"
+    "item": "minecraft:purple_dye"
    },
-   "anzahl": 2
+   "anzahl": 1
   }
  ],
  "fluid_ein": [
@@ -23,12 +23,12 @@
  ],
  "aus": [
   {
-   "item": "minecraft:sponge",
+   "item": "minecraft:crying_obsidian",
    "anzahl": 4,
    "chance": 1.0
   }
  ],
- "zeit": 120,
- "fe": 80,
- "netz": false
+ "zeit": 80,
+ "fe": 60,
+ "netz": true
 }

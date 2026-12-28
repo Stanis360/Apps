@@ -10,21 +10,21 @@
   },
   {
    "zutat": {
-    "item": "minecraft:bone_meal"
+    "item": "minecraft:gravel"
    },
-   "anzahl": 1
+   "anzahl": 2
   }
  ],
  "fluid_ein": [
   {
-   "fluid": "minecraft:water",
+   "fluid": "bunkerwerk:abwasser",
    "menge": 250
   }
  ],
  "aus": [
   {
-   "item": "bunkerwerk:naehrsubstrat",
-   "anzahl": 1,
+   "item": "minecraft:dirt",
+   "anzahl": 2,
    "chance": 1.0
   },
   {

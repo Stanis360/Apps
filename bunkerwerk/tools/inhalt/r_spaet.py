@@ -85,6 +85,8 @@ urmaterie + 2 phantom_membrane + 2 string > elytra : 600
 urmaterie + 2 prismarine_crystals > heart_of_the_sea
 urmaterie + 4 barren_gold > totem_of_undying
 urmaterie + 4 ae2:quartz_block > 2 ae2:flawless_budding_quartz
+urmaterie + golden_apple > 2 enchanted_golden_apple
+urmaterie + 4 glass_bottle > 16 experience_bottle
 urmaterie + 4 platte_blei > 2 barren_iridium !
 [plasmaschneider] 200
 vakuumkapsel + elektrode + 500mb plasma > 2 plasmazelle

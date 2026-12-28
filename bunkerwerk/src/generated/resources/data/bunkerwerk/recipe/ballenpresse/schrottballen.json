@@ -4,9 +4,9 @@
  "ein": [
   {
    "zutat": {
-    "item": "bunkerwerk:schrott"
+    "item": "bunkerwerk:blechschrott"
    },
-   "anzahl": 9
+   "anzahl": 8
   }
  ],
  "aus": [

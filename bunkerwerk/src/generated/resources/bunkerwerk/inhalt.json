@@ -20,7 +20,7 @@
    "preis": [
     {
      "item": "bunkerwerk:bruch_eisen",
-     "anzahl": 512
+     "anzahl": 384
     }
    ]
   },
@@ -30,7 +30,7 @@
    "preis": [
     {
      "item": "bunkerwerk:platte_eisen",
-     "anzahl": 384
+     "anzahl": 256
     },
     {
      "item": "bunkerwerk:draht_kupfer",
@@ -44,7 +44,7 @@
    "preis": [
     {
      "item": "bunkerwerk:platte_stahl",
-     "anzahl": 256
+     "anzahl": 128
     },
     {
      "item": "bunkerwerk:pumpe",
@@ -2098,6 +2098,14 @@
     {
      "item": "minecraft:raw_gold",
      "gewicht": 3
+    },
+    {
+     "item": "bunkerwerk:druse",
+     "gewicht": 4
+    },
+    {
+     "item": "minecraft:glowstone_dust",
+     "gewicht": 4
     }
    ]
   },
@@ -2162,7 +2170,15 @@
     },
     {
      "item": "bunkerwerk:druse",
-     "gewicht": 3
+     "gewicht": 4
+    },
+    {
+     "item": "minecraft:glowstone_dust",
+     "gewicht": 4
+    },
+    {
+     "item": "minecraft:diamond",
+     "gewicht": 1
     },
     {
      "item": "bunkerwerk:staub_schwefel",

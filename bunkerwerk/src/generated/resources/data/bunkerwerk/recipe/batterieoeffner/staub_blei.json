@@ -9,6 +9,12 @@
    "anzahl": 1
   }
  ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 100
+  }
+ ],
  "aus": [
   {
    "item": "bunkerwerk:staub_blei",

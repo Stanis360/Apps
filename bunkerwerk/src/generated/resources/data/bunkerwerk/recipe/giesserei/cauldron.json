@@ -12,7 +12,13 @@
    "zutat": {
     "tag": "c:ingots/iron"
    },
-   "anzahl": 5
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "minecraft:brick"
+   },
+   "anzahl": 1
   }
  ],
  "aus": [

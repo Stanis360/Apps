@@ -1,28 +1,28 @@
 {
  "type": "bunkerwerk:verarbeitung",
- "maschine": "gewindeschneider",
+ "maschine": "materiedrucker",
  "ein": [
   {
    "zutat": {
-    "tag": "c:rods/iron"
+    "item": "bunkerwerk:urmaterie"
    },
    "anzahl": 1
   },
   {
    "zutat": {
-    "item": "minecraft:redstone"
+    "item": "minecraft:golden_apple"
    },
    "anzahl": 1
   }
  ],
  "aus": [
   {
-   "item": "minecraft:lever",
+   "item": "minecraft:enchanted_golden_apple",
    "anzahl": 2,
    "chance": 1.0
   }
  ],
- "zeit": 60,
- "fe": 60,
- "netz": false
+ "zeit": 300,
+ "fe": 3000,
+ "netz": true
 }

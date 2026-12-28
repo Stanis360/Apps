@@ -1,34 +1,28 @@
 {
  "type": "bunkerwerk:verarbeitung",
- "maschine": "gaertank",
+ "maschine": "naehrstoffmischer",
  "ein": [
   {
    "zutat": {
-    "item": "minecraft:potato"
+    "tag": "minecraft:leaves"
    },
-   "anzahl": 4
+   "anzahl": 6
   }
  ],
  "fluid_ein": [
   {
    "fluid": "minecraft:water",
-   "menge": 500
+   "menge": 100
   }
  ],
  "aus": [
   {
    "item": "bunkerwerk:biomasse",
-   "anzahl": 1,
+   "anzahl": 4,
    "chance": 1.0
   }
  ],
- "fluid_aus": [
-  {
-   "fluid": "bunkerwerk:alkohol",
-   "menge": 500
-  }
- ],
- "zeit": 160,
+ "zeit": 120,
  "fe": 80,
- "netz": false
+ "netz": true
 }

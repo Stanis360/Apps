@@ -4,9 +4,15 @@
  "ein": [
   {
    "zutat": {
-    "item": "minecraft:clay_ball"
+    "item": "minecraft:clay"
    },
-   "anzahl": 4
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_stein"
+   },
+   "anzahl": 1
   }
  ],
  "aus": [

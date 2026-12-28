@@ -7,12 +7,18 @@
     "tag": "c:plates/steel"
    },
    "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "c:rods/steel"
+   },
+   "anzahl": 2
   }
  ],
  "aus": [
   {
    "item": "bunkerwerk:stahlboden",
-   "anzahl": 8,
+   "anzahl": 16,
    "chance": 1.0
   }
  ],

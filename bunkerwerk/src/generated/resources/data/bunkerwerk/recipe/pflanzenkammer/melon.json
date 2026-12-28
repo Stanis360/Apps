@@ -18,7 +18,12 @@
  "aus": [
   {
    "item": "minecraft:melon",
-   "anzahl": 3,
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:melon_slice",
+   "anzahl": 12,
    "chance": 1.0
   },
   {

@@ -1,16 +1,16 @@
 {
  "type": "bunkerwerk:verarbeitung",
- "maschine": "baumkammer",
+ "maschine": "faerbebad",
  "ein": [
   {
    "zutat": {
-    "item": "minecraft:oak_sapling"
+    "item": "minecraft:sand"
    },
-   "anzahl": 1
+   "anzahl": 8
   },
   {
    "zutat": {
-    "item": "minecraft:mud"
+    "item": "minecraft:orange_dye"
    },
    "anzahl": 1
   }
@@ -18,17 +18,17 @@
  "fluid_ein": [
   {
    "fluid": "minecraft:water",
-   "menge": 100
+   "menge": 250
   }
  ],
  "aus": [
   {
-   "item": "minecraft:mangrove_propagule",
-   "anzahl": 1,
+   "item": "minecraft:red_sand",
+   "anzahl": 8,
    "chance": 1.0
   }
  ],
  "zeit": 80,
- "fe": 80,
- "netz": false
+ "fe": 60,
+ "netz": true
 }
