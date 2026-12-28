@@ -47,6 +47,5 @@
 "leerenwerk.modul.behutsam": ["Blöcke bleiben beim Abbauen ganz.", "Blocks drop as themselves."],
 "leerenwerk.modul.me_sender": ["Abgebautes geht direkt ins verknüpfte ME-Netz.", "Mined items go straight into the linked ME network."],
 "leerenwerk.modul.zusatzakku": ["Verdoppelt den Speicher, jeder weitere legt noch einmal so viel drauf. Darf mehrfach hinein.", "Doubles the storage, each further one adds the same again. You can install several."],
-"leerenwerk.werkstattblick.zahl": ["Maschinen stehen: %s", "Stopped machines: %s"],
 "leerenwerk.werkstattblick.block": ["%s, %s m", "%s, %s m"]
 }

@@ -696,6 +696,5 @@
  "leerenwerk.modul.behutsam": "Blocks drop as themselves.",
  "leerenwerk.modul.me_sender": "Mined items go straight into the linked ME network.",
  "leerenwerk.modul.zusatzakku": "Doubles the storage, each further one adds the same again. You can install several.",
- "leerenwerk.werkstattblick.zahl": "Stopped machines: %s",
  "leerenwerk.werkstattblick.block": "%s, %s m"
 }

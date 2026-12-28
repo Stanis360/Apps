@@ -204,7 +204,7 @@ final class AusruestungClient {
         p.popPose();
     }
 
-    private static void marke(PoseStack p, MultiBufferSource puffer, Minecraft mc, RenderLevelStageEvent e, Werkstattblick.Halt h, Vec3 k, boolean mitText) {
+    private static void marke(PoseStack p, MultiBufferSource.BufferSource puffer, Minecraft mc, RenderLevelStageEvent e, Werkstattblick.Halt h, Vec3 k, boolean mitText) {
         Vec3 ort = Vec3.atCenterOf(h.ort()).add(0, 0.35, 0).subtract(k);
         double weit = ort.length();
         // In der Ferne wächst das Zeichen mit, damit es lesbar bleibt.
@@ -231,7 +231,11 @@ final class AusruestungClient {
         p.popPose();
     }
 
-    private static void zeile(PoseStack p, MultiBufferSource puffer, Font f, Component text, int y, int farbe) {
-        f.drawInBatch(text, -f.width(text) / 2f, y, farbe, false, p.last().pose(), puffer, Font.DisplayMode.SEE_THROUGH, 0xB0202A33, LightTexture.FULL_BRIGHT);
+    private static void zeile(PoseStack p, MultiBufferSource.BufferSource puffer, Font f, Component text, int y, int farbe) {
+        // Zweimal: Ohne Tiefenprüfung liegt der Hintergrund sonst über den Buchstaben.
+        for (int grund : new int[] {0xB0202A33, 0}) {
+            f.drawInBatch(text, -f.width(text) / 2f, y, farbe, false, p.last().pose(), puffer, Font.DisplayMode.SEE_THROUGH, grund, LightTexture.FULL_BRIGHT);
+            puffer.endBatch();
+        }
     }
 }

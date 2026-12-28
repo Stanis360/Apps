@@ -696,6 +696,5 @@
  "leerenwerk.modul.behutsam": "Blöcke bleiben beim Abbauen ganz.",
  "leerenwerk.modul.me_sender": "Abgebautes geht direkt ins verknüpfte ME-Netz.",
  "leerenwerk.modul.zusatzakku": "Verdoppelt den Speicher, jeder weitere legt noch einmal so viel drauf. Darf mehrfach hinein.",
- "leerenwerk.werkstattblick.zahl": "Maschinen stehen: %s",
  "leerenwerk.werkstattblick.block": "%s, %s m"
 }
