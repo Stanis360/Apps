@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:offshoot",
+  "display": {
+    "icon": {
+      "id": "lebendeswerkzeug:nibbler"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.nibbler"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.nibbler.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

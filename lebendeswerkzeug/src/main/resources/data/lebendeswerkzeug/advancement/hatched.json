@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:root",
+  "display": {
+    "icon": {
+      "id": "lebendeswerkzeug:living_tool"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.hatched"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.hatched.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
