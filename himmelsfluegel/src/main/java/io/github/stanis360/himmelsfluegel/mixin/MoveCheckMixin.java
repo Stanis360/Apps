@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
  */
 @Mixin(ServerGamePacketListenerImpl.class)
 abstract class MoveCheckMixin {
-    /** Quadrat der Strecke, die eine Sekunde Ruckeln beim höchsten Tempo aufstaut. */
-    private static final float RUSH = (float) Math.pow(WingMath.LONGEST_STEP * 20, 2);
+    /** Quadrat der Strecke, die drei Sekunden Ruckeln beim höchsten Tempo aufstauen. Gemessen auf dem Testserver: fast zwei, wenn neue Chunks entstehen. */
+    private static final float RUSH = (float) Math.pow(WingMath.LONGEST_STEP * 60, 2);
 
     @Shadow
     public ServerPlayer player;
