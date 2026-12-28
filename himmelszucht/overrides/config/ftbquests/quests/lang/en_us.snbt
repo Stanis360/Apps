@@ -1347,7 +1347,7 @@
 	"quest.222B547B4B5E4D27.title": "Small Enough for the Door"
 	"quest.22CDCC4FD0316139.quest_desc": [
 		"Optional: choose the AE2 room on the &bShopping list&r and click &bAdd the AE2 room&r. For 16 living iron, a room with 63 slots grows on the right. Space including the house: &e33 wide, 18 deep&r."
-		"Put drives, interfaces and other AE2 machines into the slots. One ME cable on the outside of the house connects them all, the network runs unseen in the walls."
+		"Put drives, interfaces and other AE2 machines into the slots or &bagainst any wall in the AE2 room&r, for example pattern providers in the cross aisle at the back. An ME cable on the outside of the house connects them all, the network runs invisibly inside the walls."
 		"The room grows with the house to the &eright and the back&r, your machines stay in place. So put cables and controller at the front or on the left."
 	]
 	"quest.22CDCC4FD0316139.title": "A Room for AE2"

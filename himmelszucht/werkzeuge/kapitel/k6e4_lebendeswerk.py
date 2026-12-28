@@ -64,7 +64,7 @@ def kapitel(Kapitel):
         """, "haus_lebeisen", [("minecraft:raw_iron", 64), 120], "haupt", "minecraft:oak_stairs")
     q("haus_ae2raum", "Ein Zimmer für AE2", 12, -2, [("fort", "lebendeswerk:wing")], """
         Freiwillig: Wähl auf dem &bEinkaufszettel&r den AE2-Raum und klick auf &bAE2-Raum anbauen&r. Für 16 lebendes Eisen wächst rechts ein Raum mit 63 Fächern. Platz mit dem Haus: &e33 breit, 18 tief&r.
-        Stell Laufwerke, Schnittstellen und andere AE2-Maschinen in die Fächer. Ein ME-Kabel außen am Haus verbindet sie alle, in den Wänden läuft das Netz unsichtbar.
+        Stell Laufwerke, Schnittstellen und andere AE2-Maschinen in die Fächer oder &ban irgendeine Wand im AE2-Raum&r, zum Beispiel Musteranbieter hinten im Quergang. Ein ME-Kabel außen am Haus verbindet sie alle, in den Wänden läuft das Netz unsichtbar.
         Der Raum wächst mit dem Haus nach &erechts und hinten&r, deine Maschinen bleiben stehen. Leg Kabel und Controller darum vorn oder links an.
         """, "haus2", [("ae2:fluix_glass_cable", 16), 100], symbol="ae2:drive")
     q("haus_stahl", "Harter Kern", 14, 0, [("fort", "lebendeswerk:living_steel")], """
