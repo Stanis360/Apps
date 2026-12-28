@@ -45,6 +45,9 @@ import io.github.stanis360.bunkerwerk.me.Zustand;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Future;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -801,6 +804,13 @@ public final class AnlagenTests {
                     fest += h.getBlockState(q).getCollisionShape(h.getLevel(), h.absolutePos(q)).isEmpty() ? 0 : 1;
                 }
                 pruefe(fest >= 9, id + " ist fast überall Luft: " + fest);
+                // Wer von vorn, von der Seite oder von hinten auf die Mitte zielt, trifft die Anlage und nicht die Wand dahinter
+                Vec3 mitte = Vec3.atCenterOf(h.absolutePos(M));
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    Vec3 weit = Vec3.atLowerCornerOf(d.getNormal()).scale(2.5);
+                    var treffer = h.getLevel().clip(new ClipContext(mitte.add(weit), mitte.subtract(weit), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, CollisionContext.empty()));
+                    pruefe(treffer.getType() == HitResult.Type.BLOCK, id + ": Klick auf die Mitte geht hindurch, von " + d);
+                }
             }
             h.getLevel().setBlockAndUpdate(h.absolutePos(M), Blocks.AIR.defaultBlockState());
         }

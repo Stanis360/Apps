@@ -267,8 +267,6 @@ public final class WeltmaschineBE extends AnlagenBE implements ICraftingProvider
             long preis = Preise.von(level, x.was);
             a.balken(Component.translatable("text.bunkerwerk.weltmaschine.baut", x.anzahl, x.was.getHoverName()), Math.min(bezahlt, preis), preis, 0xD89BFF).knopf("abbrechen",
                     Component.translatable("text.bunkerwerk.weltmaschine.abbrechen"), false);
-        } else {
-            a.zeile("weltmaschine.vorlage");
         }
         for (int i = 0; i < VORLAGEN; i++) {
             ItemStack s = faecher.getStackInSlot(i);
