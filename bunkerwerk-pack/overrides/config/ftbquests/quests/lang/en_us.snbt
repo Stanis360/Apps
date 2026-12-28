@@ -189,7 +189,7 @@
 	"quest.0968760ADCEF73B3.quest_desc": [
 		"The foundry makes the presses for this. In the &6inscriber&r, put a press on top and gold, certus quartz or diamond in the middle. This gives a printed circuit. Use the silicon press to print silicon."
 		""
-		"Then remove the press: circuit on top, redstone in the middle, printed silicon at the bottom. The processor is done. The inscriber gets its power from a conduit."
+		"Then remove the press: circuit on top, redstone in the middle, printed silicon at the bottom. The processor is done. The inscriber gets its power from a conduit. It is best placed behind a battery: on the shared conduit, crusher and borer push diamonds and silicon into it. The open front does not accept power."
 		""
 		"In the Electronics hall, the pick and place machine makes processors much faster."
 		""

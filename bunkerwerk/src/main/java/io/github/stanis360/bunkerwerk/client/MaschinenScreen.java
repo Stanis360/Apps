@@ -317,7 +317,9 @@ public final class MaschinenScreen extends WerksScreen<WerksMenu> {
         List<RecipeHolder<Rezept>> l = new ArrayList<>(Rezepte.von(minecraft.level, maschine()));
         l.removeIf(h -> !q.isEmpty() && !ergebnis(h.value()).getDisplayName().getString().toLowerCase(Locale.ROOT).contains(q)
                 && !zutatenKurz(h.value()).getString().toLowerCase(Locale.ROOT).contains(q));
-        l.sort(java.util.Comparator.comparing(h -> ergebnis(h.value()).getDisplayName().getString(), String.CASE_INSENSITIVE_ORDER));
+        // Was so heißt wie gesucht, steht vor dem, was es nur als Zutat braucht
+        l.sort(java.util.Comparator.<RecipeHolder<Rezept>, Boolean>comparing(h -> !ergebnis(h.value()).getDisplayName().getString().toLowerCase(Locale.ROOT).contains(q))
+                .thenComparing(h -> ergebnis(h.value()).getDisplayName().getString(), String.CASE_INSENSITIVE_ORDER));
         return l;
     }
 

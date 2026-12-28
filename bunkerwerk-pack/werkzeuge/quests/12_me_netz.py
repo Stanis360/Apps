@@ -52,10 +52,10 @@ As soon as the network has storage, all results go there too. You can then take 
 q("me_presse", ("Prozessoren", "Processors"),
   [Item(A + "inscriber"), Item(A + "logic_processor", 2), Item(A + "calculation_processor", 2), Item(A + "engineering_processor", 2)],
   ("""Die Prägestempel dafür macht die Gießerei. Leg in die &6Gravurmaschine&r oben einen Stempel und in die Mitte Gold, Certusquarz oder Diamant. Das gibt eine bedruckte Schaltung. Mit dem Siliziumstempel bedruckst du Silizium.
-Dann nimmst du den Stempel heraus: Schaltung oben, Redstone in die Mitte, bedrucktes Silizium unten. Fertig ist der Prozessor. Strom bekommt die Gravurmaschine über eine Leitung.
+Dann nimmst du den Stempel heraus: Schaltung oben, Redstone in die Mitte, bedrucktes Silizium unten. Fertig ist der Prozessor. Strom bekommt die Gravurmaschine über eine Leitung. Häng sie am besten hinter einen Akku: An der gemeinsamen Leitung schieben dir Brecher und Bohrer Diamanten und Silizium hinein. Die offene Vorderseite nimmt keinen Strom an.
 In der Halle Elektronik druckt der Bestücker Prozessoren viel schneller.""",
    """The foundry makes the presses for this. In the &6inscriber&r, put a press on top and gold, certus quartz or diamond in the middle. This gives a printed circuit. Use the silicon press to print silicon.
-Then remove the press: circuit on top, redstone in the middle, printed silicon at the bottom. The processor is done. The inscriber gets its power from a conduit.
+Then remove the press: circuit on top, redstone in the middle, printed silicon at the bottom. The processor is done. The inscriber gets its power from a conduit. It is best placed behind a battery: on the shared conduit, crusher and borer push diamonds and silicon into it. The open front does not accept power.
 In the Electronics hall, the pick and place machine makes processors much faster."""),
   nach=["me_maschine", "gussform", "edelsteine"], lohn=[Item(A + "silicon", 8)])
 
