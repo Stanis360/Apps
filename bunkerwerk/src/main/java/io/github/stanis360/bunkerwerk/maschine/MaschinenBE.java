@@ -93,6 +93,9 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
     private final List<FluidStack> restFluid = new ArrayList<>();
     @Nullable
     private ResourceLocation laeuft;
+    /** Zuletzt fertig geworden. Zwischen zwei Läufen zeigt das Menü es weiter an, sonst flackert die Anzeige. */
+    @Nullable
+    private ResourceLocation letztes;
     private int laeuftAnzahl;
     private int laeuftTicks;
     @Nullable
@@ -319,6 +322,7 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
             }
         }
         r.fluidAus().forEach(m -> restFluid.add(m.stapel(laeuftAnzahl)));
+        letztes = laeuft;
         laeuft = null;
         pause = 0;
         abgeben();
@@ -449,20 +453,20 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
 
     @Override
     public double fortschritt() {
-        RecipeHolder<Rezept> h = Rezepte.finde(level, laeuft);
-        return h == null ? 0 : (double) laeuftTicks / h.value().zeit();
+        RecipeHolder<Rezept> h = aktuell();
+        return h == null ? 0 : Math.min(1, (double) laeuftTicks / h.value().zeit());
     }
 
     @Override
     public long leistung() {
-        RecipeHolder<Rezept> h = zustand == Zustand.LAEUFT ? Rezepte.finde(level, laeuft) : null;
+        RecipeHolder<Rezept> h = zustand == Zustand.LAEUFT ? aktuell() : null;
         return h == null ? 0 : -(long) h.value().fe() * laeuftAnzahl;
     }
 
     /** Das Rezept, das gerade läuft. */
     @Nullable
     public RecipeHolder<Rezept> aktuell() {
-        return Rezepte.finde(level, laeuft);
+        return Rezepte.finde(level, laeuft == null && zustand == Zustand.LAEUFT ? letztes : laeuft);
     }
 
     @Override
@@ -517,8 +521,9 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
         t.putLong("strom", strom.menge());
         t.putLong("fassung", strom.fassung());
         t.putLong("leistung", leistung());
-        t.putString("laeuft", laeuft == null ? "" : laeuft.toString());
-        t.putInt("laeuftAnzahl", laeuft == null ? 0 : laeuftAnzahl);
+        RecipeHolder<Rezept> h = aktuell();
+        t.putString("laeuft", h == null ? "" : h.id().toString());
+        t.putInt("laeuftAnzahl", h == null ? 0 : laeuftAnzahl);
         t.putString("gewaehlt", gewaehlt == null ? "" : gewaehlt.toString());
         t.putInt("bestellt", bestellt.stream().mapToInt(Bestellung::anzahl).sum());
         t.put("tanks", tanks.speichern(level.registryAccess()));

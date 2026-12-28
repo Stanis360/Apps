@@ -254,7 +254,7 @@ public abstract class WerksScreen<M extends AbstractContainerMenu> extends Abstr
 
     /** Kleine Zahl unten rechts über einem 16×16-Bild. */
     protected void anzahl(String n, int x, int y, int farbe) {
-        float g = font.width(n) > 17 ? 0.6f : 0.75f;
+        float g = Math.clamp(16f / font.width(n), 0.6f, 0.8f);
         s.g.pose().pushPose();
         s.g.pose().translate(0, 0, 200);
         float tx = x + 17 - font.width(n) * g;

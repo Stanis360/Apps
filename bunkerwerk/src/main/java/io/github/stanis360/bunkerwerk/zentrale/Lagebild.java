@@ -89,7 +89,7 @@ public final class Lagebild {
 
     private record Klemmt(Zustand z, long seit) {}
 
-    private long zuletzt = Long.MIN_VALUE;
+    private long zuletzt = -1000;
     private final long[] erzeugtVerlauf = new long[PUNKTE];
     private final long[] verbrauchtVerlauf = new long[PUNKTE];
     private int proben;

@@ -128,7 +128,8 @@ public final class ZentralenTests {
         werk(h, false);
         h.runAfterDelay(40, () -> {
             Lagebild b = Lagebild.von(pult(h));
-            h.assertTrue(b != null && b.geraete().size() == 1, "Brecher nicht im Lagebild");
+            h.assertTrue(b != null, "Pult hängt nicht am Netz");
+            h.assertTrue(b.geraete().size() == 1, "Geräte im Lagebild: " + b.geraete().size() + ", im Netz " + pult(h).netz().size() + ", am Werk " + pult(h).werk().geraete());
             b.geraete().getFirst().einschalten(false);
         });
         h.runAfterDelay(80, () -> {

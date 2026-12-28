@@ -241,13 +241,14 @@ public final class MaschinenScreen extends WerksScreen<WerksMenu> {
         s.mittig(t("menue.zugleich"), 24, 198, ScreenStift.LEISE, 0.65f);
         hinweis(6, 139, 36, 77, Component.translatable("text.bunkerwerk.stufe", st, Stufe.gleichzeitig(st)).withColor(f),
                 (st < 5 ? t("menue.stufe.hilfe", st + 1) : t("menue.stufe.hoechste")).withStyle(ChatFormatting.GRAY));
-        mulde(214, 139, 36, 77);
-        s.mittig(t("menue.bestellt"), 232, 144, ScreenStift.LEISE, 0.65f);
-        s.mittig(net.minecraft.network.chat.FormattedText.of(netz ? ScreenStift.menge(d.getInt("bestellt")) : "–"), 232, 156, netz ? ScreenStift.TEXT : 0x66717D, 1.5f);
+        // Darüber sitzt der Sortierknopf mancher Mods
+        mulde(214, 158, 36, 58);
+        s.mittig(t("menue.bestellt"), 232, 162, ScreenStift.LEISE, 0.65f);
+        s.mittig(net.minecraft.network.chat.FormattedText.of(netz ? ScreenStift.menge(d.getInt("bestellt")) : "–"), 232, 170, netz ? ScreenStift.TEXT : 0x66717D, 1.5f);
         long an = angebotene(d);
-        s.mittig(t("menue.angebote"), 232, 180, ScreenStift.LEISE, 0.65f);
-        s.mittig(net.minecraft.network.chat.FormattedText.of(String.valueOf(an)), 232, 192, ScreenStift.TEXT, 1.5f);
-        hinweis(214, 139, 36, 77, t("menue.bestellt.hilfe"), t("menue.angebote.hilfe").withStyle(ChatFormatting.GRAY));
+        s.mittig(t("menue.angebote"), 232, 189, ScreenStift.LEISE, 0.65f);
+        s.mittig(net.minecraft.network.chat.FormattedText.of(String.valueOf(an)), 232, 197, ScreenStift.TEXT, 1.5f);
+        hinweis(214, 158, 36, 58, t("menue.bestellt.hilfe"), t("menue.angebote.hilfe").withStyle(ChatFormatting.GRAY));
     }
 
     private long angebotene(CompoundTag d) {
