@@ -528,7 +528,8 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
         t.put("umgeschaltet", l);
     }
 
-    /** {@code waehlen {rezept}}: nur noch dieses Rezept aus den Fächern, leer hebt auf. {@code anbieten {rezept}}: Angebot im ME-Netz umschalten. {@code leeren {tank}}: Tank ausschütten. */
+    /** {@code waehlen {rezept}}: nur noch dieses Rezept aus den Fächern, leer hebt auf. {@code anbieten {rezept}}: Angebot im ME-Netz umschalten. {@code leeren {tank}}: Tank ausschütten.
+     * {@code fuellen {rezept, alles}}: Zutaten aus dem Inventar einlegen. */
     @Override
     public void aktion(ServerPlayer p, String was, CompoundTag t) {
         ResourceLocation r = t.getString("rezept").isEmpty() ? null : ResourceLocation.tryParse(t.getString("rezept"));
@@ -547,6 +548,12 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
                     musterNeu = true;
                 }
             }
+            case "fuellen" -> {
+                RecipeHolder<Rezept> h = Rezepte.finde(level, r);
+                if (h != null && h.value().maschine().equals(art().id())) {
+                    fuellen(p, h.value(), t.getBoolean("alles") ? gleichzeitig() : 1);
+                }
+            }
             case "leeren" -> {
                 int i = t.getInt("tank");
                 if (i >= 0 && i < 4) {
@@ -556,6 +563,43 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
             default -> super.aktion(p, was, t);
         }
         setChanged();
+    }
+
+    /** Legt die Zutaten aus dem Inventar des Spielers ein. Was nicht zum Rezept gehört, bekommt er vorher zurück. */
+    private void fuellen(ServerPlayer p, Rezept r, int mal) {
+        for (int i = 0; i < EIN; i++) {
+            ItemStack da = ein.getStackInSlot(i);
+            if (!da.isEmpty() && r.ein().stream().noneMatch(z -> z.zutat().test(da))) {
+                ein.setStackInSlot(i, ItemStack.EMPTY);
+                ItemStack weg = da.copy();
+                while (!weg.isEmpty()) {
+                    p.getInventory().placeItemBackInInventory(weg.split(weg.getMaxStackSize()));
+                }
+            }
+        }
+        for (Rezept.Zutat z : r.ein()) {
+            int noch = z.anzahl() * mal;
+            for (int i = 0; i < EIN; i++) {
+                noch -= z.zutat().test(ein.getStackInSlot(i)) ? ein.getStackInSlot(i).getCount() : 0;
+            }
+            for (ItemStack s : p.getInventory().items) {
+                if (noch > 0 && !s.isEmpty() && z.zutat().test(s)) {
+                    int n = Math.min(noch, s.getCount());
+                    ItemStack rest = s.copyWithCount(n);
+                    // Erst zu Gleichem, dann in ein leeres Fach
+                    for (int runde = 0; runde < 2; runde++) {
+                        for (int i = 0; i < EIN && !rest.isEmpty(); i++) {
+                            if (ein.getStackInSlot(i).isEmpty() == (runde == 1)) {
+                                rest = ein.insertItem(i, rest, false);
+                            }
+                        }
+                    }
+                    s.shrink(n - rest.getCount());
+                    noch -= n - rest.getCount();
+                }
+            }
+        }
+        pause = 0;
     }
 
     // ------------------------------------------------------------ Speichern

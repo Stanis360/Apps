@@ -14,6 +14,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -42,15 +46,29 @@ public final class WerksMenu extends AbstractContainerMenu {
     @Nullable
     public final WerksBE be;
     public final BlockPos pos;
-    private final boolean fern;
+    /** Aus der Ferne geöffnet, vom Kontrollzentrum. */
+    public final boolean fern;
     private final Player spieler;
     /** Letzter Stand vom Server, auf dem Client immer da. */
     public CompoundTag daten = new CompoundTag();
     private int geraetefaecher;
 
     public WerksMenu(int id, Inventory inv, RegistryFriendlyByteBuf b) {
-        this(id, inv, inv.player.level().getBlockEntity(b.readBlockPos()) instanceof WerksBE w ? w : null, b.readBoolean());
+        this(id, inv, geraet(inv.player.level(), b.readBlockPos(), Block.stateById(b.readVarInt())), b.readBoolean());
         daten = b.readNbt();
+    }
+
+    /** Vom Kontrollzentrum aus kann das Gerät weit weg oder in einer anderen Dimension stehen. Dann kennt der Client es nicht und bekommt eins nur für die Fächer. */
+    @Nullable
+    private static WerksBE geraet(Level l, BlockPos pos, BlockState s) {
+        if (l.isLoaded(pos) && l.getBlockState(pos).is(s.getBlock()) && l.getBlockEntity(pos) instanceof WerksBE w) {
+            return w;
+        }
+        if (s.getBlock() instanceof EntityBlock b && b.newBlockEntity(pos, s) instanceof WerksBE w) {
+            w.setLevel(l);
+            return w;
+        }
+        return null;
     }
 
     private WerksMenu(int id, Inventory inv, @Nullable WerksBE be, boolean fern) {
@@ -84,7 +102,7 @@ public final class WerksMenu extends AbstractContainerMenu {
         boolean fern = !p.canInteractWithBlock(be.getBlockPos(), 4);
         CompoundTag t = new CompoundTag();
         be.menueDaten(t);
-        p.openMenu(new SimpleMenuProvider((id, inv, q) -> new WerksMenu(id, inv, be, fern), be.name()), b -> b.writeBlockPos(be.getBlockPos()).writeBoolean(fern).writeNbt(t));
+        p.openMenu(new SimpleMenuProvider((id, inv, q) -> new WerksMenu(id, inv, be, fern), be.name()), b -> b.writeBlockPos(be.getBlockPos()).writeVarInt(Block.getId(be.getBlockState())).writeBoolean(fern).writeNbt(t));
     }
 
     @Override
