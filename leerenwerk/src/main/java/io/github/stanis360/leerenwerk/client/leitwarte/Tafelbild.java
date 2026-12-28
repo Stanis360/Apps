@@ -58,7 +58,7 @@ final class Tafelbild {
             y += 13;
             h -= 13;
         }
-        float oben = bloeckeY == 2 ? 37 : 46;
+        float oben = bloeckeY == 2 ? 40 : 46;
         if (bloeckeX == 2) {
             zahlen(x, y, w, oben);
             float rest = h - oben - LUECKE;
@@ -163,7 +163,7 @@ final class Tafelbild {
     void stehend(float x, float y, float w, float h) {
         karte(x, y, w, h);
         List<Stand.Gruppe> g = s.stehend();
-        titel(t(w < 125 ? "stehen" : "stehend"), x, y, w, g.isEmpty() ? "" : Farben.kurz(s.stehen()), p.rot());
+        titel(w < 60 ? Component.empty() : t(w < 125 ? "stehen" : "stehend"), x, y, w, g.isEmpty() ? "" : Farben.kurz(s.stehen()), p.rot());
         float ly = y + 16;
         int platz = (int) ((y + h - 2 - ly) / 18);
         if (w < 60) {
@@ -221,9 +221,9 @@ final class Tafelbild {
             l.tiefer();
             if (text) {
                 unten -= 10;
-                String wert = Farben.kurz(b.speicher()) + (schmal ? "" : " / " + Farben.kurz(b.platz())) + " FE";
+                String wert = iw < 60 ? Math.round(voll * 100) + " %" : Farben.kurz(b.speicher()) + (schmal ? "" : " / " + Farben.kurz(b.platz())) + " FE";
                 l.rechts(wert, ix + iw, unten, 1, p.text());
-                l.text(t("akkus"), ix, unten, 1, p.leise(), iw - l.breite(wert, 1) - 4);
+                l.text(iw < 60 ? Component.empty() : t("akkus"), ix, unten, 1, p.leise(), iw - l.breite(wert, 1) - 4);
             }
             unten -= 5;
         }
@@ -276,7 +276,7 @@ final class Tafelbild {
                 l.hoeher();
                 l.flaeche(px, vy, b, 1, p.orange());
                 if (vorher >= 0 && Math.abs(vy - vorher) > 1) {
-                    l.flaeche(px, Math.min(vy, vorher), 0.7f, Math.abs(vy - vorher), p.orange());
+                    l.flaeche(px, Math.min(vy, vorher), 1, Math.abs(vy - vorher) + 1, p.orange());
                 }
                 l.tiefer();
                 vorher = vy;
