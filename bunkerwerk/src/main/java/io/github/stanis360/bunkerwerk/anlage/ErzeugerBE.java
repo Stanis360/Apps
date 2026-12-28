@@ -23,7 +23,7 @@ public abstract class ErzeugerBE extends AnlagenBE {
     public final Strom strom = new Strom(() -> 100L * volleLeistung(), this::setChanged);
     private final int grund;
     private final List<BlockCapabilityCache<IEnergyStorage, Direction>> nachbarn = new ArrayList<>();
-    private long nachbarnGelesen = Long.MIN_VALUE;
+    private long nachbarnGelesen = Long.MIN_VALUE / 2;
     /** Brennstoff selbst aus dem ME-Netz nehmen. */
     protected boolean nachladen = true;
     private boolean satt;
