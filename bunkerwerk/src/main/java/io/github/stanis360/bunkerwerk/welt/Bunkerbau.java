@@ -150,6 +150,8 @@ final class Bunkerbau {
         b.setz(-15, 0, -11, "grass_block");
         for (int[] p : new int[][] {{-16, -12}, {-12, -12}, {-14, -14}, {-14, -10}}) {
             b.setz(p[0], 10, p[1], "waxed_copper_bulb[lit=true]");
+            // Ein Setzling braucht über sich mindestens Licht 9
+            b.setz(p[0], 0, p[1], "waxed_copper_bulb[lit=true]");
         }
     }
 
