@@ -66,6 +66,7 @@ final class Site {
     private int index;
     private boolean undoing;
     private int retry;
+    private int reminder;
 
     Site(UUID owner, GlobalPos origin, Rotation rotation, Plan plan, boolean paid, @Nullable GlobalPos link, long[] foundation) {
         this.owner = owner;
@@ -180,7 +181,8 @@ final class Site {
             }
             waiting.clear();
             waiting.addAll(still);
-            if (!waiting.isEmpty()) {
+            // Sofort und dann alle zehn Sekunden, sonst verdeckt die Meldung dauernd alles andere.
+            if (!waiting.isEmpty() && reminder++ % 10 == 0) {
                 player.displayClientMessage(missingText(), true);
             }
         }

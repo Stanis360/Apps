@@ -514,6 +514,7 @@
  "leerenwerk.module.hinweis": "Speed runs faster for more power, Efficiency saves power.",
  "leerenwerk.module.hinweis.ertrag": "Speed runs faster, Efficiency saves power, Yield gets more from ore and harvests.",
  "leerenwerk.pfeil": "Click to see all recipes of this machine.",
+ "leerenwerk.vorrat.fehlt": "Stock is missing: %s",
  "block.leerenwerk.leerenbohrer.info": "Pulls ores out of the void using power. More drill rods reach deeper layers.",
  "block.leerenwerk.magnetkran.info": "Pulls scrap and wreck parts out of the void using power.",
  "block.leerenwerk.nebelfaenger.info": "Collects water without any power. With power it also catches void mist.",

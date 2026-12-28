@@ -17,40 +17,46 @@ import org.jetbrains.annotations.Nullable;
 
 /** Alle Rezepte einer Maschine, die mit den meisten Zutaten zuerst, damit das genauere Rezept gewinnt. */
 public final class Rezepte {
-    private record Stand(Object quelle, Map<String, List<RecipeHolder<Rezept>>> jeMaschine) {}
+    private record Stand(Object quelle, int anzahl, Map<String, List<RecipeHolder<Rezept>>> jeMaschine, Map<ResourceLocation, RecipeHolder<Rezept>> jeId, long[] geprueft) {}
 
     private static final Map<RecipeManager, Stand> MERKER = new WeakHashMap<>();
 
     private Rezepte() {}
 
-    public static synchronized List<RecipeHolder<Rezept>> von(Level level, String maschine) {
+    private static synchronized Stand stand(Level level) {
         RecipeManager rezepte = level.getRecipeManager();
+        Stand stand = MERKER.get(rezepte);
+        long jetzt = level.getGameTime() / 20;
+        // Jede Maschine fragt in jedem Tick, darum höchstens einmal je Sekunde nachsehen, ob neu geladen wurde.
+        if (stand != null && stand.geprueft[0] == jetzt) {
+            return stand;
+        }
         // Nach /reload liefert der RecipeManager andere Halter, daran erkennt man den neuen Stand.
         List<RecipeHolder<Rezept>> alle = rezepte.getAllRecipesFor(Register.REZEPTTYP.get());
         Object quelle = alle.isEmpty() ? null : alle.getFirst();
-        Stand stand = MERKER.get(rezepte);
-        if (stand == null || stand.quelle != quelle || stand.jeMaschine.values().stream().mapToInt(List::size).sum() != alle.size()) {
+        if (stand == null || stand.quelle != quelle || stand.anzahl != alle.size()) {
             Map<String, List<RecipeHolder<Rezept>>> neu = new HashMap<>();
+            Map<ResourceLocation, RecipeHolder<Rezept>> jeId = new HashMap<>();
             for (RecipeHolder<Rezept> r : alle) {
                 neu.computeIfAbsent(r.value().maschine(), k -> new ArrayList<>()).add(r);
+                jeId.put(r.id(), r);
             }
             neu.values().forEach(l -> l.sort(Comparator.<RecipeHolder<Rezept>>comparingInt(r -> -r.value().zutaten()).thenComparing(r -> r.id().toString())));
-            stand = new Stand(quelle, neu);
+            stand = new Stand(quelle, alle.size(), neu, jeId, new long[1]);
             MERKER.put(rezepte, stand);
         }
-        return stand.jeMaschine.getOrDefault(maschine, List.of());
+        stand.geprueft[0] = jetzt;
+        return stand;
+    }
+
+    public static List<RecipeHolder<Rezept>> von(Level level, String maschine) {
+        return stand(level).jeMaschine.getOrDefault(maschine, List.of());
     }
 
     @Nullable
     public static RecipeHolder<Rezept> finde(Level level, String maschine, @Nullable ResourceLocation id) {
-        if (id != null) {
-            for (RecipeHolder<Rezept> r : von(level, maschine)) {
-                if (r.id().equals(id)) {
-                    return r;
-                }
-            }
-        }
-        return null;
+        RecipeHolder<Rezept> r = id == null ? null : stand(level).jeId.get(id);
+        return r != null && r.value().maschine().equals(maschine) ? r : null;
     }
 
     public static boolean nimmt(Level level, String maschine, ItemStack stapel) {

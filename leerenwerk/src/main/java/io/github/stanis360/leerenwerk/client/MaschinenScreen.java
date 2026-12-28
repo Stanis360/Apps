@@ -191,6 +191,11 @@ public final class MaschinenScreen extends GrossScreen<MaschinenMenu> {
             knopf(g, 9, 117, 150, 12, Component.translatable("leerenwerk.fest.nur", fest == null ? "?" : name(fest.value())).getString(), false, b -> senden("fest", "", 0), Component.translatable("leerenwerk.fest.loesen"));
         } else {
             boolean netz = z.getBoolean("netz");
+            Component fehlt = netz && !z.getString("vorratFehlt").isEmpty() ? Component.Serializer.fromJson(z.getString("vorratFehlt"), minecraft.level.registryAccess()) : null;
+            if (fehlt != null) {
+                text(g, Component.translatable("leerenwerk.vorrat.fehlt", fehlt), 18, 118, Farben.ORANGE, 200);
+                return;
+            }
             text(g, Component.translatable(netz ? "leerenwerk.netz.an" : "leerenwerk.netz.aus", z.getInt("angebote"), z.getInt("auftraege")), 18, 118, netz ? Farben.BLAU : Farben.LEISE, 200);
         }
     }

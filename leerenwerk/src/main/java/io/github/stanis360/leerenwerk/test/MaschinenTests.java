@@ -406,4 +406,25 @@ public final class MaschinenTests {
         pruefe(fehler.isEmpty(), "Kein Muster für " + fehler);
         h.succeed();
     }
+
+    /** Hunderte Maschinen dürfen den Server nicht bremsen: Ein Tick einer arbeitenden Maschine bleibt weit unter 20 Mikrosekunden. */
+    @GameTest(template = "anlagen", timeoutTicks = 400)
+    public static void rechenzeit(GameTestHelper h) {
+        MaschinenBE be = setze(h, M, "lichtbogenofen", 5);
+        long dauer = 0;
+        for (int i = 0; i < 60_000; i++) {
+            if (i % 500 == 0) {
+                be.rein.dazu(new ItemStack(Items.RAW_IRON, 5000), false);
+                be.raus.alles().replaceAll(x -> ItemStack.EMPTY);
+                be.strom.setzen(be.strom.getMaxEnergyStored());
+            }
+            long t = System.nanoTime();
+            be.tick();
+            dauer += i < 20_000 ? 0 : System.nanoTime() - t;
+        }
+        double mikro = dauer / 40_000d / 1000;
+        Leerenwerk.LOG.info("RECHENZEIT je Tick {} Mikrosekunden", mikro);
+        pruefe(mikro < 20, "Ein Tick dauert " + mikro + " Mikrosekunden");
+        h.succeed();
+    }
 }

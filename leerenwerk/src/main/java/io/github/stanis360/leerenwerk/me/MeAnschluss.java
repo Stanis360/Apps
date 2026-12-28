@@ -88,6 +88,8 @@ public final class MeAnschluss implements ICraftingProvider, IActionHost, ICraft
     private final List<IPatternDetails> angebote = new ArrayList<>();
     private final Map<AEItemKey, Angebot> zuordnung = new HashMap<>();
     private int unbrauchbar;
+    /** Welche Zutat für den Vorrat gerade nicht im Netz liegt, als Text für das Menü. */
+    private String vorratFehlt = "";
     private boolean neu = true;
 
     public MeAnschluss(MaschinenBE be) {
@@ -182,6 +184,7 @@ public final class MeAnschluss implements ICraftingProvider, IActionHost, ICraft
 
     /** Holt Zutaten selbst aus dem Netz, solange vom Ergebnis weniger als gewünscht da ist. */
     private void nachfuellen() {
+        vorratFehlt = "";
         IGrid netz = knoten.getGrid();
         KeyCounter bestand = netz.getStorageService().getCachedInventory();
         for (Map.Entry<ResourceLocation, Integer> e : vorrat.entrySet()) {
@@ -222,6 +225,10 @@ public final class MeAnschluss implements ICraftingProvider, IActionHost, ICraft
                 }
             }
             if (n <= 0) {
+                if (vorratFehlt.isEmpty()) {
+                    vorratFehlt = brauche.entrySet().stream().filter(b -> bestand.get(b.getKey()) < b.getValue()).findFirst()
+                            .map(b -> net.minecraft.network.chat.Component.Serializer.toJson(b.getKey().getDisplayName(), be.getLevel().registryAccess())).orElse("");
+                }
                 continue;
             }
             for (Map.Entry<AEKey, Long> b : brauche.entrySet()) {
@@ -487,6 +494,7 @@ public final class MeAnschluss implements ICraftingProvider, IActionHost, ICraft
 
     public void zustand(CompoundTag t) {
         einstellungen(t);
+        t.putString("vorratFehlt", vorrat.isEmpty() || be.beschaeftigt() ? "" : vorratFehlt);
         t.putBoolean("netz", verbunden());
         t.putInt("angebote", angebote.size());
         t.putInt("unbrauchbar", unbrauchbar);

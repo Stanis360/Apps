@@ -514,6 +514,7 @@
  "leerenwerk.module.hinweis": "Tempo macht schneller und braucht mehr Strom, Sparsam braucht weniger.",
  "leerenwerk.module.hinweis.ertrag": "Tempo macht schneller, Sparsam spart Strom, Ertrag holt mehr aus Erz und Ernte.",
  "leerenwerk.pfeil": "Klicken zeigt alle Rezepte der Maschine.",
+ "leerenwerk.vorrat.fehlt": "Für den Vorrat fehlt: %s",
  "block.leerenwerk.leerenbohrer.info": "Holt mit Strom Erze aus der Leere. Mehr Bohrgestänge bringt ihn in tiefere Schichten.",
  "block.leerenwerk.magnetkran.info": "Zieht mit Strom Schrott und Wrackteile aus der Leere.",
  "block.leerenwerk.nebelfaenger.info": "Sammelt Wasser ganz ohne Strom. Mit Strom fängt er auch Leerennebel.",

@@ -466,5 +466,6 @@
 "leerenwerk.jei.stufe": ["ab Stufe %s", "tier %s or higher"],
 "leerenwerk.module.hinweis": ["Tempo macht schneller und braucht mehr Strom, Sparsam braucht weniger.", "Speed runs faster for more power, Efficiency saves power."],
 "leerenwerk.module.hinweis.ertrag": ["Tempo macht schneller, Sparsam spart Strom, Ertrag holt mehr aus Erz und Ernte.", "Speed runs faster, Efficiency saves power, Yield gets more from ore and harvests."],
-"leerenwerk.pfeil": ["Klicken zeigt alle Rezepte der Maschine.", "Click to see all recipes of this machine."]
+"leerenwerk.pfeil": ["Klicken zeigt alle Rezepte der Maschine.", "Click to see all recipes of this machine."],
+"leerenwerk.vorrat.fehlt": ["Für den Vorrat fehlt: %s", "Stock is missing: %s"]
 }

@@ -419,12 +419,12 @@ OHNE_ERTRAG = {("muehle", x[1]) for x in REZEPTE if x[0] == "muehle" and x[1].st
 OHNE_ERTRAG |= {("muehle", x) for x in ("quarzstaub", "certusstaub", "fluixstaub", "himmelsstaub", "diamantstaub", "leerenstaub", "enderstaub")}
 
 # --- Weltteile ---------------------------------------------------
-r("bestuecker", "weltteil_zerlegen", ["64 " + P("nullstahl"), "16 nullkern", "256 diamantstaub", "64 motor", "128 schaltkreis_4", "4000mb salzsaeure"], "weltteil_zerlegen", 12000, 20000)
-r("bestuecker", "weltteil_schmelzen", ["64 " + P("hartmetall"), "16 nullkern", "512 heizspule", "32 minecraft:netherite_ingot", "128 schaltkreis_4", "4000mb plasma"], "weltteil_schmelzen", 12000, 20000)
-r("bestuecker", "weltteil_chemie", ["512 kunststoffplatte", "16 nullkern", "256 pumpe", "64 leerenkristall", "128 schaltkreis_4", "8000mb nullfluid"], "weltteil_chemie", 12000, 20000)
-r("bestuecker", "weltteil_elektronik", ["64 schaltkreis_5", "16 nullkern", "256 chip_5", "64 quantenkern", "16 ae2:cell_component_256k", "4000mb fluessighelium"], "weltteil_elektronik", 12000, 20000)
-r("bestuecker", "weltteil_hochtechnik", ["256 laserdiode", "16 nullkern", "64 strahlrohr", "128 supraspule", "4 minecraft:nether_star", "4000mb fluessigstickstoff"], "weltteil_hochtechnik", 12000, 20000)
-r("bestuecker", "weltteil_leben", ["1024 zellkultur", "16 nullkern", "64 minecraft:shulker_shell", "256 minecraft:ender_pearl", "128 schaltkreis_4", "16000mb naehrloesung"], "weltteil_leben", 12000, 20000)
+r("bestuecker", "weltteil_zerlegen", ["64 " + P("nullstahl"), "16 nullkern", "256 diamantstaub", "64 motor", "128 schaltkreis_4", "4000mb salzsaeure"], "weltteil_zerlegen", 12000, 200000)
+r("bestuecker", "weltteil_schmelzen", ["64 " + P("hartmetall"), "16 nullkern", "512 heizspule", "32 minecraft:netherite_ingot", "128 schaltkreis_4", "4000mb plasma"], "weltteil_schmelzen", 12000, 200000)
+r("bestuecker", "weltteil_chemie", ["512 kunststoffplatte", "16 nullkern", "256 pumpe", "64 leerenkristall", "128 schaltkreis_4", "8000mb nullfluid"], "weltteil_chemie", 12000, 200000)
+r("bestuecker", "weltteil_elektronik", ["64 schaltkreis_5", "16 nullkern", "256 chip_5", "64 quantenkern", "16 ae2:cell_component_256k", "4000mb fluessighelium"], "weltteil_elektronik", 12000, 200000)
+r("bestuecker", "weltteil_hochtechnik", ["256 laserdiode", "16 nullkern", "64 strahlrohr", "128 supraspule", "4 minecraft:nether_star", "4000mb fluessigstickstoff"], "weltteil_hochtechnik", 12000, 200000)
+r("bestuecker", "weltteil_leben", ["1024 zellkultur", "16 nullkern", "64 minecraft:shulker_shell", "256 minecraft:ender_pearl", "128 schaltkreis_4", "16000mb naehrloesung"], "weltteil_leben", 12000, 200000)
 
 # ================================================================ Werkbank
 I, CU, RS, GL = B("eisen"), B("kupfer"), "#c:dusts/redstone", "minecraft:glass"
