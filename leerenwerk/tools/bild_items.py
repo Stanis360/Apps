@@ -839,6 +839,17 @@ def datenkarte():
     return b.fuell(rechteck(2, 12, 8, 12) & (X % 2 == 0), 0x35C4F5)
 
 
+@m
+def leittablett():
+    b = Bild().form(vieleck((1, 2), (14, 2), (15, 3), (15, 12), (14, 13), (1, 13), (0, 12), (0, 3)), WEISS)
+    b.fuell(rechteck(2, 4, 12, 11), 0x0F1E29).fuell(rechteck(13, 7, 14, 8), 0x35C4F5)
+    for x, h in ((3, 2), (4, 3), (5, 3), (6, 4), (7, 3), (8, 5), (9, 5)):
+        b.fuell(rechteck(x, 11 - h, x, 10), 0x1C7FA6).fuell(rechteck(x, 11 - h, x, 11 - h), 0x5FDCFF)
+    for y, c in ((5, 0x4BDD8C), (7, 0xFFA83D), (9, 0xFF6A61)):
+        b.fuell(rechteck(11, y, 11, y), c)
+    return b
+
+
 # ---------------------------------------------------------------- Weltteile
 def weltteil(c, zeichen, c2=None):
     n, r = rampe(0x4A2C8E, 1.2), rampe(c, 1.1)

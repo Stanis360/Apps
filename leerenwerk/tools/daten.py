@@ -153,7 +153,7 @@ def main():
     assert len(ids) == len(set(ids)), [i for i in ids if ids.count(i) > 1]
     rezepte()
     tags()
-    for b in metallbloecke() + [(x[0],) for x in I.BLOECKE]:
+    for b in metallbloecke() + [(x[0],) for x in I.BLOECKE] + [("leitwarte",)]:
         schreibe(DATEN / f"loot_table/blocks/{b[0]}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": voll(b[0])}],
                  "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
     funde = [voll(f) for f, _ in I.KRAN] + [voll(f) for _, s in I.BOHRER for f, _ in s]

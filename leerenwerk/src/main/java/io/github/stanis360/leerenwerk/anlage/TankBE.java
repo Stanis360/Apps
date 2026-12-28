@@ -46,6 +46,11 @@ public final class TankBE extends AnlagenBE {
     }
 
     @Override
+    public Betrieb betrieb() {
+        return Betrieb.SPEICHER;
+    }
+
+    @Override
     protected boolean arbeiten() {
         FluidStack f = tankRein.getFluidInTank(0);
         lage = f.isEmpty() ? "leer" : f.getAmount() >= tankPlatz() ? "tankvoll" : "bereit";

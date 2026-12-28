@@ -7,6 +7,9 @@ import io.github.stanis360.leerenwerk.Inhalt;
 import io.github.stanis360.leerenwerk.Register;
 import io.github.stanis360.leerenwerk.Stufe;
 import io.github.stanis360.leerenwerk.item.AusbauItem;
+import io.github.stanis360.leerenwerk.leitwarte.Meldend;
+import io.github.stanis360.leerenwerk.leitwarte.Verzeichnis;
+import io.github.stanis360.leerenwerk.leitwarte.Zaehlwerk;
 import io.github.stanis360.leerenwerk.me.MeAnschluss;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -37,7 +40,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
 
 /** Jede der dreißig Maschinen. Was sie kann, steht in ihren Rezepten. */
-public final class MaschinenBE extends BlockEntity implements MenuProvider, IInWorldGridNodeHost, AusbauItem.Ausbaubar {
+public final class MaschinenBE extends BlockEntity implements MenuProvider, IInWorldGridNodeHost, AusbauItem.Ausbaubar, Meldend {
     /** Warum die Maschine gerade steht, die Reihenfolge ist die der Texte im Menü. */
     public enum Lage { WARTET, LAEUFT, STROM, VOLL, PROBE }
 
@@ -77,6 +80,7 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
     private int wartezeit;
     private int aus;
     private boolean unterwegs;
+    private final Zaehlwerk zaehlwerk = new Zaehlwerk();
 
     public MaschinenBE(BlockPos pos, BlockState state) {
         super(Register.MASCHINENBE.get(), pos, state);
@@ -346,10 +350,12 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
             int n = wuerfeln(erwartet * mehr, zufall);
             if (n > 0) {
                 fertig.add(new ItemStack(a.item(), n));
+                zaehlwerk.dazu(a.item(), n, level.getGameTime());
             }
         }
         for (Rezept.Menge m : r.fluessigAus()) {
             fertigFluessig.add(new FluidStack(m.fluid(), m.menge() * menge));
+            zaehlwerk.dazu(m.fluid(), m.menge() * menge, level.getGameTime());
         }
         laeuft = null;
         fortschritt = 0;
@@ -584,6 +590,28 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
         return t;
     }
 
+    // ------------------------------------------------------------ Meldung an die Leitwarte
+
+    @Override
+    public Betrieb betrieb() {
+        return lage == Lage.LAEUFT ? Betrieb.LAEUFT : lage == Lage.WARTET ? Betrieb.WARTET : Betrieb.STEHT;
+    }
+
+    @Override
+    public String grund() {
+        return "leerenwerk.lage." + lage.name().toLowerCase(java.util.Locale.ROOT);
+    }
+
+    @Override
+    public Strom stromzaehler() {
+        return strom;
+    }
+
+    @Override
+    public Zaehlwerk zaehlwerk() {
+        return zaehlwerk;
+    }
+
     // ------------------------------------------------------------ Einstellungen kopieren
 
     public CompoundTag einstellungen() {
@@ -714,18 +742,21 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
     public void onLoad() {
         super.onLoad();
         me.anschliessen();
+        Verzeichnis.eintragen(this);
     }
 
     @Override
     public void setRemoved() {
         super.setRemoved();
         me.trennen();
+        Verzeichnis.austragen(this);
     }
 
     @Override
     public void onChunkUnloaded() {
         super.onChunkUnloaded();
         me.trennen();
+        Verzeichnis.austragen(this);
     }
 
     // ------------------------------------------------------------ ME und Menü

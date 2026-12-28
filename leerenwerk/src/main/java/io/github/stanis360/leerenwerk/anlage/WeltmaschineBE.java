@@ -277,6 +277,7 @@ public final class WeltmaschineBE extends AnlagenBE implements ICraftingProvider
             hergestellt += n;
             fuersNetz = auftrag;
             fertig.add(new ItemStack(ding, n));
+            zaehlwerk.dazu(ding, n, level.getGameTime());
             if (soll <= 0) {
                 gezahlt = 0;
                 suchpause = 0;

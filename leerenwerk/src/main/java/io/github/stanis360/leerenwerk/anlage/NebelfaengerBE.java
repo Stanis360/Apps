@@ -68,7 +68,7 @@ public final class NebelfaengerBE extends AnlagenBE {
     private void fange(FluidStack was, double menge) {
         int n = wuerfeln(menge, level.random);
         if (n > 0) {
-            tankRaus.dazu(was.copyWithAmount(n), false);
+            zaehlwerk.dazu(was.getFluid(), tankRaus.dazu(was.copyWithAmount(n), false), level.getGameTime());
         }
     }
 

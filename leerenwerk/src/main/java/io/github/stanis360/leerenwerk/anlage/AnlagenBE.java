@@ -7,6 +7,9 @@ import appeng.api.util.AECableType;
 import io.github.stanis360.leerenwerk.Register;
 import io.github.stanis360.leerenwerk.Stufe;
 import io.github.stanis360.leerenwerk.item.AusbauItem;
+import io.github.stanis360.leerenwerk.leitwarte.Meldend;
+import io.github.stanis360.leerenwerk.leitwarte.Verzeichnis;
+import io.github.stanis360.leerenwerk.leitwarte.Zaehlwerk;
 import io.github.stanis360.leerenwerk.maschine.Lager;
 import io.github.stanis360.leerenwerk.maschine.MaschinenBlock;
 import io.github.stanis360.leerenwerk.maschine.Seite;
@@ -48,7 +51,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
 
 /** Gemeinsames aller Anlagen: Fächer, Tanks, Strom, Seiten, ME-Netz und das Bild für den Client. */
-public abstract class AnlagenBE extends BlockEntity implements MenuProvider, IInWorldGridNodeHost, AusbauItem.Ausbaubar {
+public abstract class AnlagenBE extends BlockEntity implements MenuProvider, IInWorldGridNodeHost, AusbauItem.Ausbaubar, Meldend {
     /** Wie viele Fächer und Tanks die Anlage hat und wohin ihr Strom fließt. */
     protected record Mass(int rein, int raus, int module, int tankRein, int tankRaus, boolean nimmtStrom, boolean gibtStrom) {}
 
@@ -67,6 +70,7 @@ public abstract class AnlagenBE extends BlockEntity implements MenuProvider, IIn
     protected final List<ItemStack> fertig = new ArrayList<>();
     /** Was fertig ist, gehört zu einem Auftrag des Netzes und soll auch dorthin. */
     protected boolean fuersNetz;
+    protected final Zaehlwerk zaehlwerk = new Zaehlwerk();
     private int wartezeit;
     private int aus = 20;
     private int signal;
@@ -516,18 +520,47 @@ public abstract class AnlagenBE extends BlockEntity implements MenuProvider, IIn
     public void onLoad() {
         super.onLoad();
         me.anschliessen();
+        Verzeichnis.eintragen(this);
     }
 
     @Override
     public void setRemoved() {
         super.setRemoved();
         me.trennen();
+        Verzeichnis.austragen(this);
     }
 
     @Override
     public void onChunkUnloaded() {
         super.onChunkUnloaded();
         me.trennen();
+        Verzeichnis.austragen(this);
+    }
+
+    // ------------------------------------------------------------ Meldung an die Leitwarte
+
+    @Override
+    public Betrieb betrieb() {
+        return switch (lage) {
+            case "laeuft", "bereit", "auslauf", "restwaerme", "ohnestrom" -> Betrieb.LAEUFT;
+            case "wartet", "leer", "stromvoll", "tankvoll", "nacht" -> Betrieb.WARTET;
+            default -> Betrieb.STEHT;
+        };
+    }
+
+    @Override
+    public String grund() {
+        return "leerenwerk.anlage.lage." + lage;
+    }
+
+    @Override
+    public Strom stromzaehler() {
+        return strom;
+    }
+
+    @Override
+    public Zaehlwerk zaehlwerk() {
+        return zaehlwerk;
     }
 
     // ------------------------------------------------------------ ME und Menü

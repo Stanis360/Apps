@@ -10,6 +10,9 @@ public final class Strom implements IEnergyStorage {
     private final boolean gibt;
     private final Runnable geaendert;
     private int da;
+    /** Laufende Summen für die Leitwarte: was hier entstand und was hier gearbeitet hat. Durchgereichter Strom zählt nicht. */
+    private long erzeugt;
+    private long verbraucht;
 
     public Strom(IntSupplier grenze, boolean nimmt, boolean gibt, Runnable geaendert) {
         this.grenze = grenze;
@@ -20,15 +23,35 @@ public final class Strom implements IEnergyStorage {
 
     @Override
     public int receiveEnergy(int menge, boolean probe) {
-        return nimmt ? dazu(menge, probe) : 0;
+        return nimmt ? hinein(menge, probe) : 0;
     }
 
     @Override
     public int extractEnergy(int menge, boolean probe) {
-        return gibt ? weg(menge, probe) : 0;
+        return gibt ? heraus(menge, probe) : 0;
     }
 
     public int dazu(int menge, boolean probe) {
+        int n = hinein(menge, probe);
+        erzeugt += probe ? 0 : n;
+        return n;
+    }
+
+    public int weg(int menge, boolean probe) {
+        int n = heraus(menge, probe);
+        verbraucht += probe ? 0 : n;
+        return n;
+    }
+
+    public long erzeugt() {
+        return erzeugt;
+    }
+
+    public long verbraucht() {
+        return verbraucht;
+    }
+
+    private int hinein(int menge, boolean probe) {
         int n = Math.max(0, Math.min(menge, grenze.getAsInt() - da));
         if (!probe && n > 0) {
             da += n;
@@ -37,7 +60,7 @@ public final class Strom implements IEnergyStorage {
         return n;
     }
 
-    public int weg(int menge, boolean probe) {
+    private int heraus(int menge, boolean probe) {
         int n = Math.max(0, Math.min(menge, da));
         if (!probe && n > 0) {
             da -= n;
