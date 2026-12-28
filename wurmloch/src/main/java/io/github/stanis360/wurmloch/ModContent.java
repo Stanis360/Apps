@@ -24,6 +24,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
@@ -102,6 +103,26 @@ public final class ModContent {
     public static final List<DeferredItem<HintItem>> SEGMENTS = Stream.of("ore", "power", "network", "chemistry", "storage", "life", "links", "origin")
             .map(name -> ITEMS.registerItem("segment_" + name, HintItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC))).toList();
 
+    /** Eigene Geräusche. Die mit HUM laufen beim Spieler in einer Schleife, siehe client/Hum. */
+    public static final class Sounds {
+        private static final DeferredRegister<SoundEvent> ALL = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, Wurmloch.ID);
+        public static final Supplier<SoundEvent> PRESS = sound("press");
+        public static final Supplier<SoundEvent> COLLAPSE = sound("collapse");
+        public static final Supplier<SoundEvent> UPGRADE = sound("upgrade");
+        public static final Supplier<SoundEvent> OPEN = sound("open");
+        public static final Supplier<SoundEvent> SHARD = sound("shard");
+        public static final Supplier<SoundEvent> HUM_HOLE = sound("hum_hole");
+        public static final Supplier<SoundEvent> HUM_POWER = sound("hum_power");
+        public static final Supplier<SoundEvent> HUM_FACTORY = sound("hum_factory");
+        public static final Supplier<SoundEvent> HUM_GIANT = sound("hum_giant");
+
+        private Sounds() {}
+
+        private static Supplier<SoundEvent> sound(String name) {
+            return ALL.register(name, () -> SoundEvent.createVariableRangeEvent(Wurmloch.id(name)));
+        }
+    }
+
     public static final Supplier<MenuType<MachineMenu>> MENU = MENUS.register("machine", () -> IMenuTypeExtension.create(MachineMenu::new));
     public static final Supplier<RecipeType<PressRecipe>> PRESSING = RECIPE_TYPES.register("pressing", () -> RecipeType.simple(Wurmloch.id("pressing")));
     public static final Supplier<RecipeSerializer<PressRecipe>> PRESSING_SERIALIZER = SERIALIZERS.register("pressing", PressRecipe.Serializer::new);
@@ -139,6 +160,6 @@ public final class ModContent {
     }
 
     public static void register(IEventBus bus) {
-        Stream.of(COMPONENTS, BLOCKS, ITEMS, ENTITIES, MENUS, TABS, SERIALIZERS, RECIPE_TYPES, TRIGGERS).forEach(r -> r.register(bus));
+        Stream.of(COMPONENTS, BLOCKS, ITEMS, ENTITIES, MENUS, TABS, SERIALIZERS, RECIPE_TYPES, TRIGGERS, Sounds.ALL).forEach(r -> r.register(bus));
     }
 }

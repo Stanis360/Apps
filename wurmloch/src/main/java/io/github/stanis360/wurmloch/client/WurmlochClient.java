@@ -13,10 +13,13 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = Wurmloch.ID, dist = Dist.CLIENT)
 public final class WurmlochClient {
@@ -25,6 +28,9 @@ public final class WurmlochClient {
         modBus.addListener((RegisterMenuScreensEvent event) -> event.register(ModContent.MENU.get(), WurmlochClient::screen));
         modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> ItemProperties.register(ModContent.ECHO_SPHERE.get(), Wurmloch.id("filled"),
                 (stack, level, entity, seed) -> stack.has(ModContent.CAUGHT.get()) ? 1 : 0)));
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> Hum.tick());
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> Hum.clear());
+        NeoForge.EVENT_BUS.addListener(Hum::filter);
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             for (Kind kind : Kind.values()) {
                 if (kind.big) {

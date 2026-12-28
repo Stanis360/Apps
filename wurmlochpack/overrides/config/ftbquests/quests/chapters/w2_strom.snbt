@@ -29,6 +29,15 @@
 					type: "xp"
 					xp: 20
 				}
+				{
+					id: "5F14556A79800B57"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 32
+				}
 			]
 			dependencies: [
 				"6736738E36D36233"
@@ -69,6 +78,24 @@
 					type: "xp"
 					xp: 60
 				}
+				{
+					id: "7AA65B7829339339"
+					item: {
+						count: 1
+						id: "minecraft:blue_ice"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "02C7917FBECB969B"
+					item: {
+						count: 1
+						id: "minecraft:blaze_rod"
+					}
+					type: "item"
+					count: 16
+				}
 			]
 			dependencies: [
 				"58A410A689A71F85"
@@ -96,6 +123,15 @@
 					id: "4A92A4E2ECB108BF"
 					type: "xp"
 					xp: 40
+				}
+				{
+					id: "74972F13D1C64329"
+					item: {
+						count: 1
+						id: "wurmloch:mirror"
+					}
+					type: "item"
+					count: 2
 				}
 			]
 			dependencies: [
@@ -126,6 +162,24 @@
 					type: "xp"
 					xp: 40
 				}
+				{
+					id: "5B6213835F0D8841"
+					item: {
+						count: 1
+						id: "wurmloch:mirror"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "6AD4F15EFFC84B5B"
+					item: {
+						count: 1
+						id: "minecraft:glowstone"
+					}
+					type: "item"
+					count: 8
+				}
 			]
 			dependencies: [
 				"1EC2FFFC8D448C6B"
@@ -154,6 +208,15 @@
 					type: "xp"
 					xp: 40
 				}
+				{
+					id: "41A3F7B503923295"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64
+				}
 			]
 			dependencies: [
 				"58A410A689A71F85"
@@ -177,6 +240,24 @@
 					id: "7984C06CE823E661"
 					type: "xp"
 					xp: 100
+				}
+				{
+					id: "4D105866E65B1D19"
+					item: {
+						count: 1
+						id: "minecraft:tnt"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "36BFF1BCE0F8C263"
+					item: {
+						count: 1
+						id: "wurmloch:stabilizer"
+					}
+					type: "item"
+					count: 2
 				}
 			]
 			dependencies: [
@@ -208,6 +289,15 @@
 					id: "3317AF1A15869DD9"
 					type: "xp"
 					xp: 80
+				}
+				{
+					id: "6C9BDA854FACEF85"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_core"
+					}
+					type: "item"
+					count: 8
 				}
 			]
 			dependencies: [

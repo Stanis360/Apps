@@ -26,7 +26,7 @@ MASCHINEN = {
     "break_hole": SONNE, "place_hole": MINT, "spring_hole": BLAU, "link_hole": MINT,
 }
 GROSS = ["excavator", "endless_fall", "trade_gate", "gradient_turbine", "sun_window", "collapse_generator", "eternal_wormhole",
-        "giant_smelter", "processor_factory", "control_room", "world_excavator", "star_heart"]
+        "giant_smelter", "processor_factory", "chemistry_factory", "control_room", "world_excavator", "star_heart"]
 
 
 def rgb(farbe, deckung=255):
@@ -125,7 +125,7 @@ def bloecke():
         schreibe(ASSETS / f"models/block/{name}.json", wuerfel)
     # Sockel der großen Maschinen: Platte, Aufsatz und ein leuchtendes Band in der Farbe der Maschine.
     farbe = {"excavator": LILA, "endless_fall": MINT, "trade_gate": LILA, "gradient_turbine": MINT, "sun_window": SONNE, "collapse_generator": ROT, "eternal_wormhole": BLAU,
-             "giant_smelter": SONNE, "processor_factory": MINT, "control_room": BLAU, "world_excavator": LILA, "star_heart": SONNE}
+             "giant_smelter": SONNE, "processor_factory": MINT, "chemistry_factory": GRUEN, "control_room": BLAU, "world_excavator": LILA, "star_heart": SONNE}
     for name in GROSS:
         f = farbe[name]
         sichere(bild(16, 16, lambda x, y: f[4] if (x + y) % 4 else f[3]), f"block/glow_{name}")
@@ -189,7 +189,7 @@ def symbol_gross(name, farben):
         kasten(13, 10, 19, 11, "#c2c7ca")
         kasten(13, 17, 19, 18, "#c8fffb")
         return b
-    if name in ("giant_smelter", "processor_factory"):
+    if name in ("giant_smelter", "processor_factory", "chemistry_factory"):
         # Der Rahmen mit vier Säulen, darin was die Fabrik macht.
         for x in (2, 27):
             kasten(x, 3, x + 3, 27, "#efe5d2")
@@ -209,6 +209,13 @@ def symbol_gross(name, farben):
                 kasten(x, 22 + x % 3, x + 2, 23 + x % 3, farben[4])
             kasten(10, 17, 13, 20, "#8d9296")
             kasten(18, 16, 21, 19, "#ffd84a")
+        elif name == "chemistry_factory":
+            for x, f in ((7, "#e1d02e"), (13, "#4fe0b4"), (19, "#e04fd6")):
+                kasten(x, 11, x + 6, 26, "#e0b44c")
+                kasten(x + 1, 13, x + 5, 25, "#20343c")
+                kasten(x + 1, 16, x + 5, 25, f)
+                b.putpixel((x + 2, 18), rgb("#ffffff"))
+                b.putpixel((x + 3, 22), rgb("#ffffff"))
         else:
             ring(16, 17, 8.5, LILA)
             kasten(12, 14, 20, 21, "#20343c")
@@ -437,7 +444,7 @@ def werkbank(name, reihen, belegung, anzahl=1):
 def fabrik(name, ergebnis, zutaten, stufe=3):
     """Rezept der Prozessorfabrik, nur wenn AE2 da ist."""
     schreibe(DATEN / f"recipe/processing/{name}.json", {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "ae2"}], "type": "wurmloch:pressing",
-             "ingredients": [{**zutat(z), "count": n} for z, n in zutaten], "result": {"id": ergebnis, "count": 1}, "tier": stufe, "factory": True})
+             "ingredients": [{**zutat(z), "count": n} for z, n in zutaten], "result": {"id": ergebnis, "count": 1}, "tier": stufe, "machine": "processor_factory"})
 
 
 def presse(name, zutaten, strom, zeit, stufe=1, anzahl=1):
@@ -500,6 +507,11 @@ def rezepte():
     presse("processor_factory", [("wurmloch:ring_3", 1), ("wurmloch:stabilizer", 8), ("crafter", 4), ("quartz_block", 32), (h, 32)], 400_000, 300, 3)
     for name, kern in (("logic", "#c:ingots/gold"), ("calculation", "ae2:certus_quartz_crystal"), ("engineering", "#c:gems/diamond")):
         fabrik(name, f"ae2:{name}_processor", [(kern, 1), ("#c:silicon", 1), ("#c:dusts/redstone", 1)])
+    presse("chemistry_factory", [("wurmloch:ring_3", 1), ("wurmloch:stabilizer", 8), ("brewing_stand", 4), ("cauldron", 8), (h, 32)], 400_000, 300, 3)
+    # Ohne Mekanism gibt es keinen Staub, dann kommen gleich Barren heraus. Das Pack ersetzt auch diese Rezepte.
+    for metall in ("iron", "gold", "copper"):
+        schreibe(DATEN / f"recipe/chemistry/{metall}.json", {"type": "wurmloch:pressing", "ingredients": [{**zutat(f"#c:raw_materials/{metall}"), "count": 1}],
+                 "result": {"id": f"minecraft:{metall}_ingot", "count": 1}, "tier": 3, "machine": "chemistry_factory", "grows": True})
     # Nach dem Ende: alles aus Ewigkeitssplittern
     ewig = "wurmloch:eternity_shard"
     presse("ring_7", [(ewig, 16), ("wurmloch:nullpoint", 4), ("wurmloch:exotic_matter", 16), ("wurmloch:frame_lamp", 64)], 500_000_000, 1200, 6)

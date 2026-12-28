@@ -23,9 +23,9 @@ Auf einem Server muss `allow-flight=true` und `level-type=skyblockbuilder\:skybl
 | 6 | Das Ewige Wurmloch | acht Segmente und 2 Billionen FE |
 | 7 | Nach dem Ende | Ewigkeitssplitter, Weltenbagger, Sternenherz |
 
-Dazu Kapitel für die drei Rohstoffwege, die drei Stromwege, die kleinen Helfer, die großen Fabriken und das Zuhause. Zusammen 121 Quests.
+Dazu Kapitel für die drei Rohstoffwege, die drei Stromwege, die kleinen Helfer, die großen Fabriken und das Zuhause. Zusammen 123 Quests.
 
-Riesenschmelze und Prozessorfabrik (ab Stufe 3) stehen in einem Rahmen, der von 5 x 5 bis 13 x 13 Blöcke wächst. Rohre und Kabel gehen an jeden Block der unteren Kante, Fertiges kommt aus den Messingblöcken. Die Leitzentrale zeigt alle geladenen Wurmloch-Maschinen und zählt mit einer ME-Schnittstelle oder Kiste daneben, was fürs nächste Segment fehlt.
+Riesenschmelze, Prozessorfabrik und Chemiefabrik (ab Stufe 3) stehen in einem Rahmen, der von 5 x 5 bis 13 x 13 Blöcke wächst. Rohre und Kabel gehen an jeden Block der unteren Kante, Fertiges kommt aus den Messingblöcken. Die Leitzentrale zeigt alle geladenen Wurmloch-Maschinen und zählt mit einer ME-Schnittstelle oder Kiste daneben, was fürs nächste Segment fehlt.
 
 Geplant sind 75 bis 100 Stunden. Das ist aus Kosten und Leistung gerechnet und nicht gespielt. Zum Nachstellen: `werkzeuge/rezepte.py` für die Mengen, `config/wurmloch-server.toml` in der Welt für Strom, Verbrauch und Ertrag.
 
@@ -44,7 +44,7 @@ Geplant sind 75 bis 100 Stunden. Das ist aus Kosten und Leistung gerechnet und n
 
 ```
 (cd ../wurmloch && ./gradlew build)
-python3 werkzeuge/pack.py ausgabe ../wurmloch/build/libs/wurmloch-neoforge-1.21.1-0.2.0.jar schleichrohre-neoforge-1.21.1-0.1.0.jar --pruefen
+python3 werkzeuge/pack.py ausgabe ../wurmloch/build/libs/wurmloch-neoforge-1.21.1-0.3.0.jar schleichrohre-neoforge-1.21.1-0.1.0.jar --pruefen
 ```
 
 `schleichrohre` ist eine eigene Mod aus einem anderen Ordner dieses Repos (siehe die offenen Pull Requests zu Himmelszucht).

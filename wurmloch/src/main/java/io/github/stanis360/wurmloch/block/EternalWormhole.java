@@ -10,8 +10,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -83,7 +81,8 @@ public final class EternalWormhole extends Machine {
             for (int slot = 0; slot < kind.inputs; slot++) {
                 items.setStackInSlot(slot, ItemStack.EMPTY);
             }
-            level.playSound(null, worldPosition, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1, 1);
+            // Lautstärke 4 heißt: bis 64 Blöcke weit zu hören.
+            sound(ModContent.Sounds.OPEN, 4, 1);
             for (var player : level.players()) {
                 if (player instanceof ServerPlayer near && near.distanceToSqr(worldPosition.getCenter()) < 128 * 128) {
                     ModContent.OPENED.get().trigger(near);
@@ -96,6 +95,7 @@ public final class EternalWormhole extends Machine {
         }
         if (++shard >= SHARD_TICKS) {
             shard = 0;
+            sound(ModContent.Sounds.SHARD, 0.6f, 0.9f + level.random.nextFloat() * 0.2f);
             produce(List.of(ModContent.ETERNITY.toStack()));
         }
         if (wish.isEmpty()) {

@@ -200,6 +200,10 @@ public final class MachineMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
+        if (machine.kind.isFactory()) {
+            // Eine Fabrik lässt sich auch vom Rahmen aus bedienen, der bis zu sechs Blöcke entfernt steht.
+            return machine.getLevel() == player.level() && !machine.isRemoved() && player.canInteractWithBlock(machine.getBlockPos(), 11);
+        }
         return machine.getLevel() != null && !machine.isRemoved()
                 && stillValid(ContainerLevelAccess.create(machine.getLevel(), machine.getBlockPos()), player, ModContent.MACHINES.get(machine.kind).get());
     }

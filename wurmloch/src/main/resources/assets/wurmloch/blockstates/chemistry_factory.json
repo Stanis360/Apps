@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "wurmloch:block/chemistry_factory"
+    },
+    "facing=east": {
+      "model": "wurmloch:block/chemistry_factory",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "wurmloch:block/chemistry_factory",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "wurmloch:block/chemistry_factory",
+      "y": 270
+    }
+  }
+}

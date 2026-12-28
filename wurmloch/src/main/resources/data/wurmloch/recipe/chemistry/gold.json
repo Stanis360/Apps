@@ -1,0 +1,16 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/gold",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:gold_ingot",
+    "count": 1
+  },
+  "tier": 3,
+  "machine": "chemistry_factory",
+  "grows": true
+}

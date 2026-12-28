@@ -29,6 +29,15 @@
 					type: "xp"
 					xp: 100
 				}
+				{
+					id: "2971C3027834189F"
+					item: {
+						count: 1
+						id: "wurmloch:frame_lamp"
+					}
+					type: "item"
+					count: 64
+				}
 			]
 			dependencies: [
 				"565F70607BCED911"
@@ -292,6 +301,14 @@
 					type: "xp"
 					xp: 200
 				}
+				{
+					id: "584D53F49A532C17"
+					item: {
+						count: 1
+						id: "mekanism:pellet_antimatter"
+					}
+					type: "item"
+				}
 			]
 			dependencies: [
 				"5590B6D707F876A7"
@@ -319,6 +336,24 @@
 					id: "1E4BA57B4EBA91CF"
 					type: "xp"
 					xp: 500
+				}
+				{
+					id: "1D7F60AD3C132669"
+					item: {
+						count: 1
+						id: "wurmloch:frame_brass"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "11C694B2EDEA1977"
+					item: {
+						count: 1
+						id: "wurmloch:frame_lamp"
+					}
+					type: "item"
+					count: 64
 				}
 			]
 			dependencies: [
@@ -353,6 +388,22 @@
 					}
 					type: "item"
 					count: 64
+				}
+				{
+					id: "3D1AC0497642BD49"
+					item: {
+						count: 1
+						id: "minecraft:dragon_egg"
+					}
+					type: "item"
+				}
+				{
+					id: "5AEB807EF6426827"
+					item: {
+						count: 1
+						id: "minecraft:elytra"
+					}
+					type: "item"
 				}
 			]
 			dependencies: [

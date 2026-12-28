@@ -117,7 +117,7 @@ public final class ControlRoom extends Machine {
         Stock stock = Stock.around(level, worldPosition, viewer);
         ItemStack goal = new ItemStack(goals().get(Math.clamp(choice, 0, goals().size() - 1)));
         List<OverviewPayload.Part> parts = new ArrayList<>();
-        PressRecipe.of(level, false).filter(r -> r.result().is(goal.getItem())).findFirst().ifPresent(recipe -> recipe.ingredients().forEach(i -> {
+        PressRecipe.of(level, Kind.SPACE_PRESS).filter(r -> r.result().is(goal.getItem())).findFirst().ifPresent(recipe -> recipe.ingredients().forEach(i -> {
             ItemStack[] shown = i.ingredient().getItems();
             parts.add(new OverviewPayload.Part(shown.length == 0 ? ItemStack.EMPTY : shown[0].copyWithCount(1), i.count(), stock.count(i.ingredient())));
         }));

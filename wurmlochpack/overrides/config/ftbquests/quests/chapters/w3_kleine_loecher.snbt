@@ -29,6 +29,15 @@
 					type: "xp"
 					xp: 20
 				}
+				{
+					id: "204C1682783E31AF"
+					item: {
+						count: 1
+						id: "wurmloch:warped_alloy"
+					}
+					type: "item"
+					count: 4
+				}
 			]
 			dependencies: [
 				"6736738E36D36233"
@@ -59,6 +68,33 @@
 					type: "xp"
 					xp: 40
 				}
+				{
+					id: "0ACB2C6075B82F99"
+					item: {
+						count: 1
+						id: "minecraft:pumpkin_seeds"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "083BAF479E02792B"
+					item: {
+						count: 1
+						id: "minecraft:melon_seeds"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "778C398F055B8DFF"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 16
+				}
 			]
 			dependencies: [
 				"766BF8BCC160BC5B"
@@ -86,6 +122,14 @@
 					id: "23CC38155A191A05"
 					type: "xp"
 					xp: 30
+				}
+				{
+					id: "60C1C2B05CE7245B"
+					item: {
+						count: 1
+						id: "wurmloch:echo_sphere"
+					}
+					type: "item"
 				}
 			]
 			dependencies: [
@@ -115,6 +159,15 @@
 					type: "xp"
 					xp: 50
 				}
+				{
+					id: "529DE4C255616A89"
+					item: {
+						count: 1
+						id: "minecraft:experience_bottle"
+					}
+					type: "item"
+					count: 16
+				}
 			]
 			dependencies: [
 				"20EC9B35FC36D89B"
@@ -138,6 +191,24 @@
 					id: "77313E86BD48DE27"
 					type: "xp"
 					xp: 40
+				}
+				{
+					id: "1D374E1B5264F1B7"
+					item: {
+						count: 1
+						id: "minecraft:wheat"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "6545F1A1B40A7F97"
+					item: {
+						count: 1
+						id: "minecraft:lead"
+					}
+					type: "item"
+					count: 2
 				}
 			]
 			dependencies: [
@@ -170,6 +241,15 @@
 					type: "xp"
 					xp: 40
 				}
+				{
+					id: "4C1E2DEE1507A4EF"
+					item: {
+						count: 1
+						id: "minecraft:hopper"
+					}
+					type: "item"
+					count: 2
+				}
 			]
 			dependencies: [
 				"766BF8BCC160BC5B"
@@ -197,6 +277,15 @@
 					id: "639E738D435321B5"
 					type: "xp"
 					xp: 40
+				}
+				{
+					id: "6490FE88627E5AC9"
+					item: {
+						count: 1
+						id: "wurmloch:warped_alloy"
+					}
+					type: "item"
+					count: 2
 				}
 			]
 			dependencies: [
@@ -226,6 +315,15 @@
 					type: "xp"
 					xp: 40
 				}
+				{
+					id: "2F2680A275AD7A67"
+					item: {
+						count: 1
+						id: "wurmloch:warped_alloy"
+					}
+					type: "item"
+					count: 2
+				}
 			]
 			dependencies: [
 				"1B4D1E96AB5231DD"
@@ -253,6 +351,24 @@
 					id: "67633C01C1128F97"
 					type: "xp"
 					xp: 40
+				}
+				{
+					id: "0F55E0845163BF81"
+					item: {
+						count: 1
+						id: "minecraft:bucket"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "7112C123C913BC49"
+					item: {
+						count: 1
+						id: "minecraft:sponge"
+					}
+					type: "item"
+					count: 2
 				}
 			]
 			dependencies: [
@@ -282,6 +398,23 @@
 					id: "366B0FB6FC0A8963"
 					type: "xp"
 					xp: 60
+				}
+				{
+					id: "574E2EC9A5D76B29"
+					item: {
+						count: 1
+						id: "wurmloch:throat"
+					}
+					type: "item"
+				}
+				{
+					id: "479D907A84628E77"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 4
 				}
 			]
 			dependencies: [

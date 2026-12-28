@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
@@ -21,7 +22,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -45,6 +46,8 @@ import org.jetbrains.annotations.Nullable;
  */
 public abstract class Machine extends BlockEntity implements MenuProvider {
     private static final Set<Machine> LOADED = ConcurrentHashMap.newKeySet();
+    /** Dasselbe auf der Seite des Spielers, für die Geräusche. */
+    public static final Set<Machine> SEEN = ConcurrentHashMap.newKeySet();
 
     public final Kind kind;
     protected final ItemStackHandler items;
@@ -100,7 +103,7 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
             case LINK_HOLE -> new LinkHole(pos, state);
             case ETERNAL_WORMHOLE -> new EternalWormhole(pos, state);
             case GIANT_SMELTER -> new Factory.GiantSmelter(pos, state);
-            case PROCESSOR_FACTORY -> new Factory.ProcessorFactory(pos, state);
+            case PROCESSOR_FACTORY, CHEMISTRY_FACTORY -> new Factory.RecipeFactory(kind, pos, state);
             case CONTROL_ROOM -> new ControlRoom(pos, state);
             case WORLD_EXCAVATOR -> new Giants.WorldExcavator(pos, state);
             case STAR_HEART -> new Giants.StarHeart(pos, state);
@@ -264,6 +267,10 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
         }
     }
 
+    protected final void sound(Supplier<SoundEvent> sound, float volume, float pitch) {
+        level.playSound(null, worldPosition, sound.get(), SoundSource.BLOCKS, volume, pitch);
+    }
+
     protected final int scaled(int count) {
         return Math.max(1, (int) Math.round(count * Config.get(Config.YIELD)));
     }
@@ -281,7 +288,7 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
     public final void upgrade() {
         tier++;
         changed();
-        level.playSound(null, worldPosition, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.7f, 0.8f + tier * 0.1f);
+        sound(ModContent.Sounds.UPGRADE, 0.8f, 0.8f + tier * 0.06f);
         if (level instanceof ServerLevel server) {
             server.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, worldPosition.getX() + 0.5, worldPosition.getY() + 1.2,
                     worldPosition.getZ() + 0.5, 40, 0.5, 0.5, 0.5, 0.1);
@@ -334,8 +341,8 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
     @Override
     public void clearRemoved() {
         super.clearRemoved();
-        if (level != null && !level.isClientSide) {
-            LOADED.add(this);
+        if (level != null) {
+            (level.isClientSide ? SEEN : LOADED).add(this);
         }
     }
 
@@ -343,12 +350,14 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
     public void setRemoved() {
         super.setRemoved();
         LOADED.remove(this);
+        SEEN.remove(this);
     }
 
     @Override
     public void onChunkUnloaded() {
         super.onChunkUnloaded();
         LOADED.remove(this);
+        SEEN.remove(this);
     }
 
     protected final List<ItemStack> inputs() {

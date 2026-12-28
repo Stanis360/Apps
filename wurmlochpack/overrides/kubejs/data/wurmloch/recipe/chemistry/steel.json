@@ -1,0 +1,19 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron",
+      "count": 4
+    },
+    {
+      "item": "minecraft:coal",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "mekanism:ingot_steel",
+    "count": 4
+  },
+  "tier": 3,
+  "machine": "chemistry_factory"
+}

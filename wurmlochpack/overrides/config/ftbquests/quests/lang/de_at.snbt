@@ -36,7 +36,7 @@
 	]
 	"chapter.5AEA0677E6F4F911.title": "Zuhause"
 	"chapter.5B319E403A70B645.chapter_subtitle": [
-		"Leitzentrale, Riesenschmelze und Prozessorfabrik"
+		"Leitzentrale, Riesenschmelze, Prozessorfabrik und Chemiefabrik"
 	]
 	"chapter.5B319E403A70B645.title": "Große Fabriken"
 	"chapter.7C98A2C1E6749BCF.chapter_subtitle": [
@@ -75,6 +75,13 @@
 		"Sechzehn Ringe auf Vorrat. Danach gibt es auf deiner Insel wirklich nichts mehr, das zu langsam ist."
 	]
 	"quest.0A78AE7C8A52C95B.title": "Alles auf Anschlag"
+	"quest.0AB3F9BB94A3F815.quest_desc": [
+		"Sie ersetzt die langen Erzketten von Mekanism, ganz ohne Gase und Rohre. Ein Roherz wird auf Stufe 3 zu &bzwei Staub&r, mit jeder Stufe kommt einer dazu, bis zu &bsechs&r auf Stufe 7."
+		"Auch Stahl, Legierungen und ab Stufe 4 HDPE und veredelten Obsidian macht sie. Liegt alles für etwas Besseres bereit, stellt sie das her: Mit Diamant entsteht verstärkte statt infundierter Legierung."
+		""
+		"&6Vorher nötig:&r „Stahlring für Stufe 3“ (Stahl und Chemie), „Mehr aus jedem Erz“ (Stahl und Chemie)."
+	]
+	"quest.0AB3F9BB94A3F815.title": "Chemiefabrik"
 	"quest.0F83693569A750F5.quest_desc": [
 		"Strom ohne Kabel. Ein Stecker an den Generator, ein Punkt an jede Maschine. Flux stellst du aus Redstone und Obsidian her."
 	]
@@ -258,7 +265,7 @@
 	]
 	"quest.3220DD71D9BEDBE3.title": "Netherstern"
 	"quest.3311630FF45A76B5.quest_desc": [
-		"Aus einem Rohmetall werden mit der Anreicherungskammer mehr Barren als im Ofen. Später gehen Drei-, Vier- und Fünffach-Ketten."
+		"Aus einem Rohmetall werden mit der Anreicherungskammer mehr Barren als im Ofen. Die langen Ketten danach kannst du bauen, musst du aber nicht: Ab Stufe 3 macht das die &bChemiefabrik&r in einem Schritt."
 	]
 	"quest.3311630FF45A76B5.title": "Mehr aus jedem Erz"
 	"quest.3560ADC934B326B5.quest_desc": [
@@ -280,7 +287,7 @@
 	]
 	"quest.3743AEB2D5AB8F57.title": "Dein erstes ME-Netz"
 	"quest.3814D28D302343E3.quest_desc": [
-		"Sie reichert Metalle an. Mit Redstone wird Eisen zu infundierter Legierung, mit Kohle zu Stahl."
+		"Sie reichert Metalle an. Mit Redstone wird Kupfer zu infundierter Legierung, mit Kohle wird Eisen zu Stahl."
 	]
 	"quest.3814D28D302343E3.title": "Metallurgische Infusionsanlage"
 	"quest.3867A6EAAEB6842B.quest_desc": [
@@ -298,6 +305,7 @@
 	"quest.3996F21DFCFE4881.title": "Kollaps-Generator"
 	"quest.39BB3D787771F8D5.quest_desc": [
 		"Nimm 28 Rahmenblöcke ins Inventar und klick im Menü auf &bRahmen bauen&r, dann setzen sie sich von selbst. Jede Sorte passt, auch gemischt."
+		"Steht der Rahmen, öffnet ein Rechtsklick mit leerer Hand auf die untere Kante auch das Menü."
 		"&6Rohre und Kabel:&r dürfen an jeden Block der unteren Kante."
 		"&6Fertiges:&r kommt aus den Messingblöcken in der Kante heraus. Stell dort eine Kiste davor."
 		""
@@ -445,7 +453,7 @@
 	]
 	"quest.59F445258981B6B7.title": "Das Tor"
 	"quest.5A5E9654B62DEB0D.quest_desc": [
-		"Eisen mit Redstone ergibt die Legierung, Osmium mit Redstone den einfachen Steuerschaltkreis."
+		"Kupfer mit Redstone ergibt die Legierung, Osmium mit Redstone den einfachen Steuerschaltkreis."
 	]
 	"quest.5A5E9654B62DEB0D.title": "Infundierte Legierung"
 	"quest.5AB52509FF1567BD.quest_desc": [
@@ -456,7 +464,7 @@
 	"quest.5AB52509FF1567BD.title": "Es ist offen"
 	"quest.5C143FF95CCA8561.quest_desc": [
 		"Kunststoff aus Pflanzen: Bio-Brennstoff mit Wasser und Wasserstoff wird in der Druckreaktionskammer zu Substrat, mit Ethen und Sauerstoff zu HDPE."
-		"Pflanzen liefert das &aGartenloch&r ohne Ende."
+		"Kürzer geht es mit der &bChemiefabrik&r auf Stufe 4: sechs Bio-Brennstoff hinein, eine Platte heraus. Pflanzen liefert das &aGartenloch&r ohne Ende."
 		""
 		"&6Vorher nötig:&r „Rechenring für Stufe 4“ (Das digitale Lager)."
 	]
@@ -499,6 +507,13 @@
 		"&6Vorher nötig:&r „Rechenring für Stufe 4“ (Das digitale Lager)."
 	]
 	"quest.61D508F59837F84B.title": "Materiebälle"
+	"quest.62DA7CF99010A8D7.quest_desc": [
+		"Stell eine Kiste vor einen Messingblock der Chemiefabrik und leite sie mit einem Rohr weiter in die &6Riesenschmelze&r. Aus einem Bagger kommen so doppelt so viele Barren wie vorher."
+		"Mit AE2 geht es noch einfacher: Roherz per Exportbus hinein, Staub kommt zurück ins Lager."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bAus Roherz werden von allein Barren&r."
+	]
+	"quest.62DA7CF99010A8D7.title": "Vom Erz zum Barren"
 	"quest.632A7E2FDD9715FD.quest_desc": [
 		"Auf Stufe 6 schmilzt sie 2.300 Items pro Sekunde. Der Rahmen braucht 76 Blöcke."
 		""
@@ -559,7 +574,7 @@
 	]
 	"quest.701DBB0DA7D5FBFD.title": "Beuteloch"
 	"quest.70C016D5F783884F.quest_desc": [
-		"Riesenschmelze und Prozessorfabrik wachsen auf Stufe 7 noch einmal. Der Rahmen braucht dafür 92 Blöcke."
+		"Alle drei Fabriken wachsen auf Stufe 7 noch einmal. Der Rahmen braucht dafür 92 Blöcke."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEine Fabrik läuft mit dem Rahmen 13 x 13&r."
 	]
@@ -655,6 +670,7 @@
 	"task.15EFA24FAD43A8AD.title": "Ein Generator läuft auf Stufe 2"
 	"task.17FF44E157DB90FF.title": "Verstanden"
 	"task.1CA623C2F2D18F6B.title": "Verstanden"
+	"task.27B7A4AA1E417303.title": "Aus Roherz werden von allein Barren"
 	"task.2840608AAB94D20D.title": "Der Generator läuft auf Größe 3"
 	"task.42C7D6D5DB50F32D.title": "Ein Tier aus Futter und Wurmlochsplitter gerufen"
 	"task.46000A1BA0E52B8D.title": "Verstanden"

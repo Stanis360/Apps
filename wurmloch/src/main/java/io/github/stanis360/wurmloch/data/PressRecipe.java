@@ -3,6 +3,7 @@ package io.github.stanis360.wurmloch.data;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.stanis360.wurmloch.Kind;
 import io.github.stanis360.wurmloch.ModContent;
 import java.util.List;
 import java.util.stream.Stream;
@@ -11,6 +12,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -22,8 +24,11 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-/** Rezept der Raumpresse oder, mit factory, der Prozessorfabrik. Zutaten dürfen über mehrere Fächer verteilt sein und mehr als einen Stapel brauchen. */
-public record PressRecipe(List<SizedIngredient> ingredients, ItemStack result, int energy, int time, int tier, boolean factory) implements Recipe<PressRecipe.Input> {
+/**
+ * Rezept der Raumpresse, der Prozessorfabrik oder der Chemiefabrik. Zutaten dürfen über mehrere Fächer verteilt sein und mehr als einen Stapel brauchen.
+ * Bei grows steigt die Ausbeute mit der Größe der Fabrik, auf Stufe 3 das Doppelte, auf Stufe 7 das Sechsfache.
+ */
+public record PressRecipe(List<SizedIngredient> ingredients, ItemStack result, int energy, int time, int tier, Kind machine, boolean grows) implements Recipe<PressRecipe.Input> {
     public record Input(List<ItemStack> stacks) implements RecipeInput {
         @Override
         public ItemStack getItem(int index) {
@@ -36,9 +41,9 @@ public record PressRecipe(List<SizedIngredient> ingredients, ItemStack result, i
         }
     }
 
-    /** Alle Rezepte einer der beiden Maschinen. */
-    public static Stream<PressRecipe> of(Level level, boolean factory) {
-        return level.getRecipeManager().getAllRecipesFor(ModContent.PRESSING.get()).stream().map(RecipeHolder::value).filter(r -> r.factory == factory);
+    /** Alle Rezepte einer Maschine. */
+    public static Stream<PressRecipe> of(Level level, Kind machine) {
+        return level.getRecipeManager().getAllRecipesFor(ModContent.PRESSING.get()).stream().map(RecipeHolder::value).filter(r -> r.machine == machine);
     }
 
     @Override
@@ -54,12 +59,38 @@ public record PressRecipe(List<SizedIngredient> ingredients, ItemStack result, i
 
     /** Reicht der Inhalt für einmal, egal was sonst noch dabeiliegt? */
     public boolean enough(List<ItemStack> stacks) {
-        return ingredients.stream().allMatch(i -> stacks.stream().filter(s -> i.ingredient().test(s)).mapToInt(ItemStack::getCount).sum() >= i.count());
+        return times(stacks) > 0;
     }
 
-    public void consume(ItemStackHandler items, int slots) {
+    /** Wie oft der Inhalt reicht. */
+    public int times(List<ItemStack> stacks) {
+        return ingredients.stream().mapToInt(i -> stacks.stream().filter(s -> i.ingredient().test(s)).mapToInt(ItemStack::getCount).sum() / i.count()).min().orElse(0);
+    }
+
+    /** Die Fächer, die zu diesem Rezept passen, als Bits. 0, wenn eine Zutat ganz fehlt. */
+    public int slots(List<ItemStack> stacks) {
+        int all = 0;
         for (SizedIngredient ingredient : ingredients) {
-            int left = ingredient.count();
+            int found = 0;
+            for (int slot = 0; slot < stacks.size(); slot++) {
+                found |= ingredient.ingredient().test(stacks.get(slot)) ? 1 << slot : 0;
+            }
+            if (found == 0) {
+                return 0;
+            }
+            all |= found;
+        }
+        return all;
+    }
+
+    /** Ergebnis eines Durchgangs in einer Fabrik dieser Stufe. */
+    public int yield(int size) {
+        return result.getCount() * (grows ? size - 1 : 1);
+    }
+
+    public void consume(ItemStackHandler items, int slots, int times) {
+        for (SizedIngredient ingredient : ingredients) {
+            int left = ingredient.count() * times;
             for (int slot = 0; slot < slots && left > 0; slot++) {
                 if (ingredient.ingredient().test(items.getStackInSlot(slot))) {
                     left -= items.extractItem(slot, left, false).getCount();
@@ -110,10 +141,14 @@ public record PressRecipe(List<SizedIngredient> ingredients, ItemStack result, i
                 Codec.INT.optionalFieldOf("energy", 2000).forGetter(PressRecipe::energy),
                 Codec.INT.optionalFieldOf("time", 100).forGetter(PressRecipe::time),
                 Codec.INT.optionalFieldOf("tier", 1).forGetter(PressRecipe::tier),
-                Codec.BOOL.optionalFieldOf("factory", false).forGetter(PressRecipe::factory)).apply(i, PressRecipe::new));
+                StringRepresentable.fromEnum(Kind::values).optionalFieldOf("machine", Kind.SPACE_PRESS).forGetter(PressRecipe::machine),
+                Codec.BOOL.optionalFieldOf("grows", false).forGetter(PressRecipe::grows)).apply(i, PressRecipe::new));
         private static final StreamCodec<RegistryFriendlyByteBuf, PressRecipe> STREAM_CODEC = StreamCodec.composite(
                 SizedIngredient.STREAM_CODEC.apply(ByteBufCodecs.list()), PressRecipe::ingredients, ItemStack.STREAM_CODEC, PressRecipe::result,
-                ByteBufCodecs.VAR_INT, PressRecipe::energy, ByteBufCodecs.VAR_INT, PressRecipe::time, ByteBufCodecs.VAR_INT, PressRecipe::tier, ByteBufCodecs.BOOL, PressRecipe::factory, PressRecipe::new);
+                ByteBufCodecs.VAR_INT, PressRecipe::energy, ByteBufCodecs.VAR_INT, PressRecipe::time, ByteBufCodecs.VAR_INT, PressRecipe::tier,
+                // Mehr als sechs Felder nimmt composite nicht, deshalb Maschine und Ausbeute in einer Zahl.
+                ByteBufCodecs.VAR_INT, r -> r.machine.ordinal() * 2 + (r.grows ? 1 : 0),
+                (ingredients, result, energy, time, tier, both) -> new PressRecipe(ingredients, result, energy, time, tier, Kind.values()[both / 2], both % 2 == 1));
 
         @Override
         public MapCodec<PressRecipe> codec() {

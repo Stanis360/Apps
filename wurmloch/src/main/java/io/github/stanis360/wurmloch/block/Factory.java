@@ -13,12 +13,14 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -214,6 +216,19 @@ public abstract class Factory extends Machine {
         return null;
     }
 
+    /** Rechtsklick mit leerer Hand auf die untere Kante öffnet das Menü, denn die Maschine selbst liegt unter ihrem Aufbau versteckt. */
+    public static void click(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getLevel().isClientSide || !event.getItemStack().isEmpty() || event.getEntity().isSecondaryUseActive()) {
+            return;
+        }
+        Factory factory = at(event.getLevel(), event.getPos());
+        if (factory != null) {
+            event.getEntity().openMenu(factory, factory.worldPosition);
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+        }
+    }
+
     private void connect(int now) {
         if (now == ports) {
             return;
@@ -343,9 +358,10 @@ public abstract class Factory extends Machine {
         }
     }
 
-    /** Macht aus Rohstoffen ohne Zwischenschritt fertige Prozessoren, von jeder Sorte abwechselnd einen. */
-    static final class ProcessorFactory extends Factory {
-        private static final int[] COUNT = {8, 16, 64, 64, 64};
+    /** Prozessorfabrik und Chemiefabrik: arbeiten Rezepte ohne Zwischenschritt ab, von jeder Sorte abwechselnd. */
+    static final class RecipeFactory extends Factory {
+        private static final int[] PROCESSORS = {8, 16, 64, 64, 64};
+        private static final int[] CHEMISTRY = {16, 64, 256, 256, 512};
         private static final int[] TICKS = {40, 20, 20, 5, 1};
         private boolean lookAgain = true;
         private boolean ready;
@@ -353,8 +369,8 @@ public abstract class Factory extends Machine {
         /** Wer als Nächstes zuerst darf. Kommt eine Zutat nur tröpfchenweise, bekäme sonst immer dieselbe Sorte alles. */
         private int turn;
 
-        ProcessorFactory(BlockPos pos, BlockState state) {
-            super(Kind.PROCESSOR_FACTORY, pos, state);
+        RecipeFactory(Kind kind, BlockPos pos, BlockState state) {
+            super(kind, pos, state);
         }
 
         /** Jede Zutat bekommt nur ein Fach, sonst verstopft die häufigste alle anderen. */
@@ -365,7 +381,7 @@ public abstract class Factory extends Machine {
                     return false;
                 }
             }
-            return level == null || PressRecipe.of(level, true).anyMatch(r -> r.ingredients().stream().anyMatch(i -> i.ingredient().test(stack)));
+            return level == null || PressRecipe.of(level, kind).anyMatch(r -> r.ingredients().stream().anyMatch(i -> i.ingredient().test(stack)));
         }
 
         @Override
@@ -373,9 +389,18 @@ public abstract class Factory extends Machine {
             lookAgain = true;
         }
 
+        /**
+         * Was gerade geht. Liegen auch alle Zutaten für etwas Besseres da, das dieselben und noch mehr braucht, bleibt das Einfachere liegen:
+         * Mit Diamant dabei entsteht verstärkte Legierung und nicht die infundierte.
+         */
         private List<PressRecipe> possible(int size) {
             List<ItemStack> stacks = inputs();
-            return PressRecipe.of(level, true).filter(r -> r.tier() <= size && r.enough(stacks)).toList();
+            List<PressRecipe> begun = PressRecipe.of(level, kind).filter(r -> r.tier() <= size && r.slots(stacks) != 0).toList();
+            return begun.stream().filter(r -> r.enough(stacks) && begun.stream().noneMatch(better -> {
+                int mine = r.slots(stacks);
+                int more = better.slots(stacks);
+                return more != mine && (more & mine) == mine;
+            })).toList();
         }
 
         @Override
@@ -396,15 +421,18 @@ public abstract class Factory extends Machine {
             if (advance(TICKS[size - kind.minTier], power)) {
                 List<PressRecipe> recipes = possible(size);
                 int[] made = new int[recipes.size()];
-                int room = COUNT[size - kind.minTier];
+                int room = (kind == Kind.CHEMISTRY_FACTORY ? CHEMISTRY : PROCESSORS)[size - kind.minTier];
+                // Große Fabriken teilen in Portionen aus, einzeln wäre das zu viel Rechnerei.
+                int portion = Math.max(1, room / 16);
                 for (boolean any = true; any && room > 0;) {
                     any = false;
                     for (int n = 0; n < made.length && room > 0; n++) {
                         int i = (n + turn) % made.length;
-                        if (recipes.get(i).enough(inputs())) {
-                            recipes.get(i).consume(items, kind.inputs);
-                            made[i]++;
-                            room--;
+                        int times = Math.min(Math.min(portion, room), recipes.get(i).times(inputs()));
+                        if (times > 0) {
+                            recipes.get(i).consume(items, kind.inputs, times);
+                            made[i] += times;
+                            room -= times;
                             any = true;
                         }
                     }
@@ -413,7 +441,7 @@ public abstract class Factory extends Machine {
                 List<ItemStack> out = new ArrayList<>();
                 for (int i = 0; i < made.length; i++) {
                     if (made[i] > 0) {
-                        out.add(recipes.get(i).result().copyWithCount(made[i] * recipes.get(i).result().getCount()));
+                        out.add(recipes.get(i).result().copyWithCount(made[i] * recipes.get(i).yield(size)));
                     }
                 }
                 produce(out);

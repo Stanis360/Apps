@@ -29,6 +29,24 @@
 					type: "xp"
 					xp: 10
 				}
+				{
+					id: "5FAB7CD1B96AFE5D"
+					item: {
+						count: 1
+						id: "minecraft:lantern"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "7E56A8268E20AFEF"
+					item: {
+						count: 1
+						id: "minecraft:painting"
+					}
+					type: "item"
+					count: 2
+				}
 			]
 			dependencies: [
 				"7A368F50AA9AE8BB"
@@ -59,6 +77,14 @@
 					type: "xp"
 					xp: 20
 				}
+				{
+					id: "176AEC4ABEB9D847"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:pickup_upgrade"
+					}
+					type: "item"
+				}
 			]
 			dependencies: [
 				"06D5C32478FD2C27"
@@ -87,6 +113,15 @@
 					type: "xp"
 					xp: 20
 				}
+				{
+					id: "628DDDEEB3211ED3"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:basic_to_iron_tier_upgrade"
+					}
+					type: "item"
+					count: 2
+				}
 			]
 			dependencies: [
 				"06D5C32478FD2C27"
@@ -114,6 +149,15 @@
 					id: "6C321822FD5E4A53"
 					type: "xp"
 					xp: 30
+				}
+				{
+					id: "6C0A026764491FAF"
+					item: {
+						count: 1
+						id: "functionalstorage:oak_1"
+					}
+					type: "item"
+					count: 4
 				}
 			]
 			dependencies: [
@@ -144,6 +188,15 @@
 					type: "xp"
 					xp: 30
 				}
+				{
+					id: "5D1467ACB9237C69"
+					item: {
+						count: 1
+						id: "schleichrohre:pipe"
+					}
+					type: "item"
+					count: 16
+				}
 			]
 			dependencies: [
 				"06D5C32478FD2C27"
@@ -171,6 +224,15 @@
 					id: "03038A04C55B58D9"
 					type: "xp"
 					xp: 30
+				}
+				{
+					id: "193C327B246B675D"
+					item: {
+						count: 1
+						id: "laserio:laser_node"
+					}
+					type: "item"
+					count: 2
 				}
 			]
 			dependencies: [
@@ -200,6 +262,15 @@
 					type: "xp"
 					xp: 30
 				}
+				{
+					id: "53DA74E466B91A1F"
+					item: {
+						count: 1
+						id: "minecraft:scaffolding"
+					}
+					type: "item"
+					count: 32
+				}
 			]
 			dependencies: [
 				"06D5C32478FD2C27"
@@ -227,6 +298,24 @@
 					id: "01180AFA81320D97"
 					type: "xp"
 					xp: 20
+				}
+				{
+					id: "5BC023583FAA518F"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "63388554FCB46FE5"
+					item: {
+						count: 1
+						id: "farmersdelight:rice"
+					}
+					type: "item"
+					count: 8
 				}
 			]
 			dependencies: [
@@ -256,6 +345,15 @@
 					type: "xp"
 					xp: 40
 				}
+				{
+					id: "4BA92F842CC5E96B"
+					item: {
+						count: 1
+						id: "luminax:white_luminax_block"
+					}
+					type: "item"
+					count: 8
+				}
 			]
 			dependencies: [
 				"06D5C32478FD2C27"
@@ -283,6 +381,14 @@
 					id: "3BBF877E3462F6CF"
 					type: "xp"
 					xp: 30
+				}
+				{
+					id: "006B2C2250749C29"
+					item: {
+						count: 1
+						id: "waystones:warp_stone"
+					}
+					type: "item"
 				}
 			]
 			dependencies: [
@@ -312,6 +418,15 @@
 					type: "xp"
 					xp: 20
 				}
+				{
+					id: "40FEAEEA1BDD190B"
+					item: {
+						count: 1
+						id: "minecraft:quartz_block"
+					}
+					type: "item"
+					count: 32
+				}
 			]
 			dependencies: [
 				"06D5C32478FD2C27"
@@ -339,6 +454,15 @@
 					id: "12F89E0BE9BD74C9"
 					type: "xp"
 					xp: 20
+				}
+				{
+					id: "72C41EA763B51925"
+					item: {
+						count: 1
+						id: "minecraft:coal_block"
+					}
+					type: "item"
+					count: 8
 				}
 			]
 			dependencies: [
@@ -368,6 +492,14 @@
 					type: "xp"
 					xp: 200
 				}
+				{
+					id: "1E4739882B6B45A1"
+					item: {
+						count: 1
+						id: "wurmloch:exotic_matter"
+					}
+					type: "item"
+				}
 			]
 			dependencies: [
 				"043F52B96247B803"
@@ -395,6 +527,24 @@
 					id: "37AC96DF412C0811"
 					type: "xp"
 					xp: 50
+				}
+				{
+					id: "707A36542C54B213"
+					item: {
+						count: 1
+						id: "minecraft:phantom_membrane"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "525E640035C2AEB3"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 16
 				}
 			]
 			dependencies: [

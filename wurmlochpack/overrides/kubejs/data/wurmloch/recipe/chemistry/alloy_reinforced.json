@@ -1,0 +1,23 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/copper",
+      "count": 4
+    },
+    {
+      "tag": "c:dusts/redstone",
+      "count": 4
+    },
+    {
+      "tag": "c:gems/diamond",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "mekanism:alloy_reinforced",
+    "count": 4
+  },
+  "tier": 3,
+  "machine": "chemistry_factory"
+}

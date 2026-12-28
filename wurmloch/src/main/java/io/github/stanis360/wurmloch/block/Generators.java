@@ -8,8 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -199,7 +197,7 @@ final class Generators {
             if (advance(TICKS[choice], 0)) {
                 loaded = false;
                 energy.add((long) perTick * TICKS[choice], false);
-                level.playSound(null, worldPosition, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 0.6f, 0.5f);
+                sound(ModContent.Sounds.COLLAPSE, 0.45f + choice * 0.15f, 1.2f - choice * 0.15f);
             }
             flow = perTick;
             return Status.RUNNING;

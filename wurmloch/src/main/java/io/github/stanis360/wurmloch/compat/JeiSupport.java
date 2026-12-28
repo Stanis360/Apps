@@ -45,6 +45,7 @@ import net.minecraft.world.item.Items;
 public final class JeiSupport implements IModPlugin {
     private static final RecipeType<PressRecipe> PRESSING = RecipeType.create(Wurmloch.ID, "pressing", PressRecipe.class);
     private static final RecipeType<PressRecipe> PROCESSING = RecipeType.create(Wurmloch.ID, "processing", PressRecipe.class);
+    private static final RecipeType<PressRecipe> CHEMISTRY = RecipeType.create(Wurmloch.ID, "chemistry", PressRecipe.class);
     private static final RecipeType<Source> SOURCE = RecipeType.create(Wurmloch.ID, "source", Source.class);
 
     /** Eine Quelle: diese Maschine macht aus in (darf leer sein) das hier. */
@@ -58,13 +59,15 @@ public final class JeiSupport implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new Pressing(gui, PRESSING, "jei.wurmloch.pressing", Kind.SPACE_PRESS), new Pressing(gui, PROCESSING, "jei.wurmloch.processing", Kind.PROCESSOR_FACTORY), new Sources(gui));
+        registration.addRecipeCategories(new Pressing(gui, PRESSING, "jei.wurmloch.pressing", Kind.SPACE_PRESS), new Pressing(gui, PROCESSING, "jei.wurmloch.processing", Kind.PROCESSOR_FACTORY),
+                new Pressing(gui, CHEMISTRY, "jei.wurmloch.chemistry", Kind.CHEMISTRY_FACTORY), new Sources(gui));
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        registration.addRecipes(PRESSING, PressRecipe.of(Minecraft.getInstance().level, false).toList());
-        registration.addRecipes(PROCESSING, PressRecipe.of(Minecraft.getInstance().level, true).toList());
+        registration.addRecipes(PRESSING, PressRecipe.of(Minecraft.getInstance().level, Kind.SPACE_PRESS).toList());
+        registration.addRecipes(PROCESSING, PressRecipe.of(Minecraft.getInstance().level, Kind.PROCESSOR_FACTORY).toList());
+        registration.addRecipes(CHEMISTRY, PressRecipe.of(Minecraft.getInstance().level, Kind.CHEMISTRY_FACTORY).toList());
         registration.addRecipes(SOURCE, sources());
     }
 
@@ -102,6 +105,7 @@ public final class JeiSupport implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(ModContent.MACHINES.get(Kind.SPACE_PRESS), PRESSING);
         registration.addRecipeCatalyst(ModContent.MACHINES.get(Kind.PROCESSOR_FACTORY), PROCESSING);
+        registration.addRecipeCatalyst(ModContent.MACHINES.get(Kind.CHEMISTRY_FACTORY), CHEMISTRY);
         registration.addRecipeCatalyst(ModContent.MACHINES.get(Kind.GIANT_SMELTER), RecipeTypes.SMELTING);
         registration.addRecipeCatalyst(ModContent.MACHINES.get(Kind.WORLD_EXCAVATOR), SOURCE);
         for (Kind kind : List.of(Kind.TINY_HOLE, Kind.EXCAVATOR, Kind.ENDLESS_FALL, Kind.TRADE_GATE, Kind.GRADIENT_TURBINE)) {
@@ -198,14 +202,14 @@ public final class JeiSupport implements IModPlugin {
                 builder.addSlot(RecipeIngredientRole.INPUT, 1 + i % 3 * 18, 1 + i / 3 * 18).setStandardSlotBackground()
                         .addItemStacks(Arrays.asList(recipe.ingredients().get(i).getItems()));
             }
-            builder.addSlot(RecipeIngredientRole.OUTPUT, 120, 19).setOutputSlotBackground().addItemStack(recipe.result());
+            builder.addSlot(RecipeIngredientRole.OUTPUT, 120, 19).setOutputSlotBackground().addItemStack(recipe.result().copyWithCount(recipe.yield(recipe.tier())));
         }
 
         @Override
         public void draw(PressRecipe recipe, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
             text(g, Component.literal(">"), 84, 23, 20);
             Component tier = Component.translatable("jei.wurmloch.tier", recipe.tier());
-            text(g, recipe.factory() ? tier : tier.copy().append(", " + Numbers.format(recipe.energy()) + " FE"), 1, 58, 148);
+            text(g, recipe.grows() ? Component.translatable("jei.wurmloch.grows", recipe.yield(recipe.tier()), recipe.yield(Kind.MAX_TIER)) : recipe.machine().isFactory() ? tier : tier.copy().append(", " + Numbers.format(recipe.energy()) + " FE"), 1, 58, 148);
         }
     }
 

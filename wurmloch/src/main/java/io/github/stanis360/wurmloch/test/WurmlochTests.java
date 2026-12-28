@@ -420,7 +420,7 @@ public final class WurmlochTests {
         var all = new java.util.ArrayList<>(manager.getRecipes());
         for (Item raw : new Item[] {Items.GOLD_INGOT, Items.DIAMOND}) {
             var parts = java.util.List.of(SizedIngredient.of(raw, 1), SizedIngredient.of(Items.QUARTZ, 1));
-            all.add(new RecipeHolder<>(Wurmloch.id("test_" + BuiltInRegistries.ITEM.getKey(raw).getPath()), new PressRecipe(parts, new ItemStack(raw == Items.DIAMOND ? Items.COMPARATOR : Items.REPEATER), 0, 0, 3, true)));
+            all.add(new RecipeHolder<>(Wurmloch.id("test_" + BuiltInRegistries.ITEM.getKey(raw).getPath()), new PressRecipe(parts, new ItemStack(raw == Items.DIAMOND ? Items.COMPARATOR : Items.REPEATER), 0, 0, 3, Kind.PROCESSOR_FACTORY, false)));
         }
         manager.replaceRecipes(all);
         Factory factory = (Factory) place(helper, Kind.PROCESSOR_FACTORY, MIDDLE, 3);
@@ -443,6 +443,54 @@ public final class WurmlochTests {
             }
             helper.assertTrue(count(factory, Items.REPEATER) == 9 && count(factory, Items.COMPARATOR) == 9, "eine Sorte verhungert: " + count(factory, Items.REPEATER) + "/" + count(factory, Items.COMPARATOR));
             helper.assertTrue(factory.status() == Status.NEED && factory.items().getStackInSlot(0).getCount() == 55, "verbraucht falsch");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void chemistryFactoryYieldsMoreWhenBigger(GameTestHelper helper) {
+        Factory factory = (Factory) place(helper, Kind.CHEMISTRY_FACTORY, MIDDLE, 3);
+        Player builder = helper.makeMockPlayer(GameType.CREATIVE);
+        factory.build(builder);
+        factory.items().setStackInSlot(0, new ItemStack(Items.RAW_IRON, 16));
+        helper.assertFalse(factory.items().isItemValid(1, new ItemStack(Items.DIRT)), "nimmt Erde an");
+        helper.onEachTick(() -> fill(factory));
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(count(factory, Items.IRON_INGOT) == 32, "Stufe 3 macht aus 16 Roheisen " + count(factory, Items.IRON_INGOT));
+            for (int tier = 4; tier <= Kind.MAX_TIER; tier++) {
+                factory.upgrade();
+                factory.build(builder);
+            }
+            factory.items().setStackInSlot(0, new ItemStack(Items.RAW_GOLD, 16));
+        });
+        helper.runAfterDelay(120, () -> {
+            helper.assertTrue(count(factory, Items.GOLD_INGOT) == 96, "Stufe 7 macht aus 16 Rohgold " + count(factory, Items.GOLD_INGOT));
+            helper.succeed();
+        });
+    }
+
+    /** Liegt alles für das bessere Rezept bereit, wartet die Fabrik darauf und verbraucht die Zutaten nicht für das einfache. */
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void chemistryFactoryPrefersTheBetterRecipe(GameTestHelper helper) {
+        var manager = helper.getLevel().getRecipeManager();
+        var all = new java.util.ArrayList<>(manager.getRecipes());
+        var copper = SizedIngredient.of(Items.COPPER_INGOT, 1);
+        all.add(new RecipeHolder<>(Wurmloch.id("test_simple"), new PressRecipe(java.util.List.of(copper, SizedIngredient.of(Items.REDSTONE, 1)), new ItemStack(Items.BRICK), 0, 0, 3, Kind.CHEMISTRY_FACTORY, false)));
+        all.add(new RecipeHolder<>(Wurmloch.id("test_better"), new PressRecipe(java.util.List.of(SizedIngredient.of(Items.COPPER_INGOT, 4), SizedIngredient.of(Items.REDSTONE, 4), SizedIngredient.of(Items.DIAMOND, 1)),
+                new ItemStack(Items.NETHER_BRICK, 4), 0, 0, 3, Kind.CHEMISTRY_FACTORY, false)));
+        manager.replaceRecipes(all);
+        Factory factory = (Factory) place(helper, Kind.CHEMISTRY_FACTORY, MIDDLE, 3);
+        factory.build(helper.makeMockPlayer(GameType.CREATIVE));
+        factory.items().setStackInSlot(0, new ItemStack(Items.COPPER_INGOT, 3));
+        factory.items().setStackInSlot(1, new ItemStack(Items.REDSTONE, 8));
+        factory.items().setStackInSlot(2, new ItemStack(Items.DIAMOND, 1));
+        helper.onEachTick(() -> fill(factory));
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(factory.status() == Status.NEED && total(factory) == 0, "wartet nicht auf das bessere Rezept");
+            factory.items().insertItem(0, new ItemStack(Items.COPPER_INGOT, 5), false);
+        });
+        helper.runAfterDelay(180, () -> {
+            helper.assertTrue(count(factory, Items.NETHER_BRICK) == 4 && count(factory, Items.BRICK) == 4, "falsch: " + count(factory, Items.NETHER_BRICK) + "/" + count(factory, Items.BRICK));
             helper.succeed();
         });
     }

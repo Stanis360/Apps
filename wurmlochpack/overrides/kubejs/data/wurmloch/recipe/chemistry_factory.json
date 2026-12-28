@@ -1,0 +1,40 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:ring_3",
+      "count": 1
+    },
+    {
+      "item": "wurmloch:stabilizer",
+      "count": 8
+    },
+    {
+      "item": "mekanism:enrichment_chamber",
+      "count": 4
+    },
+    {
+      "item": "mekanism:purification_chamber",
+      "count": 2
+    },
+    {
+      "item": "mekanism:metallurgic_infuser",
+      "count": 4
+    },
+    {
+      "item": "mekanism:basic_chemical_tank",
+      "count": 4
+    },
+    {
+      "item": "wurmloch:frame_light",
+      "count": 32
+    }
+  ],
+  "result": {
+    "id": "wurmloch:chemistry_factory",
+    "count": 1
+  },
+  "energy": 800000,
+  "time": 300,
+  "tier": 3
+}

@@ -34,6 +34,15 @@
 					type: "xp"
 					xp: 80
 				}
+				{
+					id: "3C51697DC229ECEB"
+					item: {
+						count: 1
+						id: "minecraft:netherite_scrap"
+					}
+					type: "item"
+					count: 4
+				}
 			]
 			dependencies: [
 				"756A4113B057A95B"
@@ -72,6 +81,24 @@
 					type: "xp"
 					xp: 80
 				}
+				{
+					id: "56AFB34428185765"
+					item: {
+						count: 1
+						id: "mekanism:elite_control_circuit"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "7B062ABC05DBD2AB"
+					item: {
+						count: 1
+						id: "mekanism:alloy_atomic"
+					}
+					type: "item"
+					count: 4
+				}
 			]
 			dependencies: [
 				"48D7C68DC63F1961"
@@ -103,6 +130,15 @@
 				}
 				{
 					id: "47B76153ADA52CD5"
+					item: {
+						count: 1
+						id: "mekanism:hdpe_sheet"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "47859D0E6D09D005"
 					item: {
 						count: 1
 						id: "mekanism:bio_fuel"
@@ -137,6 +173,15 @@
 					id: "7210232AADE3633D"
 					type: "xp"
 					xp: 60
+				}
+				{
+					id: "027A62DA53F26967"
+					item: {
+						count: 1
+						id: "ae2:matter_ball"
+					}
+					type: "item"
+					count: 8
 				}
 			]
 			dependencies: [
@@ -204,6 +249,24 @@
 					type: "xp"
 					xp: 60
 				}
+				{
+					id: "518ED4F0D646632D"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "6AEE8263151A42B3"
+					item: {
+						count: 1
+						id: "minecraft:shulker_shell"
+					}
+					type: "item"
+					count: 4
+				}
 			]
 			dependencies: [
 				"727D473EBCB5889F"
@@ -235,7 +298,7 @@
 					id: "534B85A47AF721D9"
 					item: {
 						count: 1
-						id: "wurmloch:exotic_matter"
+						id: "wurmloch:ring_5"
 					}
 					type: "item"
 				}
@@ -282,6 +345,24 @@
 					type: "xp"
 					xp: 80
 				}
+				{
+					id: "6923CE858D011EF5"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_point"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "6748067A9A81D239"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_core"
+					}
+					type: "item"
+					count: 4
+				}
 			]
 			dependencies: [
 				"4E0D8473B2CD926D"
@@ -310,6 +391,15 @@
 					type: "xp"
 					xp: 80
 				}
+				{
+					id: "2BD844D3994A5A9F"
+					item: {
+						count: 1
+						id: "mekanism:ultimate_control_circuit"
+					}
+					type: "item"
+					count: 2
+				}
 			]
 			dependencies: [
 				"66AEB3E0C4899025"
@@ -336,6 +426,14 @@
 					id: "54AEF111C6867CE3"
 					type: "xp"
 					xp: 100
+				}
+				{
+					id: "43F79C77308A31B9"
+					item: {
+						count: 1
+						id: "minecraft:beacon"
+					}
+					type: "item"
 				}
 			]
 			dependencies: [
@@ -364,6 +462,15 @@
 					id: "5401D5B78024139F"
 					type: "xp"
 					xp: 80
+				}
+				{
+					id: "4BEE683F5FB9D1C9"
+					item: {
+						count: 1
+						id: "extendedae:concurrent_processor"
+					}
+					type: "item"
+					count: 4
 				}
 			]
 			dependencies: [
@@ -439,6 +546,7 @@
 						id: "wurmloch:nullpoint"
 					}
 					type: "item"
+					count: 2
 				}
 			]
 			dependencies: [

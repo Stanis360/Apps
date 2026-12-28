@@ -1,9 +1,10 @@
 package io.github.stanis360.wurmloch;
 
 import java.util.Locale;
+import net.minecraft.util.StringRepresentable;
 
 /** Alle Maschinen mit den Werten, die sie voneinander unterscheiden. */
-public enum Kind {
+public enum Kind implements StringRepresentable {
     TINY_HOLE(0, 9, Power.NONE, false, 3),
     EXCAVATOR(1, 18, Power.USES, true, 7),
     ENDLESS_FALL(9, 9, Power.USES, true, 7),
@@ -20,9 +21,10 @@ public enum Kind {
     SPRING_HOLE(0, 0, Power.USES, false, 7),
     LINK_HOLE(0, 0, Power.NONE, false, 7),
     ETERNAL_WORMHOLE(8, 9, Power.USES, true, 1),
-    /** Die zwei Fabriken fangen bei Stufe 3 an, vorher gibt es die Bauteile nicht. Jede Stufe braucht einen größeren Rahmen. */
+    /** Die drei Fabriken fangen bei Stufe 3 an, vorher gibt es die Bauteile nicht. Jede Stufe braucht einen größeren Rahmen. */
     GIANT_SMELTER(9, 18, Power.USES, true, 7, 3, 0),
     PROCESSOR_FACTORY(9, 9, Power.USES, true, 7, 3, 0),
+    CHEMISTRY_FACTORY(9, 18, Power.USES, true, 7, 3, 0),
     CONTROL_ROOM(0, 0, Power.NONE, true, 1),
     WORLD_EXCAVATOR(5, 18, Power.USES, true, 1, 1, 60_000_000),
     STAR_HEART(1, 0, Power.MAKES, true, 1, 1, 150_000_000);
@@ -62,6 +64,11 @@ public enum Kind {
         return name().toLowerCase(Locale.ROOT);
     }
 
+    @Override
+    public String getSerializedName() {
+        return id();
+    }
+
     /** FE pro Tick, die diese Stufe braucht oder liefert. */
     public int perTick(int tier) {
         return switch (power) {
@@ -76,7 +83,7 @@ public enum Kind {
     }
 
     public boolean isFactory() {
-        return this == GIANT_SMELTER || this == PROCESSOR_FACTORY;
+        return this == GIANT_SMELTER || this == PROCESSOR_FACTORY || this == CHEMISTRY_FACTORY;
     }
 
     public int capacity(int tier) {

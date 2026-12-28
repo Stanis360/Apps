@@ -23,9 +23,17 @@ def presse(name, zutaten, strom, zeit, stufe, anzahl=1):
 def fabrik(ergebnis, kern, stufe, pulver="#c:dusts/redstone"):
     """Rezept der Prozessorfabrik. Strom und Zeit bestimmt dort die Stufe."""
     daten = {"type": "wurmloch:pressing", "ingredients": [{"tag": i[1:], "count": 1} if i[0] == "#" else {"item": i, "count": 1} for i in (kern, "#c:silicon", pulver)],
-             "result": {"id": ergebnis, "count": 1}, "tier": stufe, "factory": True}
+             "result": {"id": ergebnis, "count": 1}, "tier": stufe, "machine": "processor_factory"}
     (ZIEL / "processing").mkdir(exist_ok=True)
     (ZIEL / f"processing/{ergebnis.split(':')[1].removesuffix('_processor')}.json").write_text(json.dumps(daten, indent=2) + "\n")
+
+
+def chemie(name, ergebnis, zutaten, stufe, anzahl=1, waechst=False):
+    """Rezept der Chemiefabrik. Mit waechst steigt die Ausbeute mit der Größe der Fabrik: 2-fach auf Stufe 3, 6-fach auf Stufe 7."""
+    daten = {"type": "wurmloch:pressing", "ingredients": [{"tag": i[1:], "count": n} if i[0] == "#" else {"item": i, "count": n} for i, n in zutaten],
+             "result": {"id": ergebnis, "count": anzahl}, "tier": stufe, "machine": "chemistry_factory"} | ({"grows": True} if waechst else {})
+    (ZIEL / "chemistry").mkdir(exist_ok=True)
+    (ZIEL / f"chemistry/{name}.json").write_text(json.dumps(daten, indent=2) + "\n")
 
 
 def main():
@@ -58,6 +66,22 @@ def main():
                                            ("appflux:energy_processor", "appflux:charged_redstone", 4), ("megacells:accumulation_processor", "#c:ingots/sky_steel", 4, "#c:dusts/fluix"),
                                            ("advanced_ae:quantum_processor", "advanced_ae:quantum_alloy", 5)):
         fabrik(ergebnis, kern, stufe, *pulver)
+
+    presse("chemistry_factory", [("wurmloch:ring_3", 1), ("wurmloch:stabilizer", 8), ("mekanism:enrichment_chamber", 4), ("mekanism:purification_chamber", 2),
+                                 ("mekanism:metallurgic_infuser", 4), ("mekanism:basic_chemical_tank", 4), (hell, 32)], 800_000, 300, 3)
+    # Bis Stufe 4 liegt sie nahe an den Ketten von Mekanism (dort höchstens 3,3 Staub je Roherz), danach darüber, weil Rahmen und Strom viel kosten.
+    for metall in ("iron", "gold", "copper", "osmium", "tin", "lead", "uranium"):
+        chemie(metall, f"mekanism:dust_{metall}", [(f"#c:raw_materials/{metall}", 1)], 3, 1, True)
+        chemie(f"{metall}_block", f"mekanism:dust_{metall}", [(f"#c:storage_blocks/raw_{metall}", 1)], 3, 9, True)
+    kupfer, rot, diamant, obsidian, osmium = ("#c:ingots/copper", 4), ("#c:dusts/redstone", 4), ("#c:gems/diamond", 1), "minecraft:obsidian", ("#c:ingots/osmium", 4)
+    # Die Mengen entsprechen angereicherten Stoffen in Mekanism, die Fabrik spart nur die Zwischenschritte.
+    chemie("steel", "mekanism:ingot_steel", [("#c:ingots/iron", 4), ("minecraft:coal", 1)], 3, 4)
+    chemie("alloy_infused", "mekanism:alloy_infused", [("#c:ingots/copper", 1), ("#c:dusts/redstone", 1)], 3)
+    chemie("alloy_reinforced", "mekanism:alloy_reinforced", [kupfer, rot, diamant], 3, 4)
+    chemie("alloy_atomic", "mekanism:alloy_atomic", [kupfer, rot, ("#c:gems/diamond", 2), (obsidian, 1)], 4, 4)
+    chemie("refined_obsidian", "mekanism:ingot_refined_obsidian", [(obsidian, 1), diamant, osmium], 4, 4)
+    chemie("refined_glowstone", "mekanism:ingot_refined_glowstone", [("#c:dusts/glowstone", 4), osmium], 4, 4)
+    chemie("hdpe", "mekanism:hdpe_sheet", [("mekanism:bio_fuel", 6)], 4)
 
     # Was in Mekanism sonst nur Reaktoren liefern
     presse("mekanism:pellet_polonium", [("#c:ingots/uranium", 32), ("mekanism:fluorite_gem", 32), ("mekanism:alloy_atomic", 1)], 10_000_000, 400, 5)

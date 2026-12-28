@@ -34,6 +34,15 @@
 					type: "xp"
 					xp: 500
 				}
+				{
+					id: "7FCFB49EE4FAEDB9"
+					item: {
+						count: 1
+						id: "wurmloch:eternity_shard"
+					}
+					type: "item"
+					count: 4
+				}
 			]
 			dependencies: [
 				"5AB52509FF1567BD"
@@ -97,6 +106,15 @@
 					type: "xp"
 					xp: 2000
 				}
+				{
+					id: "416961A9302DB3F3"
+					item: {
+						count: 1
+						id: "wurmloch:eternity_shard"
+					}
+					type: "item"
+					count: 16
+				}
 			]
 			dependencies: [
 				"18967249C5C9EC93"
@@ -124,6 +142,15 @@
 					type: "xp"
 					xp: 2000
 				}
+				{
+					id: "04DF10BB1D0321E7"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+					count: 16
+				}
 			]
 			dependencies: [
 				"18967249C5C9EC93"
@@ -146,6 +173,14 @@
 					id: "0A65096855AAB09B"
 					type: "xp"
 					xp: 1000
+				}
+				{
+					id: "0EE4ED4D46B2A467"
+					item: {
+						count: 1
+						id: "wurmloch:ring_7"
+					}
+					type: "item"
 				}
 			]
 			dependencies: [

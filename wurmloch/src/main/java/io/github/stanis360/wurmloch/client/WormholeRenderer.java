@@ -56,6 +56,9 @@ public final class WormholeRenderer implements BlockEntityRenderer<Machine> {
     private static final List<int[]> STAR = BlockPos.betweenClosedStream(-4, -4, -4, 4, 4, 4).map(p -> new int[] {p.getX(), p.getY(), p.getZ()})
             .filter(p -> Math.abs(Math.sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]) - 4) < 0.5).toList();
 
+    /** Plätze der Blasen in den Tanks der Chemiefabrik, gemischt, sonst steigen sie in einer Reihe auf. */
+    private static final int[] BUBBLES = {0, 3, 6, 2, 7, 1, 5, 4};
+
     private PoseStack pose;
     private MultiBufferSource buffers;
     private int light;
@@ -94,6 +97,7 @@ public final class WormholeRenderer implements BlockEntityRenderer<Machine> {
             case ETERNAL_WORMHOLE -> eternal((EternalWormhole) machine);
             case GIANT_SMELTER -> smelter((Factory) machine, running);
             case PROCESSOR_FACTORY -> processors((Factory) machine, running);
+            case CHEMISTRY_FACTORY -> chemistry((Factory) machine, running);
             case CONTROL_ROOM -> controlRoom((ControlRoom) machine);
             case WORLD_EXCAVATOR -> worldExcavator(machine, running);
             case STAR_HEART -> starHeart(running);
@@ -495,7 +499,7 @@ public final class WormholeRenderer implements BlockEntityRenderer<Machine> {
             block(Blocks.IRON_BLOCK, x, (top + low) / 2, 0, 0.16f, Math.max(0.1f, top - low), 0.16f);
             block(ModContent.FRAME_DARK.get(), x, low, 0, 0.45f, 0.2f, 0.45f);
         }
-        List<PressRecipe> recipes = PressRecipe.of(machine.getLevel(), true).filter(p -> p.tier() <= tier).toList();
+        List<PressRecipe> recipes = PressRecipe.of(machine.getLevel(), machine.kind).filter(p -> p.tier() <= tier).toList();
         if (!running || recipes.isEmpty()) {
             return;
         }
@@ -507,6 +511,97 @@ public final class WormholeRenderer implements BlockEntityRenderer<Machine> {
             ItemStack[] raw = recipe.ingredients().getFirst().getItems();
             item(way < 0.5f && raw.length > 0 ? raw[0] : recipe.result(), (way * 2 - 1) * half * 0.95f, y - 0.1f, 0, 0.4f + tier * 0.09f, time * 3);
         }
+    }
+
+    /** Drei Glastanks: Erz fällt oben durch das Loch hinein, es blubbert, und Staub springt über den Rand heraus. */
+    private void chemistry(Factory machine, boolean running) {
+        int tier = frame(machine);
+        if (tier == 0) {
+            return;
+        }
+        float half = tier - 1.55f;
+        float height = Factory.height(tier);
+        float w = half * 0.29f;
+        float tall = height * 0.58f;
+        float low = 1.25f;
+        block(ModContent.FRAME_DARK.get(), 0, 1.1f, 0, half * 2, 0.3f, w * 2.6f);
+        int[] colors = {0xFFE1D02E, 0xFF4FE0B4, 0xFFE04FD6};
+        for (int i = 0; i < 3; i++) {
+            float x = (i - 1) * half * 0.68f;
+            float level = tall * (running ? 0.72f + 0.08f * Mth.sin(time * 0.05f + i * 2) : 0.45f);
+            liquid(x, low + 0.05f, w * 0.84f, level, colors[i]);
+            block(Blocks.GLASS, x, low + tall / 2, 0, w * 1.9f, tall, w * 1.9f);
+            for (int bubble = 0; bubble < 8 && running; bubble++) {
+                float way = (time / 40 + bubble * 0.37f + i * 0.3f) % 1;
+                float side = w * 0.86f;
+                float at = (BUBBLES[bubble] / 7f - 0.5f) * w * 1.4f;
+                float size = 0.04f + tier * 0.012f * (1 + bubble % 3);
+                // Blasen vorn und hinten an der Scheibe, im Inneren sähe man sie durch die Farbe nicht.
+                for (int face = -1; face <= 1; face += 2) {
+                    VertexConsumer white = buffers.getBuffer(RenderType.entityTranslucentEmissive(WHITE));
+                    float y = low + 0.05f + way * (level - size * 2);
+                    corners(white, new float[][] {{x + at - size, y, face * side}, {x + at + size, y, face * side}, {x + at + size, y + size * 2, face * side}, {x + at - size, y + size * 2, face * side}}, 0xC0FFFFFF, 0, face);
+                }
+            }
+            for (int corner = 0; corner < 4; corner++) {
+                block(ModContent.FRAME_BRASS.get(), x + (corner < 2 ? -w : w), low + tall / 2, corner % 2 == 0 ? -w : w, 0.12f, tall, 0.12f);
+            }
+            // Offener Deckel, damit man das Erz hineinfallen sieht.
+            for (int edge = -1; edge <= 1; edge += 2) {
+                block(ModContent.FRAME_BRASS.get(), x, low + tall, edge * w, w * 2.2f, 0.2f, 0.2f);
+                block(ModContent.FRAME_BRASS.get(), x + edge * w, low + tall, 0, 0.2f, 0.2f, w * 2.2f);
+            }
+            if (i > 0) {
+                // Zwei Rohre zum Tank daneben.
+                for (int pipe = 1; pipe <= 2; pipe++) {
+                    block(Blocks.COPPER_BLOCK, x - half * 0.34f, low + tall * pipe / 3, 0, half * 0.2f, 0.25f, 0.25f);
+                }
+            }
+        }
+        float r = half * 0.62f;
+        float up = height + 0.35f;
+        pose.pushPose();
+        pose.translate(0, up, 0);
+        pose.mulPose(Axis.XP.rotationDegrees(90));
+        hole(r, MINT, 1);
+        ring(r, 0.7f);
+        pose.popPose();
+        List<ItemStack> stacks = java.util.stream.IntStream.range(0, machine.kind.inputs).mapToObj(machine.items()::getStackInSlot).toList();
+        List<PressRecipe> recipes = running ? PressRecipe.of(machine.getLevel(), machine.kind).filter(p -> p.tier() <= tier && p.slots(stacks) != 0).toList() : List.of();
+        for (int i = 0; i < tier && !recipes.isEmpty(); i++) {
+            float way = (time / 60 + i * 0.618f) % 1;
+            PressRecipe recipe = recipes.get(i % recipes.size());
+            ItemStack[] raw = recipe.ingredients().getFirst().getItems();
+            float size = 0.35f + tier * 0.05f;
+            float x = (i % 3 - 1) * half * 0.68f;
+            float sway = Mth.sin(i * 2.4f) * w * 0.4f;
+            if (way < 0.5f && raw.length > 0) {
+                item(raw[0], Mth.lerp(way * 2, x * 0.6f, x) + sway, Mth.lerp(way * 2, up, low + tall * 0.8f), 0, size, time * 4 + i * 50);
+            } else {
+                // Vorn und hinten abwechselnd über den Rand.
+                float out = way * 2 - 1;
+                item(recipe.result(), x + sway, low + tall * (0.9f - out * out * 0.6f) + Mth.sin(out * Mth.PI) * 1.2f, (i % 2 == 0 ? 1 : -1) * out * half * 0.85f, size, time * 4 + i * 50);
+            }
+        }
+    }
+
+    /** Leuchtende Flüssigkeit als Quader ohne Boden, unten dunkler als oben. */
+    private void liquid(float x, float y, float w, float h, int color) {
+        VertexConsumer buffer = buffers.getBuffer(RenderType.entityTranslucentEmissive(WHITE));
+        for (int side = 0; side < 4; side++) {
+            pose.pushPose();
+            pose.translate(x, 0, 0);
+            pose.mulPose(Axis.YP.rotationDegrees(side * 90));
+            PoseStack.Pose last = pose.last();
+            float bright = side % 2 == 0 ? 1 : 0.85f;
+            for (int i = 0; i < 4; i++) {
+                boolean top = i >= 2;
+                buffer.addVertex(last, i == 0 || i == 3 ? -w : w, top ? y + h : y, w).setColor(0xFF000000 | shade(color, bright * (top ? 1 : 0.4f)))
+                        .setUv(0.5f, 0.5f).setOverlay(OverlayTexture.NO_OVERLAY).setLight(GLOW).setNormal(last, 0, 0, 1);
+            }
+            pose.popPose();
+        }
+        quad(x, y + h, 0, w, w, 0xFF000000 | shade(color, 1) | 0x303030);
     }
 
     // --- Leitzentrale ---
@@ -713,7 +808,7 @@ public final class WormholeRenderer implements BlockEntityRenderer<Machine> {
             case ETERNAL_WORMHOLE -> 9;
             case WORLD_EXCAVATOR, STAR_HEART -> 13;
             case CONTROL_ROOM -> 3;
-            case GIANT_SMELTER, PROCESSOR_FACTORY -> machine.kind.maxTier;
+            case GIANT_SMELTER, PROCESSOR_FACTORY, CHEMISTRY_FACTORY -> machine.kind.maxTier;
             default -> Kind.radius(machine.tier()) * 2.4f + 1;
         };
         return new AABB(machine.getBlockPos()).inflate(r, 0, r).expandTowards(0, r * 1.7f + 1, 0);

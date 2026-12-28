@@ -19,5 +19,5 @@
     "count": 1
   },
   "tier": 4,
-  "factory": true
+  "machine": "processor_factory"
 }

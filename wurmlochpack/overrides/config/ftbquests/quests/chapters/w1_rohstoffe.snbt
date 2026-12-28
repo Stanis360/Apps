@@ -29,6 +29,15 @@
 					type: "xp"
 					xp: 20
 				}
+				{
+					id: "79BB9CDA2D3DE837"
+					item: {
+						count: 1
+						id: "wurmloch:shard"
+					}
+					type: "item"
+					count: 4
+				}
 			]
 			dependencies: [
 				"6736738E36D36233"
@@ -54,6 +63,15 @@
 					id: "4BEBB04034F1ABF9"
 					type: "xp"
 					xp: 40
+				}
+				{
+					id: "02BCF8AD7F074BC1"
+					item: {
+						count: 1
+						id: "wurmloch:frame_brass"
+					}
+					type: "item"
+					count: 8
 				}
 			]
 			dependencies: [
@@ -165,6 +183,15 @@
 					type: "item"
 					count: 64
 				}
+				{
+					id: "4AA0CCAF18AA0A35"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64
+				}
 			]
 			dependencies: [
 				"555BFE8DDE2BA66F"
@@ -192,6 +219,14 @@
 					id: "1B1A57F3B7C57055"
 					type: "xp"
 					xp: 40
+				}
+				{
+					id: "30D0DA4054C1E31D"
+					item: {
+						count: 1
+						id: "wurmloch:throat"
+					}
+					type: "item"
 				}
 			]
 			dependencies: [
@@ -222,6 +257,14 @@
 					type: "xp"
 					xp: 100
 				}
+				{
+					id: "25AD82DAC183DB45"
+					item: {
+						count: 1
+						id: "wurmloch:curvature_chip"
+					}
+					type: "item"
+				}
 			]
 			dependencies: [
 				"1D8768523113EFDB"
@@ -249,6 +292,24 @@
 					id: "1F63D8933D3D70C3"
 					type: "xp"
 					xp: 40
+				}
+				{
+					id: "07E7CDB4A530D555"
+					item: {
+						count: 1
+						id: "minecraft:pumpkin"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "0C7D22630DD59837"
+					item: {
+						count: 1
+						id: "minecraft:melon"
+					}
+					type: "item"
+					count: 16
 				}
 			]
 			dependencies: [
@@ -278,6 +339,15 @@
 					id: "5F5E38070EDC4F0D"
 					type: "xp"
 					xp: 80
+				}
+				{
+					id: "4E0D9E48E2D18B37"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+					count: 8
 				}
 			]
 			dependencies: [

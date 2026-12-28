@@ -26,15 +26,17 @@ public final class Wurmloch {
     public Wurmloch(IEventBus modBus, ModContainer container) {
         ModContent.register(modBus);
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, Config.CLIENT_SPEC);
         modBus.addListener(Wurmloch::capabilities);
         modBus.addListener((RegisterPayloadHandlersEvent event) ->
-                event.registrar("2").playToServer(FetchPayload.TYPE, FetchPayload.CODEC, FetchPayload::handle)
+                event.registrar("3").playToServer(FetchPayload.TYPE, FetchPayload.CODEC, FetchPayload::handle)
                         .playToClient(OverviewPayload.TYPE, OverviewPayload.CODEC, OverviewPayload::handle));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
             LinkHole.clear();
             Factory.clear();
             Machine.clear();
         });
+        NeoForge.EVENT_BUS.addListener(Factory::click);
         NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> Smelting.clear());
     }
 

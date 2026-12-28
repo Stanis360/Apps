@@ -27,7 +27,7 @@ final class SpacePress extends Machine {
         if (lookAgain) {
             lookAgain = false;
             PressRecipe before = recipe;
-            recipe = PressRecipe.of(level, false).filter(r -> r.matches(new PressRecipe.Input(inputs()), level)).findFirst().orElse(null);
+            recipe = PressRecipe.of(level, kind).filter(r -> r.matches(new PressRecipe.Input(inputs()), level)).findFirst().orElse(null);
             if (recipe != before) {
                 progress = 0;
             }
@@ -44,7 +44,8 @@ final class SpacePress extends Machine {
             return Status.NO_POWER;
         }
         if (advance(ticks, power)) {
-            recipe.consume(items, kind.inputs);
+            recipe.consume(items, kind.inputs, 1);
+            sound(ModContent.Sounds.PRESS, 0.5f, 0.9f + level.random.nextFloat() * 0.2f);
             produce(List.of(recipe.result().copy()));
             lookAgain = true;
         }

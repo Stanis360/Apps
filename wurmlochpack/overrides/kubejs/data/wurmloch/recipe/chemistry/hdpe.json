@@ -1,0 +1,15 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "mekanism:bio_fuel",
+      "count": 6
+    }
+  ],
+  "result": {
+    "id": "mekanism:hdpe_sheet",
+    "count": 1
+  },
+  "tier": 4,
+  "machine": "chemistry_factory"
+}

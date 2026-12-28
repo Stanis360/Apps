@@ -2,7 +2,7 @@ package io.github.stanis360.wurmloch;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Drei Stellschrauben für das ganze Pack. */
+/** Stellschrauben für das ganze Pack, dazu die Geräusche für jeden Spieler einzeln. */
 public final class Config {
     private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
     public static final ModConfigSpec.DoubleValue POWER = B.comment("Faktor für den Strom aus allen Stromlöchern")
@@ -14,6 +14,13 @@ public final class Config {
     public static final ModConfigSpec.LongValue ETERNAL_ENERGY = B.comment("Strom in FE, den das Ewige Wurmloch zum Öffnen braucht")
             .defineInRange("ewiges_wurmloch_fe", 2_000_000_000_000L, 1, Long.MAX_VALUE / 4);
     public static final ModConfigSpec SPEC = B.build();
+
+    private static final ModConfigSpec.Builder C = new ModConfigSpec.Builder();
+    public static final ModConfigSpec.BooleanValue SOUNDS = C.comment("Eigene Geräusche der Wurmloch-Maschinen")
+            .define("geraeusche", true);
+    public static final ModConfigSpec.IntValue HUM = C.comment("Lautstärke vom Brummen laufender Maschinen in Prozent, 0 schaltet es aus")
+            .defineInRange("brummen", 40, 0, 100);
+    public static final ModConfigSpec CLIENT_SPEC = C.build();
 
     private Config() {}
 

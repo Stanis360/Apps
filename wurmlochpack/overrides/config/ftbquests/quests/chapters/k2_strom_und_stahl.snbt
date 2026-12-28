@@ -33,6 +33,15 @@
 					type: "xp"
 					xp: 30
 				}
+				{
+					id: "571853BF0088D9E1"
+					item: {
+						count: 1
+						id: "mekanism:raw_osmium"
+					}
+					type: "item"
+					count: 16
+				}
 			]
 			dependencies: [
 				"423DCA364BBC21C3"
@@ -70,6 +79,24 @@
 					type: "xp"
 					xp: 30
 				}
+				{
+					id: "05B1567FB9D75FB9"
+					item: {
+						count: 1
+						id: "mekanism:raw_tin"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "15254B07859FCEB9"
+					item: {
+						count: 1
+						id: "mekanism:raw_osmium"
+					}
+					type: "item"
+					count: 16
+				}
 			]
 			dependencies: [
 				"7A48015B1C90B459"
@@ -96,6 +123,24 @@
 					id: "2B879BEAAFB98D39"
 					type: "xp"
 					xp: 40
+				}
+				{
+					id: "19559613B8B18333"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "7D2A7A29F2569A89"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 32
 				}
 			]
 			dependencies: [
@@ -127,6 +172,15 @@
 				}
 				{
 					id: "2059F86E4BD027DB"
+					item: {
+						count: 1
+						id: "mekanism:ingot_steel"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0621362BD2F3C1C5"
 					item: {
 						count: 1
 						id: "minecraft:coal"
@@ -170,6 +224,24 @@
 					id: "0BA879DA1E9933F7"
 					type: "xp"
 					xp: 40
+				}
+				{
+					id: "7A7056F6BEB26B0F"
+					item: {
+						count: 1
+						id: "mekanism:basic_control_circuit"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "52060FB4EBB98747"
+					item: {
+						count: 1
+						id: "mekanism:alloy_infused"
+					}
+					type: "item"
+					count: 4
 				}
 			]
 			dependencies: [
@@ -235,6 +307,14 @@
 					type: "xp"
 					xp: 40
 				}
+				{
+					id: "2C2702BC9EE64BB3"
+					item: {
+						count: 1
+						id: "mekanism:basic_tier_installer"
+					}
+					type: "item"
+				}
 			]
 			dependencies: [
 				"73DFD4D50DF2938B"
@@ -262,6 +342,15 @@
 					id: "5DF55321938C7AE3"
 					type: "xp"
 					xp: 30
+				}
+				{
+					id: "796BECAFF89E1751"
+					item: {
+						count: 1
+						id: "mekanism:upgrade_speed"
+					}
+					type: "item"
+					count: 2
 				}
 			]
 			dependencies: [
@@ -291,6 +380,15 @@
 					type: "xp"
 					xp: 30
 				}
+				{
+					id: "3AA40C75C2F87303"
+					item: {
+						count: 1
+						id: "mekanism:basic_universal_cable"
+					}
+					type: "item"
+					count: 16
+				}
 			]
 			dependencies: [
 				"5A5E9654B62DEB0D"
@@ -318,6 +416,15 @@
 					id: "446C1E5F5D8C6D63"
 					type: "xp"
 					xp: 30
+				}
+				{
+					id: "041390DEB346A045"
+					item: {
+						count: 1
+						id: "mekanism:basic_mechanical_pipe"
+					}
+					type: "item"
+					count: 16
 				}
 			]
 			dependencies: [
@@ -347,6 +454,24 @@
 					type: "xp"
 					xp: 40
 				}
+				{
+					id: "170F2C0F87253E1B"
+					item: {
+						count: 1
+						id: "mekanism:upgrade_energy"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "12D5877B4F13016D"
+					item: {
+						count: 1
+						id: "mekanism:upgrade_speed"
+					}
+					type: "item"
+					count: 2
+				}
 			]
 			dependencies: [
 				"469D1BE5147A817B"
@@ -370,6 +495,24 @@
 					id: "08811C37AD225CB3"
 					type: "xp"
 					xp: 40
+				}
+				{
+					id: "224F5DFCA226B7A7"
+					item: {
+						count: 1
+						id: "wurmloch:mirror"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "324E7EFD6F65458D"
+					item: {
+						count: 1
+						id: "minecraft:blaze_rod"
+					}
+					type: "item"
+					count: 4
 				}
 			]
 			dependencies: [
@@ -408,7 +551,16 @@
 						id: "minecraft:amethyst_shard"
 					}
 					type: "item"
-					count: 8
+					count: 16
+				}
+				{
+					id: "7BB4D521A5794CF3"
+					item: {
+						count: 1
+						id: "ae2:certus_quartz_crystal"
+					}
+					type: "item"
+					count: 16
 				}
 			]
 			dependencies: [
@@ -441,10 +593,9 @@
 					id: "6C4ED78E2D80E8B7"
 					item: {
 						count: 1
-						id: "wurmloch:stabilizer"
+						id: "wurmloch:ring_3"
 					}
 					type: "item"
-					count: 2
 				}
 			]
 			dependencies: [
