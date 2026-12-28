@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/schwungrad_rad","art":"drehen","achse":"z","drehpunkt":[10,10,14],"tempo":150,"weg":0,"phase":0,"leuchtet":false},{"modell":"bunkerwerk:block/teil/schwungrad_kolben","art":"heben","achse":"x","drehpunkt":[18,-4,-3],"tempo":25,"weg":-6,"phase":0,"leuchtet":false}]

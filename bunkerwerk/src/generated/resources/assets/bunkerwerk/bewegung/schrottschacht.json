@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/schrottschacht_seilrad","art":"schwenken","achse":"x","drehpunkt":[8,28,8],"tempo":9,"weg":180,"phase":0,"leuchtet":false},{"modell":"bunkerwerk:block/teil/schrottschacht_greifer","art":"heben","achse":"y","drehpunkt":[8,8,8],"tempo":9,"weg":-15,"phase":0,"leuchtet":false}]

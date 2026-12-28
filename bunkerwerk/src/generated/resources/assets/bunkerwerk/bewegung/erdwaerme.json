@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/erdwaerme_laeufer","art":"drehen","achse":"x","drehpunkt":[-1,0,-2],"tempo":360,"weg":0,"phase":0,"leuchtet":false},{"modell":"bunkerwerk:block/teil/erdwaerme_dampf","art":"fest","achse":"y","drehpunkt":[19,24,18],"tempo":90,"weg":0,"phase":0,"leuchtet":false}]
