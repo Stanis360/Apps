@@ -31,7 +31,7 @@ public record Wings(int stage, double metres, int look, int off, int tried, bool
             Codec.BOOL.optionalFieldOf("hidden", false).forGetter(Wings::hidden),
             GlobalPos.CODEC.optionalFieldOf("home").forGetter(Wings::home)).apply(i, Wings::new));
     public static final Wings NONE = new Wings(0, 0, 0, 0, 0, false, Optional.empty());
-    public static final Wings FLUFF = NONE.withStage(1);
+    public static final Wings FLUFF = new Wings(1, 0, Look.FIRST.ordinal(), 0, 0, false, Optional.empty());
 
     public static Wings of(Player player) {
         return player.getData(Content.WORN);

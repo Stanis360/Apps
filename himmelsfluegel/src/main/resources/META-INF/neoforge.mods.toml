@@ -8,8 +8,11 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "Stanis360"
 description = '''
-Flügel, die mit jedem geflogenen Kilometer wachsen: frei fliegen, Boost, Rolle, Sturzflug und Heimflug, in drei Arten zum Umschalten.
+Flügel, die mit jedem geflogenen Kilometer wachsen: frei fliegen, Dash, Boost, Sturzflug und Heimflug, in vier Arten zum Umschalten.
 '''
+
+[[mixins]]
+config = "himmelsfluegel.mixins.json"
 
 [[dependencies.himmelsfluegel]]
 modId = "neoforge"

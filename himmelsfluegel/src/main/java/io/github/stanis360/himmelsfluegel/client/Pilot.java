@@ -1,11 +1,14 @@
 package io.github.stanis360.himmelsfluegel.client;
 
+import io.github.stanis360.himmelsfluegel.WingConfig;
 import io.github.stanis360.himmelsfluegel.logic.Mode;
 import io.github.stanis360.himmelsfluegel.logic.Trick;
 import io.github.stanis360.himmelsfluegel.logic.WingMath;
 import io.github.stanis360.himmelsfluegel.net.WingAction;
 import io.github.stanis360.himmelsfluegel.net.WingAction.Op;
+import io.github.stanis360.himmelsfluegel.wings.Dash;
 import io.github.stanis360.himmelsfluegel.wings.Flight;
+import io.github.stanis360.himmelsfluegel.wings.Wearing;
 import io.github.stanis360.himmelsfluegel.wings.Wings;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.Input;
@@ -18,22 +21,32 @@ import net.neoforged.neoforge.network.PacketDistributor;
 final class Pilot {
     private static final double HOVER_SPEED = 0.2;
     private static final double DIVE_SPEED = 3.2;
-    private static final double ROLL_SPEED = 1.35;
     private static final int DOUBLE_TAP = 7;
+    private static final int ORDER_TICKS = 5;
     static int ticks;
     /** So lange wird schon die Taste für den Heimflug gehalten. */
     static int homeHeld;
     static double speed;
     static double speedBefore;
+    /** Springt beim Dash auf 1 und klingt ab, für Sichtfeld und Tempostreifen. */
+    static float kick;
+    static float kickBefore;
 
     private static Vec3 velocity = Vec3.ZERO;
     private static int flaps;
     private static boolean jumped;
     private static boolean both;
-    private static int lastSide;
-    private static int tapSide;
+    /** Vor, zurück, links, rechts: was gerade gedrückt ist, was zuletzt getippt wurde und wie lange das her ist. */
+    private static boolean[] down = new boolean[4];
+    private static int tapDown = -1;
     private static int tapAge = 100;
-    private static Vec3 rollWay = Vec3.ZERO;
+    private static int orderForward;
+    private static int orderSide;
+    private static int orderUp;
+    private static int orderAge = 100;
+    private static Vec3 dashWay = Vec3.ZERO;
+    /** Nach dem Dash geht es im Schweben weiter. */
+    private static boolean hoverAgain;
 
     private Pilot() {}
 
@@ -41,6 +54,8 @@ final class Pilot {
         velocity = Vec3.ZERO;
         homeHeld = 0;
         speed = speedBefore = 0;
+        kick = kickBefore = 0;
+        hoverAgain = false;
     }
 
     private static void enter(Flight flight, Mode mode) {
@@ -64,20 +79,26 @@ final class Pilot {
         Input input = player.input;
         boolean jumpPressed = input.jumping && !jumped;
         jumped = input.jumping;
-        int side = input.leftImpulse > 0.1f ? 1 : input.leftImpulse < -0.1f ? -1 : 0;
-        boolean tapped = false;
         tapAge++;
-        if (side != lastSide && side != 0) {
-            tapped = side == tapSide && tapAge <= DOUBLE_TAP;
-            tapSide = side;
-            tapAge = 0;
+        boolean tapped = tapped(input);
+        boolean dashKey = false;
+        while (HimmelsfluegelClient.DASH.consumeClick()) {
+            dashKey = true;
         }
-        lastSide = side;
 
         if (player.getAbilities().flying) {
-            fly(player, wings, flight, input, tapped ? side : 0);
+            if (dashKey) {
+                int up = input.jumping == input.shiftKeyDown ? 0 : input.jumping ? 1 : -1;
+                order(both(input.up, input.down), both(input.left, input.right), up);
+            } else if (tapped && WingConfig.DOUBLE_TAP.get() && flight.mode != Mode.HOVER) {
+                // Beim Schweben baut man, da soll kein Doppeltipp einen wegstoßen.
+                order(tapDown == 0 ? 1 : tapDown == 1 ? -1 : 0, tapDown == 2 ? 1 : tapDown == 3 ? -1 : 0, 0);
+            }
+            fly(player, wings, flight, input);
         } else {
             both = false;
+            hoverAgain = false;
+            orderAge = ORDER_TICKS + 1;
             if (player.mayFly()) {
                 enter(flight, Mode.NONE);
             } else {
@@ -86,28 +107,72 @@ final class Pilot {
         }
     }
 
-    private static void fly(LocalPlayer player, Wings wings, Flight flight, Input input, int roll) {
+    private static int both(boolean plus, boolean minus) {
+        return plus == minus ? 0 : plus ? 1 : -1;
+    }
+
+    /** Ob gerade eine Bewegungstaste zum zweiten Mal kurz nacheinander gedrückt wurde, {@link #tapDown} sagt welche. */
+    private static boolean tapped(Input input) {
+        boolean[] now = {input.up, input.down, input.left, input.right};
+        boolean twice = false;
+        for (int i = 0; i < now.length; i++) {
+            if (now[i] && !down[i]) {
+                twice = i == tapDown && tapAge <= DOUBLE_TAP;
+                tapDown = i;
+                // Ein dritter Tipp zählt neu.
+                tapAge = twice ? 100 : 0;
+            }
+        }
+        down = now;
+        return twice;
+    }
+
+    /** Merkt den gewünschten Dash kurz vor, falls der vorige noch läuft. */
+    private static void order(int forward, int side, int up) {
+        orderForward = forward;
+        orderSide = side;
+        orderUp = up;
+        orderAge = 0;
+    }
+
+    private static void startDash(LocalPlayer player, Flight flight) {
+        orderAge = ORDER_TICKS + 1;
+        hoverAgain = flight.mode == Mode.HOVER;
+        dashWay = Dash.way(player.getYRot(), player.getXRot(), orderForward, orderSide, orderUp);
+        velocity = player.getDeltaMovement();
+        Mode mode = Dash.mode(orderForward, orderSide);
+        flight.dash(mode);
+        PacketDistributor.sendToServer(new WingAction(Op.MODE, mode.ordinal()));
+        Wearing.dashSound(player);
+        kick = 1;
+    }
+
+    private static void fly(LocalPlayer player, Wings wings, Flight flight, Input input) {
         boolean pressed = input.jumping && input.shiftKeyDown;
         boolean toggled = pressed && !both;
         both = pressed;
-        if (flight.mode.rolls()) {
-            if (flight.modeTicks <= WingMath.ROLL_TICKS) {
-                double fade = 1 - (double) flight.modeTicks / (WingMath.ROLL_TICKS + 2);
-                player.setDeltaMovement(velocity.scale(0.6).add(rollWay.scale(ROLL_SPEED * fade)));
-                return;
-            }
+        boolean stuck = flight.mode.dashes() && flight.modeTicks > 1 && player.horizontalCollision && player.position().distanceToSqr(player.xo, player.yo, player.zo) < 0.01;
+        if (flight.mode.dashes() && (flight.modeTicks > WingMath.DASH_TICKS || stuck)) {
             enter(flight, Mode.NONE);
         }
-        if (roll != 0 && wings.uses(Trick.ROLL) && flight.rollCooldown == 0) {
-            float yaw = player.getYRot() * Mth.DEG_TO_RAD;
-            rollWay = new Vec3(Mth.cos(yaw) * roll, 0, Mth.sin(yaw) * roll);
-            velocity = player.getDeltaMovement();
-            flight.rollCooldown = WingMath.ROLL_COOLDOWN;
-            enter(flight, roll > 0 ? Mode.ROLL_LEFT : Mode.ROLL_RIGHT);
-            return;
+        if (orderAge <= ORDER_TICKS) {
+            orderAge++;
+            if (wings.uses(Trick.DASH) && flight.dashCooldown == 0 && flight.dashes >= 1) {
+                startDash(player, flight);
+            }
         }
         boolean fast = wings.uses(Trick.BOOST) && Minecraft.getInstance().options.keySprint.isDown() && input.forwardImpulse > 0 && flight.windy();
+        if (flight.mode.dashes()) {
+            // Wer dabei weiter Boost hält, behält sein Tempo, sonst läuft der alte Schwung langsam aus.
+            velocity = fast ? velocity.lerp(player.getLookAngle().scale(WingMath.boostSpeed(wings.stage()) / 20), 0.16) : velocity.scale(0.95);
+            if (player.horizontalCollision) {
+                velocity = new Vec3(velocity.x * 0.3, velocity.y, velocity.z * 0.3);
+            }
+            player.setDeltaMovement(Dash.step(velocity, dashWay, wings.stage(), flight.modeTicks));
+            return;
+        }
         if (fast) {
+            hoverAgain = false;
             boolean dive = wings.uses(Trick.DIVE) && input.shiftKeyDown && !input.jumping;
             if (!flight.mode.usesWind()) {
                 velocity = player.getDeltaMovement();
@@ -122,7 +187,8 @@ final class Pilot {
             player.setDeltaMovement(velocity);
             return;
         }
-        boolean hover = flight.mode == Mode.HOVER;
+        boolean hover = flight.mode == Mode.HOVER || hoverAgain;
+        hoverAgain = false;
         if (toggled && wings.uses(Trick.HOVER)) {
             hover = !hover;
         }
@@ -169,6 +235,8 @@ final class Pilot {
     static void after(LocalPlayer player, boolean homeDown) {
         ticks++;
         speedBefore = speed;
+        kickBefore = kick;
+        kick = kick < 0.02f ? 0 : kick * 0.82f;
         double now = player.position().distanceTo(new Vec3(player.xo, player.yo, player.zo)) * 20;
         speed += ((now > 200 ? 0 : now) - speed) * 0.3;
         Wings wings = Wings.of(player);

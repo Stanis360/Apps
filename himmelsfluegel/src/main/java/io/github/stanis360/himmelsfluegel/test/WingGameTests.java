@@ -3,44 +3,56 @@ package io.github.stanis360.himmelsfluegel.test;
 import com.mojang.authlib.GameProfile;
 import io.github.stanis360.himmelsfluegel.Content;
 import io.github.stanis360.himmelsfluegel.Himmelsfluegel;
+import io.github.stanis360.himmelsfluegel.logic.Look;
 import io.github.stanis360.himmelsfluegel.logic.Mode;
 import io.github.stanis360.himmelsfluegel.logic.Trick;
 import io.github.stanis360.himmelsfluegel.logic.WingMath;
 import io.github.stanis360.himmelsfluegel.net.WingAction;
 import io.github.stanis360.himmelsfluegel.net.WingAction.Op;
+import io.github.stanis360.himmelsfluegel.wings.Dash;
 import io.github.stanis360.himmelsfluegel.wings.Flight;
 import io.github.stanis360.himmelsfluegel.wings.Growth;
 import io.github.stanis360.himmelsfluegel.wings.Wearing;
 import io.github.stanis360.himmelsfluegel.wings.Wings;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.network.Connection;
 import net.minecraft.network.PacketSendListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -248,17 +260,173 @@ public final class WingGameTests {
         helper.succeed();
     }
 
+    static boolean blocks(ServerPlayer player, DamageSource source) {
+        return CommonHooks.onEntityIncomingDamage(player, new DamageContainer(source, 5));
+    }
+
+    /** Der Dash zur Seite ist ab Stufe 4 eine Rolle. */
     @GameTest(template = "empty")
-    public static void nothingHitsARoll(GameTestHelper helper) {
+    public static void nothingHitsASidewaysDash(GameTestHelper helper) {
         ServerPlayer player = flying(helper, 4);
-        mode(player, Mode.ROLL_LEFT);
-        helper.assertTrue(CommonHooks.onEntityIncomingDamage(player, new net.neoforged.neoforge.common.damagesource.DamageContainer(player.damageSources().generic(), 5)), "Treffer abgewehrt");
-        helper.assertFalse(CommonHooks.onEntityIncomingDamage(player, new net.neoforged.neoforge.common.damagesource.DamageContainer(player.damageSources().fellOutOfWorld(), 5)), "das Nichts bleibt gefährlich");
-        ticks(player, WingMath.ROLL_TICKS + 1);
+        ticks(player, 1);
+        mode(player, Mode.DASH_LEFT);
+        helper.assertTrue(blocks(player, player.damageSources().generic()), "Treffer abgewehrt");
+        helper.assertFalse(blocks(player, player.damageSources().fellOutOfWorld()), "das Nichts bleibt gefährlich");
+        ticks(player, WingMath.DASH_TICKS + 1);
+        helper.assertFalse(blocks(player, player.damageSources().generic()), "danach wieder verwundbar");
+        ticks(player, 5);
         helper.assertTrue(is(player, Mode.NONE), "vorbei");
-        mode(player, Mode.ROLL_RIGHT);
-        helper.assertTrue(is(player, Mode.NONE), "nicht ohne Pause");
-        helper.assertFalse(CommonHooks.onEntityIncomingDamage(player, new net.neoforged.neoforge.common.damagesource.DamageContainer(player.damageSources().generic(), 5)), "danach wieder verwundbar");
+        mode(player, Mode.DASH_FORWARD);
+        helper.assertTrue(is(player, Mode.DASH_FORWARD) && !blocks(player, player.damageSources().generic()), "nach vorn schützt nichts");
+        ServerPlayer young = flying(helper, 3);
+        ticks(young, 1);
+        mode(young, Mode.DASH_RIGHT);
+        helper.assertTrue(is(young, Mode.DASH_RIGHT) && !blocks(young, young.damageSources().generic()), "Stufe 3 rollt noch nicht");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void dashNeedsStageFlightAndSwitch(GameTestHelper helper) {
+        ServerPlayer fluff = flying(helper, 1);
+        ticks(fluff, 1);
+        mode(fluff, Mode.DASH_FORWARD);
+        helper.assertTrue(is(fluff, Mode.NONE), "Stufe 1 kann das nicht");
+        ServerPlayer player = flying(helper, 2);
+        ticks(player, 1);
+        player.getAbilities().flying = false;
+        mode(player, Mode.DASH_FORWARD);
+        helper.assertTrue(is(player, Mode.NONE), "nur im Flug");
+        player.getAbilities().flying = true;
+        new WingAction(Op.TOGGLE, Trick.DASH.ordinal()).run(player);
+        mode(player, Mode.DASH_FORWARD);
+        helper.assertTrue(is(player, Mode.NONE), "ausgeschaltet");
+        new WingAction(Op.TOGGLE, Trick.DASH.ordinal()).run(player);
+        mode(player, Mode.DASH_FORWARD);
+        helper.assertTrue(is(player, Mode.DASH_FORWARD), "eingeschaltet");
+        new WingAction(Op.TOGGLE, Trick.ROLL.ordinal()).run(player);
+        helper.assertValueEqual(Wings.of(player).off(), 0, "die Rolle hat keinen Schalter mehr");
+        helper.succeed();
+    }
+
+    /** So oft hintereinander wie es Ladungen gibt, dann erst wieder nach dem Nachladen. */
+    @GameTest(template = "empty")
+    public static void dashChargesRunOutAndRefill(GameTestHelper helper) {
+        for (int stage = 2; stage <= WingMath.STAGES; stage++) {
+            ServerPlayer player = flying(helper, stage);
+            ticks(player, 1);
+            mode(player, Mode.DASH_FORWARD);
+            mode(player, Mode.NONE);
+            mode(player, Mode.DASH_BACK);
+            helper.assertTrue(is(player, Mode.NONE), "nicht zwei auf einmal");
+            // Die erste lädt inzwischen schon wieder, deshalb für das Zählen auf Null.
+            Flight.of(player).dashes = WingMath.dashCharges(stage) - 1;
+            for (int i = 1; i < WingMath.dashCharges(stage); i++) {
+                ticks(player, WingMath.DASH_COOLDOWN);
+                mode(player, i % 2 == 0 ? Mode.DASH_LEFT : Mode.DASH_BACK);
+                helper.assertTrue(Flight.of(player).mode.dashes(), "Stufe " + stage + ", Dash " + (i + 1));
+                mode(player, Mode.NONE);
+            }
+            Flight.of(player).dashes = 0;
+            ticks(player, WingMath.DASH_COOLDOWN);
+            mode(player, Mode.DASH_FORWARD);
+            helper.assertTrue(is(player, Mode.NONE), "leer");
+            ticks(player, Math.round(1 / WingMath.dashGain(stage)));
+            mode(player, Mode.DASH_FORWARD);
+            helper.assertTrue(is(player, Mode.DASH_FORWARD), "eine nachgeladen");
+            ticks(player, 200);
+            helper.assertValueEqual(Flight.of(player).dashes, (float) WingMath.dashCharges(stage), "voll, aber nicht mehr");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void dashGoesWhereYouPress(GameTestHelper helper) {
+        // Blick nach Süden, 90 Grad Neigung hieße senkrecht nach unten.
+        Vec3 ahead = Dash.way(0, 30, 1, 0, 0);
+        helper.assertTrue(ahead.z > 0.8 && ahead.y < -0.4, "nach vorn in Blickrichtung: " + ahead);
+        helper.assertTrue(Dash.way(0, 30, -1, 0, 0).distanceTo(new Vec3(0, 0, -1)) < 1e-3, "zurück waagerecht");
+        helper.assertTrue(Dash.way(0, 30, 0, 1, 0).distanceTo(new Vec3(1, 0, 0)) < 1e-3, "links waagerecht");
+        helper.assertTrue(Dash.way(0, 30, 0, 0, 0).distanceTo(ahead) < 1e-6, "ohne Taste nach vorn");
+        helper.assertTrue(Math.abs(Dash.way(20, 10, 1, -1, 1).length() - 1) < 1e-6, "schräg nicht schneller");
+        helper.assertTrue(Dash.mode(1, 1) == Mode.DASH_LEFT && Dash.mode(1, 0) == Mode.DASH_FORWARD && Dash.mode(-1, 0) == Mode.DASH_BACK && Dash.mode(0, -1) == Mode.DASH_RIGHT, "Art");
+        helper.succeed();
+    }
+
+    /** Der stärkste Dash, mit vollem Boost im Rücken, gegen dünne Wände. Dazu die Grenze, ab der Minecraft jemanden zurücksetzt. */
+    @GameTest(template = "empty")
+    public static void noDashThroughWalls(GameTestHelper helper) {
+        for (Block wall : new Block[] {Blocks.STONE, Blocks.GLASS_PANE, Blocks.IRON_BARS}) {
+            for (BlockPos pos : BlockPos.betweenClosed(new BlockPos(10, 0, 0), new BlockPos(10, 15, 15))) {
+                helper.setBlock(pos, wall);
+            }
+            for (int side = -1; side <= 1; side++) {
+                for (double gap = 0; gap < 4; gap += 0.37) {
+                    ServerPlayer player = flying(helper, WingMath.STAGES);
+                    player.setPos(helper.absoluteVec(new Vec3(8.5 - gap, 5, 8)));
+                    Vec3 east = helper.absoluteVec(new Vec3(1, 0, 0)).subtract(helper.absoluteVec(Vec3.ZERO));
+                    float yaw = (float) Math.toDegrees(Math.atan2(-east.x, east.z));
+                    Vec3 way = Dash.way(yaw, 0, 1, side, 0);
+                    Vec3 momentum = way.scale(WingMath.boostSpeed(WingMath.STAGES) / 20);
+                    double farthest = 0;
+                    for (int tick = 0; tick <= WingMath.DASH_TICKS; tick++) {
+                        Vec3 step = Dash.step(momentum, way, WingMath.STAGES, tick);
+                        // Darüber meldet der Server "moved too quickly".
+                        helper.assertTrue(step.lengthSqr() < 100, "zu schnell: " + step.length());
+                        player.move(MoverType.PLAYER, step);
+                        Vec3 at = helper.relativeVec(player.position());
+                        if (at.z < 0.5 || at.z > 15.5) {
+                            // Schräg an der Wand entlang und um ihr Ende herum, das ist erlaubt.
+                            break;
+                        }
+                        farthest = Math.max(farthest, at.x);
+                    }
+                    helper.assertTrue(farthest > 9 && farthest < 10.5, wall + " bei Abstand " + gap + ": " + farthest);
+                }
+            }
+        }
+        helper.succeed();
+    }
+
+    /** Nach einem Ruckler kommen viele Bewegungen auf einmal an. Beim Dash darf der Server deshalb niemanden zurücksetzen, sonst schon. */
+    @GameTest(template = "empty")
+    public static void lagDoesNotPullADashBack(GameTestHelper helper) {
+        for (boolean dash : new boolean[] {true, false}) {
+            ServerPlayer player = flying(helper, WingMath.STAGES);
+            // Alles in einem Abschnitt, denn die Welt kennt diesen Spieler nicht und könnte ihn nicht umtragen.
+            player.setPos(player.getX(), (Math.floorDiv(player.getBlockY(), 16) + 1) * 16 + 1, player.getZ());
+            player.setLastSectionPos(SectionPos.of(player));
+            // Im allerersten Tick prüft Minecraft noch nicht.
+            player.connection.tick();
+            player.connection.resetPosition();
+            ticks(player, 1);
+            if (dash) {
+                mode(player, Mode.DASH_FORWARD);
+            }
+            Vec3 from = player.position();
+            for (int i = 1; i <= 6; i++) {
+                player.connection.handleMovePlayer(new ServerboundMovePlayerPacket.Pos(from.x, from.y + i * 1.7, from.z, false));
+            }
+            double way = player.getY() - from.y;
+            helper.assertTrue(dash ? Math.abs(way - 10.2) < 0.01 : way < 9, (dash ? "Dash: " : "ohne: ") + way);
+        }
+        helper.succeed();
+    }
+
+    /** Neue Flügel sehen nach Technik aus, gespeicherte behalten ihr Aussehen. */
+    @GameTest(template = "empty")
+    public static void looksOfOldWingsStay(GameTestHelper helper) throws Exception {
+        helper.assertTrue(Wings.of(Content.ITEM.toStack()).style() == Look.TECH, "neu");
+        String[] saved = {"{stage:3}", "{stage:3,look:1}", "{stage:3,look:2,off:16}", "{stage:3,look:3}"};
+        for (int i = 0; i < saved.length; i++) {
+            Wings wings = Wings.CODEC.parse(NbtOps.INSTANCE, TagParser.parseTag(saved[i])).getOrThrow();
+            helper.assertValueEqual(wings.style(), Look.values()[i], "Aussehen");
+            helper.assertTrue(wings.uses(Trick.DASH), "Dash geht auch mit alten Schaltern");
+        }
+        ServerPlayer player = player(helper, 1);
+        for (int look = 0; look < 4; look++) {
+            new WingAction(Op.LOOK, look).run(player);
+        }
+        helper.assertValueEqual(Wings.of(player).tried(), 0b1111, "alle getragen");
         helper.succeed();
     }
 
@@ -369,6 +537,9 @@ public final class WingGameTests {
     @GameTest(template = "empty")
     public static void recipeWorks(GameTestHelper helper) {
         var recipe = helper.getLevel().getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath(Himmelsfluegel.ID, "wings"));
+        var grid = CraftingInput.of(3, 3, List.of(new ItemStack(Items.IRON_INGOT), new ItemStack(Items.REDSTONE), new ItemStack(Items.IRON_INGOT),
+                new ItemStack(Items.IRON_INGOT), new ItemStack(Items.PAPER), new ItemStack(Items.IRON_INGOT), new ItemStack(Items.COPPER_INGOT), ItemStack.EMPTY, new ItemStack(Items.COPPER_INGOT)));
+        helper.assertTrue(helper.getLevel().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, helper.getLevel()).filter(r -> r.value().assemble(grid, helper.getLevel().registryAccess()).is(Content.ITEM.get())).isPresent(), "aus Dingen vom Anfang");
         helper.assertTrue(recipe.isPresent() && recipe.get().value().getResultItem(helper.getLevel().registryAccess()).is(Content.ITEM.get()), "Rezept");
         helper.succeed();
     }

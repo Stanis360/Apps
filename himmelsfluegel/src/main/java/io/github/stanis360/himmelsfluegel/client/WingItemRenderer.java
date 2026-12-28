@@ -31,7 +31,7 @@ final class WingItemRenderer extends BlockEntityWithoutLevelRenderer implements 
         pose.pushPose();
         pose.translate(0.5, 0.52, 0.5);
         pose.scale(size, size, size);
-        WingPainter.draw(pose, buffers, light, wings.style(), stage, SHOWN, Pilot.ticks);
+        WingPainter.draw(pose, buffers, light, wings.style(), stage, SHOWN, Pilot.ticks, 0);
         pose.popPose();
     }
 }

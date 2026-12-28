@@ -14,10 +14,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
-/** Der Windbogen neben dem Fadenkreuz, Tempostreifen am Rand und der Ring für den Heimflug. */
+/** Der Windbogen neben dem Fadenkreuz, die Dashes darunter, Tempostreifen am Rand und der Ring für den Heimflug. */
 final class Hud {
     private static final int DOTS = 24;
     private static float shown;
+    private static float dashShown;
 
     private Hud() {}
 
@@ -37,12 +38,12 @@ final class Hud {
         float cy = g.guiHeight() / 2f;
         boolean busy = flight.mode.usesWind() || flight.mode == Mode.HOVER || flight.wind < 0.999f && wings.knows(Trick.BOOST);
         shown = Mth.clamp(shown + (busy ? 0.12f : -0.04f) * delta.getRealtimeDeltaTicks(), 0, 1);
-        if (flight.mode.usesWind()) {
-            streaks(g, (float) Mth.clamp((Mth.lerp(partial, Pilot.speedBefore, Pilot.speed) - 25) / 45, 0, 1));
-        }
+        float kick = Mth.lerp(partial, Pilot.kickBefore, Pilot.kick);
+        streaks(g, Math.max(kick * 0.7f, flight.mode.usesWind() ? (float) Mth.clamp((Mth.lerp(partial, Pilot.speedBefore, Pilot.speed) - 25) / 45, 0, 1) : 0));
+        dashes(g, cx, cy, wings, flight, delta.getRealtimeDeltaTicks());
         if (shown > 0.05f) {
             int color = flight.spent ? 0xE0603C : 0x7FD4F2;
-            arc(g, cx, cy, -48, 44, flight.wind, color, shown);
+            arc(g, cx, cy, -48, 44, DOTS, flight.wind, color, shown);
             if (flight.mode == Mode.HOVER) {
                 g.drawString(minecraft.font, Component.translatable("gui.himmelsfluegel.trick.hover"), (int) cx + 33, (int) cy - 4, Math.max(5, (int) (255 * shown)) << 24 | 0xBFEAFF, true);
             } else if (flight.mode.usesWind()) {
@@ -53,16 +54,31 @@ final class Hud {
         }
         if (Pilot.homeHeld > 2) {
             float part = (Pilot.homeHeld + partial) / WingMath.HOME_HOLD_TICKS;
-            arc(g, cx, cy, 132, 228, part, 0xFFC95A, 1);
+            arc(g, cx, cy, 132, 228, DOTS, part, 0xFFC95A, 1);
             Component text = Component.translatable("gui.himmelsfluegel.homeward");
             g.drawString(minecraft.font, text, (int) cx - 33 - minecraft.font.width(text), (int) cy - 4, 0xFFFFD98A, true);
         }
     }
 
-    private static void arc(GuiGraphics g, float cx, float cy, float from, float to, float part, int color, float alpha) {
-        for (int i = 0; i < DOTS; i++) {
+    /** Unter dem Fadenkreuz je Ladung ein kurzer Bogen. Sind alle voll, verschwinden sie nach und nach. */
+    private static void dashes(GuiGraphics g, float cx, float cy, Wings wings, Flight flight, float ticks) {
+        int max = WingMath.dashCharges(wings.stage());
+        boolean loading = wings.uses(Trick.DASH) && flight.dashes < max;
+        dashShown = Mth.clamp(dashShown + (loading ? 0.25f : -0.05f) * ticks, 0, 1);
+        if (dashShown <= 0.05f || max == 0) {
+            return;
+        }
+        for (int i = 0; i < max; i++) {
+            float middle = 90 + ((max - 1) / 2f - i) * 26;
+            float part = Mth.clamp(flight.dashes - i, 0, 1);
+            arc(g, cx, cy, middle - 7, middle + 7, 5, part, part >= 1 ? 0x3FE0FF : 0x9FB4C2, dashShown);
+        }
+    }
+
+    private static void arc(GuiGraphics g, float cx, float cy, float from, float to, int dots, float part, int color, float alpha) {
+        for (int i = 0; i < dots; i++) {
             // Der Bogen füllt sich von unten nach oben.
-            float t = i / (DOTS - 1f);
+            float t = i / (dots - 1f);
             float angle = Mth.lerp(t, from, to) * Mth.DEG_TO_RAD;
             boolean full = 1 - t < part || part >= 0.999f;
             g.pose().pushPose();

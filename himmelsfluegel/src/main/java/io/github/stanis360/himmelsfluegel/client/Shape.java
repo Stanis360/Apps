@@ -11,9 +11,10 @@ import java.util.Random;
  * Gebogen und bewegt wird er erst beim Zeichnen.
  *
  * @param span    Breite eines Flügels in Pixeln
+ * @param jets    Düsen der Technik-Flügel: x, y, z und Breite. Das Schubfeuer dazu malt WingPainter
  * @param membrane Breite und Höhe der Flughaut in Pixeln und wie weit sie nach unten reicht, oder null
  */
-record Shape(List<Bar> bars, List<Bar> middle, float span, float[] membrane) {
+record Shape(List<Bar> bars, List<Bar> middle, List<float[]> jets, float span, float[] membrane) {
     /** Ein Stab von (x0, y0) nach (x1, y1). {@code glow} leuchtet von selbst. */
     record Bar(float x0, float y0, float x1, float y1, float width, float depth, float z0, float z1, int color, boolean glow) {}
 
@@ -41,6 +42,7 @@ record Shape(List<Bar> bars, List<Bar> middle, float span, float[] membrane) {
         private final Random random = new Random(11);
         private final List<Bar> bars = new ArrayList<>();
         private final List<Bar> middle = new ArrayList<>();
+        private final List<float[]> jets = new ArrayList<>();
         private float[] membrane;
 
         Builder(int stage) {
@@ -52,12 +54,13 @@ record Shape(List<Bar> bars, List<Bar> middle, float span, float[] membrane) {
                 case FEATHER -> feather();
                 case STAR -> star();
                 case LIVING -> living();
+                case TECH -> tech();
             }
             float span = 0;
             for (Bar bar : bars) {
                 span = Math.max(span, Math.max(bar.x0, bar.x1));
             }
-            return new Shape(List.copyOf(bars), List.copyOf(middle), span, membrane);
+            return new Shape(List.copyOf(bars), List.copyOf(middle), List.copyOf(jets), span, membrane);
         }
 
         private void bar(double x0, double y0, double x1, double y1, double w, double d, double z0, double z1, int color, boolean glow) {
@@ -233,6 +236,98 @@ record Shape(List<Bar> bars, List<Bar> middle, float span, float[] membrane) {
                 bar(x + dx * cut[0], y + dy * cut[0], x + dx * cut[1], y + dy * cut[1], width * cut[2], width * cut[2] * 0.6, z, c, true);
             }
             bar(x + dx * 0.2, y + dy * 0.2, x + dx * 0.8, y + dy * 0.8, width * 0.3, width * 0.72, z, 0xE6FDFF, true);
+        }
+
+        // ------------------------------------------------------------ Technik: weiße Platten, Lichtkanten, Hartlicht
+
+        private static final int WHITE = 0xF7FAFC;
+        private static final int PALE = 0xDCE4EA;
+        private static final int STEEL = 0x8796A3;
+        private static final int SHADE = 0x3B4752;
+        private static final int CYAN = 0x2FD8F5;
+        private static final int LIGHT = 0xC8F7FF;
+        private static final double[][] BOOM = {{3, 2, 2, 1}, {5, 4, 5, 2}, {8, 6, 8, 3}, {10, 8, 12, 3}, {12, 10, 16, 4}};
+        private static final int[] BLADES = {2, 3, 4, 5, 6};
+        private static final double[] BLADE_LENGTH = {7, 13, 20, 28, 37};
+        private static final double[] BLADE_WIDTH = {2.6, 3.3, 4.2, 5, 5.8};
+
+        private void tech() {
+            int i0 = stage - 1;
+            double[] boom = BOOM[i0];
+            double ex = 2 + boom[0];
+            double ey = boom[1];
+            double wx = ex + boom[2];
+            double wy = ey + boom[3];
+            int n = BLADES[i0];
+            for (int i = 0; i < n; i++) {
+                double t = i / (double) (n - 1);
+                double x = lerp(wx, 3.5, t);
+                double y = x > ex ? lerp(ey, wy, (x - ex) / (wx - ex)) : lerp(0, ey, (x - 2) / (ex - 2));
+                blade(x, y, lerp(20, -84, Math.pow(t, 0.85)), BLADE_LENGTH[i0] * lerp(1, 0.48, t), BLADE_WIDTH[i0] * lerp(1, 0.85, t), 0.4 + t * 1.4);
+            }
+            double thick = 1.3 + stage * 0.35;
+            strut(1, -0.5, ex, ey, thick);
+            strut(ex, ey, wx, wy, thick);
+            for (double[] joint : new double[][] {{ex, ey}, {wx, wy}}) {
+                double w = thick * 1.35;
+                bar(joint[0] - w / 2, joint[1], joint[0] + w / 2, joint[1], w, w * 1.15, 2.4, STEEL, false);
+                bar(joint[0] - w / 4, joint[1], joint[0] + w / 4, joint[1], w * 0.5, w * 1.35, 2.4, CYAN, true);
+            }
+            jet(ex, ey - thick * 0.8, 3.2, thick * 0.8);
+            if (stage > 2) {
+                jet((ex + wx) / 2, (ey + wy) / 2 - thick * 0.8, 3.2, thick * 0.75);
+            }
+            // Rückenplatte
+            double w = 3.6 + stage * 0.35;
+            center(0, -3.6, 0, 3.6, w, 1.4, 0.7, WHITE, false);
+            center(0, 2.2, 0, 4.3, w * 0.66, 1.2, 0.7, PALE, false);
+            center(0, -3.2, 0, -1.8, w * 1.12, 1.1, 0.7, STEEL, false);
+            center(-w / 2, -2.9, -w / 2, 2.9, 0.35, 1, 1, CYAN, true);
+            center(w / 2, -2.9, w / 2, 2.9, 0.35, 1, 1, CYAN, true);
+            center(0, -0.9, 0, 0.9, 1.8, 2, 0.9, SHADE, false);
+            center(0, -0.6, 0, 0.6, 1.2, 2.3, 0.95, stage > 3 ? LIGHT : CYAN, true);
+        }
+
+        private void strut(double x0, double y0, double x1, double y1, double thick) {
+            bar(x0, y0, x1, y1, thick, thick, 2.4, WHITE, false);
+            bar(x0, y0, x1, y1, thick * 0.45, thick * 1.12, 2.4, PALE, false);
+            bar(lerp(x0, x1, 0.15), lerp(y0, y1, 0.15) + thick * 0.55, lerp(x0, x1, 0.85), lerp(y0, y1, 0.85) + thick * 0.55, 0.4, 0.7, 2.4, CYAN, true);
+        }
+
+        /** Eine kantige Platte mit Lichtkante. Hinter einer Fuge folgt eine zweite, davor schwebt ein Stück Hartlicht. */
+        private void blade(double x, double y, double degrees, double length, double width, double z) {
+            double ux = Math.cos(Math.toRadians(degrees));
+            double uy = Math.sin(Math.toRadians(degrees));
+            // Die Kante, die im Wind liegt
+            double ex = -uy * width * 0.5;
+            double ey = ux * width * 0.5;
+            piece(x, y, ux, uy, length, 0, 0.1, 0, 0, width * 0.55, 0.9, z, STEEL, false);
+            piece(x, y, ux, uy, length, 0.08, 0.5, 0, 0, width, 0.7, z, WHITE, false);
+            piece(x, y, ux, uy, length, 0.14, 0.42, -ex * 0.25, -ey * 0.25, width * 0.4, 1, z, PALE, false);
+            piece(x, y, ux, uy, length, 0.53, 0.72, 0, 0, width * 0.86, 0.6, z, WHITE, false);
+            piece(x, y, ux, uy, length, 0.72, 0.8, ex * 0.2, ey * 0.2, width * 0.62, 0.55, z, PALE, false);
+            piece(x, y, ux, uy, length, 0.5, 0.53, 0, 0, width * 0.7, 0.45, z, CYAN, true);
+            piece(x, y, ux, uy, length, 0.08, 0.5, ex, ey, 0.45, 0.8, z, CYAN, true);
+            piece(x, y, ux, uy, length, 0.53, 0.76, ex * 0.86, ey * 0.86, 0.4, 0.7, z, CYAN, true);
+            if (stage > 1) {
+                piece(x, y, ux, uy, length, 0.83, 0.94, ex * 0.15, ey * 0.15, width * 0.5, 0.35, z, CYAN, true);
+                piece(x, y, ux, uy, length, 0.94, 1, ex * 0.3, ey * 0.3, width * 0.24, 0.35, z, LIGHT, true);
+            }
+            if (stage > 3) {
+                // Schmale Splitter aus Hartlicht zwischen den Platten
+                piece(x, y, ux, uy, length, 0.4, 0.62, -ex * 1.5, -ey * 1.5, width * 0.16, 0.3, z - 0.4, CYAN, true);
+                piece(x, y, ux, uy, length, 0.66, 0.78, -ex * 1.4, -ey * 1.4, width * 0.12, 0.3, z - 0.4, LIGHT, true);
+            }
+        }
+
+        private void piece(double x, double y, double ux, double uy, double length, double from, double to, double sx, double sy, double width, double depth, double z, int color, boolean glow) {
+            bar(x + ux * length * from + sx, y + uy * length * from + sy, x + ux * length * to + sx, y + uy * length * to + sy, width, depth, z, color, glow);
+        }
+
+        private void jet(double x, double y, double z, double width) {
+            bar(x, y + width * 0.6, x, y - width * 0.35, width * 1.25, width * 1.25, z, SHADE, false);
+            bar(x, y - width * 0.3, x, y - width * 0.45, width * 0.9, width * 0.9, z, CYAN, true);
+            jets.add(new float[] {(float) x, (float) (y - width * 0.45), (float) z, (float) width});
         }
 
         // ------------------------------------------------------------ Lebend. Die Haut dazu malt tools/assets.py mit denselben Maßen.

@@ -2,7 +2,13 @@
   "parent": "himmelsfluegel:worn",
   "display": {
     "icon": {
-      "id": "minecraft:iron_ingot"
+      "id": "himmelsfluegel:wings",
+      "components": {
+        "himmelsfluegel:wings": {
+          "stage": 2,
+          "look": 3
+        }
+      }
     },
     "title": {
       "translate": "advancement.himmelsfluegel.stage_2"

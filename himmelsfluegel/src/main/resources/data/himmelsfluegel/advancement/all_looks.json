@@ -2,7 +2,7 @@
   "parent": "himmelsfluegel:worn",
   "display": {
     "icon": {
-      "id": "minecraft:armor_stand"
+      "id": "minecraft:light_blue_dye"
     },
     "title": {
       "translate": "advancement.himmelsfluegel.all_looks"

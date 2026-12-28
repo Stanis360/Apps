@@ -31,6 +31,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -39,6 +40,8 @@ public final class HimmelsfluegelClient {
     private static final String CATEGORY = "itemGroup.himmelsfluegel";
     /** Tippen öffnet das Menü, Halten fliegt heim. Eine einzige Taste, weil in großen Packs kaum welche frei sind. */
     static final KeyMapping KEY = new KeyMapping("key.himmelsfluegel.menu", InputConstants.KEY_N, CATEGORY);
+    /** Stößt in die gerade gedrückte Richtung. Die Taste liegt am Daumen und ist auch in großen Packs meist frei. */
+    static final KeyMapping DASH = new KeyMapping("key.himmelsfluegel.dash", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, InputConstants.KEY_LALT, CATEGORY);
     private static final int TAP_TICKS = 7;
     private static boolean pressed;
     private static int held;
@@ -48,7 +51,10 @@ public final class HimmelsfluegelClient {
 
     public HimmelsfluegelClient(IEventBus modBus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-        modBus.addListener((RegisterKeyMappingsEvent event) -> event.register(KEY));
+        modBus.addListener((RegisterKeyMappingsEvent event) -> {
+            event.register(KEY);
+            event.register(DASH);
+        });
         modBus.addListener((RegisterClientExtensionsEvent event) -> event.registerItem(new WingItemRenderer(), Content.ITEM.get()));
         modBus.addListener((RegisterGuiLayersEvent event) -> event.registerAbove(VanillaGuiLayers.CROSSHAIR, Himmelsfluegel.id("wind"), Hud::render));
         modBus.addListener((EntityRenderersEvent.AddLayers event) -> {
@@ -72,13 +78,16 @@ public final class HimmelsfluegelClient {
             wind = null;
         });
         NeoForge.EVENT_BUS.addListener((ComputeFovModifierEvent event) -> {
+            if (Pilot.kick > 0) {
+                event.setNewFovModifier(event.getNewFovModifier() + 0.2f * Pilot.kick * Minecraft.getInstance().options.fovEffectScale().get().floatValue());
+            }
             if (Wings.of(event.getPlayer()).worn() && event.getPlayer().getAbilities().flying && Pilot.speed > 24) {
                 event.setNewFovModifier(event.getNewFovModifier() + 0.22f * (float) Mth.clamp((Pilot.speed - 24) / 60, 0, 1));
             }
         });
         NeoForge.EVENT_BUS.addListener((ViewportEvent.ComputeCameraAngles event) -> {
             LocalPlayer player = Minecraft.getInstance().player;
-            if (player != null && Flight.of(player).mode.rolls() && !event.getCamera().isDetached()) {
+            if (player != null && Flight.of(player).mode.sideways() && !event.getCamera().isDetached()) {
                 float spin = Motion.of(player).spin((float) event.getPartialTick()) % 360;
                 event.setRoll(event.getRoll() + 9 * Mth.sin(spin * Mth.DEG_TO_RAD / 2));
             }

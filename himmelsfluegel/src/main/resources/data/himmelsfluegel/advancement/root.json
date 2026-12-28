@@ -1,7 +1,13 @@
 {
   "display": {
     "icon": {
-      "id": "himmelsfluegel:wings"
+      "id": "himmelsfluegel:wings",
+      "components": {
+        "himmelsfluegel:wings": {
+          "stage": 1,
+          "look": 3
+        }
+      }
     },
     "title": {
       "translate": "advancement.himmelsfluegel.root"
@@ -10,7 +16,7 @@
       "translate": "advancement.himmelsfluegel.root.text"
     },
     "frame": "task",
-    "background": "minecraft:textures/block/light_blue_concrete_powder.png"
+    "background": "minecraft:textures/block/white_concrete.png"
   },
   "criteria": {
     "done": {

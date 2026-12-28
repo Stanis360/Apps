@@ -54,7 +54,7 @@ public final class Content {
                 .title(Component.translatable("itemGroup.himmelsfluegel"))
                 .icon(() -> Wings.FLUFF.withStage(3).toStack())
                 .displayItems((params, out) -> {
-                    for (Look look : Look.values()) {
+                    for (Look look : Look.SHOWN) {
                         for (int stage = 1; stage <= WingMath.STAGES; stage++) {
                             out.accept(Wings.FLUFF.withStage(stage).withLook(look.ordinal()).toStack());
                         }

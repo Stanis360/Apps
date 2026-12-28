@@ -2,7 +2,13 @@
   "parent": "himmelsfluegel:stage_2",
   "display": {
     "icon": {
-      "id": "minecraft:diamond"
+      "id": "himmelsfluegel:wings",
+      "components": {
+        "himmelsfluegel:wings": {
+          "stage": 3,
+          "look": 3
+        }
+      }
     },
     "title": {
       "translate": "advancement.himmelsfluegel.stage_3"

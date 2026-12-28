@@ -143,15 +143,17 @@ for stage, scale in enumerate(SCALE, 1):
 
 # ------------------------------------------------------------------ Gegenstand
 
-asset('models/item/wings', {'parent': 'minecraft:builtin/entity', 'gui_light': 'front', 'textures': {'particle': 'minecraft:item/feather'}, 'display': {
+asset('models/item/wings', {'parent': 'minecraft:builtin/entity', 'gui_light': 'front', 'textures': {'particle': 'minecraft:block/white_concrete'}, 'display': {
     'ground': {'translation': [0, 3, 0], 'scale': [.7, .7, .7]},
     'fixed': {'rotation': [0, 180, 0]},
     'head': {'translation': [0, 6, 9]},
     'thirdperson_righthand': {'rotation': [0, 0, 0], 'translation': [0, 3, 1], 'scale': [.6, .6, .6]},
     'firstperson_righthand': {'rotation': [0, -20, 0], 'translation': [0, 3.2, 1], 'scale': [.7, .7, .7]},
     'firstperson_lefthand': {'rotation': [0, 20, 0], 'translation': [0, 3.2, 1], 'scale': [.7, .7, .7]}}})
-data(f'{MOD}/recipe/wings', {'type': 'minecraft:crafting_shaped', 'category': 'equipment', 'pattern': ['FCF', 'FSF', 'F F'],
-                             'key': {'F': {'item': 'minecraft:feather'}, 'C': {'tag': 'c:ingots/copper'}, 'S': {'tag': 'c:strings'}}, 'result': {'id': f'{MOD}:wings', 'count': 1}})
+# Bewusst ohne Federn: Alles hier liegt in einer Skyblock-Welt in den ersten Minuten bereit.
+data(f'{MOD}/recipe/wings', {'type': 'minecraft:crafting_shaped', 'category': 'equipment', 'pattern': ['IRI', 'ISI', 'C C'],
+                             'key': {'I': {'tag': 'c:ingots/iron'}, 'C': {'tag': 'c:ingots/copper'}, 'R': {'tag': 'c:dusts/redstone'}, 'S': {'tag': f'{MOD}:covering'}},
+                             'result': {'id': f'{MOD}:wings', 'count': 1}})
 
 # ------------------------------------------------------------------ Tags
 
@@ -161,23 +163,29 @@ def tag(path, *values, namespace=MOD):
     data(f'{namespace}/tags/{path}', {'values': [{'id': v[1:], 'required': False} if v.startswith('?') else v for v in values]})
 
 
+# Bespannung: Faden oder Papier. Papier wächst als Zuckerrohr auf jeder Startinsel, Schafe gibt es nicht überall.
+tag('item/covering', '#c:strings', 'minecraft:paper')
+# Metalle aus Technik-Mods. Fehlen sie alle, nimmt Growth.metal die Liste mit _vanilla.
 tag('item/growth_2', '#c:ingots/iron')
-tag('item/growth_3', '?#c:ingots/star_steel', 'minecraft:diamond')
-tag('item/growth_4', '?#c:ingots/nova', 'minecraft:netherite_ingot')
-tag('item/growth_5', '?#c:ingots/void_steel', 'minecraft:nether_star')
+tag('item/growth_3', '?#c:ingots/titanium')
+tag('item/growth_4', '?#c:ingots/tungsten_carbide')
+tag('item/growth_5', '?#c:ingots/void_steel')
+tag('item/growth_3_vanilla', 'minecraft:diamond')
+tag('item/growth_4_vanilla', 'minecraft:netherite_ingot')
+tag('item/growth_5_vanilla', 'minecraft:nether_star')
 
 # ------------------------------------------------------------------ Fortschritte
 
-TREE = [('root', None, 'wings', 'task'), ('worn', 'root', 'minecraft:feather', 'task'), ('stage_2', 'worn', 'minecraft:iron_ingot', 'task'), ('caught', 'stage_2', 'minecraft:slime_ball', 'task'),
-        ('stage_3', 'stage_2', 'minecraft:diamond', 'goal'), ('boosted', 'stage_3', 'minecraft:firework_rocket', 'task'), ('hovered', 'stage_3', 'minecraft:scaffolding', 'task'),
-        ('stage_4', 'stage_3', 'minecraft:netherite_ingot', 'goal'), ('rolled', 'stage_4', 'minecraft:wind_charge', 'task'), ('shockwave', 'stage_4', 'minecraft:mace', 'task'),
-        ('stage_5', 'stage_4', 'minecraft:nether_star', 'challenge'), ('home', 'stage_5', 'minecraft:red_bed', 'task'), ('all_looks', 'worn', 'minecraft:armor_stand', 'task')]
+TREE = [('root', None, 1, 'task'), ('worn', 'root', 'minecraft:armor_stand', 'task'), ('stage_2', 'worn', 2, 'task'), ('dashed', 'stage_2', 'minecraft:wind_charge', 'task'), ('caught', 'stage_2', 'minecraft:slime_ball', 'task'),
+        ('stage_3', 'stage_2', 3, 'goal'), ('boosted', 'stage_3', 'minecraft:firework_rocket', 'task'), ('hovered', 'stage_3', 'minecraft:scaffolding', 'task'),
+        ('stage_4', 'stage_3', 4, 'goal'), ('rolled', 'stage_4', 'minecraft:breeze_rod', 'task'), ('shockwave', 'stage_4', 'minecraft:mace', 'task'),
+        ('stage_5', 'stage_4', 5, 'challenge'), ('home', 'stage_5', 'minecraft:red_bed', 'task'), ('all_looks', 'worn', 'minecraft:light_blue_dye', 'task')]
 assert {name for name, *_ in TREE} == set(lang.A)
 for name, parent, icon, frame in TREE:
     key = f'advancement.{MOD}.{name}'
-    display = {'icon': {'id': icon if ':' in icon else f'{MOD}:{icon}'}, 'title': {'translate': key}, 'description': {'translate': key + '.text'}, 'frame': frame}
+    display = {'icon': {'id': icon} if isinstance(icon, str) else {'id': f'{MOD}:wings', 'components': {f'{MOD}:wings': {'stage': icon, 'look': 3}}}, 'title': {'translate': key}, 'description': {'translate': key + '.text'}, 'frame': frame}
     if parent is None:
-        display['background'] = 'minecraft:textures/block/light_blue_concrete_powder.png'
+        display['background'] = 'minecraft:textures/block/white_concrete.png'
         criteria = {'done': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': f'{MOD}:wings'}]}}}
     else:
         criteria = {'done': {'trigger': 'minecraft:impossible'}}

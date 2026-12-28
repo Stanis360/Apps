@@ -56,8 +56,34 @@ class WingMathTest {
     @Test
     void strangeNumbersFromTheNetworkAreHarmless() {
         assertEquals(Mode.NONE, Mode.of(-5));
-        assertEquals(Mode.ROLL_RIGHT, Mode.of(1000));
+        assertEquals(Mode.DASH_RIGHT, Mode.of(1000));
         Look.of(-1);
         Look.of(99);
+    }
+
+    /** Alte Welten kennen die Aussehen und Schalter nur als Nummern. */
+    @Test
+    void savedNumbersStayTheSame() {
+        assertEquals(java.util.List.of(Look.FEATHER, Look.STAR, Look.LIVING, Look.TECH), java.util.List.of(Look.values()));
+        assertEquals(java.util.List.of(Trick.FREE, Trick.CATCH, Trick.BOOST, Trick.HOVER, Trick.ROLL, Trick.DIVE, Trick.HOME, Trick.DASH), java.util.List.of(Trick.values()));
+        assertTrue(Look.SHOWN.containsAll(java.util.List.of(Look.values())));
+    }
+
+    @Test
+    void dashesGetStronger() {
+        assertEquals(0, WingMath.dashCharges(1));
+        assertEquals(1, WingMath.dashCharges(2));
+        assertEquals(2, WingMath.dashCharges(3));
+        assertEquals(3, WingMath.dashCharges(4));
+        assertEquals(3, WingMath.dashCharges(5));
+        for (int stage = 2; stage <= WingMath.STAGES; stage++) {
+            double way = 0;
+            for (int tick = 0; tick <= WingMath.DASH_TICKS; tick++) {
+                assertTrue(tick == 0 || WingMath.dashStep(stage, tick) < WingMath.dashStep(stage, tick - 1));
+                way += WingMath.dashStep(stage, tick);
+            }
+            assertTrue(way > 9 && way < 15, "Stufe " + stage + ": " + way);
+            assertTrue(WingMath.boostSpeed(stage) / 20 + WingMath.dashStep(stage, 0) < WingMath.LONGEST_STEP, "auch mit Boost zählt die Strecke");
+        }
     }
 }

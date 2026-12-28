@@ -49,6 +49,7 @@ final class WingPainter {
     private float cosTurn;
     private float size;
     private float pulse;
+    private boolean white;
 
     private WingPainter(PoseStack stack, MultiBufferSource buffers, int light) {
         this.stack = stack;
@@ -56,10 +57,11 @@ final class WingPainter {
         this.light = light;
     }
 
-    static void draw(PoseStack stack, MultiBufferSource buffers, int light, Look look, int stage, Pose pose, float time) {
+    static void draw(PoseStack stack, MultiBufferSource buffers, int light, Look look, int stage, Pose pose, float time, float thrust) {
         Shape shape = Shape.of(look, stage);
         WingPainter painter = new WingPainter(stack, buffers, light);
         painter.set(pose);
+        painter.white = look == Look.TECH;
         float beat = time % 32 / 32;
         painter.pulse = look == Look.LIVING ? 0.7f + 0.3f * (float) (Math.exp(-Math.pow((beat - 0.1f) / 0.07, 2)) + 0.7 * Math.exp(-Math.pow((beat - 0.32f) / 0.07, 2))) : 0.93f + 0.07f * Mth.sin(time * 0.12f);
         for (int side = -1; side <= 1; side += 2) {
@@ -75,6 +77,7 @@ final class WingPainter {
                 painter.membrane(buffers.getBuffer(VEINS[stage - 1]), shape.membrane(), LightTexture.FULL_BRIGHT, (int) (255 * Math.min(1, painter.pulse)));
             }
             painter.bars(shape.bars(), GLOW, true, look == Look.STAR ? time : -1);
+            painter.jets(shape.jets(), thrust, time);
             stack.popPose();
         }
         painter.set(new Pose(1, 0, 0, 0, 0, (1 + pose.size()) / 2));
@@ -122,11 +125,32 @@ final class WingPainter {
                 out = buffers.getBuffer(type);
             }
             float shift = shimmer < 0 ? 0 : 0.35f * Mth.sin(shimmer * 0.09f + bar.x0() * 0.25f + bar.y0() * 0.4f);
-            box(out, bar, shift, glow ? LightTexture.FULL_BRIGHT : light);
+            box(out, bar, shift, glow ? LightTexture.FULL_BRIGHT : light, 255);
         }
     }
 
-    private void box(VertexConsumer out, Shape.Bar bar, float shift, int light) {
+    /** Schubfeuer aus den Düsen: außen ein weicher blauer Kegel, innen ein heller Kern. */
+    private void jets(List<float[]> jets, float thrust, float time) {
+        if (jets.isEmpty() || thrust < 0.03f) {
+            return;
+        }
+        VertexConsumer out = buffers.getBuffer(GLOW);
+        for (float[] jet : jets) {
+            float length = jet[3] * (0.6f + 7.5f * thrust) * (1 + 0.12f * Mth.sin(time * 2.9f + jet[0]));
+            for (int i = 0; i < 4; i++) {
+                float from = jet[1] - length * i / 4;
+                float to = jet[1] - length * (i + 1) / 4;
+                float width = jet[3] * (0.95f - 0.2f * i);
+                int fade = 170 - 40 * i;
+                box(out, new Shape.Bar(jet[0], from, jet[0], to, width, width, jet[2], jet[2], 0x2FD8F5, false), 0, LightTexture.FULL_BRIGHT, fade);
+                if (i < 3) {
+                    box(out, new Shape.Bar(jet[0], from, jet[0], to, width * 0.45f, width * 0.45f, jet[2], jet[2], 0xEAFDFF, false), 0, LightTexture.FULL_BRIGHT, Math.min(255, fade + 70));
+                }
+            }
+        }
+    }
+
+    private void box(VertexConsumer out, Shape.Bar bar, float shift, int light, int alpha) {
         Vector3f a = bend(bar.x0(), bar.y0(), bar.z0() + shift);
         Vector3f b = bend(bar.x1(), bar.y1(), bar.z1() + shift);
         Vector3f along = new Vector3f(b).sub(a);
@@ -145,7 +169,7 @@ final class WingPainter {
         if (bar.glow()) {
             color = Shape.mix(0, color, pulse);
         }
-        color |= 0xFF000000;
+        color |= alpha << 24;
         Vector3f[] p = new Vector3f[8];
         for (int i = 0; i < 8; i++) {
             p[i] = new Vector3f((i & 1) == 0 ? a : b);
@@ -179,6 +203,10 @@ final class WingPainter {
         if (light == LightTexture.FULL_BRIGHT) {
             // So bekommt Leuchtendes auf allen Seiten die volle Farbe: In der Welt kommt das Licht von oben, in Menüs steht es kopf.
             out.setNormal(0, menu ? -1 : 1, 0);
+        } else if (white) {
+            // Weiße Platten bekommen mehr Licht von oben, senkrecht stehend wären sie sonst grau.
+            Vector3f lit = pose.transformNormal(n.x, n.y, n.z, new Vector3f()).add(0, menu ? -0.9f : 0.9f, 0).normalize();
+            out.setNormal(lit.x, lit.y, lit.z);
         } else {
             out.setNormal(pose, n.x, n.y, n.z);
         }

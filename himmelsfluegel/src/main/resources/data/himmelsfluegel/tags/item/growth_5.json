@@ -3,7 +3,6 @@
     {
       "id": "#c:ingots/void_steel",
       "required": false
-    },
-    "minecraft:nether_star"
+    }
   ]
 }

@@ -2,7 +2,8 @@ package io.github.stanis360.himmelsfluegel.logic;
 
 /** Was jemand gerade in der Luft tut. */
 public enum Mode {
-    NONE(null), GLIDE(null), BOOST(Trick.BOOST), HOVER(Trick.HOVER), DIVE(Trick.DIVE), ROLL_LEFT(Trick.ROLL), ROLL_RIGHT(Trick.ROLL);
+    NONE(null), GLIDE(null), BOOST(Trick.BOOST), HOVER(Trick.HOVER), DIVE(Trick.DIVE),
+    DASH_FORWARD(Trick.DASH), DASH_BACK(Trick.DASH), DASH_LEFT(Trick.DASH), DASH_RIGHT(Trick.DASH);
 
     private final Trick trick;
 
@@ -19,8 +20,13 @@ public enum Mode {
         return this == BOOST || this == DIVE;
     }
 
-    public boolean rolls() {
-        return this == ROLL_LEFT || this == ROLL_RIGHT;
+    public boolean dashes() {
+        return trick == Trick.DASH;
+    }
+
+    /** Ab Stufe 4 rollt man dabei, und nichts trifft einen. */
+    public boolean sideways() {
+        return this == DASH_LEFT || this == DASH_RIGHT;
     }
 
     public static Mode of(int number) {

@@ -2,7 +2,7 @@
   "parent": "minecraft:builtin/entity",
   "gui_light": "front",
   "textures": {
-    "particle": "minecraft:item/feather"
+    "particle": "minecraft:block/white_concrete"
   },
   "display": {
     "ground": {

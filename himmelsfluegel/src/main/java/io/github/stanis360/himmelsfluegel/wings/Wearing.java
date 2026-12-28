@@ -2,6 +2,7 @@ package io.github.stanis360.himmelsfluegel.wings;
 
 import io.github.stanis360.himmelsfluegel.Himmelsfluegel;
 import io.github.stanis360.himmelsfluegel.WingConfig;
+import io.github.stanis360.himmelsfluegel.logic.Look;
 import io.github.stanis360.himmelsfluegel.logic.Mode;
 import io.github.stanis360.himmelsfluegel.logic.Trick;
 import io.github.stanis360.himmelsfluegel.logic.WingMath;
@@ -35,6 +36,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** Die Seite des Servers: wer fliegen darf, wie weit jemand geflogen ist und was die Tricks bewirken. */
 public final class Wearing {
     private static final ResourceLocation FLY = Himmelsfluegel.id("free_flight");
+
+    /** So viele Ticks darf der Client beim Dash voraus sein, sonst käme mancher wegen der Leitung nicht durch. */
+    private static final int LATE = 3;
 
     private Wearing() {}
 
@@ -81,7 +85,8 @@ public final class Wearing {
         boolean over = switch (flight.mode) {
             case NONE -> false;
             case GLIDE -> player.onGround();
-            case ROLL_LEFT, ROLL_RIGHT -> flight.modeTicks > WingMath.ROLL_TICKS;
+            // Der Client ist etwas voraus und meldet das Ende sonst selbst.
+            case DASH_FORWARD, DASH_BACK, DASH_LEFT, DASH_RIGHT -> flight.modeTicks > WingMath.DASH_TICKS + LATE;
             case BOOST, DIVE -> !player.getAbilities().flying || !flight.windy();
             case HOVER -> !player.getAbilities().flying;
         };
@@ -91,8 +96,8 @@ public final class Wearing {
         distance(player, flight);
         if (player.tickCount % 20 == 0) {
             save(player, flight);
-            if (flight.wind < 1) {
-                PacketDistributor.sendToPlayer(player, FlightNews.wind(player));
+            if (flight.wind < 1 || flight.dashes < WingMath.dashCharges(wings.stage())) {
+                PacketDistributor.sendToPlayer(player, FlightNews.supplies(player));
             }
         }
         if (player.tickCount % 10 == 0) {
@@ -109,7 +114,7 @@ public final class Wearing {
         Vec3 now = player.position();
         if (flight.last != null && (player.getAbilities().flying || flight.mode == Mode.GLIDE || player.isFallFlying()) && !player.isPassenger()) {
             double step = now.distanceTo(flight.last);
-            if (step < WingMath.LONGEST_STEP) {
+            if (step < WingMath.LONGEST_STEP * (flight.mayRush() ? 5 : 1)) {
                 flight.unsavedMetres += step * WingConfig.GROWTH.get();
             }
         }
@@ -142,7 +147,7 @@ public final class Wearing {
         Flight flight = Flight.of(player);
         boolean allowed = wings.worn() && (mode.trick() == null || wings.uses(mode.trick()) && player.getAbilities().flying)
                 && (!mode.usesWind() || flight.windy())
-                && (!mode.rolls() || flight.rollCooldown == 0);
+                && (!mode.dashes() || flight.dashCooldown <= LATE && flight.dashes >= 1 - LATE * WingMath.dashGain(wings.stage()));
         if (!allowed) {
             PacketDistributor.sendToPlayer(player, FlightNews.of(player));
             return;
@@ -163,12 +168,17 @@ public final class Wearing {
         if (flight.mode == Mode.DIVE && player.onGround()) {
             shock(player);
         }
-        flight.change(mode);
-        if (mode.rolls()) {
-            flight.rollCooldown = WingMath.ROLL_COOLDOWN;
-            Goals.give(player, "rolled");
-            player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.7f, 1.5f);
-        } else if (mode == Mode.BOOST) {
+        if (mode.dashes()) {
+            flight.dash(mode);
+            Goals.give(player, "dashed");
+            if (flight.rolls(Wings.of(player))) {
+                Goals.give(player, "rolled");
+            }
+            dashSound(player);
+        } else {
+            flight.change(mode);
+        }
+        if (mode == Mode.BOOST) {
             Goals.give(player, "boosted");
             player.level().playSound(null, player.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 0.35f, 1.6f);
         } else if (mode == Mode.HOVER) {
@@ -178,6 +188,13 @@ public final class Wearing {
         if (tellSelf) {
             PacketDistributor.sendToPlayer(player, FlightNews.of(player));
         }
+    }
+
+    /** Der eigene Client spielt ihn selbst, sofort und ohne Umweg. */
+    public static void dashSound(Player player) {
+        boolean tech = Wings.of(player).style() == Look.TECH;
+        player.level().playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 0.45f, 1.5f);
+        player.level().playSound(player, player.getX(), player.getY(), player.getZ(), tech ? SoundEvents.FIREWORK_ROCKET_LAUNCH : SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, tech ? 0.6f : 0.4f, tech ? 0.7f : 1.8f);
     }
 
     private static void shock(ServerPlayer player) {
@@ -302,8 +319,13 @@ public final class Wearing {
         }
     }
 
+    private static boolean rolls(ServerPlayer player) {
+        Flight flight = Flight.of(player);
+        return flight.rolls(Wings.of(player)) && flight.modeTicks <= WingMath.DASH_TICKS;
+    }
+
     public static void onDamage(LivingIncomingDamageEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player && Flight.of(player).mode.rolls() && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+        if (event.getEntity() instanceof ServerPlayer player && rolls(player) && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             event.setCanceled(true);
         }
     }

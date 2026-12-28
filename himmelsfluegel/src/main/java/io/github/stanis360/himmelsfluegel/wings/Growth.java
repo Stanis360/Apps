@@ -1,11 +1,13 @@
 package io.github.stanis360.himmelsfluegel.wings;
 
 import io.github.stanis360.himmelsfluegel.Himmelsfluegel;
+import io.github.stanis360.himmelsfluegel.logic.Look;
 import io.github.stanis360.himmelsfluegel.logic.Trick;
 import io.github.stanis360.himmelsfluegel.logic.WingMath;
 import java.util.Optional;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -23,18 +25,24 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 public final class Growth {
     private Growth() {}
 
-    /** Womit die Flügel auf diese Stufe wachsen. */
+    /** Womit die Flügel auf diese Stufe wachsen. Gibt es keines der Metalle, weil die Mod allein läuft, gilt das von Minecraft. */
     public static Ingredient metal(int stage) {
-        return Ingredient.of(TagKey.<Item>create(Registries.ITEM, Himmelsfluegel.id("growth_" + stage)));
+        TagKey<Item> metal = tag("growth_" + stage);
+        boolean there = BuiltInRegistries.ITEM.getTag(metal).filter(items -> items.size() > 0).isPresent();
+        return Ingredient.of(there ? metal : tag("growth_" + stage + "_vanilla"));
+    }
+
+    private static TagKey<Item> tag(String name) {
+        return TagKey.create(Registries.ITEM, Himmelsfluegel.id(name));
     }
 
     public static int count(Inventory inventory, Ingredient metal) {
         return inventory.items.stream().filter(metal).mapToInt(ItemStack::getCount).sum();
     }
 
-    /** Kilometer mit einer Nachkommastelle. */
-    public static String km(double metres) {
-        return String.format(java.util.Locale.ROOT, "%.1f", metres / 1000);
+    /** Meter, ab einem Kilometer mit einer Nachkommastelle. */
+    public static String length(double metres) {
+        return metres < 1000 ? (int) metres + " m" : String.format(java.util.Locale.ROOT, "%.1f km", metres / 1000);
     }
 
     public static void wear(Player player, Wings wings) {
@@ -89,7 +97,7 @@ public final class Growth {
 
     public static void toggle(Player player, int number) {
         Wings wings = Wings.of(player);
-        if (number >= 0 && number < Trick.values().length && wings.knows(Trick.values()[number])) {
+        if (number >= 0 && number < Trick.values().length && Trick.SHOWN.contains(Trick.values()[number]) && wings.knows(Trick.values()[number])) {
             Wings.set(player, wings.toggled(Trick.values()[number]));
             Wearing.allowFlight(player);
         }
@@ -100,7 +108,7 @@ public final class Growth {
         if (wings.worn()) {
             wings = wings.withLook(number);
             Wings.set(player, wings);
-            if (wings.tried() == 0b111) {
+            if (wings.tried() == (1 << Look.values().length) - 1) {
                 Goals.give(player, "all_looks");
             }
         }

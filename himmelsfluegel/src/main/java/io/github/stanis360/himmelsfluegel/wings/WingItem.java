@@ -47,7 +47,7 @@ public final class WingItem extends Item {
         Wings wings = Wings.of(stack);
         lines.add(Component.translatable("tooltip.himmelsfluegel.stage", wings.stage(), Component.translatable("gui.himmelsfluegel.stage." + wings.stage())).withStyle(ChatFormatting.GOLD));
         if (wings.stage() < WingMath.STAGES) {
-            lines.add(Component.translatable("tooltip.himmelsfluegel.flown", Growth.km(wings.metres()), Growth.km(WingMath.metresNeeded(wings.stage()))).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("tooltip.himmelsfluegel.flown", Growth.length(wings.metres()), Growth.length(WingMath.metresNeeded(wings.stage()))).withStyle(ChatFormatting.GRAY));
         }
         lines.add(Component.translatable("tooltip.himmelsfluegel.wear").withStyle(ChatFormatting.GRAY));
     }

@@ -10,8 +10,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** Der Server sagt, was jemand in der Luft tut und wie viel Wind er noch hat. */
-public record FlightNews(int entity, int mode, float wind, boolean spent) implements CustomPacketPayload {
+/** Der Server sagt, was jemand in der Luft tut und wie viel Wind und wie viele Dashes er noch hat. */
+public record FlightNews(int entity, int mode, float wind, boolean spent, float dashes) implements CustomPacketPayload {
     private static final int KEEP = 99;
     public static final Type<FlightNews> TYPE = new Type<>(Himmelsfluegel.id("flight"));
     public static final StreamCodec<FriendlyByteBuf, FlightNews> CODEC = StreamCodec.composite(
@@ -19,17 +19,18 @@ public record FlightNews(int entity, int mode, float wind, boolean spent) implem
             ByteBufCodecs.VAR_INT, FlightNews::mode,
             ByteBufCodecs.FLOAT, FlightNews::wind,
             ByteBufCodecs.BOOL, FlightNews::spent,
+            ByteBufCodecs.FLOAT, FlightNews::dashes,
             FlightNews::new);
 
     public static FlightNews of(Player player) {
         Flight flight = Flight.of(player);
-        return new FlightNews(player.getId(), flight.mode.ordinal(), flight.wind, flight.spent);
+        return new FlightNews(player.getId(), flight.mode.ordinal(), flight.wind, flight.spent, flight.dashes);
     }
 
-    /** Nur der Wind. Der eigene Client kann beim Zustand schon weiter sein. */
-    public static FlightNews wind(Player player) {
+    /** Nur die Vorräte. Der eigene Client kann beim Zustand schon weiter sein. */
+    public static FlightNews supplies(Player player) {
         Flight flight = Flight.of(player);
-        return new FlightNews(player.getId(), KEEP, flight.wind, flight.spent);
+        return new FlightNews(player.getId(), KEEP, flight.wind, flight.spent, flight.dashes);
     }
 
     @Override
@@ -42,7 +43,11 @@ public record FlightNews(int entity, int mode, float wind, boolean spent) implem
             Flight flight = Flight.of(player);
             flight.wind = news.wind;
             flight.spent = news.spent;
-            if (news.mode != KEEP) {
+            if (news.mode == KEEP) {
+                // Ein eben begonnener Dash ist hier schon abgezogen, die Nachricht weiß davon vielleicht noch nichts.
+                flight.dashes = Math.min(flight.dashes, news.dashes);
+            } else {
+                flight.dashes = news.dashes;
                 flight.change(Mode.of(news.mode));
             }
         }

@@ -2,7 +2,13 @@
   "parent": "himmelsfluegel:stage_3",
   "display": {
     "icon": {
-      "id": "minecraft:netherite_ingot"
+      "id": "himmelsfluegel:wings",
+      "components": {
+        "himmelsfluegel:wings": {
+          "stage": 4,
+          "look": 3
+        }
+      }
     },
     "title": {
       "translate": "advancement.himmelsfluegel.stage_4"

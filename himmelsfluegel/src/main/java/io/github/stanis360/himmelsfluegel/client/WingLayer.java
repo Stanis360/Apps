@@ -30,7 +30,7 @@ final class WingLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Abst
         boolean armor = !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty();
         stack.translate(0, 4 / 16f, (armor ? 3.1f : 2.1f) / 16f);
         stack.scale(1, -1, 1);
-        WingPainter.draw(stack, buffers, light, wings.style(), wings.stage(), forced != null ? forced : Motion.of(player).pose(partial), age);
+        WingPainter.draw(stack, buffers, light, wings.style(), wings.stage(), forced != null ? forced : Motion.of(player).pose(partial), age, forced != null ? 0.25f : Motion.of(player).thrust(partial));
         stack.popPose();
     }
 }

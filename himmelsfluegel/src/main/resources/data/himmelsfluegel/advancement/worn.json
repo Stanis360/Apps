@@ -2,7 +2,7 @@
   "parent": "himmelsfluegel:root",
   "display": {
     "icon": {
-      "id": "minecraft:feather"
+      "id": "minecraft:armor_stand"
     },
     "title": {
       "translate": "advancement.himmelsfluegel.worn"

@@ -1,9 +1,8 @@
 {
   "values": [
     {
-      "id": "#c:ingots/nova",
+      "id": "#c:ingots/tungsten_carbide",
       "required": false
-    },
-    "minecraft:netherite_ingot"
+    }
   ]
 }

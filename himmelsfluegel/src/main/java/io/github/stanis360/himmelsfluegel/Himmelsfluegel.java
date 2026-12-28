@@ -18,7 +18,8 @@ public final class Himmelsfluegel {
     public Himmelsfluegel(IEventBus modBus, ModContainer container) {
         Content.register(modBus);
         container.registerConfig(ModConfig.Type.SERVER, WingConfig.SPEC);
-        modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
+        container.registerConfig(ModConfig.Type.CLIENT, WingConfig.CLIENT_SPEC);
+        modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("2")
                 .playToServer(WingAction.TYPE, WingAction.CODEC, WingAction::handle)
                 .playToClient(FlightNews.TYPE, FlightNews.CODEC, FlightNews::handle));
         NeoForge.EVENT_BUS.addListener(Wearing::onLogin);
