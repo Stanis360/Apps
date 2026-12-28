@@ -420,6 +420,15 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
         inhaltNeu();
     }
 
+    /** Rohmetall direkt zu schmelzen bringt nur einen Barren statt zwei und bleibt aus, denn das Netz nimmt sonst irgendeinen der Wege. */
+    public void alleAnhaken(boolean an) {
+        Rezepte.von(level, art.id()).forEach(r -> me.anhaken(r.id(), an && !roh(r.value())));
+    }
+
+    private boolean roh(Rezept r) {
+        return art.familie().equals("schmelzen") && r.eingaben().stream().flatMap(z -> java.util.Arrays.stream(z.zutat().getItems())).anyMatch(s -> s.is(net.neoforged.neoforge.common.Tags.Items.RAW_MATERIALS));
+    }
+
     public boolean beschaeftigt() {
         return laeuft != null || !auftraege.isEmpty() || unterwegs;
     }

@@ -346,6 +346,9 @@ r("bestuecker", "kuehlspirale", ["2 " + P("aluminium"), "2 " + P("kupfer"), "pum
 r("bestuecker", "magnetspule", ["6 " + D("kupfer"), B("kobalt"), P("stahl")], "2 magnetspule", 140)
 r("bestuecker", "batterie", ["2 staub_lithium", "graphit", P("aluminium"), "50mb schwefelsaeure"], "2 batterie", 140)
 r("laserschneider", "laserdiode", ["chip_2", "linse", D("gold"), "minecraft:amethyst_shard"], "2 laserdiode", 160)
+# Rahmen, Lot und Wafer brauchen Klumpen. Ohne diese Rezepte ginge die große Bestellung nur mit einem Molekularmontierer für die Werkbank.
+for i in ("eisen", "kupfer", "gold", "lot"):
+    r("laserschneider", f"klumpen_{i}", B(i), "9 " + form("klumpen", i), 40)
 r("laserschneider", "kohlefaser", ["2 graphit", "kunststoff"], "3 kohlefaser", 120)
 r("laserschneider", "platten", ["minecraft:iron_block"], "10 platte_eisen", 100)
 r("vakuumkammer", "vakuumroehre", ["2 minecraft:glass", D("wolfram"), P("titan")], "2 vakuumroehre", 160)

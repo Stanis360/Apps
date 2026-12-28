@@ -11,6 +11,7 @@ import appeng.api.storage.MEStorage;
 import appeng.blockentity.storage.DriveBlockEntity;
 import io.github.stanis360.leerenwerk.Inhalt;
 import io.github.stanis360.leerenwerk.Leerenwerk;
+import io.github.stanis360.leerenwerk.anlage.Bohrplan;
 import io.github.stanis360.leerenwerk.Register;
 import io.github.stanis360.leerenwerk.maschine.Lager;
 import io.github.stanis360.leerenwerk.maschine.MaschinenBE;
@@ -23,6 +24,11 @@ import io.github.stanis360.leerenwerk.me.MeAnschluss;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import appeng.api.stacks.AEKey;
+import net.minecraft.world.level.material.Fluid;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.concurrent.Future;
 import java.util.function.BooleanSupplier;
@@ -426,5 +432,107 @@ public final class MaschinenTests {
         Leerenwerk.LOG.info("RECHENZEIT je Tick {} Mikrosekunden", mikro);
         pruefe(mikro < 20, "Ein Tick dauert " + mikro + " Mikrosekunden");
         h.succeed();
+    }
+
+    /** Alle Maschinen an einem Netz, überall „Alle“ angehakt. Rohstoffe legt erst {@link #rohstoffe} hinein. */
+    private static List<MaschinenBE> fabrik(GameTestHelper h) {
+        List<MaschinenBE> alle = new ArrayList<>();
+        for (int i = 0; i < Inhalt.ALLES.maschinen().size(); i++) {
+            MaschinenBE be = setze(h, new BlockPos(1 + i % 6, 2 + i / 6, 4), Inhalt.ALLES.maschinen().get(i).id(), 5);
+            for (int m = 0; m < 4; m++) {
+                be.module.insertItem(m, new ItemStack(Register.item("modul_tempo")), false);
+            }
+            be.alleAnhaken(true);
+            alle.add(be);
+        }
+        netz(h, new BlockPos(1, 3, 3));
+        DriveBlockEntity laufwerk = h.getBlockEntity(new BlockPos(1, 4, 3));
+        for (int i = 0; i < 4; i++) {
+            laufwerk.getInternalInventory().addItems(new ItemStack(ae("item_storage_cell_256k")));
+        }
+        for (int i = 0; i < 6; i++) {
+            h.setBlock(new BlockPos(2 + i, 3, 3), BuiltInRegistries.BLOCK.get(ResourceLocation.parse("ae2:64k_crafting_storage")));
+        }
+        return alle;
+    }
+
+    /** Alles, was Bohrer, Kran und Nebelfänger bringen, dazu was nur mit einer Probe wächst oder aus der Werkbank kommt. */
+    private static void rohstoffe(MaschinenBE be) {
+        Set<Item> funde = new LinkedHashSet<>(Bohrplan.kranChancen().keySet());
+        for (int s = 0; s < Bohrplan.schichten().size(); s++) {
+            funde.addAll(Bohrplan.chancen(s, null).keySet());
+        }
+        funde.addAll(List.of(Items.OAK_LOG, Items.WHEAT, Items.BONE, Items.SAND, Items.SUGAR_CANE, Items.MAGENTA_DYE, Items.GLASS,
+                Items.OAK_LEAVES, Items.KELP, Items.CARROT, Items.CHORUS_FRUIT, Items.LIME_DYE, Items.PURPLE_DYE, Items.WHITE_DYE, Items.DANDELION, Items.POPPY, Items.SUGAR,
+                Items.RED_MUSHROOM, Items.BROWN_MUSHROOM, Items.COD, Items.INK_SAC, Items.COAL, Items.ROTTEN_FLESH, Items.DIAMOND_BLOCK, ae("cell_component_256k")));
+        for (Item i : funde) {
+            lager(be).insert(AEItemKey.of(i), 60_000, Actionable.MODULATE, IActionSource.empty());
+        }
+        for (Fluid f : List.of(Fluids.WATER, Fluids.LAVA, Register.FLUID.get("leerennebel").get())) {
+            lager(be).insert(AEFluidKey.of(f), 4_000_000, Actionable.MODULATE, IActionSource.empty());
+        }
+    }
+
+    /** Aus Bohrfunden, Wasser und Nebel muss mit einer einzigen Bestellung ein Nullkern entstehen. */
+    @GameTest(template = "anlagen", timeoutTicks = 4000, batch = "fabrik")
+    public static void ganzeFabrik(GameTestHelper h) {
+        List<MaschinenBE> alle = fabrik(h);
+        BooleanSupplier[] auftrag = new BooleanSupplier[1];
+        h.succeedWhen(() -> {
+            alle.forEach(b -> b.strom.setzen(b.strom.getMaxEnergyStored()));
+            pruefe(alle.stream().allMatch(b -> b.me().verbunden()), "Netz noch nicht bereit");
+            if (auftrag[0] == null) {
+                rohstoffe(alle.getFirst());
+                auftrag[0] = bestellen(h, alle.getFirst(), Register.item("nullkern"), 1);
+            }
+            pruefe(auftrag[0].getAsBoolean(), "Der Nullkern ist noch nicht fertig. Offen: " + offen(alle.getFirst()));
+        });
+    }
+
+    /** Jeder Stoff, den eine Maschine ohne Probe herstellt und der nicht schon im Lager liegt, muss sich ohne fehlende Zutaten planen lassen. */
+    @GameTest(template = "anlagen", timeoutTicks = 4000, batch = "bestellbar")
+    public static void allesBestellbar(GameTestHelper h) {
+        List<MaschinenBE> alle = fabrik(h);
+        Map<AEKey, Future<ICraftingPlan>> plaene = new LinkedHashMap<>();
+        h.succeedWhen(() -> {
+            pruefe(alle.stream().allMatch(b -> b.me().verbunden()), "Netz noch nicht bereit");
+            var herstellung = alle.getFirst().me().knoten().getGrid().getCraftingService();
+            if (plaene.isEmpty()) {
+                rohstoffe(alle.getFirst());
+                IActionSource quelle = IActionSource.ofMachine(alle.getFirst().me());
+                for (AEKey k : herstellung.getCraftables(k -> true)) {
+                    plaene.put(k, herstellung.beginCraftingCalculation(h.getLevel(), () -> quelle, k, 1, CalculationStrategy.REPORT_MISSING_ITEMS));
+                }
+            }
+            pruefe(plaene.size() > 200, "Das Netz kennt nur " + plaene.size() + " Stoffe");
+            pruefe(plaene.values().stream().allMatch(Future::isDone), "Pläne rechnen noch");
+            List<String> fehlt = new ArrayList<>();
+            plaene.forEach((k, p) -> {
+                if (lager(alle.getFirst()).getAvailableStacks().get(k) == 0 && !p.resultNow().missingItems().isEmpty()) {
+                    fehlt.add(k + " braucht " + p.resultNow().missingItems().keySet());
+                }
+            });
+            pruefe(fehlt.isEmpty(), "Nicht bestellbar: " + String.join("; ", fehlt));
+        });
+    }
+
+    /** Worauf der laufende Auftrag wartet und was er noch verschicken will. */
+    private static String offen(MaschinenBE be) {
+        StringBuilder text = new StringBuilder();
+        for (var cpu : be.me().knoten().getGrid().getCraftingService().getCpus()) {
+            if (cpu instanceof appeng.me.cluster.implementations.CraftingCPUCluster c) {
+                var alles = new appeng.api.stacks.KeyCounter();
+                c.craftingLogic.getAllItems(alles);
+                for (var e : alles) {
+                    long wartet = c.craftingLogic.getWaitingFor(e.getKey());
+                    long geplant = c.craftingLogic.getPendingOutputs(e.getKey());
+                    long da = c.craftingLogic.getStored(e.getKey());
+                    if (wartet > 0 || geplant > 0 || da > 0) {
+                        text.append("da ").append(da).append(' ').append(e.getKey()).append(" wartet ").append(wartet).append(" geplant ").append(geplant).append("; ");
+                    }
+                }
+            }
+        }
+        return text.toString();
     }
 }

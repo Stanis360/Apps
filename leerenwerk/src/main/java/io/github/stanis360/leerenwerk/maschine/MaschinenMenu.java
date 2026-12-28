@@ -76,11 +76,6 @@ public final class MaschinenMenu extends GrossMenu {
         return 24 + (3 - (faecher + 1) / 2) * 9 + i / 2 * 18;
     }
 
-    /** Rohmetall direkt zu schmelzen bringt nur einen Barren statt zwei, und das Netz nimmt sonst irgendeinen der Wege. */
-    private boolean roh(Rezept r) {
-        return art.familie().equals("schmelzen") && r.eingaben().stream().flatMap(z -> java.util.Arrays.stream(z.zutat().getItems())).anyMatch(s -> s.is(net.neoforged.neoforge.common.Tags.Items.RAW_MATERIALS));
-    }
-
     private MaschinenBE maschine() {
         return (MaschinenBE) be;
     }
@@ -104,7 +99,7 @@ public final class MaschinenMenu extends GrossMenu {
                     m.me().anhaken(id, wert != 0);
                 }
             }
-            case "alle" -> Rezepte.von(m.getLevel(), art.id()).forEach(r -> m.me().anhaken(r.id(), wert != 0 && !roh(r.value())));
+            case "alle" -> m.alleAnhaken(wert != 0);
             case "vorrat" -> {
                 if (rezept) {
                     m.me().vorrat(id, Math.min(wert, 1_000_000_000));

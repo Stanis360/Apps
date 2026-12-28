@@ -1,0 +1,24 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "laserschneider",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:ingots/solder"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:klumpen_lot",
+   "anzahl": 9,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 40,
+ "fe": 200
+}

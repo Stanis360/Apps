@@ -39,7 +39,9 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -73,6 +75,17 @@ public final class MeAnschluss implements ICraftingProvider, IActionHost, ICraft
             a.neu = true;
         }
     };
+
+    /**
+     * Diese Maschinen trennen einen Stoff in mehrere. Das Netz kann nur die erste Ausgabe eines Musters bestellen,
+     * darum bieten sie jede weitere Ausgabe mit einem eigenen Muster an. Überall sonst ist die zweite Ausgabe nur ein Rest,
+     * und niemand will einen Quantenkern bauen, um an Helium zu kommen.
+     */
+    private static final Set<String> TRENNER = Set.of("trennsaeule", "elektrolysebad", "saeurebad", "baumkammer", "pflanzenkammer", "zelltank", "beutesimulator");
+
+    /** Ohne diese Liste verlangt das Muster für Holzkohle Schwarzeiche, nur weil sie im Tag vorn steht. */
+    private static final Set<Item> UEBLICH = Set.of(Items.OAK_LOG, Items.OAK_LEAVES, Items.OAK_SAPLING, Items.WHITE_WOOL, Items.WHEAT, Items.WHEAT_SEEDS, Items.DIRT,
+            Items.STONE, Items.COBBLESTONE, Items.SAND, Items.GRAVEL, Items.COAL, Items.OBSIDIAN);
 
     private final MaschinenBE be;
     private final IActionSource quelle = IActionSource.ofMachine(this);
@@ -246,18 +259,29 @@ public final class MeAnschluss implements ICraftingProvider, IActionHost, ICraft
         zuordnung.clear();
         unbrauchbar = 0;
         if (art == Musterart.AUTO) {
+            Map<AEKey, Nebenausgabe> neben = new HashMap<>();
+            Set<AEKey> haupt = new java.util.HashSet<>();
             for (ResourceLocation id : angehakt) {
                 RecipeHolder<Rezept> r = Rezepte.finde(be.getLevel(), be.art().id(), id);
                 if (r == null || !be.probenDa(r.value())) {
                     continue;
                 }
-                ItemStack m = schreiben(r.value(), buendel);
-                IPatternDetails d = m.isEmpty() ? null : PatternDetailsHelper.decodePattern(m, be.getLevel());
-                if (d != null) {
-                    angebote.add(d);
-                    zuordnung.put(d.getDefinition(), new Angebot(id, buendel));
+                IPatternDetails d = anbieten(r, null);
+                if (d == null) {
+                    continue;
+                }
+                haupt.add(d.getPrimaryOutput().what());
+                if (TRENNER.contains(be.art().id())) {
+                    for (GenericStack g : sichereAusgaben(r.value(), buendel)) {
+                        neben.merge(g.what(), new Nebenausgabe(r, d.getInputs().length, g.amount()), Nebenausgabe::besser);
+                    }
                 }
             }
+            neben.forEach((was, n) -> {
+                if (!haupt.contains(was)) {
+                    anbieten(n.rezept(), was);
+                }
+            });
         } else if (art == Musterart.EIGENE) {
             for (ItemStack m : muster.alles()) {
                 if (m.isEmpty()) {
@@ -274,10 +298,45 @@ public final class MeAnschluss implements ICraftingProvider, IActionHost, ICraft
         }
     }
 
-    /** Das Verarbeitungsmuster zu einem Rezept. Zufällige Beigaben stehen nicht darin, sonst würde das Netz vergeblich darauf warten. */
+    /** Die sparsamste Quelle für eine Nebenausgabe: wenige Zutaten, dann viel Ertrag. */
+    private record Nebenausgabe(RecipeHolder<Rezept> rezept, int zutaten, long menge) {
+        Nebenausgabe besser(Nebenausgabe b) {
+            return b.zutaten < zutaten || b.zutaten == zutaten && b.menge > menge ? b : this;
+        }
+    }
+
+    @Nullable
+    private IPatternDetails anbieten(RecipeHolder<Rezept> r, @Nullable AEKey zuerst) {
+        ItemStack m = schreiben(r.value(), buendel, zuerst);
+        IPatternDetails d = m.isEmpty() ? null : PatternDetailsHelper.decodePattern(m, be.getLevel());
+        if (d != null) {
+            angebote.add(d);
+            zuordnung.put(d.getDefinition(), new Angebot(r.id(), buendel));
+        }
+        return d;
+    }
+
     public static ItemStack schreiben(Rezept r, int vielfaches) {
-        List<GenericStack> ein = new ArrayList<>();
+        return schreiben(r, vielfaches, null);
+    }
+
+    private static List<GenericStack> sichereAusgaben(Rezept r, int vielfaches) {
         List<GenericStack> aus = new ArrayList<>();
+        for (Rezept.Ausgabe a : r.ausgaben()) {
+            if (a.sicher()) {
+                aus.add(new GenericStack(AEItemKey.of(a.item()), (long) a.anzahl() * vielfaches));
+            }
+        }
+        for (Rezept.Menge m : r.fluessigAus()) {
+            aus.add(new GenericStack(AEFluidKey.of(m.fluid()), (long) m.menge() * vielfaches));
+        }
+        return aus;
+    }
+
+    /** Das Verarbeitungsmuster zu einem Rezept. Zufällige Beigaben stehen nicht darin, sonst würde das Netz vergeblich darauf warten. */
+    private static ItemStack schreiben(Rezept r, int vielfaches, @Nullable AEKey zuerst) {
+        List<GenericStack> ein = new ArrayList<>();
+        List<GenericStack> aus = sichereAusgaben(r, vielfaches);
         for (Rezept.Zutat z : r.eingaben()) {
             ItemStack s = vertreter(z.zutat());
             if (s.isEmpty()) {
@@ -288,13 +347,14 @@ public final class MeAnschluss implements ICraftingProvider, IActionHost, ICraft
         for (Rezept.Menge m : r.fluessigEin()) {
             ein.add(new GenericStack(AEFluidKey.of(m.fluid()), (long) m.menge() * vielfaches));
         }
-        for (Rezept.Ausgabe a : r.ausgaben()) {
-            if (a.sicher()) {
-                aus.add(new GenericStack(AEItemKey.of(a.item()), (long) a.anzahl() * vielfaches));
-            }
+        if (zuerst != null) {
+            aus.sort(java.util.Comparator.comparing(g -> !g.what().equals(zuerst)));
         }
-        for (Rezept.Menge m : r.fluessigAus()) {
-            aus.add(new GenericStack(AEFluidKey.of(m.fluid()), (long) m.menge() * vielfaches));
+        // Verspricht ein Muster auch seine Reste, verplant das Netz sie, bevor es sie gibt: Der Quantenkern gibt Helium zurück,
+        // das Netz verbraucht dafür das Helium, das der Quantenkern selbst braucht, und der Auftrag steht für immer.
+        // Beim Trennen eines einzelnen Stoffs kann das nicht passieren.
+        if (ein.size() > 1 && aus.size() > 1) {
+            aus = aus.subList(0, 1);
         }
         return ein.isEmpty() || aus.isEmpty() ? ItemStack.EMPTY : PatternDetailsHelper.encodeProcessingPattern(ein, aus);
     }
@@ -305,10 +365,10 @@ public final class MeAnschluss implements ICraftingProvider, IActionHost, ICraft
         int rang = 9;
         for (ItemStack s : z.getItems()) {
             int hier = switch (BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace()) {
-                case "minecraft" -> 0;
-                case "leerenwerk" -> 1;
-                case "ae2" -> 2;
-                default -> 3;
+                case "minecraft" -> UEBLICH.contains(s.getItem()) ? 0 : 1;
+                case "leerenwerk" -> 2;
+                case "ae2" -> 3;
+                default -> 4;
             };
             if (hier < rang) {
                 rang = hier;
