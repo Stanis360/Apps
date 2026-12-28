@@ -19,9 +19,17 @@ Auf einem eigenen Server muss in `server.properties` die Zeile `allow-flight=tru
 | **Verlassene Station** | Ruine mit Löchern, altem Lager und einem verwilderten Garten |
 | **Grüne Kuppel** | Garten unter Glas mit Teich und Acker, dazu mehr Saatgut |
 
+## Von einer älteren Version umsteigen
+
+Die Welt bleibt erhalten. Die neue Zip als eigenes Profil importieren, dann im alten Profil den Ordner `saves` öffnen (Profil, drei Punkte, „Open Folder“) und die Welt in den Ordner `saves` des neuen Profils kopieren. Vorher eine Sicherung behalten.
+
 ## Was drin ist
 
-- **Leerenwerk** (eigene Mod): der Leerenbohrer, rund 30 Maschinen, eigene Metalle, Erzverarbeitung und Kraftwerke
+- **Leerenwerk** (eigene Mod): der Leerenbohrer, rund 30 Maschinen, eigene Metalle, Erzverarbeitung und Kraftwerke bis zum Plasma, mit Geräuschen, Dampf und Funken
+  - **Leitwarte**: Bildschirm bis 8 x 5 Blöcke mit Strom, Produktion und stehenden Maschinen, als Tablett auch unterwegs
+  - **Akkubohrer und Reinraumanzug** mit 16 Modulen, Taste **O**
+  - **Versandrampe**: Großaufträge mit zehn Rängen, dafür Sternsiegel und am Ende das Sternenherz mit endlosem Strom
+- **Himmelsflügel** (eigene Mod): freier Flug mit Dashes statt Jetpack, wachsen in fünf Stufen, Taste **N**, Dash mit **Alt links**
 - **Luftschloss** (eigene Mod): baut dir ganze Gebäude, das Material kommt aus Inventar, Kiste oder ME-Netz
 - **Schleichrohre** und **Flickwerk** (eigene Mods): kleine Rohre für Gegenstände, Flüssigkeit und Strom; Reparieren an der Werkbank
 - **AE2** mit Extended AE, Advanced AE, MEGA Cells, Applied Flux, AE2 Things, Wireless Terminals, ME Requester und mehr

@@ -1395,5 +1395,44 @@
 			]
 			optional: true
 		}
+		{
+			id: "0B7EB5023C2FD425"
+			shape: "square"
+			size: 1.25d
+			x: 17.0d
+			y: -1.5d
+			tasks: [
+				{
+					id: "3B29FF47AA042A49"
+					item: {
+						count: 1
+						id: "leerenwerk:leitwarte"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "306C7B66CBAAF875"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "1A4BC7B612840D8D"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"772ACF79CAB1C045"
+				"7821CC166878CEF3"
+				"5C7B910B1BF34775"
+			]
+		}
 	]
 }

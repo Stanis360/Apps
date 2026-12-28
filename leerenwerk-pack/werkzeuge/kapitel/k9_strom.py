@@ -112,4 +112,18 @@ def kapitel(Kapitel):
         At tier 5 a plasma reactor makes 20 million FE per tick. You need several of them to feed a big World Machine.
         Mind the path of the power: flux plugs have a limit as well. Raise it in their window or place several.
         """, nach=["plasmakraftwerk", "ausbau_5"], lohn=[("leerenwerk:nullkern", 1), 2000], art="probe", symbol="leerenwerk:ausbau_5")
+    q("erdwaerme", "Wärme aus der Tiefe|Heat from the Deep", 9, 4.75, ["leerenwerk:erdwaerme"], """
+        Dieses Kraftwerk lässt eine Sonde in die Leere hinab. Es verbrennt nichts, braucht aber dauernd Wasser, zum Beispiel aus einem Nebelfänger daneben.
+        Leg Bohrgestänge hinein, je mehr, desto tiefer kommt die Sonde und desto mehr Strom gibt es.
+        """, """
+        This power plant lowers a probe into the void. It burns nothing but always needs water, for example from a mist catcher next to it.
+        Put drill rods inside. The more there are, the deeper the probe goes and the more power you get.
+        """, nach=["akku", "motor", "nebelfaenger"], lohn=[("leerenwerk:bohrgestaenge", 16), 80], art="haupt")
+    q("leerenkraftwerk", "Zu viel ist genau richtig|Too Much Is Just Right", 21, 2.5, ["leerenwerk:leerenkraftwerk"], """
+        Es wirft Überschuss in die Leere und macht daraus Strom. Teure Dinge bringen mehr als Bruchstein.
+        Am ME-Netz stellst du im Reiter &l„Aufräumen“&r ein, was es verbrennen darf und wie viel davon im Lager bleiben soll. So läuft dein Lager nie wieder voll.
+        """, """
+        It throws surplus into the void and turns it into power. Expensive things give more than cobblestone.
+        On the ME network you set in the &l“Clear Out”&r tab what it may burn and how much should stay in storage. Your storage never fills up again.
+        """, nach=["laufwerk", "titanstahl", "rahmen_3", "schaltkreis_3"], lohn=[("minecraft:obsidian", 16), 300], art="ziel", ohne_linie=True)
     return k

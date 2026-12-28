@@ -1046,5 +1046,34 @@
 			]
 			optional: true
 		}
+		{
+			id: "56DF2045CED07A83"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "323E9678EF31D53B"
+					item: {
+						count: 1
+						id: "leerenwerk:leittablett"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7BDBCC49D0882D17"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"392C5D9829A07F8D"
+				"0B7EB5023C2FD425"
+			]
+			optional: true
+		}
 	]
 }

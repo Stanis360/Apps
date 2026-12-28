@@ -8,7 +8,7 @@
 		id: "leerenwerk:schwungrad"
 	}
 	id: "66EED6D11F88AC8B"
-	order_index: 8
+	order_index: 10
 	quest_links: [ ]
 	quests: [
 		{
@@ -567,6 +567,84 @@
 				id: "leerenwerk:ausbau_5"
 			}
 			optional: true
+		}
+		{
+			id: "188AB8B5E664DF17"
+			shape: "square"
+			size: 1.25d
+			x: 9.0d
+			y: 4.75d
+			tasks: [
+				{
+					id: "6FA3262B2786A17B"
+					item: {
+						count: 1
+						id: "leerenwerk:erdwaerme"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "74DC46EBF3FD166D"
+					item: {
+						count: 1
+						id: "leerenwerk:bohrgestaenge"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "7B9267EFB8DE3541"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"487F41ECD9409FED"
+				"623108BDFB63DACB"
+				"18BCB610EE53B3E5"
+			]
+		}
+		{
+			id: "64F24E48ABFAD5FF"
+			shape: "hexagon"
+			size: 2.0d
+			x: 21.0d
+			y: 2.5d
+			tasks: [
+				{
+					id: "668908407D55AF45"
+					item: {
+						count: 1
+						id: "leerenwerk:leerenkraftwerk"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6AE03F294C859FFF"
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "11112275EAE90873"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"0546FEEC1A73C7CF"
+				"024EA4267DD2FB97"
+				"5A7DB34210554207"
+				"15CC52458122CAA3"
+			]
+			hide_dependency_lines: true
 		}
 	]
 }

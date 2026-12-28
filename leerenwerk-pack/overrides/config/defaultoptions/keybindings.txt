@@ -1,4 +1,5 @@
 key_key.trashslot.toggle:key.keyboard.unknown
+key_iris.keybind.shaderPackSelection:key.keyboard.unknown
 key_iris.keybind.toggleShaders:key.keyboard.unknown
 key_iris.keybind.reload:key.keyboard.unknown
 key_key.kubejs.kubedex:key.keyboard.unknown

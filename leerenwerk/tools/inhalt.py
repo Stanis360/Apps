@@ -523,7 +523,7 @@ w("3 heliostatspiegel", ["GGG", "SSS"], G=GL, S=P("aluminium"), name="heliostats
 w("gasturbine", ["PMP", "HRH", "PCP"], P=P("invar"), M="motor", H="heizspule", R="rahmen_2", C="schaltkreis_2")
 w("plasmakraftwerk", ["SPS", "PRP", "CPC"], S="supraspule", P=P("hartmetall"), R="rahmen_4", C="schaltkreis_4")
 w("erdwaerme", ["PMP", "GRG", "PKP"], P=P("bronze"), M="motor", G="bohrgestaenge", R="rahmen_1", K="minecraft:cauldron")
-w("leerenkraftwerk", ["PSP", "MRM", "PCP"], P=P("titanstahl"), S="leerenstaub", M="magnetspule", R="rahmen_3", C="schaltkreis_3")
+w("leerenkraftwerk", ["PSP", "MRM", "PCP"], P=P("titanstahl"), S="obsidianstaub", M="magnetspule", R="rahmen_3", C="schaltkreis_3")
 w("akku", ["PRP", "BMB", "PRP"], P=P("eisen"), R=RS, B=P("blei"), M="rahmen_1")
 w("2 tank", ["PGP", "G G", "PGP"], P=P("eisen"), G=GL)
 w("weltmaschine", ["ABC", "NKN", "DEF"], A="weltteil_zerlegen", B="weltteil_schmelzen", C="weltteil_chemie", D="weltteil_elektronik", E="weltteil_hochtechnik", F="weltteil_leben", N="nullkern", K="rahmen_5")

@@ -181,7 +181,7 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
     private void versand(GuiGraphics g, CompoundTag z) {
         int erledigt = z.getInt("erledigt");
         int rang = Auftragsliste.rang(erledigt);
-        text(g, t("versand.rang", rang, t("versand.rang." + rang)), 9, 20, Farben.TEXT, 108);
+        passend(g, t("versand.rang", rang, t("versand.rang." + rang)), 9, 20, 108);
         liegend(g, 9, 30, 108, 5, rang == Auftragsliste.RAENGE ? 1 : (erledigt % Auftragsliste.JE_RANG) / (double) Auftragsliste.JE_RANG, 0xFFE7B33A);
         hinweis(leftPos + 9, topPos + 19, 108, 17, t("versand.rang.hinweis", erledigt));
         knopf(g, 120, 20, 60, 14, t("versand.inventar").getString(), false, b -> senden("inventar", "", 0), t("versand.inventar"), grau("versand.inventar.hinweis"));
@@ -204,7 +204,7 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
         g.fill(leftPos + 9, topPos + y + 1, leftPos + 11, topPos + y + 20, an ? Farben.GRUEN : Farben.FUGE);
         Component name = t("auftrag." + a.id());
         int siegel = Auftragsliste.siegel(a, rang);
-        text(g, name, 14, y + 2, Farben.TEXT, 102);
+        passend(g, name, 14, y + 2, 103);
         g.drawString(font, "\u2605 " + siegel, leftPos + 14, topPos + y + 11, 0xFFB07A10, false);
         hinweis(leftPos + 12, topPos + y, 104, 21, name, t("versand.siegel", siegel).withStyle(ChatFormatting.GOLD));
         int[] da = c.getIntArray("da");
@@ -222,6 +222,16 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
         knopf(g, 182, y + 1, 22, 19, t(an ? "versand.an" : "versand.aus").getString(), an, b -> senden("liefern", "", i), t("versand.liefern"), grau("versand.liefern.hinweis"));
         int pause = c.getInt("pause");
         knopf(g, 205, y + 1, 14, 19, pause > 0 ? "-" : "\u21bb", false, b -> senden("tauschen", "", i), t("versand.tauschen"), pause > 0 ? grau("versand.pause", (pause + 19) / 20) : grau("versand.tauschen.hinweis"));
+    }
+
+    /** Eine Zeile, die lieber kleiner wird, als abgeschnitten zu werden. */
+    private void passend(GuiGraphics g, Component c, int x, int y, int breite) {
+        float s = Math.max(0.6f, Math.min(1, breite / (float) font.width(c)));
+        g.pose().pushPose();
+        g.pose().translate(leftPos + x, topPos + y + 4 * (1 - s), 0);
+        g.pose().scale(s, s, 1);
+        g.drawString(font, c, 0, 0, Farben.TEXT, false);
+        g.pose().popPose();
     }
 
     private static String zahl(int n) {

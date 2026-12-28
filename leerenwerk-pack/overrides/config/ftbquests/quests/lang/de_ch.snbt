@@ -7,6 +7,10 @@
 		"Fertige Hallen für deine Maschinen"
 	]
 	"chapter.2A04AF8BF6E9105F.title": "Gebäude auf Knopfdruck"
+	"chapter.2D0345FEFE0263B7.chapter_subtitle": [
+		"Großaufträge für deine fertige Fabrik"
+	]
+	"chapter.2D0345FEFE0263B7.title": "7. Lieferant der Sterne"
 	"chapter.3523BA9EEC540901.chapter_subtitle": [
 		"Gase, Kunststoff und Stufe 3"
 	]
@@ -27,6 +31,10 @@
 		"Pflanzen, Zellen und Beute aus der Maschine"
 	]
 	"chapter.52357EBE4CCEB103.title": "Leben ohne Tiere"
+	"chapter.58FC8453F003C8E3.chapter_subtitle": [
+		"Fliegen, bohren, gut aussehen"
+	]
+	"chapter.58FC8453F003C8E3.title": "Flügel und Ausrüstung"
 	"chapter.59D99C9EFFBB7F55.chapter_subtitle": [
 		"Kleine Helfer, die viel Zeit sparen"
 	]
@@ -212,6 +220,16 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.0A3D1F6693934AAF.title": "Bündelung"
+	"quest.0B7EB5023C2FD425.quest_desc": [
+		"Ein Bildschirm für die ganze Fabrik. Setz mehrere nebeneinander und übereinander, dann werden sie ein großer, bis acht mal fünf Blöcke."
+		""
+		"Er zeigt dir, welche Maschinen stehen und warum, was du herstellst und wohin der Strom geht. Klickst du im Menü auf eine Maschine, leuchtet sie durch alle Wände."
+		""
+		"Ein einzelner Block ist eine Ampel, das passt gut neben die Tür."
+		""
+		"&6Wird erst grün nach:&r „Verbesserter Schaltkreis“, „Eine Linse“ (2. Erste Linie) und „Prüfstand und Sensoren“ (2. Erste Linie)."
+	]
+	"quest.0B7EB5023C2FD425.title": "Die Leitwarte"
 	"quest.0B85AF9FDD0D6B4F.quest_desc": [
 		"Rechts neben deinem Inventar stehen alle Gegenstände. Zeig auf einen und drück &lR&r, dann siehst du, wie man ihn herstellt. Mit &lU&r siehst du, wofür man ihn braucht."
 		""
@@ -396,6 +414,14 @@
 		"Auf eine Glasfaserplatine kommen ein Graphen, eine Silberplatte und etwas Ätzmittel. Der Strom fließt darauf fast ohne Verlust."
 	]
 	"quest.140B14A59C32D11B.title": "Die Graphenplatine"
+	"quest.14229F546725D81F.quest_desc": [
+		"Ein eigener kleiner Stern. Er gibt an jeder Seite Strom ab, so viel du willst, und braucht nichts dafür."
+		""
+		"Stell ihn neben die Weltmaschine, dann wird aus nichts wirklich alles. Mehr geht nicht. Danke, dass du bis hierher gespielt hast!"
+		""
+		"&6Wird erst grün nach:&r „Dreißig Aufträge“, „Etwas aus nichts“ (6. Die Weltmaschine) und „Der Akku“ (Strom)."
+	]
+	"quest.14229F546725D81F.title": "Das Sternenherz"
 	"quest.152418BC56C5F7C1.quest_desc": [
 		"Heb eine Fläche von zwei mal zwei Blöcken aus und gieß in zwei gegenüberliegende Ecken Wasser. Daraus kannst du beliebig oft schöpfen."
 		""
@@ -422,6 +448,14 @@
 		"Zwei Stück brauchst du für den ersten Ausbausatz 3. Danach steckt einer davon in jeder Maschine der Hochtechnik."
 	]
 	"quest.15CC52458122CAA3.title": "Präzisionsschaltkreis"
+	"quest.168CBBC227E85A5F.quest_desc": [
+		"25 Kilometer und 4 Barren Nullstahl. Mit 90 Blöcken in der Sekunde bist du schneller als jeder Zug."
+		""
+		"Halte &lN&r gedrückt, dann fliegen dich die Flügel aus jeder Dimension nach Hause."
+		""
+		"&6Wird erst grün nach:&r „Rolle und Sturzflug“ und „Nullstahl“ (5. Großfabrik)."
+	]
+	"quest.168CBBC227E85A5F.title": "Heimflug"
 	"quest.16997082402FB579.quest_desc": [
 		"Silizium ist der Stoff, aus dem Chips sind. Leg zwei Quarzstaub und einen Kohlenstaub in den Lichtbogenofen, das gibt zwei Silizium."
 		""
@@ -459,12 +493,26 @@
 		"Fluix leitet Daten. Daraus bestehen alle Kabel im ME-Netz."
 	]
 	"quest.186ADF4F9369D7E5.title": "Fluixkristalle"
+	"quest.188AB8B5E664DF17.quest_desc": [
+		"Dieses Kraftwerk lässt eine Sonde in die Leere hinab. Es verbrennt nichts, braucht aber dauernd Wasser, zum Beispiel aus einem Nebelfänger daneben."
+		""
+		"Leg Bohrgestänge hinein, je mehr, desto tiefer kommt die Sonde und desto mehr Strom gibt es."
+		""
+		"&6Wird erst grün nach:&r „Der Akku“, „Motoren“ (2. Erste Linie) und „Wasser von allein“ (2. Erste Linie)."
+	]
+	"quest.188AB8B5E664DF17.title": "Wärme aus der Tiefe"
 	"quest.18BCB610EE53B3E5.quest_desc": [
 		"Der Nebelfänger sammelt Wasser ganz ohne Strom, zwei Eimer alle 20 Sekunden. Stell eine Seite auf „Auswerfen“ und eine Maschine oder einen Tank daneben."
 		""
 		"Mit Strom fängt er doppelt so viel, und die Hälfte davon ist Leerennebel. Den brauchst du in Kapitel 4."
 	]
 	"quest.18BCB610EE53B3E5.title": "Wasser von allein"
+	"quest.191B7DC7292829C7.quest_desc": [
+		"Dieser Akku passt in den Akkubohrer und in jedes Teil des Reinraumanzugs. Darin geht der Strom nie wieder aus."
+		""
+		"&6Wird erst grün nach:&r „Der erste Großauftrag“ und „Mehr Platz für Strom“ (Flügel und Ausrüstung)."
+	]
+	"quest.191B7DC7292829C7.title": "Nie wieder aufladen"
 	"quest.1966B4BBB768F7C3.quest_desc": [
 		"Zwei Endertruhen mit denselben drei Farben haben denselben Inhalt. Klick mit Farbstoff auf die Knöpfe am Deckel, um die Farben zu ändern."
 		""
@@ -503,12 +551,28 @@
 		"Die Säure ätzt gleich feine Leitungen in den Wafer. Später löst sie Metall aus Erz."
 	]
 	"quest.1A75551244779F41.title": "Schwefelsäure"
+	"quest.1A901B196180BD13.quest_desc": [
+		"Nach drei Aufträgen steigst du einen Rang auf, insgesamt gibt es zehn. Mit jedem Rang kommen neue Kunden dazu."
+		""
+		"Die Mengen wachsen jedes Mal um die Hälfte, dafür gibt es mehr Siegel. Auf Rang 10 heißt du Legende der Leere."
+		""
+		"Bestell die Ware rechtzeitig im Terminal oder stell bei den Maschinen „Vorrat halten“ hoch ein."
+	]
+	"quest.1A901B196180BD13.title": "Mehr Rang, mehr Siegel"
 	"quest.1B7D82457BD4C24B.quest_desc": [
 		"Große Aufträge brauchen viel Speicher im Rechner und viele Prozessoreinheiten. Jede Einheit lässt das Netz einen Schritt mehr zur gleichen Zeit verschicken."
 		""
 		"Bau einen Quader aus Fertigungsspeichern und Prozessoreinheiten. Für das letzte Kapitel sollte er groß sein."
 	]
 	"quest.1B7D82457BD4C24B.title": "Größere Rechner"
+	"quest.1B8CFCDDC318F08B.quest_desc": [
+		"Zehn Kilometer und 8 Hartmetallbarren. Dashst du zur Seite, rollst du nun, und solange trifft dich nichts."
+		""
+		"Ducken beim Boost macht daraus einen Sturzflug. Der Aufprall trifft nur Monster, deine Fabrik bleibt heil."
+		""
+		"&6Wird erst grün nach:&r „Boost und Schweben“ und „Hartmetall“ (5. Großfabrik)."
+	]
+	"quest.1B8CFCDDC318F08B.title": "Rolle und Sturzflug"
 	"quest.1BD8654EA4DBA063.quest_desc": [
 		"Eine Legierung ist eine Mischung aus mehreren Metallen. Der Legierungsofen macht sie aus Barren."
 		""
@@ -561,6 +625,12 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bBohrer, Brecher und Ofen arbeiten von allein&r."
 	]
 	"quest.2006E1474BF34DB1.title": "Eine Kette ganz ohne Rohre"
+	"quest.202932E572356921.quest_desc": [
+		"Bau den ME-Sender in den Bohrer ein, schleich und klick mit dem Bohrer auf deinen drahtlosen Zugangspunkt. Ab dann landet alles Abgebaute direkt im ME-Netz."
+		""
+		"&6Wird erst grün nach:&r „Mehr Platz für Strom“, „Das Lager in der Hand“ (Werkzeug und Komfort) und „Präzisionsschaltkreis“ (4. Chemie und Elektronik)."
+	]
+	"quest.202932E572356921.title": "Vom Bohrer ins Lager"
 	"quest.203A0B4450455DFF.quest_desc": [
 		"Vier Stufen größer geht es immer weiter: 4k, 16k, 64k und 256k. Jede Zelle fasst viermal so viel wie die davor."
 		""
@@ -590,6 +660,10 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.21A8F8D7E2724FE9.title": "Woher kommt der Strom?"
+	"quest.21B010691EA569D5.quest_desc": [
+		"Reinraumplatten, Glas und Licht mit goldenem Rand, damit jeder sieht, wer hier liefert. Ein Siegel reicht für 32 Blöcke."
+	]
+	"quest.21B010691EA569D5.title": "Goldene Kanten"
 	"quest.21ED7FFD7647F025.quest_desc": [
 		"Dasselbe für alles, was auf dem Boden wächst: Weizen, Karotten, Zuckerrohr, Kaktus, Bambus, Blumen, Pilze und Seetang."
 		""
@@ -755,6 +829,14 @@
 		"Graphen ist eine Schicht Kohlenstoff, nur ein Atom dick. Das Walzwerk presst sie aus vier Graphit und etwas Argon."
 	]
 	"quest.30DA5D9DC98398F7.title": "Graphen"
+	"quest.31FAE6F15F154E99.quest_desc": [
+		"Weiß, sauber und mit Platz für Module. Er schützt dich, geht nie kaputt und passt gut zu den Flügeln."
+		""
+		"Jedes Teil hat eigenen Strom. Ist der leer, ruhen nur die Module."
+		""
+		"&6Wird erst grün nach:&r „Der Akkubohrer“, „Batterien und Sparsamkeit“ (4. Chemie und Elektronik), „Gummi“ (3. Das Netz) und „Verbesserter Schaltkreis“ (3. Das Netz)."
+	]
+	"quest.31FAE6F15F154E99.title": "Der Reinraumanzug"
 	"quest.320F3BA6475F5C85.quest_desc": [
 		"Hast du dein Eisen für etwas anderes verbraucht? Dann brenn Kies im Ofen. Jeder Block gibt einen Eisenklumpen, neun Klumpen sind ein Barren."
 		""
@@ -924,6 +1006,12 @@
 		"Verbinde sie mit Energieakzeptor und Terminal. Schon hast du ein kleines ME-Netz, an das du auch Maschinen anschließen kannst. Die Zelle steckst du später ins Laufwerk um."
 	]
 	"quest.3CB0B6175DCD224D.title": "Ein Netz ohne Diamanten"
+	"quest.3CBCCABE32B043BF.quest_desc": [
+		"Das Modul für den Helm zeigt dir jede stehende Maschine in 40 Blöcken Umkreis, auch hinter Wänden, und nennt den Grund."
+		""
+		"&6Wird erst grün nach:&r „Der Reinraumanzug“ und „Prüfstand und Sensoren“ (2. Erste Linie)."
+	]
+	"quest.3CBCCABE32B043BF.title": "Durch Wände sehen"
 	"quest.3D99AB3C83E17577.quest_desc": [
 		"Auf Stufe 2 zählt der Turm 32 Spiegel, und jeder bringt 40 FE je Tick. Das sind zusammen 1.280 FE, und sie kosten dich keine einzige Kohle."
 		""
@@ -1075,6 +1163,16 @@
 		"Stell sie ans Ende einer Leitung, dann verstopft überschüssiger Kies deine Kette nie wieder."
 	]
 	"quest.4751E21542FF0B89.title": "Die Abfalltonne"
+	"quest.47A352EAC107BEFF.quest_desc": [
+		"Jenseits der Leere wohnen Kunden, und sie bestellen in Mengen, für die deine Fabrik gebaut ist: tausende Motoren, zehntausende Barren, ganze Städte aus Glas."
+		""
+		"Die Rampe zeigt dir drei Aufträge zugleich. Gefällt dir einer nicht, tausch ihn mit dem Pfeil gegen einen anderen."
+		""
+		"Du kannst schon vor der Weltmaschine damit anfangen. Beides ergänzt sich gut."
+		""
+		"&6Wird erst grün nach:&r „Der Nullkern“ (6. Die Weltmaschine), „Quantenschaltkreis“ (5. Großfabrik), „Laserdioden“ (5. Großfabrik) und „Maschinenrahmen 4“ (5. Großfabrik)."
+	]
+	"quest.47A352EAC107BEFF.title": "Die Versandrampe"
 	"quest.47D7EBD616E71C01.quest_desc": [
 		"Gib dem Nebelfänger Strom, dann fängt er auch Leerennebel. Im Menü stellst du ein, wie viel davon Nebel sein soll. Dreh ihn ganz auf Nebel."
 		""
@@ -1129,6 +1227,12 @@
 		"Später gibt es eine stärkere Fassung, die schneller arbeitet."
 	]
 	"quest.4A0163E8D8A97B61.title": "Werkzeug heilt sich selbst"
+	"quest.4C16F3CC3DE821D3.quest_desc": [
+		"Gleite 150 Meter weit und gib den Flügeln im Menü 16 Eisen. Danach fliegst du wie im Kreativmodus: zweimal schnell die Leertaste, und du bist oben."
+		""
+		"Fällst du ins Nichts, fangen sie dich auf."
+	]
+	"quest.4C16F3CC3DE821D3.title": "Freier Flug"
 	"quest.4C2A15B5A020424D.quest_desc": [
 		"Dreißig Ausbausätze der höchsten Stufe, einer für jede Art von Maschine. Setz sie danach ruhig alle ein."
 		""
@@ -1194,6 +1298,16 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.516A4FC831844AC5.title": "Willkommen im Nichts"
+	"quest.51C5C4D5F52CDAC7.quest_desc": [
+		"Bau die Flügel und leg sie mit einem Rechtsklick an. Sie belegen keinen Rüstungsplatz und bleiben auch nach dem Tod dran."
+		""
+		"Drück in der Luft die Leertaste, dann flatterst du bis zu dreimal. Hältst du sie gedrückt, gleitest du. Fallschaden bekommst du damit keinen mehr."
+		""
+		"Mit &lN&r öffnest du ihr Menü. Dort lässt du sie wachsen und suchst dir eines von vier Aussehen aus."
+		""
+		"&6Wird erst grün nach:&r „Schätze aus dem Erzgürtel“ (2. Erste Linie)."
+	]
+	"quest.51C5C4D5F52CDAC7.title": "Eigene Flügel"
 	"quest.5259A93AA16E119F.quest_desc": [
 		"Vier Stahlplatten, zwei Gummi und ein Maschinenrahmen 1 kommen in die Gießerei."
 		""
@@ -1274,6 +1388,12 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: Reinraum-Lagerhaus&r."
 	]
 	"quest.565093013322F70D.title": "Reinraum-Lagerhaus"
+	"quest.56DF2045CED07A83.quest_desc": [
+		"Das Leittablett zeigt dieselbe Übersicht wie die Leitwarte, nur überall. So siehst du sofort, wenn zu Hause etwas steht."
+		""
+		"&6Wird erst grün nach:&r „Batterien und Sparsamkeit“ und „Die Leitwarte“ (3. Das Netz)."
+	]
+	"quest.56DF2045CED07A83.title": "Die Fabrik in der Tasche"
 	"quest.56EB15E89B4BF939.quest_desc": [
 		"{image:leerenwerkpack:textures/bild/clean_bio.png width:192 height:108 align:center}"
 		""
@@ -1347,6 +1467,10 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.5AFE0B88FD5F852F.title": "Lauter kleine Helfer"
+	"quest.5B64DB389A737441.quest_desc": [
+		"Damit läufst du schneller und gehst Stufen hoch, ohne zu springen. Mit &lO&r schaltest du jedes Modul einzeln an und aus."
+	]
+	"quest.5B64DB389A737441.title": "Leichte Füße"
 	"quest.5BCCA3864D09547B.quest_desc": [
 		"Ein Wafer 4 wird mit Nullfluid und Supraleiterdraht belichtet. Der Lithograf zieht dabei 3.000 FE je Tick."
 		""
@@ -1377,6 +1501,12 @@
 		"&lF8&r zeigt dir an, wo es noch zu dunkel ist."
 	]
 	"quest.5EE303EDBAC11A65.title": "Licht gegen Monster"
+	"quest.5F04B1770D8B236F.quest_desc": [
+		"Der Versorger im Helm hält dich satt. Essen brauchst du dann nur noch, wenn du Lust darauf hast."
+		""
+		"&6Wird erst grün nach:&r „Durch Wände sehen“, „Präzisionsschaltkreis“ (4. Chemie und Elektronik) und „Zellkultur“ (Leben ohne Tiere)."
+	]
+	"quest.5F04B1770D8B236F.title": "Satt durch Strom"
 	"quest.5FBE39F2068C31F7.quest_desc": [
 		"Leg in der Werkbank vier Sand in die Ecken, vier Erde an die Seiten und einen Wassereimer in die Mitte. Das gibt acht Lehmblöcke."
 		""
@@ -1425,6 +1555,20 @@
 		"Mit einer Schere bekommst du Laub am schnellsten. Mit der Baumkammer aus dem Kapitel „Leben ohne Tiere“ kommt es von allein."
 	]
 	"quest.62A290C2A3BB3CD7.title": "Der Nährstoffmischer"
+	"quest.64F24E48ABFAD5FF.quest_desc": [
+		"Es wirft Überschuss in die Leere und macht daraus Strom. Teure Dinge bringen mehr als Bruchstein."
+		""
+		"Am ME-Netz stellst du im Reiter &l„Aufräumen“&r ein, was es verbrennen darf und wie viel davon im Lager bleiben soll. So läuft dein Lager nie wieder voll."
+		""
+		"&6Wird erst grün nach:&r „Laufwerk und Speicherzelle“ (3. Das Netz), „Titanstahl“ (4. Chemie und Elektronik), „Maschinenrahmen 3“ (4. Chemie und Elektronik) und „Präzisionsschaltkreis“ (4. Chemie und Elektronik)."
+	]
+	"quest.64F24E48ABFAD5FF.title": "Zu viel ist genau richtig"
+	"quest.650278C6B70FBD53.quest_desc": [
+		"Beim dreißigsten Auftrag liegt neben den Siegeln ein Leerenstern. Danach gibt es bei jedem zehnten Auftrag noch einen."
+		""
+		"Mehrere Rampen zählen jede für sich. Bleib also bei einer und rüste sie lieber aus."
+	]
+	"quest.650278C6B70FBD53.title": "Dreißig Aufträge"
 	"quest.655C38A05A6EB2E5.quest_desc": [
 		"Vier Schwungräder nebeneinander machen 240 FE je Tick. Mit Ausbausätzen werden es je Rad 300, dann 1.500, 8.000 und 40.000."
 		""
@@ -1458,6 +1602,12 @@
 		"Zwei Quantenschaltkreise, eine Supraleiterspule, ein Leerenkristall und Flüssighelium. Die Kältekammer braucht dafür 20 Sekunden."
 	]
 	"quest.66EFA6C4AFDD6679.title": "Quantenkerne"
+	"quest.66FE146EA41DDF65.quest_desc": [
+		"In der Jacke fängt er Schaden mit Strom ab, auf höheren Stufen immer mehr. Mit dem Rückenlader lädt die Jacke außerdem deine anderen Geräte."
+		""
+		"&6Wird erst grün nach:&r „Leichte Füße“ und „Präzisionsschaltkreis“ (4. Chemie und Elektronik)."
+	]
+	"quest.66FE146EA41DDF65.title": "Der Kraftschild"
 	"quest.674F9E1BD0F622D1.quest_desc": [
 		"Erst züchtest du aus acht Knochen und einer Zellkultur einen Skelettschädel. Mit acht Kohle und vier Schwefel wird daraus der eines Witherskeletts."
 		""
@@ -1497,6 +1647,15 @@
 		"Jedes Erz läuft später durch immer mehr Maschinen. Die Ausbeute steigt dabei von 1 auf 2, 3, 5 und am Ende 8 Barren je Erz."
 	]
 	"quest.685CC81BDCF8A3D7.title": "Der Brecher"
+	"quest.6872D8EA6B20FDB5.quest_desc": [
+		"Nimm einen Ausbausatz 2 auf den Mauszeiger und klick damit im Inventar auf den Bohrer. Er wird schneller, speichert mehr und gräbt drei mal drei Blöcke. Ab Stufe 4 sind es fünf mal fünf."
+		""
+		"Schleichen und Mausrad schalten die Fläche um. Die Ausbausätze passen genauso in jedes Teil des Anzugs."
+		""
+		"&6Wird erst grün nach:&r „Der Akkubohrer“ und „Der erste Ausbausatz“ (3. Das Netz)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Bohrer hat Stufe 2&r."
+	]
+	"quest.6872D8EA6B20FDB5.title": "Drei mal drei"
 	"quest.68C607AA1EADF719.quest_desc": [
 		"In der Kältekammer entstehen aus drei Niobdrähten, einem Silberdraht, einem Zinn und Flüssighelium zwei Supraleiter."
 		""
@@ -1528,6 +1687,16 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.698D5C3A32BEE1C5.title": "Zeig, was deine Fabrik kann"
+	"quest.69A1A59479ED80EF.quest_desc": [
+		"Spitzhacke, Axt und Schaufel in einem, und er geht nie kaputt. Er braucht nur Strom."
+		""
+		"Leg ihn in eine Ladestation von AE2 oder lass ihn drahtlos über Flux Networks laden."
+		""
+		"Mit &lO&r öffnest du das Menü deiner Ausrüstung und siehst, was noch hineinpasst."
+		""
+		"&6Wird erst grün nach:&r „Eigene Flügel“ und „Motoren“ (2. Erste Linie)."
+	]
+	"quest.69A1A59479ED80EF.title": "Der Akkubohrer"
 	"quest.6A6CED6149E8DE39.quest_desc": [
 		"Applied Flux legt FE wie Gegenstände in dein ME-Netz. Die Zelle kommt ins Laufwerk, der Flux Accessor bringt den Strom hinein und an Maschinen neben ihm wieder heraus."
 		""
@@ -1633,6 +1802,10 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGebaut: Autocrafting-Halle&r."
 	]
 	"quest.7034F5C328261243.title": "Autocrafting-Halle"
+	"quest.7166D4DD63CEC6F7.quest_desc": [
+		"Es macht eine Maschine um 200 Prozentpunkte schneller, ohne mehr Strom je Stück zu verlangen. Es passt in jede Maschine und auch in die Rampe selbst."
+	]
+	"quest.7166D4DD63CEC6F7.title": "Das Sternmodul"
 	"quest.71AEE0C98444BA7D.quest_desc": [
 		"Bestell vier Ausbausätze 3 auf einmal. Gute Plätze sind Lichtbogenofen, Bestücker, Chipfertigung und dein Kraftwerk."
 		""
@@ -1661,6 +1834,14 @@
 		"Kupfer steckt in jedem Draht und in jedem Motor. Wer davon genug hat, muss selten warten."
 	]
 	"quest.73BE7F537BF0E7FB.title": "Tausend Kupfer"
+	"quest.74ED19C9B82D64BD.quest_desc": [
+		"Drei Kilometer Flug und 8 Titanbarren bringen dir den Boost: Im Flug vorwärts und Sprinten halten."
+		""
+		"Ducken und Leertaste zusammen lassen dich auf der Stelle schweben. In der Luft baust du jetzt so schnell ab wie am Boden."
+		""
+		"&6Wird erst grün nach:&r „Freier Flug“ und „Die ersten vier Titanbarren“ (4. Chemie und Elektronik)."
+	]
+	"quest.74ED19C9B82D64BD.title": "Boost und Schweben"
 	"quest.7544CD9A2ED6AF0B.quest_desc": [
 		"Ohne sie könnte die Maschine nichts Lebendiges nachbauen. Du brauchst 1.024 Zellkulturen, 64 Shulkerschalen, 256 Enderperlen, 128 Quantenschaltkreise, 16 Nullkerne und 16 Eimer Nährlösung."
 		""
@@ -1709,6 +1890,16 @@
 		"Die Linse kommt gleich in den Lithografen, der Chips mit Licht beschreibt."
 	]
 	"quest.7821CC166878CEF3.title": "Eine Linse"
+	"quest.7840C5A6A554E48D.quest_desc": [
+		"Schalte einen Auftrag auf &l„An“&r. Hängt die Rampe am ME-Netz, holt sie sich die Ware von selbst, bis der Auftrag voll ist. Jedes Stück kostet 200 FE."
+		""
+		"Ohne Netz gehen Rohre, ein Rechtsklick mit der Ware oder der Knopf &l„Einlegen“&r."
+		""
+		"Achte auf dein Lager: Eingeschaltet nimmt die Rampe alles, was passt. Schalte sie aus, wenn du die Sachen selbst brauchst."
+		""
+		"Zum Lohn liegen Sternsiegel im Ausgang. Die Weltmaschine kann sie nicht kopieren."
+	]
+	"quest.7840C5A6A554E48D.title": "Der erste Großauftrag"
 	"quest.78A8B036CAFD7D5F.quest_desc": [
 		"Zwei Biomasse und ein Ei ergeben zwei Zellkulturen. Danach brauchst du keine Eier mehr: Eine Zellkultur und eine Biomasse werden wieder zu zwei Zellkulturen."
 		""
@@ -1721,6 +1912,12 @@
 		"Für den Bau brauchst du eine Kühlspirale. Der Bestücker macht sie aus Aluminium, Kupfer und einer Pumpe. Den Stickstoff liefert der Leerennebel in der Trennsäule."
 	]
 	"quest.78D721228833EE1D.title": "Der Gasverflüssiger"
+	"quest.79AE0DEFB8300FB1.quest_desc": [
+		"Tipp im Flug zweimal schnell W, A, S oder D, dann schießt du in diese Richtung. Mit &lAlt links&r geht es auch, auf Wunsch schräg, hoch oder runter."
+		""
+		"Die Bögen unter dem Fadenkreuz zeigen deine Ladungen. Höhere Stufen haben mehr davon."
+	]
+	"quest.79AE0DEFB8300FB1.title": "Dash"
 	"quest.79D0AD201B8BE935.quest_desc": [
 		"Drei Kupfer und ein Zinn ergeben vier Bronze. Bronze steckt in Pumpen, im Bestücker und in den ersten Chemiemaschinen."
 	]
@@ -1761,6 +1958,14 @@
 		"&6Wichtig:&r Mach keine Werkzeuge aus Eisen. Das Eisen aus der Kiste brauchst du für die ersten beiden Maschinen."
 	]
 	"quest.7B593D865CF56D3F.title": "Werkbank und Spitzhacke"
+	"quest.7B8539885A19ADB5.quest_desc": [
+		"Module klickst du im Inventar auf das Teil, in das sie sollen. Der Zusatzakku verdoppelt den Speicher und darf mehrfach hinein."
+		""
+		"Für den Bohrer gibt es später Glück oder Behutsam. Beides zugleich geht nicht."
+		""
+		"&6Wird erst grün nach:&r „Drei mal drei“ und „Batterien und Sparsamkeit“ (4. Chemie und Elektronik)."
+	]
+	"quest.7B8539885A19ADB5.title": "Mehr Platz für Strom"
 	"quest.7C2F49DFF7D13AF3.quest_desc": [
 		"Acht Nullstahlplatten, vier Graphen und ein Rahmen 4. Das ist der letzte Rahmen, einer davon wird das Herz der Weltmaschine."
 	]
@@ -1803,6 +2008,7 @@
 		"Er braucht zwei Kolben: Bretter, Bruchstein, Eisen und Redstone."
 	]
 	"quest.7FE89E2A694D3A33.title": "Der Bestücker"
+	"task.009B36D6147271B3.title": "Der Bohrer hat Stufe 2"
 	"task.024EA051FD235493.title": "Eine Halle schwebt als Vorschau in der Welt"
 	"task.03A0FA7377D5E2B1.title": "Gebaut: Wohnmodul"
 	"task.050A7CFFF318CC21.title": "Ein bestellter Gegenstand ist im Netz angekommen"
@@ -1812,11 +2018,13 @@
 	"task.08C8F2FAF069129D.title": "Das Schwungrad dreht sich"
 	"task.0ACFD79C3846FC93.title": "Gebaut: Schmelzhalle"
 	"task.0B193C7644E8AE6B.title": "Ich habe die Leere gefüllt"
+	"task.0D21DA7034C0BBDF.title": "Flügel auf Stufe 2"
 	"task.0D276CCBED45AA8B.title": "8 Stämme im Inventar"
 	"task.100AD2DFDC35243F.title": "Meine Fabrik ist als „immer geladen“ markiert"
 	"task.1074BF1B0B03D713.title": "Gebaut: Bohrplattform"
 	"task.133BA066C5232417.title": "Verstanden"
 	"task.136D6F834C3F85C1.title": "Gut zu wissen"
+	"task.13C1FC22A3EE9EAF.title": "Flügel auf Stufe 5"
 	"task.159E24A82AE88047.title": "Eine Maschine legt ihre Ergebnisse ins ME-Netz"
 	"task.1F1F3E6196609DD3.title": "Gebaut: Autocrafting-Halle"
 	"task.24DABFA309196A13.title": "Verstanden"
@@ -1826,6 +2034,7 @@
 	"task.3210C007E2DF0ED9.title": "Gebaut: Erzverarbeitung"
 	"task.34DE60482E34F40D.title": "Gebaut: Gewächshaus-Modul"
 	"task.3598A6D5B04A7CD7.title": "Verstanden"
+	"task.390156911470829F.title": "Flügel anlegen"
 	"task.3B2666AACEF833DD.title": "Eine Maschine ist auf ein Rezept festgelegt"
 	"task.3C1BF45EBFE32F21.title": "Das Schwungrad bekommt seine Kohle von allein"
 	"task.3D5F34CF827A4593.title": "Gebaut: ME-Rechenzentrum"
@@ -1837,6 +2046,7 @@
 	"task.5022E5EBA5BFF273.title": "Die Weltmaschine hat ihren ersten Gegenstand gemacht"
 	"task.5827DFD4D6FF73AF.title": "Meine Weltmaschine läuft auf Stufe 5"
 	"task.583EB802F2CB4957.title": "Verstanden"
+	"task.58F4FEADB00B1CDB.title": "Flügel auf Stufe 3"
 	"task.5941F9E7ED339F21.title": "Eine Trennsäule verarbeitet Säurerest"
 	"task.5B1DC2694BEE771F.title": "Bohrer, Brecher und Ofen arbeiten von allein"
 	"task.61AFFFFC162DF86B.title": "Gut zu wissen"
@@ -1848,6 +2058,7 @@
 	"task.696A7607B5963831.title": "Gut zu wissen"
 	"task.69BA85C63266709D.title": "Gemerkt"
 	"task.6A754CB77EF0CC89.title": "Gut zu wissen"
+	"task.71B7CA2C46DF054F.title": "Ein Dash im Flug"
 	"task.71D880498F52CB7F.title": "Gebaut: Kraftwerkshalle"
 	"task.7281091485BB76C9.title": "8 Setzlinge im Inventar"
 	"task.74842FFDF188331D.title": "Verstanden"
@@ -1855,6 +2066,7 @@
 	"task.76A3A77BE738171B.title": "Gemerkt"
 	"task.78FB8E5C85D80A97.title": "Gebaut: Hochtechnik-Labor"
 	"task.7ADE571875B8E971.title": "Gebaut: Elektronik-Reinraum"
+	"task.7C544990F53CD551.title": "Flügel auf Stufe 4"
 	"task.7CF7607A8AC4581D.title": "Die Starterhalle steht"
 	"task.7F849EED997EFC33.title": "Gut zu wissen"
 }

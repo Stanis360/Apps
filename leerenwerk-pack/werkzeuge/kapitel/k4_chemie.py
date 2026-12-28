@@ -199,4 +199,9 @@ def kapitel(Kapitel):
         """, """
         Four diamond dust, two graphite and some methane grow into three new diamonds in the crystal grower. The mill makes two dust from one diamond, so you gain one every round.
         """, nach="ethylen", lohn=[("leerenwerk:graphit", 4)])
+    q("leittablett", "Die Fabrik in der Tasche|The Factory in Your Pocket", 16, -2, ["leerenwerk:leittablett"], """
+        Das Leittablett zeigt dieselbe Übersicht wie die Leitwarte, nur überall. So siehst du sofort, wenn zu Hause etwas steht.
+        """, """
+        The control tablet shows the same overview as the control room screen, but anywhere. You notice at once when something at home has stopped.
+        """, nach=["batterie", "leitwarte"], lohn=[50])
     return k

@@ -23,7 +23,8 @@ M = "minecraft:"
 INSEL = """oak_log oak_leaves oak_sapling apple stick dirt grass_block short_grass stone cobblestone andesite tuff chest
 bread wheat_seeds wheat sugar_cane bone_meal torch water_bucket lava_bucket obsidian iron_ingot copper_ingot redstone""".split()
 MONSTER = "rotten_flesh bone arrow string spider_eye gunpowder ender_pearl".split()
-FOLGEN = {  # was man bekommt, sobald man etwas anderes hat
+FOLGEN = {
+    "leerenwerk:versandrampe": "leerenwerk:sternsiegel leerenwerk:leerenstern", "leerenwerk:erdwaerme": "leerenwerk:eimer_dampf",  # was man bekommt, sobald man etwas anderes hat
     "pumpkin_seeds": "pumpkin", "melon_seeds": "melon_slice melon", "beetroot_seeds": "beetroot", "gravel": "flint",
     "clay": "clay_ball", "moss_block": "moss_carpet", "glowstone": "glowstone_dust",
     "farmersdelight:cabbage_seeds": "farmersdelight:cabbage", "farmersdelight:tomato_seeds": "farmersdelight:tomato",

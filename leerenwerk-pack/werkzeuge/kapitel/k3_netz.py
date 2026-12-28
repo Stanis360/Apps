@@ -275,4 +275,13 @@ def kapitel(Kapitel):
         The ME Requester keeps a stock too, but for anything in the network, including crafting table recipes. Set an item and an amount and it orders more on its own.
         The difference to “Keep in stock” in a machine: it uses real orders, so it can also start long chains.
         """, nach="stufe_2", lohn=[("ae2:engineering_processor", 2)])
+    q("leitwarte", "Die Leitwarte|The Control Room", 17, -1.5, [("leerenwerk:leitwarte", 4)], """
+        Ein Bildschirm für die ganze Fabrik. Setz mehrere nebeneinander und übereinander, dann werden sie ein großer, bis acht mal fünf Blöcke.
+        Er zeigt dir, welche Maschinen stehen und warum, was du herstellst und wohin der Strom geht. Klickst du im Menü auf eine Maschine, leuchtet sie durch alle Wände.
+        Ein einzelner Block ist eine Ampel, das passt gut neben die Tür.
+        """, """
+        One screen for the whole factory. Place several next to and above each other and they form one large screen, up to eight by five blocks.
+        It shows which machines have stopped and why, what you produce and where your power goes. Click a machine in the menu and it glows through every wall.
+        A single block is a traffic light, which looks good next to the door.
+        """, nach=["schaltkreis_2", "linse", "pruefstand"], lohn=[("minecraft:glass", 16), 80], art="haupt")
     return k
