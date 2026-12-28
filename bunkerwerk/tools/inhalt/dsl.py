@@ -7,7 +7,7 @@ Maschinen:  Block beginnt mit [maschine] <Standardzeit>, dann je Zeile
   Metallformen (platte_eisen) werden als Zutat zum c:-Tag, schmelzgut_eisen nimmt Barren oder Staub.
 Namen ohne Vorsatz: erst unsere, sonst Minecraft. ae2:x und #tag:x gehen auch.
 
-netz: das erste Rezept je Ergebnis bekommt netz:true, außer es schlösse einen Kreis.
+netz: das erste Rezept je Ergebnis (erste sichere Ausgabe) bekommt netz:true, außer es schlösse einen Kreis.
 """
 import re
 
@@ -99,6 +99,11 @@ def haupt(r):
     return r["aus"][0]["item"] if r["aus"] else r["fluid_aus"][0]["fluid"]
 
 
+def bestellziel(r):
+    """Wofür das ME-Netz das Rezept bestellt: die erste Ausgabe, die sicher kommt. Beim Rohöl ist das der Diesel und nicht der Schwefel. None, wenn alles Zufall ist."""
+    return next((a["item"] for a in r["aus"] if a["chance"] >= 1), r["fluid_aus"][0]["fluid"] if r["fluid_aus"] else None)
+
+
 def _knoten(r):
     return [next(iter(e["zutat"].items())) for e in r["ein"]] + [("item", f["fluid"]) for f in r["fluid_ein"]]
 
@@ -125,10 +130,9 @@ def netze(rezepte, tags):
         return False
 
     for r in rezepte:
-        nie, ziel = r.pop("_nie"), haupt(r)
-        sicher = not r["aus"] or r["aus"][0]["chance"] >= 1
+        nie, ziel = r.pop("_nie"), bestellziel(r)
         z = zutaten(r)
-        r["netz"] = not nie and sicher and ziel not in vergeben and not erreicht(z, ziel)
+        r["netz"] = not nie and ziel is not None and ziel not in vergeben and not erreicht(z, ziel)
         if r["netz"]:
             vergeben.add(ziel)
             kanten[ziel] = z

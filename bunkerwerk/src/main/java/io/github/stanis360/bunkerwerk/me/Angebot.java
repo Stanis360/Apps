@@ -40,10 +40,11 @@ public record Angebot(IPatternDetails muster, RecipeHolder<Rezept> rezept) {
                 haupt.add(a.muster.getPrimaryOutput().what());
             }
         }
-        // Wer etwas trennt, soll auch wegen der zweiten Ausgabe bestellt werden können
-        for (RecipeHolder<Rezept> r : rezepte) {
+        // Wer etwas trennt, soll auch wegen der zweiten Ausgabe bestellt werden können. Flüssigkeiten wie die Natronlauge gibt es sogar nur so.
+        // Das Rezept mit den wenigsten Zutaten geht vor: Naphtha kommt aus Rohöl und nicht aus Diesel.
+        for (RecipeHolder<Rezept> r : rezepte.reversed()) {
             for (GenericStack g : ausgaben(r.value())) {
-                if (r.value().zutaten() == 1 && haupt.add(g.what())) {
+                if ((r.value().zutaten() == 1 || g.what() instanceof AEFluidKey f && !Rezepte.hauptsache(l, f.getFluid())) && haupt.add(g.what())) {
                     Angebot a = bauen(l, r, g.what());
                     if (a != null) {
                         liste.add(a);

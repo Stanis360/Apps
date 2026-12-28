@@ -12,9 +12,7 @@ import io.github.stanis360.bunkerwerk.me.Angebot;
 import io.github.stanis360.bunkerwerk.me.WerksBE;
 import io.github.stanis360.bunkerwerk.me.Werksnetz;
 import io.github.stanis360.bunkerwerk.me.Zustand;
-import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -87,7 +85,7 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
         }
     };
 
-    private final Deque<Bestellung> bestellt = new ArrayDeque<>();
+    private final List<Bestellung> bestellt = new ArrayList<>();
     /** Fertiges, das gerade nirgends hinpasst. */
     private final List<ItemStack> rest = new ArrayList<>();
     private final List<FluidStack> restFluid = new ArrayList<>();
@@ -234,15 +232,12 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
 
     private boolean anfangen() {
         if (!bestellt.isEmpty()) {
-            ResourceLocation r = bestellt.getFirst().rezept;
-            int n = 0;
-            while (n < gleichzeitig() && !bestellt.isEmpty() && bestellt.getFirst().rezept.equals(r)) {
-                Bestellung b = bestellt.pollFirst();
-                int nimm = Math.min(b.anzahl, gleichzeitig() - n);
-                n += nimm;
-                if (nimm < b.anzahl) {
-                    bestellt.addFirst(new Bestellung(r, b.anzahl - nimm));
-                }
+            Bestellung b = bestellt.removeFirst();
+            ResourceLocation r = b.rezept;
+            int n = Math.min(b.anzahl, gleichzeitig());
+            // Der Überhang stellt sich hinten an, sonst kämen andere Aufträge nie dran
+            if (n < b.anzahl) {
+                bestellt.addLast(new Bestellung(r, b.anzahl - n));
             }
             beginne(r, n);
             return true;
@@ -407,12 +402,17 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
         if (a == null || isBusy()) {
             return false;
         }
-        Bestellung letzte = bestellt.peekLast();
-        if (letzte != null && letzte.rezept.equals(a.rezept().id())) {
-            bestellt.pollLast();
-            bestellt.addLast(new Bestellung(letzte.rezept, letzte.anzahl + 1));
+        // Gleiches gehört zusammen: Mehrere Aufträge zugleich wechseln sich beim Liefern ab, und einzeln abgearbeitet nützte keine Ausbaustufe etwas
+        int i = 0;
+        while (i < bestellt.size() && !bestellt.get(i).rezept.equals(a.rezept().id())) {
+            i++;
+        }
+        if (i == bestellt.size()) {
+            bestellt.add(new Bestellung(a.rezept().id(), 1));
+        } else if (bestellt.get(i).anzahl >= 2 * gleichzeitig()) {
+            return false;
         } else {
-            bestellt.addLast(new Bestellung(a.rezept().id(), 1));
+            bestellt.set(i, new Bestellung(a.rezept().id(), bestellt.get(i).anzahl + 1));
         }
         pause = 0;
         setChanged();
@@ -421,7 +421,7 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
 
     @Override
     public boolean isBusy() {
-        return !eingeschaltet() || bestellt.stream().mapToInt(Bestellung::anzahl).sum() >= Math.max(2, 2 * gleichzeitig()) || !rest.isEmpty() || !restFluid.isEmpty();
+        return !eingeschaltet() || bestellt.stream().mapToInt(Bestellung::anzahl).sum() >= 8 * gleichzeitig() || !rest.isEmpty() || !restFluid.isEmpty();
     }
 
     /** Alles, was beim Abbauen herausfällt: Fächer, Fertiges und die Zutaten bezahlter Aufträge. */

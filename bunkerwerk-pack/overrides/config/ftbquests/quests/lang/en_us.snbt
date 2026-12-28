@@ -1399,7 +1399,7 @@
 	"quest.69ACDD8E928F72D5.quest_desc": [
 		"Attach a &6crafting co-processing unit&r to your crafting storage. The blocks have to form a full cuboid together, otherwise they do not work."
 		""
-		"Each one hands out one more task at the same time. This helps most when many machines of the same type are waiting."
+		"Without them the crafting storage only hands out a few steps per second, and even machines with a high tier have to wait. With 15 units, large orders run about ten times as fast."
 	]
 	"quest.69ACDD8E928F72D5.title": "Faster Orders"
 	"quest.69C24E1A5D472B85.quest_desc": [

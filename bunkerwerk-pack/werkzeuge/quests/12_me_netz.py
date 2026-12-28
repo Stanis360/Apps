@@ -160,9 +160,9 @@ The command desk can do that too, and without a limit. The requester pays off fo
 
 q("me_schneller", ("Schneller bestellen", "Faster Orders"), [Item(A + "crafting_accelerator", 2)],
   ("""Setz eine &6Fertigungs-Prozessoreinheit&r an deinen Fertigungsspeicher. Die Blöcke müssen zusammen einen vollen Quader ergeben, sonst arbeiten sie nicht.
-Jede Einheit verteilt eine Arbeit mehr zur selben Zeit. Das hilft vor allem, wenn viele Maschinen desselben Typs warten.""",
+Ohne sie verteilt der Fertigungsspeicher nur wenige Schritte je Sekunde. Dann warten auch Maschinen mit hoher Ausbaustufe. Mit 15 Einheiten laufen große Bestellungen rund zehnmal so schnell.""",
    """Attach a &6crafting co-processing unit&r to your crafting storage. The blocks have to form a full cuboid together, otherwise they do not work.
-Each one hands out one more task at the same time. This helps most when many machines of the same type are waiting."""),
+Without them the crafting storage only hands out a few steps per second, and even machines with a high tier have to wait. With 15 units, large orders run about ten times as fast."""),
   nach="me_cpu", art="neben", lohn=[Item(M + "redstone", 8)])
 
 q("me_mustergeber", ("Mehr Platz für Schablonen", "More Room for Patterns"), [Item("extendedae:ex_pattern_provider")],

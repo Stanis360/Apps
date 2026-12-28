@@ -1399,7 +1399,7 @@
 	"quest.69ACDD8E928F72D5.quest_desc": [
 		"Setz eine &6Fertigungs-Prozessoreinheit&r an deinen Fertigungsspeicher. Die Blöcke müssen zusammen einen vollen Quader ergeben, sonst arbeiten sie nicht."
 		""
-		"Jede Einheit verteilt eine Arbeit mehr zur selben Zeit. Das hilft vor allem, wenn viele Maschinen desselben Typs warten."
+		"Ohne sie verteilt der Fertigungsspeicher nur wenige Schritte je Sekunde. Dann warten auch Maschinen mit hoher Ausbaustufe. Mit 15 Einheiten laufen große Bestellungen rund zehnmal so schnell."
 	]
 	"quest.69ACDD8E928F72D5.title": "Schneller bestellen"
 	"quest.69C24E1A5D472B85.quest_desc": [
