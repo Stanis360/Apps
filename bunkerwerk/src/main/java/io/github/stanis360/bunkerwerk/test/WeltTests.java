@@ -192,6 +192,9 @@ public final class WeltTests {
         }).thenExecuteAfter(130, () -> {
             pruefe(l.getBlockState(unten).isAir(), "Durchgang ist noch zu");
             pruefe(l.getBlockState(eins).is(block("hallentuer")), "Rahmen ist weg");
+            // Ein Kabel in der Ecke berührt zwei Teile des Rahmens, eins am Rahmen bekommt ein Gerät: beides darf AE2 nicht zum Absturz bringen
+            pruefe(PartHelper.setPart(l, eins.offset(0, -1, 2), null, null, AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT)) != null, "Kabel in der Türecke ließ sich nicht setzen");
+            pruefe(PartHelper.setPart(l, kabel, Direction.UP, null, AEParts.TERMINAL.asItem()) != null, "Terminal am Kabel ließ sich nicht setzen");
             BoundingBox k = Bauprobe.kasten(U, "zerlegen");
             for (BlockPos q : BlockPos.betweenClosed(k.minX(), k.minY(), k.minZ(), k.maxX(), k.maxY(), k.maxZ())) {
                 BlockState b = l.getBlockState(q);

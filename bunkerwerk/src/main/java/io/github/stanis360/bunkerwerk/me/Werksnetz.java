@@ -46,6 +46,11 @@ public final class Werksnetz {
         return w;
     }
 
+    /** Beim Ende des Servers, sonst hielte die Liste die ganze Welt im Speicher fest. */
+    public static void vergessen() {
+        ALLE.clear();
+    }
+
     public List<WerksBE> geraete() {
         return geraete;
     }

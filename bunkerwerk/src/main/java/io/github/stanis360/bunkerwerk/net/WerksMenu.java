@@ -12,6 +12,7 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -128,6 +129,24 @@ public final class WerksMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player p) {
         return be != null && !be.isRemoved() && (fern || p.canInteractWithBlock(pos, 4));
+    }
+
+    /** Minecraft tauscht beim Tausch den ganzen Inhalt eines Fachs. Mehr als einen Stapel kann das Inventar aber nicht speichern, dann ginge der Spielstand des Spielers verloren. */
+    @Override
+    public void clicked(int fach, int knopf, ClickType art, Player p) {
+        if (fach >= 0 && fach < geraetefaecher && slots.get(fach).getItem().getCount() > slots.get(fach).getItem().getMaxStackSize()) {
+            Slot s = slots.get(fach);
+            if (art == ClickType.SWAP) {
+                if ((knopf >= 0 && knopf < 9 || knopf == 40) && p.getInventory().getItem(knopf).isEmpty()) {
+                    p.getInventory().setItem(knopf, s.remove(s.getItem().getMaxStackSize()));
+                }
+                return;
+            }
+            if (art == ClickType.PICKUP && !getCarried().isEmpty() && !ItemStack.isSameItemSameComponents(getCarried(), s.getItem())) {
+                return;
+            }
+        }
+        super.clicked(fach, knopf, art, p);
     }
 
     @Override

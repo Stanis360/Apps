@@ -77,6 +77,11 @@ public final class HallentuerBE extends AnnahmeBE {
     }
 
     @Override
+    int laenge() {
+        return DAUER + 5;
+    }
+
+    @Override
     void bewegung(long t) {
         if (t > DAUER + 5) {
             return;

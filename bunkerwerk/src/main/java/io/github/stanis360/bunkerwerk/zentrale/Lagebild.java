@@ -121,7 +121,13 @@ public final class Lagebild {
         if (w == null) {
             return null;
         }
-        Lagebild l = ALLE.computeIfAbsent(be.netz(), g -> new Lagebild());
+        Lagebild l = ALLE.get(be.netz());
+        if (l == null) {
+            // Jedes Lagebild hält sein Netz fest. Aufgelöste Netze haben keine Knoten mehr und müssen von Hand weg.
+            ALLE.keySet().removeIf(g -> g.size() == 0);
+            l = new Lagebild();
+            ALLE.put(be.netz(), l);
+        }
         l.netz = be.netz();
         long jetzt = zeit(be.getLevel().getServer());
         if (jetzt - l.zuletzt >= TAKT || jetzt < l.zuletzt) {
@@ -129,6 +135,11 @@ public final class Lagebild {
             l.lesen(be, w, jetzt);
         }
         return l;
+    }
+
+    /** Beim Ende des Servers. */
+    public static void vergessen() {
+        ALLE.clear();
     }
 
     private static long zeit(MinecraftServer s) {

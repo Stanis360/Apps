@@ -50,6 +50,8 @@ public abstract class AnnahmeBE extends WerksBE {
     public Component sperre;
     private boolean vonSelbst = true;
     private int takt;
+    /** Seit dem Laden schon nachgesehen, ob der Durchgang frei ist. */
+    private boolean durchgangGeprueft;
     private long zuletztBekommen = -100;
 
     protected AnnahmeBE(BlockEntityType<?> typ, BlockPos pos, BlockState state) {
@@ -74,6 +76,9 @@ public abstract class AnnahmeBE extends WerksBE {
     /** Ein Tick der Bewegung, {@code t} zählt ab 0. */
     abstract void bewegung(long t);
 
+    /** So viele Ticks dauert die Bewegung. */
+    abstract int laenge();
+
     protected final Fortschritt stand() {
         return Fortschritt.von(level.getServer());
     }
@@ -95,7 +100,13 @@ public abstract class AnnahmeBE extends WerksBE {
     @Override
     public void arbeiten() {
         if (offen()) {
-            bewegung(level.getGameTime() - offenSeit);
+            long t = level.getGameTime() - offenSeit;
+            bewegung(t);
+            if (t > laenge() && !durchgangGeprueft) {
+                // War der Chunk während der Bewegung nicht geladen, bliebe die Öffnung sonst für immer zu
+                durchgangGeprueft = true;
+                block().durchgangFrei(level, worldPosition, vorn());
+            }
             if (++takt % 20 == 0) {
                 anschliessen();
             }
@@ -229,6 +240,9 @@ public abstract class AnnahmeBE extends WerksBE {
     // ------------------------------------------------------------ ME-Kabel an jedem Block von Tür und Rahmen
 
     private boolean eigen(BlockPos p) {
+        if (!level.isLoaded(p)) {
+            return false;
+        }
         BlockState s = level.getBlockState(p);
         return s.is(getBlockState().getBlock()) && block().kern(s, p).equals(worldPosition);
     }
@@ -236,7 +250,20 @@ public abstract class AnnahmeBE extends WerksBE {
     /** Der Knoten, wie ihn ein Kabel an diesem Teil sieht. Nach innen nichts, sonst verbände sich die Tür mit sich selbst. */
     @Nullable
     IGridNode vonAussen(BlockPos teil, @Nullable Direction seite) {
-        return seite == null || eigen(teil.relative(seite)) ? null : knoten().getNode();
+        BlockPos nachbar = seite == null ? teil : teil.relative(seite);
+        if (seite == null || eigen(nachbar)) {
+            return null;
+        }
+        // In der Ecke der offenen Tür berührt ein Kabel zwei Teile. AE2 stürzt ab, wenn es denselben Knoten zweimal findet.
+        for (Direction d : Direction.values()) {
+            if (d == seite.getOpposite()) {
+                break;
+            }
+            if (eigen(nachbar.relative(d))) {
+                return null;
+            }
+        }
+        return knoten().getNode();
     }
 
     /** Kabel, die schon vor der Tür da waren oder später geladen wurden. */
@@ -254,12 +281,13 @@ public abstract class AnnahmeBE extends WerksBE {
                 }
                 for (Direction d : Direction.values()) {
                     BlockPos nachbar = p.relative(d);
-                    if (!level.isLoaded(nachbar) || eigen(nachbar)) {
+                    if (!level.isLoaded(nachbar) || vonAussen(p, d) == null) {
                         continue;
                     }
                     IGridNode n = GridHelper.getExposedNode(level, nachbar, d.getOpposite());
                     if (n != null && n != wir && passt(wir, n) && wir.getConnections().stream().noneMatch(v -> v.getOtherSide(wir) == n)) {
-                        GridHelper.createConnection(wir, n);
+                        // Mit Richtung, sonst hält das Kabel die Verbindung nicht für seine und stürzt bei der nächsten Änderung ab
+                        appeng.me.GridConnection.create(wir, n, d);
                     }
                 }
             }

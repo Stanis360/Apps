@@ -86,6 +86,11 @@ public final class TorBE extends AnnahmeBE {
     }
 
     @Override
+    int laenge() {
+        return ROLLEN + 5;
+    }
+
+    @Override
     void bewegung(long t) {
         if (t <= 1) {
             riegelAbgleichen();

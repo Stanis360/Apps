@@ -341,6 +341,7 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
         if (!rest.isEmpty()) {
             rest.replaceAll(s -> aus.verteilen(netz ? insNetz(s) : s, false));
             rest.removeIf(ItemStack::isEmpty);
+            setChanged();
         }
         if (!restFluid.isEmpty()) {
             restFluid.replaceAll(f -> {
@@ -356,6 +357,7 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
                 return g;
             });
             restFluid.removeIf(FluidStack::isEmpty);
+            setChanged();
         }
         if (netz && level.getGameTime() % 10 == 0) {
             for (int i = 0; i < AUS; i++) {
@@ -372,11 +374,6 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
     }
 
     // ------------------------------------------------------------ Bestellungen aus dem ME-Netz
-
-    @Override
-    protected void netzGeaendert() {
-        musterNeu = true;
-    }
 
     public boolean angeboten(RecipeHolder<Rezept> h) {
         return h.value().netz() != umgeschaltet.contains(h.id());

@@ -57,6 +57,9 @@ public final class PultMenu extends AbstractContainerMenu {
     private int takt;
     private CompoundTag gesendet = new CompoundTag();
     private final Map<String, Map<String, CompoundTag>> zeilen = new HashMap<>();
+    /** Sorten in Schriftform. Tausende davon alle zwei Sekunden neu zu schreiben hält den Server auf. */
+    private final Map<AEKey, CompoundTag> marken = new HashMap<>();
+    private final Map<AEKey, String> namen = new HashMap<>();
 
     /** Letzter Stand auf dem Client, und die Zeilen von „geraete“ und „lager“ nach Schlüssel. */
     public CompoundTag daten = new CompoundTag();
@@ -188,7 +191,7 @@ public final class PultMenu extends AbstractContainerMenu {
         return t;
     }
 
-    private static Map<String, CompoundTag> lager(Lagebild b, HolderLookup.Provider r) {
+    private Map<String, CompoundTag> lager(Lagebild b, HolderLookup.Provider r) {
         Map<String, CompoundTag> l = new LinkedHashMap<>();
         var bestand = b.netz().getStorageService().getCachedInventory();
         var her = b.netz().getCraftingService().getCraftables(k -> k instanceof AEItemKey || k instanceof AEFluidKey);
@@ -199,11 +202,11 @@ public final class PultMenu extends AbstractContainerMenu {
                 break;
             }
             CompoundTag t = new CompoundTag();
-            CompoundTag w = k.toTagGeneric(r);
+            CompoundTag w = marken.computeIfAbsent(k, x -> x.toTagGeneric(r));
             t.put("w", w);
             t.putLong("n", bestand.get(k));
             t.putBoolean("her", her.contains(k));
-            l.put(w.toString(), t);
+            l.put(namen.computeIfAbsent(k, x -> w.toString()), t);
         }
         return l;
     }

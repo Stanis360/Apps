@@ -8,16 +8,20 @@ import io.github.stanis360.bunkerwerk.anlage.TankBE;
 import io.github.stanis360.bunkerwerk.maschine.MaschinenBE;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
@@ -60,6 +64,8 @@ public final class LeitungsNetz {
             this.rohr = rohr;
             this.seite = seite;
             ziel = rohr.getBlockPos().relative(seite);
+            // Ist der Nachbarchunk noch nicht da, sieht nachsehen() nichts
+            kern = ziel;
             items = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, level, ziel, seite.getOpposite());
             fluide = BlockCapabilityCache.create(Capabilities.FluidHandler.BLOCK, level, ziel, seite.getOpposite());
             strom = BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, level, ziel, seite.getOpposite());
@@ -71,6 +77,11 @@ public final class LeitungsNetz {
                 kern = Anlagen.kernPos(level.getBlockState(ziel), ziel);
                 geraet = Anlagen.kern(level, ziel);
                 BlockState s = level.getBlockState(ziel);
+                if (s.getBlock() instanceof ChestBlock && s.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
+                    // Beide Hälften einer Doppelkiste sind ein Ziel
+                    BlockPos andere = ziel.relative(ChestBlock.getConnectedDirection(s));
+                    kern = andere.compareTo(ziel) < 0 ? andere : ziel;
+                }
                 schiebtHerein = s.getBlock() instanceof HopperBlock && s.getValue(HopperBlock.FACING) == seite.getOpposite();
             }
         }
@@ -203,6 +214,8 @@ public final class LeitungsNetz {
         boolean vorher = beschaeftigt;
         beschaeftigt = true;
         ItemStack rest = s.copy();
+        // Berühren mehrere Enden dasselbe Gerät, zählt sein Platz in der Probe nur einmal. Sonst nähme die Quelle mehr heraus, als hineingeht.
+        Set<BlockPos> gezaehlt = new HashSet<>();
         for (int g = 0; g < GRUPPEN && !rest.isEmpty(); g++) {
             int gr = g;
             List<Ende> ziele = reihum(e -> {
@@ -217,9 +230,12 @@ public final class LeitungsNetz {
             for (int lauf = 0; lauf < 2 && !rest.isEmpty(); lauf++) {
                 for (Ende e : ziele) {
                     int n = lauf == 0 ? Math.min(anteil, rest.getCount()) : rest.getCount();
-                    if (n > 0) {
+                    if (n > 0 && !(nurProbe && gezaehlt.contains(e.kern))) {
                         ItemStack zurueck = ItemHandlerHelper.insertItemStacked(e.items.getCapability(), rest.copyWithCount(n), nurProbe);
                         rest.shrink(n - zurueck.getCount());
+                        if (zurueck.getCount() < n) {
+                            gezaehlt.add(e.kern);
+                        }
                     }
                 }
                 if (nurProbe) {
@@ -270,6 +286,7 @@ public final class LeitungsNetz {
         boolean vorher = beschaeftigt;
         beschaeftigt = true;
         int rest = f.getAmount();
+        Set<BlockPos> gezaehlt = new HashSet<>();
         for (int g = 0; g < GRUPPEN && rest > 0; g++) {
             int gr = g;
             List<Ende> ziele = reihum(e -> e.nimmt() && !e.kern.equals(nicht) && !e.ziel.equals(nicht) && e.gruppe(0, null) == gr && e.fluide.getCapability() != null, runde);
@@ -277,8 +294,12 @@ public final class LeitungsNetz {
             for (int lauf = 0; lauf < (a.simulate() ? 1 : 2) && rest > 0; lauf++) {
                 for (Ende e : ziele) {
                     int n = lauf == 0 ? Math.min(anteil, rest) : rest;
-                    if (n > 0) {
-                        rest -= e.fluide.getCapability().fill(f.copyWithAmount(n), a);
+                    if (n > 0 && !(a.simulate() && gezaehlt.contains(e.kern))) {
+                        int geht = e.fluide.getCapability().fill(f.copyWithAmount(n), a);
+                        rest -= geht;
+                        if (geht > 0) {
+                            gezaehlt.add(e.kern);
+                        }
                     }
                 }
             }

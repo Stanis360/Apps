@@ -119,6 +119,16 @@ public final class Fortschritt extends SavedData {
         return neu;
     }
 
+    /** Alles auf Anfang, nur für die GameTests. */
+    void zuruecksetzen() {
+        offen.clear();
+        riegel.clear();
+        abgegeben.clear();
+        umgebaut.clear();
+        torOffen = false;
+        setDirty();
+    }
+
     private static Fortschritt lesen(CompoundTag t, HolderLookup.Provider p) {
         Fortschritt f = new Fortschritt();
         t.getList("offen", Tag.TAG_STRING).forEach(s -> f.offen.add(s.getAsString()));

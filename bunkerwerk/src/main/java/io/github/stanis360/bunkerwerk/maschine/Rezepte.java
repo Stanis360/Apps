@@ -24,8 +24,12 @@ public final class Rezepte {
 
     private static synchronized Stand stand(Level l) {
         RecipeManager m = l.getRecipeManager();
-        var alle = m.getAllRecipesFor(Register.VERARBEITUNG_ART.get());
         Stand s = STAND.get(l.isClientSide);
+        // getAllRecipesFor kopiert jedes Mal die ganze Liste, das wäre je Maschine und Tick zu teuer
+        if (s != null && s.quelle instanceof RecipeHolder<?> q && m.byKey(q.id()).orElse(null) == q) {
+            return s;
+        }
+        var alle = m.getAllRecipesFor(Register.VERARBEITUNG_ART.get());
         // Der Manager baut bei jedem Laden neue Rezepte, das erste verrät also, ob etwas neu ist
         Object quelle = alle.isEmpty() ? m : alle.getFirst();
         if (s == null || s.quelle != quelle) {

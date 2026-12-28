@@ -164,6 +164,10 @@ public final class Bunker {
         UMBAU.addAll(s);
     }
 
+    static void umbauVergessen() {
+        UMBAU.clear();
+    }
+
     /** Nach einem Neustart mitten im Umbau: von vorn, Fertiges bleibt dabei unberührt. */
     static void umbauFortsetzen(MinecraftServer s) {
         UMBAU.clear();
