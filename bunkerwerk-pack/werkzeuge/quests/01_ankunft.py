@@ -55,10 +55,10 @@ Right-click the borer. There you see how far it has come. Take out the first fin
 
 q("bohrer_kohle", ("Kohle zurückschicken", "Sending Coal Back"), [Haken(("Das Schwungrad bekommt seine Kohle von selbst", "The flywheel gets its coal on its own"))],
   ("""Der Bohrer findet genug Kohle für das Schwungrad. Die Leitung zwischen den beiden trägt Strom und Gegenstände zugleich, die Kohle wandert also ganz allein hinüber.
-Stell noch eine Kiste an dieselbe Leitung. Dort landet alles, was keine Maschine haben will, und der Bohrer bleibt nie wegen voller Fächer stehen.""",
+Als Belohnung bekommst du ein großes Fass. Stell es an dieselbe Leitung und leg die Stapelverbesserung oben in sein Menü. Dort landet alles, was keine Maschine haben will. Eine einfache Kiste wäre nach knapp einer halben Stunde voll, das Fass hält viele Stunden.""",
    """The borer finds enough coal for the flywheel. The conduit between them carries power and items at the same time, so the coal moves over all by itself.
-Put a chest on the same conduit. Everything no machine wants ends up there, and the borer never stops because of full slots."""),
-  nach="bohrer_an", art="neben", symbol=B + "leitung", lohn=[Item(B + "leitung", 8)])
+Your reward is a big barrel. Put it on the same conduit and place the stack upgrade into the upgrade slot of its menu. Everything no machine wants ends up there. A plain chest would be full in just under half an hour, the barrel lasts for many hours."""),
+  nach="bohrer_an", art="neben", symbol=B + "leitung", lohn=[Item("sophisticatedstorage:gold_barrel"), Item("sophisticatedstorage:stack_upgrade_tier_2"), Item(B + "leitung", 8)])
 
 q("brecher_an", ("Doppelt so viel Erz", "Twice the Ore"), [Haken(("Der Brecher bricht Erz", "The crusher is crushing ore"))],
   ("""Im Startraum steht ein &6Brecher&r. Leg eine Leitung an ihn, klick ihn mit rechts an und leg rohes Eisen hinein.
@@ -84,10 +84,10 @@ Right-clicking a conduit end switches it: &6automatic, in, out, closed&r. Automa
   nach="ofen_an", symbol=B + "leitung", lohn=[Item(M + "redstone", 4)])
 
 q("strasse", ("Die erste Straße", "Your First Line"), [Haken(("Aus Erz werden von selbst Barren", "Ore turns into ingots by itself"))],
-  ("""Häng Tunnelbohrer, Schwungrad, Brecher, Lichtbogenofen und eine Kiste an dieselbe Leitung. Alle Enden bleiben auf automatisch. Erz geht dann in den Brecher, Bruch in den Ofen, Kohle ins Schwungrad und der Rest in die Kiste.
-Ein Ofen mit fest gewähltem Rezept schmilzt nur ein Metall. Bau für Kupfer einen zweiten, das Rezept dafür geht ohne Bauplan. Was du später verarbeiten willst, holst du aus der Kiste. Nimm gleich eine große Truhe, denn ist sie voll, stauen sich auch die Maschinen.""",
-   """Put tunnel borer, flywheel, crusher, arc furnace and a chest on the same conduit. Leave all ends on automatic. Ore then goes to the crusher, crushed ore to the furnace, coal to the flywheel and the rest into the chest.
-A furnace with a fixed recipe smelts only one metal. Build a second one for copper, its recipe needs no blueprint. Take whatever you want to process later out of the chest. Use a large chest from the start, because once it is full the machines back up too."""),
+  ("""Häng Tunnelbohrer, Schwungrad, Brecher, Lichtbogenofen und dein großes Fass an dieselbe Leitung. Alle Enden bleiben auf automatisch. Erz geht dann in den Brecher, Bruch in den Ofen, Kohle ins Schwungrad und der Rest ins Fass.
+Ein Ofen mit fest gewähltem Rezept schmilzt nur ein Metall. Bau für Kupfer einen zweiten, das Rezept dafür geht ohne Bauplan. Was du später verarbeiten willst, holst du aus dem Fass. Ist der Speicher voll, stauen sich auch die Maschinen. Wird der Strom knapp, bau ein zweites Schwungrad.""",
+   """Put tunnel borer, flywheel, crusher, arc furnace and your big barrel on the same conduit. Leave all ends on automatic. Ore then goes to the crusher, crushed ore to the furnace, coal to the flywheel and the rest into the barrel.
+A furnace with a fixed recipe smelts only one metal. Build a second one for copper, its recipe needs no blueprint. Take whatever you want to process later out of the barrel. Once storage is full the machines back up too. If power runs short, build a second flywheel."""),
   nach="leitung_mehr", symbol=M + "hopper", lohn=[Item(M + "hopper", 1)])
 
 q("tuer_zerlegen", ("Die erste Tür", "The First Door"), [Fortschritt(B + "halle_zerlegen", ("Halle Zerlegen ist offen", "The Crushing hall is open"))],

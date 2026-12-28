@@ -595,9 +595,9 @@
 	]
 	"quest.209CC0EB167E9EAB.title": "The Tunnel Borer"
 	"quest.20A2CDAF900AA5C3.quest_desc": [
-		"Put tunnel borer, flywheel, crusher, arc furnace and a chest on the same conduit. Leave all ends on automatic. Ore then goes to the crusher, crushed ore to the furnace, coal to the flywheel and the rest into the chest."
+		"Put tunnel borer, flywheel, crusher, arc furnace and your big barrel on the same conduit. Leave all ends on automatic. Ore then goes to the crusher, crushed ore to the furnace, coal to the flywheel and the rest into the barrel."
 		""
-		"A furnace with a fixed recipe smelts only one metal. Build a second one for copper, its recipe needs no blueprint. Take whatever you want to process later out of the chest. Use a large chest from the start, because once it is full the machines back up too."
+		"A furnace with a fixed recipe smelts only one metal. Build a second one for copper, its recipe needs no blueprint. Take whatever you want to process later out of the barrel. Once storage is full the machines back up too. If power runs short, build a second flywheel."
 	]
 	"quest.20A2CDAF900AA5C3.title": "Your First Line"
 	"quest.210792CE2EF07E20.quest_desc": [
@@ -989,7 +989,7 @@
 	"quest.442D1B2BCAECF2B4.quest_desc": [
 		"The borer finds enough coal for the flywheel. The conduit between them carries power and items at the same time, so the coal moves over all by itself."
 		""
-		"Put a chest on the same conduit. Everything no machine wants ends up there, and the borer never stops because of full slots."
+		"Your reward is a big barrel. Put it on the same conduit and place the stack upgrade into the upgrade slot of its menu. Everything no machine wants ends up there. A plain chest would be full in just under half an hour, the barrel lasts for many hours."
 	]
 	"quest.442D1B2BCAECF2B4.title": "Sending Coal Back"
 	"quest.44956F65E3488E52.quest_desc": [

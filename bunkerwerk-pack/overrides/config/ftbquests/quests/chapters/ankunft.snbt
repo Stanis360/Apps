@@ -227,6 +227,22 @@
 					id: "2270C2A1F4F229D2"
 					type: "item"
 					item: {
+						id: "sophisticatedstorage:gold_barrel"
+						count: 1
+					}
+				}
+				{
+					id: "4D9A19FD15EF850A"
+					type: "item"
+					item: {
+						id: "sophisticatedstorage:stack_upgrade_tier_2"
+						count: 1
+					}
+				}
+				{
+					id: "5EFA8D655360289A"
+					type: "item"
+					item: {
 						id: "bunkerwerk:leitung"
 						count: 1
 					}

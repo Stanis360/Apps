@@ -595,9 +595,9 @@
 	]
 	"quest.209CC0EB167E9EAB.title": "Der Tunnelbohrer"
 	"quest.20A2CDAF900AA5C3.quest_desc": [
-		"Häng Tunnelbohrer, Schwungrad, Brecher, Lichtbogenofen und eine Kiste an dieselbe Leitung. Alle Enden bleiben auf automatisch. Erz geht dann in den Brecher, Bruch in den Ofen, Kohle ins Schwungrad und der Rest in die Kiste."
+		"Häng Tunnelbohrer, Schwungrad, Brecher, Lichtbogenofen und dein großes Fass an dieselbe Leitung. Alle Enden bleiben auf automatisch. Erz geht dann in den Brecher, Bruch in den Ofen, Kohle ins Schwungrad und der Rest ins Fass."
 		""
-		"Ein Ofen mit fest gewähltem Rezept schmilzt nur ein Metall. Bau für Kupfer einen zweiten, das Rezept dafür geht ohne Bauplan. Was du später verarbeiten willst, holst du aus der Kiste. Nimm gleich eine große Truhe, denn ist sie voll, stauen sich auch die Maschinen."
+		"Ein Ofen mit fest gewähltem Rezept schmilzt nur ein Metall. Bau für Kupfer einen zweiten, das Rezept dafür geht ohne Bauplan. Was du später verarbeiten willst, holst du aus dem Fass. Ist der Speicher voll, stauen sich auch die Maschinen. Wird der Strom knapp, bau ein zweites Schwungrad."
 	]
 	"quest.20A2CDAF900AA5C3.title": "Die erste Straße"
 	"quest.210792CE2EF07E20.quest_desc": [
@@ -989,7 +989,7 @@
 	"quest.442D1B2BCAECF2B4.quest_desc": [
 		"Der Bohrer findet genug Kohle für das Schwungrad. Die Leitung zwischen den beiden trägt Strom und Gegenstände zugleich, die Kohle wandert also ganz allein hinüber."
 		""
-		"Stell noch eine Kiste an dieselbe Leitung. Dort landet alles, was keine Maschine haben will, und der Bohrer bleibt nie wegen voller Fächer stehen."
+		"Als Belohnung bekommst du ein großes Fass. Stell es an dieselbe Leitung und leg die Stapelverbesserung oben in sein Menü. Dort landet alles, was keine Maschine haben will. Eine einfache Kiste wäre nach knapp einer halben Stunde voll, das Fass hält viele Stunden."
 	]
 	"quest.442D1B2BCAECF2B4.title": "Kohle zurückschicken"
 	"quest.44956F65E3488E52.quest_desc": [
