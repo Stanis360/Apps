@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "materiedrucker",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:urmaterie"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "ae2:sky_stone_block"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:end_portal_frame",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 3000,
+ "netz": true
+}

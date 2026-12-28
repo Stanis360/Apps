@@ -1641,21 +1641,21 @@
   {
    "id": "bauplan_schmelzen",
    "form": "bauplan",
-   "farbe": "#D8392B",
+   "farbe": "#C2502A",
    "de": "Bauplan Schmelzen",
    "en": "Blueprint: Smelting"
   },
   {
    "id": "bauplan_mechanik",
    "form": "bauplan",
-   "farbe": "#4E82B4",
+   "farbe": "#E0AC1C",
    "de": "Bauplan Mechanik",
    "en": "Blueprint: Mechanics"
   },
   {
    "id": "bauplan_chemie",
    "form": "bauplan",
-   "farbe": "#D8D02C",
+   "farbe": "#8A55D6",
    "de": "Bauplan Chemie",
    "en": "Blueprint: Chemistry"
   },
@@ -1669,7 +1669,7 @@
   {
    "id": "bauplan_baustoffe",
    "form": "bauplan",
-   "farbe": "#C8A27C",
+   "farbe": "#C06048",
    "de": "Bauplan Baustoffe",
    "en": "Blueprint: Building Materials"
   },
@@ -1683,14 +1683,14 @@
   {
    "id": "bauplan_elektronik",
    "form": "bauplan",
-   "farbe": "#7A5CD6",
+   "farbe": "#3F86E0",
    "de": "Bauplan Elektronik",
    "en": "Blueprint: Electronics"
   },
   {
    "id": "bauplan_hochtechnik",
    "form": "bauplan",
-   "farbe": "#4FD8FF",
+   "farbe": "#D89BFF",
    "de": "Bauplan Hochtechnik",
    "en": "Blueprint: High Tech"
   },
@@ -1704,21 +1704,21 @@
   {
    "id": "meister_schmelzen",
    "form": "meister",
-   "farbe": "#D8392B",
+   "farbe": "#C2502A",
    "de": "Flammenherz",
    "en": "Heart of Flame"
   },
   {
    "id": "meister_mechanik",
    "form": "meister",
-   "farbe": "#4E82B4",
+   "farbe": "#E0AC1C",
    "de": "Großes Uhrwerk",
    "en": "Grand Clockwork"
   },
   {
    "id": "meister_chemie",
    "form": "meister",
-   "farbe": "#D8D02C",
+   "farbe": "#8A55D6",
    "de": "Stein der Weisen",
    "en": "Philosopher's Stone"
   },
@@ -1732,7 +1732,7 @@
   {
    "id": "meister_baustoffe",
    "form": "meister",
-   "farbe": "#C8A27C",
+   "farbe": "#C06048",
    "de": "Schlussstein",
    "en": "Keystone"
   },
@@ -1746,14 +1746,14 @@
   {
    "id": "meister_elektronik",
    "form": "meister",
-   "farbe": "#7A5CD6",
+   "farbe": "#3F86E0",
    "de": "Denkendes Auge",
    "en": "Thinking Eye"
   },
   {
    "id": "meister_hochtechnik",
    "form": "meister",
-   "farbe": "#4FD8FF",
+   "farbe": "#D89BFF",
    "de": "Gebändigter Stern",
    "en": "Tamed Star"
   }
@@ -2091,25 +2091,25 @@
    "id": "leuchte_schmelzen",
    "form": "leuchte",
    "art": "lampe",
-   "farbe": "#D8392B",
-   "de": "Rote Bunkerleuchte",
-   "en": "Red Bunker Light"
+   "farbe": "#C2502A",
+   "de": "Rostrote Bunkerleuchte",
+   "en": "Rust Red Bunker Light"
   },
   {
    "id": "leuchte_mechanik",
    "form": "leuchte",
    "art": "lampe",
-   "farbe": "#4E82B4",
-   "de": "Blaue Bunkerleuchte",
-   "en": "Blue Bunker Light"
+   "farbe": "#E0AC1C",
+   "de": "Gelbe Bunkerleuchte",
+   "en": "Yellow Bunker Light"
   },
   {
    "id": "leuchte_chemie",
    "form": "leuchte",
    "art": "lampe",
-   "farbe": "#D8D02C",
-   "de": "Gelbe Bunkerleuchte",
-   "en": "Yellow Bunker Light"
+   "farbe": "#8A55D6",
+   "de": "Violette Bunkerleuchte",
+   "en": "Purple Bunker Light"
   },
   {
    "id": "leuchte_leben",
@@ -2123,9 +2123,9 @@
    "id": "leuchte_baustoffe",
    "form": "leuchte",
    "art": "lampe",
-   "farbe": "#C8A27C",
-   "de": "Sandfarbene Bunkerleuchte",
-   "en": "Sand Bunker Light"
+   "farbe": "#C06048",
+   "de": "Ziegelrote Bunkerleuchte",
+   "en": "Brick Red Bunker Light"
   },
   {
    "id": "leuchte_recycling",
@@ -2139,17 +2139,17 @@
    "id": "leuchte_elektronik",
    "form": "leuchte",
    "art": "lampe",
-   "farbe": "#7A5CD6",
-   "de": "Violette Bunkerleuchte",
-   "en": "Purple Bunker Light"
+   "farbe": "#3F86E0",
+   "de": "Blaue Bunkerleuchte",
+   "en": "Blue Bunker Light"
   },
   {
    "id": "leuchte_hochtechnik",
    "form": "leuchte",
    "art": "lampe",
-   "farbe": "#4FD8FF",
-   "de": "Eisblaue Bunkerleuchte",
-   "en": "Ice Blue Bunker Light"
+   "farbe": "#D89BFF",
+   "de": "Lavendelfarbene Bunkerleuchte",
+   "en": "Lavender Bunker Light"
   },
   {
    "id": "block_zinn",

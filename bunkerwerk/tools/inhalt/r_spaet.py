@@ -81,6 +81,7 @@ urmaterie + 4 ae2:sky_dust > ae2:singularity
 urmaterie + 4 obsidian > 4 ancient_debris
 urmaterie + 4 glowstone_dust > nether_star : 600 !
 urmaterie + 4 ender_pearl > 4 shulker_shell !
+urmaterie + 4 ae2:sky_stone_block > 4 end_portal_frame
 urmaterie + 2 phantom_membrane + 2 string > elytra : 600
 urmaterie + 2 prismarine_crystals > heart_of_the_sea
 urmaterie + 4 barren_gold > totem_of_undying

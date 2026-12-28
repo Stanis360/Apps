@@ -192,15 +192,17 @@ final class Bunkerbau {
         // Bildwand im Norden, davor ein Podest
         b.kasten(-4, 1, -21, 4, 8, -21, "kabelschacht");
         b.kasten(-4, 1, -20, 4, 1, -20, "werkbeton_dunkel");
-        b.kasten(-3, 2, -20, 3, 6, -20, "stahlwand");
-        for (int y = 2; y <= 6; y++) {
-            b.setz(-4, y, -20, "stahltraeger[axis=y]");
-            b.setz(4, y, -20, "stahltraeger[axis=y]");
+        b.kasten(-4, 2, -20, 4, 6, -20, "stahlwand");
+        for (int y = 1; y <= 6; y++) {
+            b.setz(-5, y, -20, "stahltraeger[axis=y]");
+            b.setz(5, y, -20, "stahltraeger[axis=y]");
         }
-        b.kasten(-4, 7, -20, 4, 7, -20, "stahltraeger[axis=x]");
-        geraet(b, 0, 1, -11, "kommandopult");
-        for (int y = 5; y >= 3; y--) {
-            for (int x = -2; x <= 2; x++) {
+        b.kasten(-5, 7, -20, 5, 7, -20, "stahltraeger[axis=x]");
+        for (int x = -1; x <= 1; x++) {
+            geraet(b, x, 1, -11, "kommandopult");
+        }
+        for (int y = 6; y >= 2; y--) {
+            for (int x = -4; x <= 4; x++) {
                 b.setz(x, y, -20, "stahlwand");
                 geraet(b, x, y, -19, "grossbildschirm");
             }

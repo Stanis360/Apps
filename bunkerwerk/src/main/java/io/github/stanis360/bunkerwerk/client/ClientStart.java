@@ -58,6 +58,14 @@ public final class ClientStart {
     }
 
     @SubscribeEvent
+    static void durchsichtig(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) {
+        e.enqueueWork(() -> Register.FLUID.values().forEach(f -> {
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(f.get().getSource(), net.minecraft.client.renderer.RenderType.translucent());
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(f.get().getFlowing(), net.minecraft.client.renderer.RenderType.translucent());
+        }));
+    }
+
+    @SubscribeEvent
     static void fluide(RegisterClientExtensionsEvent e) {
         for (Inhalt.Fluid f : Inhalt.FLUIDE) {
             ResourceLocation still = Bunkerwerk.id(f.gas() ? "block/fluid_gas" : "block/fluid_still");

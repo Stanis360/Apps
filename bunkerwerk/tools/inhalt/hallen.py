@@ -3,14 +3,14 @@
 # id: (Nummer, Farbe, deutsch, englisch)
 HALLEN = {
     "zerlegen": (1, "#C9641A", "Zerlegen", "Crushing"),
-    "schmelzen": (2, "#D8392B", "Schmelzen", "Smelting"),
-    "mechanik": (3, "#4E82B4", "Mechanik", "Mechanics"),
-    "chemie": (4, "#D8D02C", "Chemie", "Chemistry"),
+    "schmelzen": (2, "#C2502A", "Schmelzen", "Smelting"),
+    "mechanik": (3, "#E0AC1C", "Mechanik", "Mechanics"),
+    "chemie": (4, "#8A55D6", "Chemie", "Chemistry"),
     "leben": (5, "#4CAF50", "Leben", "Life"),
-    "baustoffe": (6, "#C8A27C", "Baustoffe", "Building Materials"),
+    "baustoffe": (6, "#C06048", "Baustoffe", "Building Materials"),
     "recycling": (7, "#2FA8A0", "Recycling", "Recycling"),
-    "elektronik": (8, "#7A5CD6", "Elektronik", "Electronics"),
-    "hochtechnik": (9, "#4FD8FF", "Hochtechnik", "High Tech"),
+    "elektronik": (8, "#3F86E0", "Elektronik", "Electronics"),
+    "hochtechnik": (9, "#D89BFF", "Hochtechnik", "High Tech"),
 }
 FREI = ("chemie", "leben", "baustoffe", "recycling")
 

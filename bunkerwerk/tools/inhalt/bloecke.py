@@ -43,9 +43,9 @@ akustikpaneel | voll | 0 | #5A5E6A | | Akustikpaneel | Acoustic Panel
 schrottwand | voll | 0 | #7C6A58 | | Schrottwand | Scrap Wall
 kristallblock | voll | 10 | #38C6B4 | | Tiefenkristallblock | Deep Crystal Block
 """
-LEUCHTEN = {"zerlegen": ("Orange", "Orange"), "schmelzen": ("Rote", "Red"), "mechanik": ("Blaue", "Blue"),
-            "chemie": ("Gelbe", "Yellow"), "leben": ("Grüne", "Green"), "baustoffe": ("Sandfarbene", "Sand"),
-            "recycling": ("Türkise", "Teal"), "elektronik": ("Violette", "Purple"), "hochtechnik": ("Eisblaue", "Ice Blue")}
+LEUCHTEN = {"zerlegen": ("Orange", "Orange"), "schmelzen": ("Rostrote", "Rust Red"), "mechanik": ("Gelbe", "Yellow"),
+            "chemie": ("Violette", "Purple"), "leben": ("Grüne", "Green"), "baustoffe": ("Ziegelrote", "Brick Red"),
+            "recycling": ("Türkise", "Teal"), "elektronik": ("Blaue", "Blue"), "hochtechnik": ("Lavendelfarbene", "Lavender")}
 
 
 def alle():

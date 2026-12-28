@@ -38,9 +38,9 @@ You can break open a wall in the workshop at the start of the corridor, there is
 
 q("s_schrottschacht", ("Schrottschacht", "Scrap Shaft"), [Item(B + "schrottschacht")],
   ("""Ein Kran holt herauf, was der alte Bunker weggeworfen hat: Schrott, Blech, Kabel, Batterien, Reifen und alte Elektronik. Er braucht drei mal drei mal drei Blöcke Platz und Strom, sonst nichts.
-Die Halle Recycling macht daraus wieder Metall, auch seltenes. Bau ihn früh und lass ihn sammeln, die Tür dieser Halle will viel Schrott.""",
+Die Halle Recycling macht daraus wieder Metall, auch seltenes. Bau ihn früh und lass ihn sammeln, dann hat das Recycling gleich genug zu tun.""",
    """A crane hauls up what the old bunker threw away: scrap, sheet metal, cables, batteries, tyres and old electronics. It needs three by three by three blocks of space and power, nothing else.
-The Recycling hall turns it back into metal, even rare ones. Build it early and let it collect, the door of that hall wants a lot of scrap."""),
+The Recycling hall turns it back into metal, even rare ones. Build it early and let it collect, so Recycling has plenty to do right away."""),
   nach=["s_tunnelbohrer", "m_schweissroboter", "motor"], lohn=[Item(M + "bread", 16), Erfahrung(50)])
 
 q("s_tiefbrunnen", ("Tiefbrunnen", "Deep Well"), [Item(B + "tiefbrunnen")],

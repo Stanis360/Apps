@@ -16,7 +16,7 @@
   },
   {
    "id": "schmelzen",
-   "farbe": 14170411,
+   "farbe": 12734506,
    "preis": [
     {
      "item": "bunkerwerk:bruch_eisen",
@@ -26,7 +26,7 @@
   },
   {
    "id": "mechanik",
-   "farbe": 5145268,
+   "farbe": 14724124,
    "preis": [
     {
      "item": "bunkerwerk:platte_eisen",
@@ -40,7 +40,7 @@
   },
   {
    "id": "chemie",
-   "farbe": 14209068,
+   "farbe": 9065942,
    "preis": [
     {
      "item": "bunkerwerk:platte_stahl",
@@ -68,7 +68,7 @@
   },
   {
    "id": "baustoffe",
-   "farbe": 13148796,
+   "farbe": 12607560,
    "preis": [
     {
      "item": "minecraft:cobblestone",
@@ -96,7 +96,7 @@
   },
   {
    "id": "elektronik",
-   "farbe": 8019158,
+   "farbe": 4163296,
    "preis": [
     {
      "item": "bunkerwerk:kunststoff",
@@ -118,7 +118,7 @@
   },
   {
    "id": "hochtechnik",
-   "farbe": 5232895,
+   "farbe": 14195711,
    "preis": [
     {
      "item": "bunkerwerk:schaltkreis_3",
