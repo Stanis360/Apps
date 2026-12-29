@@ -101,16 +101,16 @@ The Crushing hall waits behind it. Continue in the next chapter."""),
 
 # ---- Nebenwege
 q("beet", ("Etwas zu essen", "Something to Eat"), [Item(M + "bread", 4), Item(M + "baked_potato", 4)],
-  ("""Im Startraum gibt es ein kleines Beet unter Licht, ein Teil davon ist schon reif. Säe Weizen, Karotten und Kartoffeln nach. Mit Knochenmehl geht es schneller.
+  ("""Im Startraum gibt es ein kleines Beet unter Licht, ein Teil davon ist schon reif. Säe Weizen, Karotten und Kartoffeln nach. Mit Knochenmehl geht es schneller, und auch wenn du dich daneben immer wieder &6duckst&r.
 Kartoffeln backst du im normalen Ofen aus der Kiste. Später übernimmt das alles eine Maschine in der Halle Leben.""",
-   """There is a small bed under light in the starting room, and part of it is already ripe. Replant wheat, carrots and potatoes. Bone meal speeds it up.
+   """There is a small bed under light in the starting room, and part of it is already ripe. Replant wheat, carrots and potatoes. Bone meal speeds it up, and so does &6crouching&r next to it again and again.
 Bake potatoes in the ordinary furnace from the chest. Later, a machine in the Life hall takes over all of this."""),
   nach="startkiste", art="neben", symbol=M + "wheat", lohn=[Item(M + "bone_meal", 16)])
 
 q("holz", ("Ein Baum im Bunker", "A Tree in the Bunker"), [Item(M + "oak_log", 32)],
-  ("""Im Startraum steht ein Setzling auf Erde, darüber ist ein Schacht mit Licht. Klick ihn mit Knochenmehl an, bis er wächst.
+  ("""Im Startraum steht ein Setzling auf Erde, darüber ist ein Schacht mit Licht. Klick ihn mit Knochenmehl an oder duck dich daneben immer wieder, bis er wächst.
 Heb die neuen Setzlinge auf und setz gleich den nächsten, sonst ist es dein letzter Baum. Acht Setzlinge lagen auch in der Kiste.""",
-   """A sapling stands on dirt in the starting room with a lit shaft above it. Click it with bone meal until it grows.
+   """A sapling stands on dirt in the starting room with a lit shaft above it. Click it with bone meal or keep crouching next to it until it grows.
 Pick up the new saplings and plant the next one right away, or it will be your last tree. The chest also held eight saplings."""),
   nach="beet", art="neben", symbol=M + "oak_sapling", lohn=[Item(M + "oak_sapling", 2), Item(M + "bone_meal", 8)])
 

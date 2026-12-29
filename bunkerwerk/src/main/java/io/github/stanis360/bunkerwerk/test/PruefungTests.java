@@ -130,4 +130,36 @@ public final class PruefungTests {
         rad.brennstoff.insertItem(0, new ItemStack(Items.COAL, 4), false);
         h.succeedWhen(() -> pruefe(m.strom.menge() > 0, "Der Brecher bekommt keinen Strom"));
     }
+
+    /** Ducken lässt Setzling, Weizen und Zuckerrohr wachsen, Gras bleibt Gras. */
+    @GameTest(template = LEER, timeoutTicks = 100)
+    public static void duckenLaesstWachsen(GameTestHelper h) {
+        BlockPos m = new BlockPos(6, 2, 6);
+        BlockPos setzling = m.west(2);
+        BlockPos weizen = m.east(2);
+        BlockPos rohr = m.south(2);
+        BlockPos gras = m.north(2);
+        h.setBlock(weizen.below(), Blocks.FARMLAND);
+        h.setBlock(weizen, Blocks.WHEAT);
+        h.setBlock(rohr.below().east(), Blocks.WATER);
+        h.setBlock(rohr.below(), Blocks.DIRT);
+        h.setBlock(rohr, Blocks.SUGAR_CANE);
+        h.setBlock(gras.below(), Blocks.GRASS_BLOCK);
+        h.setBlock(gras, Blocks.SHORT_GRASS);
+        for (int i = 0; i < 150; i++) {
+            io.github.stanis360.bunkerwerk.welt.Duckwuchs.ducken(h.getLevel(), h.absolutePos(m));
+        }
+        h.assertBlockProperty(weizen, net.minecraft.world.level.block.CropBlock.AGE, 7);
+        h.assertBlockPresent(Blocks.SUGAR_CANE, rohr.above(2));
+        h.assertBlockNotPresent(Blocks.SUGAR_CANE, rohr.above(3));
+        h.assertBlockPresent(Blocks.SHORT_GRASS, gras);
+        // Der Baum kommt zuletzt, seine Blätter nähmen dem Rohr den Platz
+        h.setBlock(setzling.below(), Blocks.DIRT);
+        h.setBlock(setzling, Blocks.OAK_SAPLING);
+        for (int i = 0; i < 150; i++) {
+            io.github.stanis360.bunkerwerk.welt.Duckwuchs.ducken(h.getLevel(), h.absolutePos(m));
+        }
+        h.assertBlockPresent(Blocks.OAK_LOG, setzling);
+        h.succeed();
+    }
 }

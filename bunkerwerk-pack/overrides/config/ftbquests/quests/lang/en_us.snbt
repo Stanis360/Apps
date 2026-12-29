@@ -775,7 +775,7 @@
 	]
 	"quest.321781EC8DD89608.title": "Drive and Cell"
 	"quest.3225920F355F5A86.quest_desc": [
-		"A sapling stands on dirt in the starting room with a lit shaft above it. Click it with bone meal until it grows."
+		"A sapling stands on dirt in the starting room with a lit shaft above it. Click it with bone meal or keep crouching next to it until it grows."
 		""
 		"Pick up the new saplings and plant the next one right away, or it will be your last tree. The chest also held eight saplings."
 	]
@@ -1609,7 +1609,7 @@
 	]
 	"quest.7505E8A49501A167.title": "Door to the Electronics Hall"
 	"quest.751021BA936605D6.quest_desc": [
-		"There is a small bed under light in the starting room, and part of it is already ripe. Replant wheat, carrots and potatoes. Bone meal speeds it up."
+		"There is a small bed under light in the starting room, and part of it is already ripe. Replant wheat, carrots and potatoes. Bone meal speeds it up, and so does &6crouching&r next to it again and again."
 		""
 		"Bake potatoes in the ordinary furnace from the chest. Later, a machine in the Life hall takes over all of this."
 	]
