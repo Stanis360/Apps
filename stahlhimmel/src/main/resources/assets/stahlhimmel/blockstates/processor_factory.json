@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/processor_factory"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/processor_factory",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/processor_factory",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/processor_factory",
+   "y": 270
+  }
+ }
+}

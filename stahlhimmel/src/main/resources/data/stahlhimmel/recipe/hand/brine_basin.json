@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "K K",
+  "KWK",
+  "1C1"
+ ],
+ "key": {
+  "K": {
+   "tag": "c:ingots/copper"
+  },
+  "W": {
+   "item": "minecraft:bucket"
+  },
+  "1": {
+   "item": "stahlhimmel:circuit_1"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_1"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:brine_basin",
+  "count": 1
+ }
+}

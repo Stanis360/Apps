@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "roller",
+ "time": 100,
+ "tier": 3,
+ "items": [
+  {
+   "tag": "c:ingots/chromium",
+   "count": 1
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:chromium_plate",
+   "count": 1
+  }
+ ]
+}

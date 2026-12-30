@@ -1,0 +1,21 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "drill",
+ "time": 200,
+ "tier": 4,
+ "tool": {
+  "item": "stahlhimmel:drill_head_4"
+ },
+ "items": [
+  {
+   "tag": "c:cobblestones/normal",
+   "count": 4
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:raw_titanium",
+   "count": 1
+  }
+ ]
+}

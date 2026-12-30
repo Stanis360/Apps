@@ -1,0 +1,34 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 1200,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:casing_5",
+   "count": 1
+  },
+  {
+   "tag": "c:storage_blocks/tungsten",
+   "count": 16
+  },
+  {
+   "tag": "c:storage_blocks/hardmetal",
+   "count": 16
+  },
+  {
+   "tag": "c:wires/tungsten",
+   "count": 64
+  },
+  {
+   "item": "minecraft:diamond_block",
+   "count": 8
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:core_tungsten",
+   "count": 1
+  }
+ ]
+}

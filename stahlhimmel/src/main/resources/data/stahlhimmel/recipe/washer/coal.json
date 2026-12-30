@@ -1,0 +1,24 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "washer",
+ "time": 120,
+ "tier": 1,
+ "items": [
+  {
+   "item": "stahlhimmel:crushed_coal",
+   "count": 1
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "minecraft:water",
+   "amount": 250
+  }
+ ],
+ "results": [
+  {
+   "id": "minecraft:coal",
+   "count": 2
+  }
+ ]
+}

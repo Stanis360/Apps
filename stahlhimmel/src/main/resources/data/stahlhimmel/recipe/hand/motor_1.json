@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " C ",
+  "CRC",
+  "PIP"
+ ],
+ "key": {
+  "C": {
+   "tag": "c:ingots/copper"
+  },
+  "R": {
+   "tag": "c:dusts/redstone"
+  },
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "I": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:motor_1",
+  "count": 1
+ }
+}

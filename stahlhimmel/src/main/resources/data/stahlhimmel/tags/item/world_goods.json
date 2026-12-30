@@ -1,0 +1,50 @@
+{
+ "values": [
+  "minecraft:iron_ingot",
+  "minecraft:copper_ingot",
+  "stahlhimmel:tin_ingot",
+  "minecraft:gold_ingot",
+  "stahlhimmel:nickel_ingot",
+  "stahlhimmel:chromium_ingot",
+  "stahlhimmel:titanium_ingot",
+  "stahlhimmel:tungsten_ingot",
+  "stahlhimmel:iridium_ingot",
+  "minecraft:coal",
+  "minecraft:redstone",
+  "minecraft:quartz",
+  "minecraft:lapis_lazuli",
+  {
+   "id": "ae2:certus_quartz_crystal",
+   "required": false
+  },
+  "stahlhimmel:sulfur",
+  "stahlhimmel:salt",
+  "minecraft:glowstone_dust",
+  "minecraft:diamond",
+  "minecraft:emerald",
+  {
+   "id": "ae2:sky_stone_block",
+   "required": false
+  },
+  "minecraft:ancient_debris",
+  "minecraft:obsidian",
+  "minecraft:cobblestone",
+  "minecraft:gravel",
+  "minecraft:sand",
+  "minecraft:clay_ball",
+  "minecraft:flint",
+  "minecraft:netherrack",
+  "minecraft:soul_sand",
+  "stahlhimmel:silicon",
+  "stahlhimmel:plastic",
+  {
+   "id": "ae2:fluix_crystal",
+   "required": false
+  },
+  "minecraft:prismarine_shard",
+  "minecraft:prismarine_crystals",
+  "minecraft:gunpowder",
+  "minecraft:string",
+  "minecraft:bone_meal"
+ ]
+}

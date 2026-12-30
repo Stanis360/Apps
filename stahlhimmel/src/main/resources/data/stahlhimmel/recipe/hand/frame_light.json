@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "stahlhimmel:frame_dark"
+  },
+  {
+   "item": "stahlhimmel:frame_dark"
+  },
+  {
+   "item": "stahlhimmel:frame_dark"
+  },
+  {
+   "item": "stahlhimmel:frame_dark"
+  },
+  {
+   "item": "minecraft:quartz"
+  }
+ ],
+ "result": {
+  "id": "stahlhimmel:frame_light",
+  "count": 4
+ }
+}

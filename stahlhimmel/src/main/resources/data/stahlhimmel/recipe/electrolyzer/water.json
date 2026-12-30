@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "electrolyzer",
+ "time": 200,
+ "tier": 3,
+ "fluids": [
+  {
+   "fluid": "minecraft:water",
+   "amount": 1000
+  }
+ ],
+ "fluid_results": [
+  {
+   "id": "stahlhimmel:gas",
+   "amount": 500
+  }
+ ]
+}

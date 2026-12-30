@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "stahlhimmel:stainless_block"
+  }
+ ],
+ "result": {
+  "id": "stahlhimmel:stainless_ingot",
+  "count": 9
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/grand_crusher"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/grand_crusher",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/grand_crusher",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/grand_crusher",
+   "y": 270
+  }
+ }
+}

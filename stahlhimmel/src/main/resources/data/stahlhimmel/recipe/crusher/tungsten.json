@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "crusher",
+ "time": 100,
+ "tier": 4,
+ "items": [
+  {
+   "tag": "c:raw_materials/tungsten",
+   "count": 1
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:crushed_tungsten",
+   "count": 1
+  }
+ ]
+}

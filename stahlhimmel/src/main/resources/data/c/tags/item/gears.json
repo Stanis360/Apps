@@ -1,0 +1,10 @@
+{
+ "values": [
+  "#c:gears/iron",
+  "#c:gears/titanium",
+  "#c:gears/bronze",
+  "#c:gears/steel",
+  "#c:gears/stainless",
+  "#c:gears/hardmetal"
+ ]
+}

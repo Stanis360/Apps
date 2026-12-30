@@ -1,0 +1,26 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 120,
+ "tier": 2,
+ "items": [
+  {
+   "item": "stahlhimmel:circuit_1",
+   "count": 1
+  },
+  {
+   "tag": "c:wires/tin",
+   "count": 2
+  },
+  {
+   "tag": "c:dusts/redstone",
+   "count": 2
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:circuit_2",
+   "count": 1
+  }
+ ]
+}

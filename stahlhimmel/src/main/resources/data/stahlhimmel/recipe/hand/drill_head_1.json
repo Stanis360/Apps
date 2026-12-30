@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "III",
+  " P ",
+  " P "
+ ],
+ "key": {
+  "I": {
+   "tag": "c:ingots/iron"
+  },
+  "P": {
+   "tag": "c:plates/iron"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:drill_head_1",
+  "count": 1
+ }
+}

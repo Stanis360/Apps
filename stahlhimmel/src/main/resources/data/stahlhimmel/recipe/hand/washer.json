@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GWG",
+  "MCM",
+  "KKK"
+ ],
+ "key": {
+  "G": {
+   "tag": "c:glass_blocks"
+  },
+  "W": {
+   "item": "minecraft:bucket"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_1"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_1"
+  },
+  "K": {
+   "tag": "c:ingots/copper"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:washer",
+  "count": 1
+ }
+}

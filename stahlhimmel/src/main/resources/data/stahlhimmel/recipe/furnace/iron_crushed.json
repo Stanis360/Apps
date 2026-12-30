@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "furnace",
+ "time": 140,
+ "tier": 1,
+ "items": [
+  {
+   "item": "stahlhimmel:crushed_iron",
+   "count": 1
+  }
+ ],
+ "results": [
+  {
+   "id": "minecraft:iron_ingot",
+   "count": 1
+  }
+ ]
+}

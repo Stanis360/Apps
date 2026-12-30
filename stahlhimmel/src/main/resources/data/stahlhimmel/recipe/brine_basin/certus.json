@@ -1,0 +1,30 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "ae2"
+  }
+ ],
+ "type": "stahlhimmel:process",
+ "machine": "brine_basin",
+ "time": 200,
+ "tier": 2,
+ "items": [
+  {
+   "item": "minecraft:gravel",
+   "count": 2
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "minecraft:water",
+   "amount": 1000
+  }
+ ],
+ "results": [
+  {
+   "id": "ae2:certus_quartz_crystal",
+   "count": 1
+  }
+ ]
+}

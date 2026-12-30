@@ -1,0 +1,30 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "acid_bath",
+ "time": 300,
+ "tier": 3,
+ "items": [
+  {
+   "item": "stahlhimmel:chromium_concentrate",
+   "count": 3
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "stahlhimmel:sulfuric_acid",
+   "amount": 250
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:chromium_dust",
+   "count": 4
+  }
+ ],
+ "fluid_results": [
+  {
+   "id": "stahlhimmel:gas",
+   "amount": 50
+  }
+ ]
+}

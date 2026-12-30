@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CBC",
+  "BMB",
+  "CBC"
+ ],
+ "key": {
+  "C": {
+   "tag": "c:ingots/copper"
+  },
+  "B": {
+   "tag": "c:plates/bronze"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_1"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:motor_2",
+  "count": 1
+ }
+}

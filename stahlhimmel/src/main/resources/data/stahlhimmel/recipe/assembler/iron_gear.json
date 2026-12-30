@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 100,
+ "tier": 2,
+ "items": [
+  {
+   "tag": "c:plates/iron",
+   "count": 3
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:iron_gear",
+   "count": 1
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "furnace",
+ "time": 120,
+ "tier": 1,
+ "items": [
+  {
+   "tag": "c:dusts/iron",
+   "count": 1
+  }
+ ],
+ "results": [
+  {
+   "id": "minecraft:iron_ingot",
+   "count": 1
+  }
+ ]
+}

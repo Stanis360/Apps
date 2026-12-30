@@ -1,0 +1,30 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "acid_bath",
+ "time": 400,
+ "tier": 4,
+ "items": [
+  {
+   "item": "stahlhimmel:crushed_tungsten",
+   "count": 1
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "stahlhimmel:hydrochloric_acid",
+   "amount": 500
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:tungsten_salt",
+   "count": 1
+  }
+ ],
+ "fluid_results": [
+  {
+   "id": "stahlhimmel:gas",
+   "amount": 50
+  }
+ ]
+}

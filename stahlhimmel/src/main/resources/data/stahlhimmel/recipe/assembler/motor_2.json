@@ -1,0 +1,26 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 120,
+ "tier": 2,
+ "items": [
+  {
+   "item": "stahlhimmel:motor_1",
+   "count": 1
+  },
+  {
+   "tag": "c:gears/bronze",
+   "count": 1
+  },
+  {
+   "tag": "c:wires/copper",
+   "count": 4
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:motor_2",
+   "count": 1
+  }
+ ]
+}

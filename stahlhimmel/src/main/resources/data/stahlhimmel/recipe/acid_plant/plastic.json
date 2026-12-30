@@ -1,0 +1,24 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "acid_plant",
+ "time": 200,
+ "tier": 3,
+ "items": [
+  {
+   "item": "minecraft:coal",
+   "count": 1
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "stahlhimmel:gas",
+   "amount": 500
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:plastic",
+   "count": 2
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "magnet",
+ "time": 160,
+ "tier": 4,
+ "items": [
+  {
+   "item": "stahlhimmel:washed_titanium",
+   "count": 2
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:titanium_concentrate",
+   "count": 3
+  }
+ ]
+}

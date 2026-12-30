@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PBP",
+  "MCM",
+  "4B4"
+ ],
+ "key": {
+  "P": {
+   "item": "stahlhimmel:plastic"
+  },
+  "B": {
+   "item": "stahlhimmel:assembler"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_4"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_4"
+  },
+  "4": {
+   "item": "stahlhimmel:circuit_4"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:processor_factory",
+  "count": 1
+ }
+}

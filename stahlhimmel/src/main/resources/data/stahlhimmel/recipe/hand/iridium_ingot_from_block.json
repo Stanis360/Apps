@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "stahlhimmel:iridium_block"
+  }
+ ],
+ "result": {
+  "id": "stahlhimmel:iridium_ingot",
+  "count": 9
+ }
+}

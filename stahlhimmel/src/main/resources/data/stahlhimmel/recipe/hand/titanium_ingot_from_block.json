@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "stahlhimmel:titanium_block"
+  }
+ ],
+ "result": {
+  "id": "stahlhimmel:titanium_ingot",
+  "count": 9
+ }
+}

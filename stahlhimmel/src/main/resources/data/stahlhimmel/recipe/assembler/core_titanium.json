@@ -1,0 +1,34 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 1200,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:casing_5",
+   "count": 1
+  },
+  {
+   "tag": "c:storage_blocks/titanium",
+   "count": 16
+  },
+  {
+   "tag": "c:gears/titanium",
+   "count": 16
+  },
+  {
+   "tag": "c:wires/titanium",
+   "count": 64
+  },
+  {
+   "tag": "c:storage_blocks/stainless",
+   "count": 16
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:core_titanium",
+   "count": 1
+  }
+ ]
+}

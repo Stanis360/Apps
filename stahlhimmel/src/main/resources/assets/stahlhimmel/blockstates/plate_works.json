@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/plate_works"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/plate_works",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/plate_works",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/plate_works",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "drill",
+ "time": 400,
+ "tier": 5,
+ "tool": {
+  "item": "stahlhimmel:drill_head_5"
+ },
+ "items": [
+  {
+   "tag": "c:cobblestones/normal",
+   "count": 4
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:raw_iridium",
+   "count": 1
+  }
+ ]
+}

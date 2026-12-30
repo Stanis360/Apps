@@ -1,0 +1,32 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "ae2"
+  }
+ ],
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 300,
+ "tier": 2,
+ "items": [
+  {
+   "tag": "c:storage_blocks/iron",
+   "count": 1
+  },
+  {
+   "item": "ae2:certus_quartz_crystal",
+   "count": 4
+  },
+  {
+   "item": "ae2:sky_stone_block",
+   "count": 1
+  }
+ ],
+ "results": [
+  {
+   "id": "ae2:calculation_processor_press",
+   "count": 1
+  }
+ ]
+}

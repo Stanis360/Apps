@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "KBK",
+  "MCM",
+  "3B3"
+ ],
+ "key": {
+  "K": {
+   "tag": "c:plates/gold"
+  },
+  "B": {
+   "item": "stahlhimmel:electrolyzer"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_3"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_3"
+  },
+  "3": {
+   "item": "stahlhimmel:circuit_3"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:electrolysis_hall",
+  "count": 1
+ }
+}

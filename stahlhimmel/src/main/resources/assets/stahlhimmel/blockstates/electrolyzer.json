@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/electrolyzer"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/electrolyzer",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/electrolyzer",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/electrolyzer",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "furnace",
+ "time": 200,
+ "tier": 2,
+ "items": [
+  {
+   "item": "minecraft:cobblestone",
+   "count": 4
+  },
+  {
+   "item": "minecraft:redstone",
+   "count": 1
+  }
+ ],
+ "results": [
+  {
+   "id": "minecraft:magma_block",
+   "count": 1
+  }
+ ]
+}

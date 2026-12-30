@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "stahlhimmel:nickel_block"
+  }
+ ],
+ "result": {
+  "id": "stahlhimmel:nickel_ingot",
+  "count": 9
+ }
+}

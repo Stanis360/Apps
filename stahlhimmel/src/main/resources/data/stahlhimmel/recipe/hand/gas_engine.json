@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PMP",
+  "GCG",
+  "P1P"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_1"
+  },
+  "G": {
+   "tag": "c:glass_blocks"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_1"
+  },
+  "1": {
+   "item": "stahlhimmel:circuit_1"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:gas_engine",
+  "count": 1
+ }
+}

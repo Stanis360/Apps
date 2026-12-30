@@ -1,0 +1,26 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 300,
+ "tier": 2,
+ "items": [
+  {
+   "item": "stahlhimmel:drill_head_2",
+   "count": 1
+  },
+  {
+   "tag": "c:plates/steel",
+   "count": 6
+  },
+  {
+   "tag": "c:ingots/gold",
+   "count": 2
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:drill_head_3",
+   "count": 1
+  }
+ ]
+}

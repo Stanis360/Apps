@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "5I5",
+  "MCM",
+  "5W5"
+ ],
+ "key": {
+  "5": {
+   "item": "stahlhimmel:circuit_5"
+  },
+  "I": {
+   "tag": "c:storage_blocks/iridium"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_5"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_5"
+  },
+  "W": {
+   "tag": "c:storage_blocks/hardmetal"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:world_machine",
+  "count": 1
+ }
+}

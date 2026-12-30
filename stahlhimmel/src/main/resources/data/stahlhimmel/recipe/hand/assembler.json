@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "2M2",
+  "BCB",
+  "KKK"
+ ],
+ "key": {
+  "K": {
+   "tag": "c:plates/tin"
+  },
+  "B": {
+   "tag": "c:gears/bronze"
+  },
+  "2": {
+   "item": "stahlhimmel:circuit_2"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_2"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_2"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:assembler",
+  "count": 1
+ }
+}

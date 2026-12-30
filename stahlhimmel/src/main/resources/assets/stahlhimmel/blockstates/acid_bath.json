@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/acid_bath"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/acid_bath",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/acid_bath",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/acid_bath",
+   "y": 270
+  }
+ }
+}

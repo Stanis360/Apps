@@ -1,0 +1,24 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "washer",
+ "time": 120,
+ "tier": 2,
+ "items": [
+  {
+   "item": "stahlhimmel:crushed_gold",
+   "count": 1
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "minecraft:water",
+   "amount": 250
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:washed_gold",
+   "count": 2
+  }
+ ]
+}

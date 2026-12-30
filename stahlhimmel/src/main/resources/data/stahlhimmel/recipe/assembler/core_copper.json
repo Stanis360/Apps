@@ -1,0 +1,34 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 1200,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:casing_5",
+   "count": 1
+  },
+  {
+   "tag": "c:storage_blocks/copper",
+   "count": 32
+  },
+  {
+   "tag": "c:storage_blocks/tin",
+   "count": 16
+  },
+  {
+   "tag": "c:storage_blocks/gold",
+   "count": 16
+  },
+  {
+   "tag": "c:wires/copper",
+   "count": 64
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:core_copper",
+   "count": 1
+  }
+ ]
+}

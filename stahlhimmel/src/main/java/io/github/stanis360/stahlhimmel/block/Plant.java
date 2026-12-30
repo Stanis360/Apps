@@ -2,6 +2,7 @@ package io.github.stanis360.stahlhimmel.block;
 
 import io.github.stanis360.stahlhimmel.Kind;
 import io.github.stanis360.stahlhimmel.ModContent;
+import io.github.stanis360.stahlhimmel.cable.CableBlockEntity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -242,7 +243,11 @@ public final class Plant extends Worker {
         ports = now;
         for (int t : new int[] {before, now}) {
             if (t > 0) {
-                ring(t).forEach(level::invalidateCapabilities);
+                ring(t).forEach(pos -> {
+                    level.invalidateCapabilities(pos);
+                    // Kabel, die schon daneben liegen, merken es sonst nicht.
+                    CableBlockEntity.around(level, pos);
+                });
             }
         }
     }

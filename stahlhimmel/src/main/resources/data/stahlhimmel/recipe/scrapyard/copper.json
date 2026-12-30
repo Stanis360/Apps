@@ -1,0 +1,12 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "scrapyard",
+ "time": 320,
+ "tier": 1,
+ "results": [
+  {
+   "id": "stahlhimmel:crushed_copper",
+   "count": 1
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "acid_plant",
+ "time": 200,
+ "tier": 3,
+ "fluids": [
+  {
+   "fluid": "stahlhimmel:chlorine",
+   "amount": 500
+  },
+  {
+   "fluid": "stahlhimmel:gas",
+   "amount": 500
+  }
+ ],
+ "fluid_results": [
+  {
+   "id": "stahlhimmel:hydrochloric_acid",
+   "amount": 1000
+  }
+ ]
+}

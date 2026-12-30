@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "centrifuge",
+ "time": 160,
+ "tier": 2,
+ "items": [
+  {
+   "item": "stahlhimmel:washed_copper",
+   "count": 2
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:copper_dust",
+   "count": 3
+  }
+ ]
+}

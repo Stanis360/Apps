@@ -1,0 +1,26 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 200,
+ "tier": 2,
+ "items": [
+  {
+   "item": "stahlhimmel:casing_2",
+   "count": 1
+  },
+  {
+   "tag": "c:plates/steel",
+   "count": 6
+  },
+  {
+   "tag": "c:plates/gold",
+   "count": 1
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:casing_3",
+   "count": 1
+  }
+ ]
+}

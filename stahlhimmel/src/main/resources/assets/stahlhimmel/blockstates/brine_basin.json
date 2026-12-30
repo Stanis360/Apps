@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/brine_basin"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/brine_basin",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/brine_basin",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/brine_basin",
+   "y": 270
+  }
+ }
+}

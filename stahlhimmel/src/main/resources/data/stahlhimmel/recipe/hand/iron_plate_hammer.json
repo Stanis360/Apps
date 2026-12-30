@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "stahlhimmel:hammer"
+  },
+  {
+   "tag": "c:ingots/iron"
+  },
+  {
+   "tag": "c:ingots/iron"
+  }
+ ],
+ "result": {
+  "id": "stahlhimmel:iron_plate",
+  "count": 1
+ }
+}

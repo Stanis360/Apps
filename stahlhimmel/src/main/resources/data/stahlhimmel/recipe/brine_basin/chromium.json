@@ -1,0 +1,24 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "brine_basin",
+ "time": 600,
+ "tier": 3,
+ "items": [
+  {
+   "item": "minecraft:gravel",
+   "count": 2
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "minecraft:water",
+   "amount": 1000
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:chromium_concentrate",
+   "count": 1
+  }
+ ]
+}

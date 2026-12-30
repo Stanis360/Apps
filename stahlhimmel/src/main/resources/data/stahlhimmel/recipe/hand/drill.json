@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IMI",
+  "1C1",
+  "PMP"
+ ],
+ "key": {
+  "I": {
+   "tag": "c:ingots/iron"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_1"
+  },
+  "1": {
+   "item": "stahlhimmel:circuit_1"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_1"
+  },
+  "P": {
+   "tag": "c:plates/iron"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:drill",
+  "count": 1
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/world_machine"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/world_machine",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/world_machine",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/world_machine",
+   "y": 270
+  }
+ }
+}

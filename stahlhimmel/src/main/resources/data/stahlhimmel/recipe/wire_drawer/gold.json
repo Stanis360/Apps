@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "wire_drawer",
+ "time": 100,
+ "tier": 2,
+ "items": [
+  {
+   "tag": "c:ingots/gold",
+   "count": 1
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:gold_wire",
+   "count": 2
+  }
+ ]
+}

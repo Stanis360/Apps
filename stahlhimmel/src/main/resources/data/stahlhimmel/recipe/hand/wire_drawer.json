@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "KBK",
+  "2C2",
+  "KMK"
+ ],
+ "key": {
+  "K": {
+   "tag": "c:plates/copper"
+  },
+  "B": {
+   "tag": "c:gears/bronze"
+  },
+  "2": {
+   "item": "stahlhimmel:circuit_2"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_2"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_2"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:wire_drawer",
+  "count": 1
+ }
+}

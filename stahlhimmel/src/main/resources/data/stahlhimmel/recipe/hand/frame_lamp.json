@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "stahlhimmel:frame_dark"
+  },
+  {
+   "item": "stahlhimmel:frame_dark"
+  },
+  {
+   "item": "stahlhimmel:frame_dark"
+  },
+  {
+   "item": "stahlhimmel:frame_dark"
+  },
+  {
+   "item": "minecraft:redstone"
+  },
+  {
+   "item": "minecraft:redstone"
+  },
+  {
+   "tag": "c:glass_blocks"
+  }
+ ],
+ "result": {
+  "id": "stahlhimmel:frame_lamp",
+  "count": 4
+ }
+}

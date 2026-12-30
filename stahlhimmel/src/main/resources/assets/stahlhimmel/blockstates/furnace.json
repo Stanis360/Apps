@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/furnace"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/furnace",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/furnace",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/furnace",
+   "y": 270
+  }
+ }
+}

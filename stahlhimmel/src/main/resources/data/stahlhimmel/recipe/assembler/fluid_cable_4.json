@@ -1,0 +1,26 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 100,
+ "tier": 3,
+ "items": [
+  {
+   "tag": "c:plates/stainless",
+   "count": 2
+  },
+  {
+   "tag": "c:glass_blocks",
+   "count": 2
+  },
+  {
+   "item": "minecraft:lapis_lazuli",
+   "count": 1
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:fluid_cable_4",
+   "count": 8
+  }
+ ]
+}

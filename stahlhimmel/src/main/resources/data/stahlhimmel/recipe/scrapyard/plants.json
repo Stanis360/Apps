@@ -1,0 +1,20 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "scrapyard",
+ "time": 240,
+ "tier": 1,
+ "results": [
+  {
+   "id": "minecraft:sugar_cane",
+   "count": 1
+  },
+  {
+   "id": "minecraft:kelp",
+   "count": 1
+  },
+  {
+   "id": "minecraft:cactus",
+   "count": 1
+  }
+ ]
+}

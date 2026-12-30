@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "CSC",
+  " S "
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:iron_ingot"
+  },
+  "S": {
+   "tag": "c:rods/wooden"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:hammer",
+  "count": 1
+ }
+}

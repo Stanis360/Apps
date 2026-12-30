@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "KMK",
+  "OCO",
+  "SWS"
+ ],
+ "key": {
+  "K": {
+   "tag": "c:ingots/copper"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_1"
+  },
+  "O": {
+   "item": "minecraft:furnace"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_1"
+  },
+  "S": {
+   "tag": "c:cobblestones/normal"
+  },
+  "W": {
+   "item": "minecraft:bucket"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:steam_turbine",
+  "count": 1
+ }
+}

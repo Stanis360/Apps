@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "centrifuge",
+ "time": 200,
+ "tier": 4,
+ "items": [
+  {
+   "item": "stahlhimmel:titanium_salt",
+   "count": 3
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:pure_titanium_salt",
+   "count": 4
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "acid_plant",
+ "time": 120,
+ "tier": 3,
+ "items": [
+  {
+   "item": "stahlhimmel:salt",
+   "count": 2
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "minecraft:water",
+   "amount": 1000
+  }
+ ],
+ "fluid_results": [
+  {
+   "id": "stahlhimmel:brine",
+   "amount": 1000
+  }
+ ]
+}

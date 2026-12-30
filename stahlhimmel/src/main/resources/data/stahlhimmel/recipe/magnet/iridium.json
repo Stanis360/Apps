@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "magnet",
+ "time": 200,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:iridium_concentrate",
+   "count": 3
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:separated_iridium",
+   "count": 4
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "FBF",
+  "MCM",
+  "PPP"
+ ],
+ "key": {
+  "F": {
+   "item": "minecraft:flint"
+  },
+  "B": {
+   "tag": "c:plates/iron"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_1"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_1"
+  },
+  "P": {
+   "tag": "c:cobblestones/normal"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:crusher",
+  "count": 1
+ }
+}

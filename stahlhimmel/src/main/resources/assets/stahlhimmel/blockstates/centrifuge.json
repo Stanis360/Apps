@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/centrifuge"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/centrifuge",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/centrifuge",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/centrifuge",
+   "y": 270
+  }
+ }
+}

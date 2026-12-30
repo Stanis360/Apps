@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/roller"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/roller",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/roller",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/roller",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "brine_basin",
+ "time": 200,
+ "tier": 1,
+ "items": [
+  {
+   "item": "minecraft:gravel",
+   "count": 2
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "minecraft:water",
+   "amount": 1000
+  }
+ ],
+ "results": [
+  {
+   "id": "minecraft:coal",
+   "count": 1
+  }
+ ]
+}

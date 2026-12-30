@@ -1,0 +1,34 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 1200,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:casing_5",
+   "count": 1
+  },
+  {
+   "item": "stahlhimmel:motor_5",
+   "count": 8
+  },
+  {
+   "item": "stahlhimmel:power_cable_5",
+   "count": 32
+  },
+  {
+   "item": "minecraft:redstone_block",
+   "count": 32
+  },
+  {
+   "item": "minecraft:glowstone",
+   "count": 32
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:core_power",
+   "count": 1
+  }
+ ]
+}

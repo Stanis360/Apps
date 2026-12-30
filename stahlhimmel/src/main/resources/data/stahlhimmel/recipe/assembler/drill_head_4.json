@@ -1,0 +1,26 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 400,
+ "tier": 3,
+ "items": [
+  {
+   "item": "stahlhimmel:drill_head_3",
+   "count": 1
+  },
+  {
+   "tag": "c:plates/stainless",
+   "count": 6
+  },
+  {
+   "item": "minecraft:diamond",
+   "count": 4
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:drill_head_4",
+   "count": 1
+  }
+ ]
+}
