@@ -1,0 +1,324 @@
+newmtl plain_ffb14e_1
+Kd 1 0.6941 0.3059
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_fff6d0_1
+Kd 1 0.9647 0.8157
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl haus_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/frame_dark
+
+newmtl dark_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/m/dark
+
+newmtl hell_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/frame_light
+
+newmtl messing_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/frame_brass
+
+newmtl metall_8a99a2_0
+Kd 0.5412 0.6 0.6353
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_3b3560_0
+Kd 0.2314 0.2078 0.3765
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_e0b44c_0
+Kd 0.8784 0.7059 0.298
+map_Kd stahlhimmel:block/m/metall
+
+newmtl plain_59c6ff_1
+Kd 0.349 0.7765 1
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_3fa9f0_1
+Kd 0.2471 0.6627 0.9412
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl metall_cfd8de_0
+Kd 0.8118 0.8471 0.8706
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_245a86_0
+Kd 0.1412 0.3529 0.5255
+map_Kd stahlhimmel:block/m/metall
+
+newmtl plain_e8f8ff_1
+Kd 0.9098 0.9725 1
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_ff8fd0_1
+Kd 1 0.5608 0.8157
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl metall_6f7d86_0
+Kd 0.4353 0.4902 0.5255
+map_Kd stahlhimmel:block/m/metall
+
+newmtl plain_ff7a2a_1
+Kd 1 0.4784 0.1647
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl brick_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/m/brick
+
+newmtl plain_ff8a1f_1
+Kd 1 0.5412 0.1216
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_ffc23a_1
+Kd 1 0.7608 0.2275
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_fff2b0_1
+Kd 1 0.949 0.6902
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_ff5a4d_1
+Kd 1 0.3529 0.302
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl belt_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/m/belt
+
+newmtl red_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/m/red
+
+newmtl white_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/m/white
+
+newmtl metall_5f6b78_0
+Kd 0.3725 0.4196 0.4706
+map_Kd stahlhimmel:block/m/metall
+
+newmtl plain_a6f04e_1
+Kd 0.651 0.9412 0.3059
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_8ade2e_1
+Kd 0.5412 0.8706 0.1804
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl glas_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/m/glas
+
+newmtl steel_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/m/steel
+
+newmtl plain_eaffb0_1
+Kd 0.9176 1 0.6902
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_2b8fe0_1
+Kd 0.1686 0.5608 0.8784
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_ff6a4d_1
+Kd 1 0.4157 0.302
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl copper_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/m/copper
+
+newmtl plain_ffd23f_1
+Kd 1 0.8235 0.2471
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_ff9a5a_1
+Kd 1 0.6039 0.3529
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_ffab78_0
+Kd 1 0.6706 0.4706
+map_Kd stahlhimmel:block/m/plain
+
+newmtl metall_e07b42_0
+Kd 0.8784 0.4824 0.2588
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_ffab78_0
+Kd 1 0.6706 0.4706
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_efe5d2_0
+Kd 0.9373 0.898 0.8235
+map_Kd stahlhimmel:block/m/metall
+
+newmtl plain_4fe0b4_1
+Kd 0.3098 0.8784 0.7059
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl grid_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/m/grid
+
+newmtl cobble_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/m/cobble
+
+newmtl metall_47416b_0
+Kd 0.2784 0.2549 0.4196
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_ff9a2a_1
+Kd 1 0.6039 0.1647
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_ffe17a_1
+Kd 1 0.8824 0.4784
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_4c5860_0
+Kd 0.298 0.3451 0.3765
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_ff9a3c_1
+Kd 1 0.6039 0.2353
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/metall
+
+newmtl plain_ff6aa8_1
+Kd 1 0.4157 0.6588
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_ffffff_1
+Kd 1 1 1
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl yellow_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/m/yellow
+
+newmtl plain_ffc94a_1
+Kd 1 0.7882 0.2902
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl metall_a86a49_0
+Kd 0.6588 0.4157 0.2863
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_6f7a80_0
+Kd 0.4353 0.4784 0.502
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_e8483d_0
+Kd 0.9098 0.2824 0.2392
+map_Kd stahlhimmel:block/m/metall
+
+newmtl plain_4fd0d8_1
+Kd 0.3098 0.8157 0.8471
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_9ae6c8_1
+Kd 0.6039 0.902 0.7843
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_ffe9b0_1
+Kd 1 0.9137 0.6902
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl metall_ffffff_0
+Kd 1 1 1
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_ffc94a_0
+Kd 1 0.7882 0.2902
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_e28a5a_0
+Kd 0.8863 0.5412 0.3529
+map_Kd stahlhimmel:block/m/metall
+
+newmtl metall_cfe0f4_0
+Kd 0.8118 0.8784 0.9569
+map_Kd stahlhimmel:block/m/metall
+
+newmtl plain_ff9a2a_1
+Kd 1 0.6039 0.1647
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_c9e86a_1
+Kd 0.7882 0.9098 0.4157
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_8a99a2_1
+Kd 0.5412 0.6 0.6353
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl metall_8a641a_0
+Kd 0.5412 0.3922 0.102
+map_Kd stahlhimmel:block/m/metall
+
+newmtl plain_ff9a3c_1
+Kd 1 0.6039 0.2353
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl metall_544d80_0
+Kd 0.3294 0.302 0.502
+map_Kd stahlhimmel:block/m/metall
+
+newmtl plain_e07b42_1
+Kd 0.8784 0.4824 0.2588
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_b48cff_1
+Kd 0.7059 0.549 1
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_ffb84a_1
+Kd 1 0.7216 0.2902
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
+newmtl plain_ffe17a_1
+Kd 1 0.8824 0.4784
+Ka 1 1 1
+map_Kd stahlhimmel:block/m/plain
+
