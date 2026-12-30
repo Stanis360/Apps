@@ -1,0 +1,380 @@
+[
+  {
+    "tier": 1,
+    "item": {
+      "id": "minecraft:torch",
+      "count": 16
+    }
+  },
+  {
+    "tier": 1,
+    "item": {
+      "id": "minecraft:bread",
+      "count": 8
+    }
+  },
+  {
+    "tier": 1,
+    "item": {
+      "id": "minecraft:oak_fence",
+      "count": 12
+    }
+  },
+  {
+    "tier": 1,
+    "item": {
+      "id": "minecraft:ladder",
+      "count": 16
+    }
+  },
+  {
+    "tier": 1,
+    "item": {
+      "id": "minecraft:flower_pot",
+      "count": 4
+    }
+  },
+  {
+    "tier": 1,
+    "item": {
+      "id": "minecraft:bookshelf",
+      "count": 1
+    }
+  },
+  {
+    "tier": 1,
+    "item": {
+      "id": "minecraft:barrel",
+      "count": 4
+    }
+  },
+  {
+    "tier": 1,
+    "item": {
+      "id": "minecraft:campfire",
+      "count": 2
+    }
+  },
+  {
+    "tier": 1,
+    "item": {
+      "id": "minecraft:apple",
+      "count": 6
+    }
+  },
+  {
+    "tier": 1,
+    "item": {
+      "id": "minecraft:white_wool",
+      "count": 8
+    }
+  },
+  {
+    "tier": 1,
+    "item": {
+      "id": "minecraft:lantern",
+      "count": 2
+    }
+  },
+  {
+    "tier": 1,
+    "item": {
+      "id": "minecraft:composter",
+      "count": 2
+    }
+  },
+  {
+    "tier": 2,
+    "item": {
+      "id": "minecraft:glass_pane",
+      "count": 32
+    }
+  },
+  {
+    "tier": 2,
+    "item": {
+      "id": "minecraft:brick",
+      "count": 32
+    }
+  },
+  {
+    "tier": 2,
+    "item": {
+      "id": "minecraft:lantern",
+      "count": 8
+    }
+  },
+  {
+    "tier": 2,
+    "item": {
+      "id": "minecraft:cake",
+      "count": 1
+    }
+  },
+  {
+    "tier": 2,
+    "item": {
+      "id": "minecraft:bookshelf",
+      "count": 8
+    }
+  },
+  {
+    "tier": 2,
+    "item": {
+      "id": "minecraft:painting",
+      "count": 6
+    }
+  },
+  {
+    "tier": 2,
+    "item": {
+      "id": "minecraft:iron_bars",
+      "count": 32
+    }
+  },
+  {
+    "tier": 2,
+    "item": {
+      "id": "minecraft:clock",
+      "count": 2
+    }
+  },
+  {
+    "tier": 2,
+    "item": {
+      "id": "minecraft:pumpkin_pie",
+      "count": 8
+    }
+  },
+  {
+    "tier": 2,
+    "item": {
+      "id": "minecraft:smooth_stone",
+      "count": 64
+    }
+  },
+  {
+    "tier": 2,
+    "item": {
+      "id": "minecraft:bell",
+      "count": 1
+    }
+  },
+  {
+    "tier": 2,
+    "item": {
+      "id": "minecraft:rail",
+      "count": 32
+    }
+  },
+  {
+    "tier": 3,
+    "item": {
+      "id": "minecraft:golden_carrot",
+      "count": 16
+    }
+  },
+  {
+    "tier": 3,
+    "item": {
+      "id": "minecraft:sea_lantern",
+      "count": 8
+    }
+  },
+  {
+    "tier": 3,
+    "item": {
+      "id": "minecraft:glowstone",
+      "count": 32
+    }
+  },
+  {
+    "tier": 3,
+    "item": {
+      "id": "minecraft:quartz_block",
+      "count": 32
+    }
+  },
+  {
+    "tier": 3,
+    "item": {
+      "id": "minecraft:jukebox",
+      "count": 2
+    }
+  },
+  {
+    "tier": 3,
+    "item": {
+      "id": "minecraft:ender_pearl",
+      "count": 16
+    }
+  },
+  {
+    "tier": 3,
+    "item": {
+      "id": "minecraft:golden_apple",
+      "count": 4
+    }
+  },
+  {
+    "tier": 3,
+    "item": {
+      "id": "minecraft:terracotta",
+      "count": 64
+    }
+  },
+  {
+    "tier": 3,
+    "item": {
+      "id": "minecraft:redstone_lamp",
+      "count": 16
+    }
+  },
+  {
+    "tier": 3,
+    "item": {
+      "id": "minecraft:honey_bottle",
+      "count": 16
+    }
+  },
+  {
+    "tier": 4,
+    "item": {
+      "id": "minecraft:end_rod",
+      "count": 32
+    }
+  },
+  {
+    "tier": 4,
+    "item": {
+      "id": "minecraft:diamond",
+      "count": 32
+    }
+  },
+  {
+    "tier": 4,
+    "item": {
+      "id": "minecraft:emerald",
+      "count": 64
+    }
+  },
+  {
+    "tier": 4,
+    "item": {
+      "id": "minecraft:enchanting_table",
+      "count": 2
+    }
+  },
+  {
+    "tier": 4,
+    "item": {
+      "id": "minecraft:obsidian",
+      "count": 64
+    }
+  },
+  {
+    "tier": 4,
+    "item": {
+      "id": "minecraft:prismarine_bricks",
+      "count": 64
+    }
+  },
+  {
+    "tier": 4,
+    "item": {
+      "id": "minecraft:ender_chest",
+      "count": 4
+    }
+  },
+  {
+    "tier": 4,
+    "item": {
+      "id": "minecraft:cookie",
+      "count": 64
+    }
+  },
+  {
+    "tier": 4,
+    "item": {
+      "id": "minecraft:firework_rocket",
+      "count": 64
+    }
+  },
+  {
+    "tier": 4,
+    "item": {
+      "id": "minecraft:gold_block",
+      "count": 16
+    }
+  },
+  {
+    "tier": 5,
+    "item": {
+      "id": "minecraft:beacon",
+      "count": 1
+    }
+  },
+  {
+    "tier": 5,
+    "item": {
+      "id": "minecraft:netherite_ingot",
+      "count": 4
+    }
+  },
+  {
+    "tier": 5,
+    "item": {
+      "id": "minecraft:end_crystal",
+      "count": 8
+    }
+  },
+  {
+    "tier": 5,
+    "item": {
+      "id": "minecraft:diamond_block",
+      "count": 16
+    }
+  },
+  {
+    "tier": 5,
+    "item": {
+      "id": "minecraft:shulker_box",
+      "count": 4
+    }
+  },
+  {
+    "tier": 5,
+    "item": {
+      "id": "minecraft:emerald_block",
+      "count": 32
+    }
+  },
+  {
+    "tier": 5,
+    "item": {
+      "id": "minecraft:golden_apple",
+      "count": 32
+    }
+  },
+  {
+    "tier": 5,
+    "item": {
+      "id": "minecraft:purpur_block",
+      "count": 64
+    }
+  },
+  {
+    "tier": 5,
+    "item": {
+      "id": "minecraft:lodestone",
+      "count": 4
+    }
+  },
+  {
+    "tier": 5,
+    "item": {
+      "id": "minecraft:cake",
+      "count": 1
+    }
+  }
+]

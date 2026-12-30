@@ -4,6 +4,7 @@ Sammlung kleiner eigener Apps. Jede liegt in ihrem eigenen Ordner und funktionie
 
 Apps hier:
 - **Tiefenkolonie** (`tiefenkolonie/`): eigenes Survivors-Spiel mit Fabrik-Twist, läuft im Browser.
+- **Stadt im Glas** (`stadtimglas/`): Minecraft-Mod, eine winzige Stadt unter Glas stellt auf Bestellung Sachen her.
 
 Unter `.claude/skills/` liegen die Claude-Skills für dieses Repository.
 
