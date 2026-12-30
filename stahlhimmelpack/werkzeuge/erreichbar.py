@@ -20,7 +20,9 @@ M = "minecraft:"
 ANFANG = """cobblestone stone_bricks dirt grass_block oak_sapling wheat_seeds sugar_cane bread apple bone_meal torch water_bucket lava_bucket stick
 stahlhimmel:chisel stahlhimmel:crushed_iron stahlhimmel:crushed_copper stahlhimmel:crushed_tin coal redstone flint clay_ball
 string rotten_flesh bone gunpowder arrow spider_eye ender_pearl short_grass dandelion poppy""".split()
-FOLGEN = {  # was man bekommt, sobald man etwas anderes hat
+FOLGEN = {
+    "stahlhimmel:world_machine": "stahlhimmel:world_shard",  # macht sie im Menü aus Strom
+     # was man bekommt, sobald man etwas anderes hat
     "chicken_spawn_egg": "egg feather chicken", "cow_spawn_egg": "leather beef milk_bucket", "sheep_spawn_egg": "white_wool mutton",
     "pig_spawn_egg": "porkchop", "bee_spawn_egg": "honeycomb honey_bottle", "squid_spawn_egg": "ink_sac", "wheat_seeds": "wheat",
     "shears": "vine short_grass oak_leaves spruce_leaves", "flint_and_steel": "netherrack", "glowstone": "glowstone_dust", "fishing_rod": "cod salmon",

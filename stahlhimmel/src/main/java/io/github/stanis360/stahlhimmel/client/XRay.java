@@ -62,6 +62,9 @@ final class XRay {
             Matrix4f at = new Matrix4f(view).translate((float) (marked.getX() - eye.x), (float) (marked.getY() - eye.y), (float) (marked.getZ() - eye.z)).scale(1 / 16f);
             int alpha = 110 + (int) (70 * Math.sin(System.currentTimeMillis() / 200.0));
             box(out, at, new Box(-1, -1, -1, 17, 17, 17, Part.BODY, 0, Direction.UP, null, 0, 0), 0xFFB347, alpha);
+            // Ein Lichtstrahl darüber, je weiter weg desto dicker, sonst übersieht man die Maschine aus der Ferne.
+            float wide = (float) Math.clamp(marked.getCenter().distanceTo(eye) / 8, 1, 12);
+            box(out, at, new Box(8 - wide, 17, 8 - wide, 8 + wide, 16 * 48, 8 + wide, Part.BODY, 0, Direction.DOWN, null, 0, 0), 0xFFB347, alpha / 2 + 40);
         }
         for (CableBlockEntity pipe : cables ? CableBlockEntity.SEEN : java.util.Set.<CableBlockEntity>of()) {
             BlockPos pos = pipe.getBlockPos();
@@ -80,6 +83,11 @@ final class XRay {
         if (mesh == null) {
             return;
         }
+        // Die Ansicht steckt schon in den Punkten, ein zweites Mal darf sie nicht dazukommen.
+        var stack = RenderSystem.getModelViewStack();
+        stack.pushMatrix();
+        stack.identity();
+        RenderSystem.applyModelViewMatrix();
         RenderSystem.disableDepthTest();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -90,6 +98,8 @@ final class XRay {
         RenderSystem.depthMask(true);
         RenderSystem.disableBlend();
         RenderSystem.enableDepthTest();
+        stack.popMatrix();
+        RenderSystem.applyModelViewMatrix();
     }
 
     private static void box(BufferBuilder out, Matrix4f at, Box b, int rgb, int alpha) {

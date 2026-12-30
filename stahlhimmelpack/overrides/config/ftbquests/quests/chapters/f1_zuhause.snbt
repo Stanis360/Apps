@@ -8,7 +8,7 @@
 		id: "waystones:waystone"
 	}
 	id: "5AEA0677E6F4F911"
-	order_index: 10
+	order_index: 13
 	quest_links: [ ]
 	quests: [
 		{
@@ -60,7 +60,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 2.5d
-			y: -10.0d
+			y: -11.0d
 			tasks: [
 				{
 					id: "06984C921E60E6E5"
@@ -96,7 +96,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 2.5d
-			y: -8.0d
+			y: -9.0d
 			tasks: [
 				{
 					id: "0D36CD4036674C91"
@@ -142,7 +142,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 2.5d
-			y: -6.0d
+			y: -7.0d
 			tasks: [
 				{
 					id: "308477E870BE0FDD"
@@ -178,7 +178,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 2.5d
-			y: -4.0d
+			y: -5.0d
 			tasks: [
 				{
 					id: "57CF51B9AD1A378B"
@@ -215,7 +215,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 5.0d
-			y: -4.0d
+			y: -5.0d
 			tasks: [
 				{
 					id: "76A3F21F29989B0B"
@@ -252,7 +252,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 2.5d
-			y: -2.0d
+			y: -3.0d
 			tasks: [
 				{
 					id: "237AE4495C2AEB2F"
@@ -289,7 +289,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 2.5d
-			y: 0.0d
+			y: -1.0d
 			tasks: [
 				{
 					id: "5D7949C2D5527515"
@@ -322,11 +322,85 @@
 			optional: true
 		}
 		{
+			id: "247896B4CA6FCA99"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 1.0d
+			tasks: [
+				{
+					id: "525214BAF3AC0F9F"
+					item: {
+						count: 1
+						id: "stahlhimmel:belt"
+					}
+					type: "item"
+					count: 16L
+				}
+				{
+					id: "5648BB39C859F7F5"
+					item: {
+						count: 1
+						id: "stahlhimmel:chimney"
+					}
+					type: "item"
+					count: 3L
+				}
+				{
+					id: "01B5598A8C9C0A1B"
+					item: {
+						count: 1
+						id: "stahlhimmel:factory_glass"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "17BBC09F635B90F3"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "5F3E555B49CDAF29"
+					item: {
+						count: 1
+						id: "stahlhimmel:hazard"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "4E778CE430E02E7B"
+					item: {
+						count: 1
+						id: "stahlhimmel:warning_lamp"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "54706F84D3DD9495"
+					item: {
+						count: 1
+						id: "stahlhimmel:girder"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+		{
 			id: "2201C3FE459883D3"
 			shape: "circle"
 			size: 1.0d
 			x: 2.5d
-			y: 2.0d
+			y: 3.0d
 			tasks: [
 				{
 					id: "1E282A22238507C5"
@@ -372,7 +446,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 2.5d
-			y: 4.0d
+			y: 5.0d
 			tasks: [
 				{
 					id: "55105CA0BB58B9C7"
@@ -409,7 +483,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 2.5d
-			y: 6.0d
+			y: 7.0d
 			tasks: [
 				{
 					id: "39A22217C3BFEF17"
@@ -445,7 +519,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 2.5d
-			y: 8.0d
+			y: 9.0d
 			tasks: [
 				{
 					id: "20ADF49260F95DC1"
@@ -482,7 +556,7 @@
 			shape: "diamond"
 			size: 1.25d
 			x: 2.5d
-			y: 10.0d
+			y: 11.0d
 			tasks: [
 				{
 					id: "611681CFE04995AD"

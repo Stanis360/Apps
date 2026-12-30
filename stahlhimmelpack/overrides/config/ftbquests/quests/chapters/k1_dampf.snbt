@@ -613,11 +613,47 @@
 			]
 		}
 		{
+			id: "624BC3FFA29CBC31"
+			shape: "circle"
+			size: 1.0d
+			x: 27.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "62763F96F4BB8237"
+					item: {
+						count: 1
+						id: "stahlhimmel:control_room"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6961C6A97B73816D"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "66298FFF0FC83B6D"
+					item: {
+						count: 1
+						id: "stahlhimmel:circuit_1"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"79D0AD201B8BE935"
+			]
+			optional: true
+		}
+		{
 			id: "50E741B1CF4F0259"
 			shape: "hexagon"
 			size: 2.0d
 			x: 27.5d
-			y: 1.0d
+			y: 2.0d
 			tasks: [
 				{
 					id: "30A4204715B26179"

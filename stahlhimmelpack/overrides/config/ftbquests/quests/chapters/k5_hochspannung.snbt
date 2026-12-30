@@ -8,7 +8,7 @@
 		id: "stahlhimmel:arc_furnace"
 	}
 	id: "2C16406FFDFD445B"
-	order_index: 4
+	order_index: 5
 	quest_links: [ ]
 	quests: [
 		{
@@ -51,7 +51,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 2.5d
-			y: -5.0d
+			y: -6.0d
 			tasks: [
 				{
 					id: "7FFA2955FD6A571F"
@@ -87,7 +87,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 2.5d
-			y: -3.0d
+			y: -4.0d
 			tasks: [
 				{
 					id: "6420A1449D6BA9FD"
@@ -133,7 +133,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 2.5d
-			y: -1.0d
+			y: -2.0d
 			tasks: [
 				{
 					id: "7B9111E496D558FD"
@@ -169,7 +169,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 2.5d
-			y: 1.0d
+			y: 0.0d
 			tasks: [
 				{
 					id: "506D93AA43CF78D7"
@@ -201,11 +201,85 @@
 			]
 		}
 		{
+			id: "0D6A3D6E4AEFA6EF"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: -1.5d
+			tasks: [
+				{
+					id: "00005F0A25BBA84F"
+					item: {
+						count: 1
+						id: "stahlhimmel:wire_works"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "61F9CBA6703EF911"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "6143B4CF1B6B960F"
+					item: {
+						count: 1
+						id: "stahlhimmel:copper_wire"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"387B0C4A1F0B21CB"
+			]
+			optional: true
+		}
+		{
+			id: "466001B8C6737C55"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 2.0d
+			tasks: [
+				{
+					id: "6292BC885E1F50F9"
+					item: {
+						count: 1
+						id: "stahlhimmel:assembly_hall"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "75ABAB1312FACBA5"
+					type: "xp"
+					xp: 300
+				}
+				{
+					id: "24DB172F77F51D9D"
+					item: {
+						count: 1
+						id: "stahlhimmel:motor_4"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"02B1D5D0B60E9ED1"
+				"191BF6E0B123E6FD"
+			]
+		}
+		{
 			id: "15A306A7AC1F9F8D"
 			shape: "square"
 			size: 1.25d
 			x: 5.0d
-			y: -7.0d
+			y: -7.5d
 			tasks: [
 				{
 					id: "3046479A98468C99"
@@ -242,7 +316,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 5.0d
-			y: -5.0d
+			y: -5.5d
 			tasks: [
 				{
 					id: "0B413259964B15ED"
@@ -280,7 +354,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 7.5d
-			y: -5.0d
+			y: -5.5d
 			tasks: [
 				{
 					id: "40CA2F1EAE0EA195"
@@ -317,7 +391,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 2.5d
-			y: 3.0d
+			y: 4.0d
 			tasks: [
 				{
 					id: "4717F0B59306AFAF"
@@ -354,7 +428,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 2.5d
-			y: 5.0d
+			y: 6.0d
 			tasks: [
 				{
 					id: "0A3E45858278A877"
@@ -392,7 +466,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 5.0d
-			y: -3.0d
+			y: -3.5d
 			tasks: [
 				{
 					id: "47EC1CBCF0439E91"

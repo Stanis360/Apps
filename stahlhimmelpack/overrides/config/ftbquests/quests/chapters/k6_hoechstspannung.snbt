@@ -8,7 +8,7 @@
 		id: "stahlhimmel:core_iridium"
 	}
 	id: "2D48A4BCBB7AC907"
-	order_index: 5
+	order_index: 6
 	quest_links: [ ]
 	quests: [
 		{
@@ -114,17 +114,131 @@
 			]
 			dependencies: [
 				"2EA929CCBD2E5B81"
+				"466001B8C6737C55"
 			]
 			icon: {
 				id: "minecraft:map"
 			}
 		}
 		{
-			id: "250735434DDA6125"
+			id: "0AE993F01C825559"
 			shape: "square"
 			size: 1.25d
 			x: 5.0d
-			y: -4.0d
+			y: -3.5d
+			tasks: [
+				{
+					id: "3CCCAE796EFB5D8D"
+					item: {
+						count: 1
+						id: "stahlhimmel:armor_segment"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "3E02C0EFE389A317"
+					type: "xp"
+					xp: 400
+				}
+				{
+					id: "0CA4A9D49F4788FF"
+					item: {
+						count: 1
+						id: "stahlhimmel:iridium_plate"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+				"48C8871D8959A9EB"
+			]
+		}
+		{
+			id: "1D729F77C05EBFC7"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 0.5d
+			tasks: [
+				{
+					id: "2FBFE1DACF630E2B"
+					item: {
+						count: 1
+						id: "stahlhimmel:great_drive"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "10668E3C1C59E605"
+					type: "xp"
+					xp: 400
+				}
+				{
+					id: "280CB62C62DE2B8F"
+					item: {
+						count: 1
+						id: "stahlhimmel:motor_5"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "42736AE8F033AB21"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 2.5d
+			tasks: [
+				{
+					id: "3B91141EF1A92DEB"
+					item: {
+						count: 1
+						id: "stahlhimmel:mainframe"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "6A75598F600FE4B3"
+					type: "xp"
+					xp: 400
+				}
+				{
+					id: "0E05245DE366A739"
+					item: {
+						count: 1
+						id: "stahlhimmel:circuit_5"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+				"2EA8B4C8F292A42B"
+			]
+		}
+		{
+			id: "250735434DDA6125"
+			shape: "square"
+			size: 1.25d
+			x: 7.5d
+			y: -7.0d
 			tasks: [
 				{
 					id: "1EE3E712D982591B"
@@ -143,15 +257,17 @@
 				}
 			]
 			dependencies: [
-				"5590B6D707F876A7"
+				"0AE993F01C825559"
+				"1D729F77C05EBFC7"
+				"42736AE8F033AB21"
 			]
 		}
 		{
 			id: "5CA2C09C814EAD2D"
 			shape: "square"
 			size: 1.25d
-			x: 5.0d
-			y: -2.0d
+			x: 7.5d
+			y: -5.0d
 			tasks: [
 				{
 					id: "4B2C7446E22EA591"
@@ -170,15 +286,17 @@
 				}
 			]
 			dependencies: [
-				"5590B6D707F876A7"
+				"0AE993F01C825559"
+				"1D729F77C05EBFC7"
+				"42736AE8F033AB21"
 			]
 		}
 		{
 			id: "6A31F5833AF283FF"
 			shape: "square"
 			size: 1.25d
-			x: 5.0d
-			y: 0.0d
+			x: 7.5d
+			y: -3.0d
 			tasks: [
 				{
 					id: "5B5DEB2EA94A2E45"
@@ -197,15 +315,17 @@
 				}
 			]
 			dependencies: [
-				"5590B6D707F876A7"
+				"0AE993F01C825559"
+				"1D729F77C05EBFC7"
+				"42736AE8F033AB21"
 			]
 		}
 		{
 			id: "292454104B06D815"
 			shape: "square"
 			size: 1.25d
-			x: 5.0d
-			y: 2.0d
+			x: 7.5d
+			y: -1.0d
 			tasks: [
 				{
 					id: "75D4B3CCA91E10FF"
@@ -224,15 +344,17 @@
 				}
 			]
 			dependencies: [
-				"5590B6D707F876A7"
+				"0AE993F01C825559"
+				"1D729F77C05EBFC7"
+				"42736AE8F033AB21"
 			]
 		}
 		{
 			id: "59FE70F34D03BA31"
 			shape: "square"
 			size: 1.25d
-			x: 5.0d
-			y: 4.0d
+			x: 7.5d
+			y: 1.0d
 			tasks: [
 				{
 					id: "24E9634881286CAF"
@@ -251,15 +373,17 @@
 				}
 			]
 			dependencies: [
-				"5590B6D707F876A7"
+				"0AE993F01C825559"
+				"1D729F77C05EBFC7"
+				"42736AE8F033AB21"
 			]
 		}
 		{
 			id: "382F9B20A12293C9"
 			shape: "square"
 			size: 1.25d
-			x: 5.0d
-			y: 6.0d
+			x: 7.5d
+			y: 3.0d
 			tasks: [
 				{
 					id: "51BEDC8BBBDCE967"
@@ -278,15 +402,17 @@
 				}
 			]
 			dependencies: [
-				"5590B6D707F876A7"
+				"0AE993F01C825559"
+				"1D729F77C05EBFC7"
+				"42736AE8F033AB21"
 			]
 		}
 		{
 			id: "2166BB34FBD939CD"
 			shape: "square"
 			size: 1.25d
-			x: 5.0d
-			y: 8.0d
+			x: 7.5d
+			y: 5.0d
 			tasks: [
 				{
 					id: "5EFDF31BCD595739"
@@ -305,15 +431,17 @@
 				}
 			]
 			dependencies: [
-				"5590B6D707F876A7"
+				"0AE993F01C825559"
+				"1D729F77C05EBFC7"
+				"42736AE8F033AB21"
 			]
 		}
 		{
 			id: "31B31D822B4ACDFB"
 			shape: "square"
 			size: 1.25d
-			x: 5.0d
-			y: -8.0d
+			x: 7.5d
+			y: 7.0d
 			tasks: [
 				{
 					id: "02CBC470F974F393"
@@ -332,8 +460,9 @@
 				}
 			]
 			dependencies: [
-				"5590B6D707F876A7"
-				"48C8871D8959A9EB"
+				"0AE993F01C825559"
+				"1D729F77C05EBFC7"
+				"42736AE8F033AB21"
 			]
 		}
 		{
@@ -341,7 +470,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 5.0d
-			y: -6.0d
+			y: -1.5d
 			tasks: [
 				{
 					id: "73A5B6405735EEDD"
@@ -377,8 +506,8 @@
 			id: "5AB52509FF1567BD"
 			shape: "hexagon"
 			size: 2.0d
-			x: 7.5d
-			y: 0.0d
+			x: 10.0d
+			y: -0.5d
 			tasks: [
 				{
 					advancement: "stahlhimmel:world_machine_running"

@@ -8,7 +8,7 @@
 		id: "stahlhimmel:acid_plant"
 	}
 	id: "444A9E7FE35E052F"
-	order_index: 3
+	order_index: 4
 	quest_links: [ ]
 	quests: [
 		{
@@ -134,7 +134,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 5.0d
-			y: 1.0d
+			y: 0.5d
 			tasks: [
 				{
 					id: "4A00B86CBB430801"
@@ -170,7 +170,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 7.5d
-			y: 1.0d
+			y: 0.5d
 			tasks: [
 				{
 					id: "1C18B429F8C08B23"
@@ -242,7 +242,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 10.0d
-			y: -1.0d
+			y: -1.5d
 			tasks: [
 				{
 					id: "4015CFA41F6F190F"
@@ -280,7 +280,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 10.0d
-			y: 1.0d
+			y: 0.5d
 			tasks: [
 				{
 					id: "4B0E1779D7E4239D"
@@ -317,7 +317,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 12.5d
-			y: 0.0d
+			y: -0.5d
 			tasks: [
 				{
 					id: "0B07497F21EC837F"
@@ -355,7 +355,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 5.0d
-			y: -3.0d
+			y: -3.5d
 			tasks: [
 				{
 					id: "163DC0B8C6273241"
@@ -393,7 +393,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 5.0d
-			y: -1.0d
+			y: -1.5d
 			tasks: [
 				{
 					id: "2459DF4FD8DC99C3"
@@ -464,6 +464,120 @@
 			optional: true
 		}
 		{
+			id: "7211DF035B7CEB2B"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: 2.5d
+			tasks: [
+				{
+					id: "52E715E52DC9D7E1"
+					item: {
+						count: 1
+						id: "stahlhimmel:washing_plant"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5013C00710327DCD"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "4199EAE01916714F"
+					item: {
+						count: 1
+						id: "stahlhimmel:frame_light"
+					}
+					type: "item"
+					count: 28
+				}
+			]
+			dependencies: [
+				"19A38204DC677A71"
+				"1917784B3FD5C7D7"
+			]
+			optional: true
+		}
+		{
+			id: "41A2E06B78FE4D3B"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: 4.5d
+			tasks: [
+				{
+					id: "33192C682C0D59B5"
+					item: {
+						count: 1
+						id: "stahlhimmel:separation_hall"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "46ECE91EC6A72FE5"
+					type: "xp"
+					xp: 120
+				}
+				{
+					id: "52ED79E283BEC685"
+					item: {
+						count: 1
+						id: "stahlhimmel:frame_brass"
+					}
+					type: "item"
+					count: 28
+				}
+			]
+			dependencies: [
+				"19A38204DC677A71"
+				"440E5D0554E7D139"
+				"1D7D616533EF26E9"
+			]
+			optional: true
+		}
+		{
+			id: "459A9B742DBCFF2F"
+			shape: "circle"
+			size: 1.0d
+			x: 15.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "35F2CAD8CC3311E7"
+					item: {
+						count: 1
+						id: "stahlhimmel:flight_belt"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "327A42478E3B2CF3"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "7E34B4248E1A7F97"
+					item: {
+						count: 1
+						id: "minecraft:feather"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"641A6F5CCB465DF9"
+			]
+			optional: true
+		}
+		{
 			id: "1969184D0DAB12FF"
 			shape: "circle"
 			size: 1.0d
@@ -521,7 +635,7 @@
 			shape: "hexagon"
 			size: 2.0d
 			x: 15.0d
-			y: -1.0d
+			y: -2.0d
 			tasks: [
 				{
 					id: "6896CE5EA4150811"

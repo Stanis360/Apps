@@ -10,12 +10,25 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from kapitel import KAPITEL  # noqa: E402
+from kapitel import KAPITEL, KETTEN  # noqa: E402
+import kapitel_en  # noqa: E402
+
+kapitel_en.ketten(KETTEN)
+EN = kapitel_en.EN
 
 ZIEL = Path(__file__).parent.parent / "overrides/config/ftbquests/quests"
 FORMEN = {"ziel": ("hexagon", 2.0), "haupt": ("square", 1.25), "neben": ("circle", 1.0), "info": ("gear", 1.25), "probe": ("diamond", 1.25)}
-# Bei diesem Haken gibt es nichts zu tun außer lesen.
-GELESEN = "Verstanden"
+GELESEN = "Verstanden"  # Bei diesem Haken gibt es nichts zu tun außer lesen.
+
+
+class Zwei(str):
+    """Ein deutscher Text, der seine englische Fassung mitbringt."""
+    en: str
+
+    def __new__(cls, de, en):
+        text = super().__new__(cls, de)
+        text.en = en
+        return text
 
 
 def kennung(*teile):
@@ -45,16 +58,22 @@ def snbt(wert, tiefe=0):
     return str(wert)
 
 
+def haken_text(quest, roh):
+    """Der n-te selbst geschriebene Aufgabentext einer Quest gehört zum n-ten Text in kapitel_en."""
+    eigene = [a for a in quest["aufgaben"] if a[0] == "haken" or a[0] == "fort" and len(a) > 2]
+    return Zwei(roh[-1], EN[quest["name"]][2][eigene.index(roh)])
+
+
 def aufgabe(quest, nr, roh, sprache):
     ident = kennung("aufgabe", quest["name"], str(nr))
     if isinstance(roh, str):
         roh = (roh, 1)
     if roh[0] == "haken":
-        sprache[f"task.{ident}.title"] = roh[1]
+        sprache[f"task.{ident}.title"] = haken_text(quest, roh)
         return {"id": ident, "type": "checkmark"}
     if roh[0] == "fort":
         if len(roh) > 2:
-            sprache[f"task.{ident}.title"] = roh[2]
+            sprache[f"task.{ident}.title"] = haken_text(quest, roh)
         return {"advancement": roh[1], "criterion": "", "id": ident, "type": "advancement"}
     daten = {"id": ident, "item": {"count": 1, "id": roh[0]}, "type": "item"}
     if roh[1] > 1:
@@ -101,13 +120,22 @@ def ordne(quests):
 
 
 def pruefe(items):
-    fehler, bekannt = [], set()
+    fehler = []
     alle = [q for k in KAPITEL for q in k["quests"]]
     namen = [q["name"] for q in alle]
     fehler += [f"doppelter Name {n}" for n in set(namen) if namen.count(n) > 1]
+    fehler += [f"kein englischer Text für {n}" for n in namen if n not in EN] + [f"englischer Text ohne Quest: {n}" for n in EN if n not in namen]
+    fehler += [f"{k['name']}: Kapitel ohne englischen Titel" for k in KAPITEL if k["name"] not in kapitel_en.KAPITEL_EN]
+    vor = {q["name"]: q["nach"] for q in alle}
+    offen, frei = dict(vor), set()
+    while neu := [n for n, v in offen.items() if all(x in frei for x in v)]:
+        frei.update(neu)
+        offen = {n: v for n, v in offen.items() if n not in frei}
+    fehler += [f"{n}: Vorgängerin fehlt oder Kreis: {v}" for n, v in offen.items()]
     for q in alle:
-        fehler += [f"{q['name']}: Vorgängerin {n} fehlt oder kommt erst später" for n in q["nach"] if n not in bekannt]
-        bekannt.add(q["name"])
+        texte = len([a for a in q["aufgaben"] if a[0] == "haken" or a[0] == "fort" and len(a) > 2])
+        if q["name"] in EN and len(EN[q["name"]][2]) != texte:
+            fehler.append(f"{q['name']}: {texte} Aufgabentexte, auf Englisch {len(EN[q['name']][2])}")
         ids = [a if isinstance(a, str) else a[0] for a in q["aufgaben"] + q["lohn"] if not isinstance(a, int)] + [q["symbol"] or "haken"]
         fehler += [f"{q['name']}: Item fehlt: {i}" for i in ids if i not in ("haken", "fort") and items and i not in items]
     if fehler:
@@ -115,16 +143,35 @@ def pruefe(items):
 
 
 def hinweise(kap, quest, orte):
-    """Zeilen unter dem Text: welche Quest aus einem anderen Kapitel noch fehlt und was selbst abzuhaken ist."""
-    zeilen = []
+    """Zeilen unter dem Text, je Sprache: was selbst abzuhaken ist, was vorher fehlt und was danach kommt."""
+    def titel(k, q, en):
+        name = f"“{EN[q['name']][0]}”" if en else f"„{q['titel']}“"
+        return name if k is kap else f"{name} ({kapitel_en.KAPITEL_EN[k['name']][0] if en else k['titel']})"
+
+    danach = [(k, q) for k, q in orte.values() if quest["name"] in q["nach"]]
+    haupt = [(k, q) for k, q in danach if q["art"] in ("haupt", "ziel", "info") and k["gruppe"] != "Freiwillig"]
+    if quest["art"] in ("haupt", "ziel", "info"):
+        weiter = ([o for o in haupt if o[0] is kap] + [o for o in haupt if o[0] is not kap] or danach)[:4]
+    else:
+        weiter = danach[:3]
     fremd = [orte[n] for n in quest["nach"] if orte[n][0] is not kap]
-    if fremd:
-        zeilen.append("&6Vorher nötig:&r " + ", ".join(f"„{q['titel']}“ ({k['titel']})" for k, q in fremd) + ".")
-    for a in quest["aufgaben"]:
-        if a[0] == "haken":
-            was = "." if a[1] == GELESEN else f", sobald das stimmt: &b{a[1]}&r."
-            zeilen.append("&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken" + was)
-    return [""] + zeilen if zeilen else []
+    out = []
+    for en in (False, True):
+        zeilen = []
+        for a in quest["aufgaben"]:
+            if a[0] == "haken":
+                was = "." if a[1] == GELESEN else (f", once this is true: &b{haken_text(quest, a).en}&r." if en else f", sobald das stimmt: &b{a[1]}&r.")
+                zeilen.append(("&6Tick it yourself:&r click the grey check mark under “Tasks” above" if en else "&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken") + was)
+        if fremd:
+            zeilen.append(("&6Needed first:&r " if en else "&6Vorher nötig:&r ") + ", ".join(titel(k, q, en) for k, q in fremd) + ".")
+        if weiter:
+            zeilen.append(("&aNext:&r " if en else "&aDanach:&r ") + ", ".join(titel(k, q, en) for k, q in weiter) + ".")
+        out.append([""] + zeilen if zeilen else [])
+    return out
+
+
+def absaetze(text):
+    return [z.strip() for z in text.strip().split("\n")]
 
 
 def main():
@@ -135,7 +182,7 @@ def main():
     sprache = {"file.0000000000000001.title": "Stahlhimmel"}
     gruppen = list(dict.fromkeys(k["gruppe"] for k in KAPITEL))
     for g in gruppen:
-        sprache[f"chapter_group.{kennung('gruppe', g)}.title"] = g
+        sprache[f"chapter_group.{kennung('gruppe', g)}.title"] = Zwei(g, kapitel_en.GRUPPEN_EN[g])
     (ZIEL / "chapter_groups.snbt").write_text(snbt({"chapter_groups": [{"id": kennung("gruppe", g)} for g in gruppen]}) + "\n")
     (ZIEL / "data.snbt").write_text(snbt({
         "default_autoclaim_rewards": "disabled", "default_consume_items": False, "default_quest_disable_jei": False,
@@ -149,13 +196,14 @@ def main():
     for nr, kap in enumerate(KAPITEL):
         ordne(kap["quests"])
         kid = kennung("kapitel", kap["name"])
-        sprache[f"chapter.{kid}.title"] = kap["titel"]
-        sprache[f"chapter.{kid}.chapter_subtitle"] = [kap["unter"]]
+        sprache[f"chapter.{kid}.title"] = Zwei(kap["titel"], kapitel_en.KAPITEL_EN[kap["name"]][0])
+        sprache[f"chapter.{kid}.chapter_subtitle"] = [Zwei(kap["unter"], kapitel_en.KAPITEL_EN[kap["name"]][1])]
         quests = []
         for q in kap["quests"]:
             qid = kennung("quest", q["name"])
-            sprache[f"quest.{qid}.title"] = q["titel"]
-            sprache[f"quest.{qid}.quest_desc"] = [z.strip() for z in q["text"].strip().split("\n")] + hinweise(kap, q, orte)
+            sprache[f"quest.{qid}.title"] = Zwei(q["titel"], EN[q["name"]][0])
+            de, en = hinweise(kap, q, orte)
+            sprache[f"quest.{qid}.quest_desc"] = (absaetze(q["text"]) + de, absaetze(EN[q["name"]][1]) + en)
             form, groesse = FORMEN[q["art"]]
             daten = {"id": qid, "shape": form, "size": groesse, "x": float(q["x"]), "y": float(q["y"]),
                      "tasks": [aufgabe(q, i, a, sprache) for i, a in enumerate(q["aufgaben"])],
@@ -172,9 +220,15 @@ def main():
             "filename": kap["name"], "group": kennung("gruppe", kap["gruppe"]), "icon": {"id": kap["symbol"]}, "id": kid, "order_index": nr,
             "quest_links": [], "quests": quests}) + "\n")
         print(f"{kap['titel']}: {len(kap['quests'])} Quests")
-    # Das Buch gibt es nur auf Deutsch. Wer das Spiel auf Englisch stellt, bekommt denselben Text statt leerer Quests.
+    def fassung(wert, en):
+        if isinstance(wert, tuple):
+            return wert[1 if en else 0]
+        if isinstance(wert, list):
+            return [fassung(w, en) for w in wert]
+        return wert.en if en and isinstance(wert, Zwei) else wert
+
     for code in ("de_de", "de_at", "de_ch", "en_us"):
-        (ZIEL / f"lang/{code}.snbt").write_text(snbt(dict(sorted(sprache.items()))) + "\n")
+        (ZIEL / f"lang/{code}.snbt").write_text(snbt({k: fassung(v, code == "en_us") for k, v in sorted(sprache.items())}) + "\n")
 
 
 if __name__ == "__main__":
