@@ -69,7 +69,7 @@ final class MachineRenderer implements BlockEntityRenderer<Machine> {
         if (small) {
             pose.translate(-0.5f, 0, -0.5f);
         } else {
-            pose.translate(0, kind.isPlant() ? FOOT : 1, 0);
+            pose.translate(0, kind.isPlant() ? FOOT : kind.form == Kind.Form.GIANT ? 0.02f : 1, 0);
             pose.scale(width, width, width);
         }
         for (Shapes3D.Part part : shape.parts()) {

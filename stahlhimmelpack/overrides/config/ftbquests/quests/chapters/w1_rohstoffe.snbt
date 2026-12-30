@@ -1,0 +1,450 @@
+{
+	autofocus_id: "555BFE8DDE2BA66F"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "w1_rohstoffe"
+	group: "4CAA4C299922EED3"
+	icon: {
+		id: "stahlhimmel:drill"
+	}
+	id: "5A40351BA3F8B8E5"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			id: "555BFE8DDE2BA66F"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "46000A1BA0E52B8D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "76DD51C0E2A83A3B"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "79BB9CDA2D3DE837"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"685CC81BDCF8A3D7"
+			]
+			icon: {
+				id: "minecraft:compass"
+			}
+		}
+		{
+			id: "28FBA0302D40EF3F"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -3.0d
+			tasks: [
+				{
+					id: "0A51B62D36FB4411"
+					item: {
+						count: 1
+						id: "stahlhimmel:drill"
+					}
+					type: "item"
+				}
+				{
+					id: "27971DE82E4DB353"
+					item: {
+						count: 1
+						id: "stahlhimmel:drill_head_1"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "744F0BA845E0B111"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "5601A4C04FAF77B5"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "440B9E3D095E3EBB"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"555BFE8DDE2BA66F"
+			]
+			optional: true
+		}
+		{
+			id: "3B47B090C30CE9E7"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "4EF43DD817FC76F7"
+					item: {
+						count: 1
+						id: "cobblegengalore:block_gen_stone"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "24199B90E8E3B105"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "34A9AE780EA86F0D"
+					item: {
+						count: 1
+						id: "stahlhimmel:item_cable_1"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"555BFE8DDE2BA66F"
+			]
+			optional: true
+		}
+		{
+			id: "343E5157260419B3"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: -3.5d
+			tasks: [
+				{
+					id: "409460C9254DF8A1"
+					item: {
+						count: 1
+						id: "stahlhimmel:drill_head_2"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "65574B6AEAF8C3F9"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "7FE4C5DA3AFA3C8B"
+					item: {
+						count: 1
+						id: "minecraft:raw_gold"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"28FBA0302D40EF3F"
+				"79D0AD201B8BE935"
+			]
+			optional: true
+		}
+		{
+			id: "7262185C6E6EF16B"
+			shape: "circle"
+			size: 1.0d
+			x: 7.5d
+			y: -3.5d
+			tasks: [
+				{
+					id: "45FF4C760D1BC8C3"
+					item: {
+						count: 1
+						id: "stahlhimmel:drill_head_3"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5D64BB8F2904B54F"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "1D2131972DDE5A85"
+					item: {
+						count: 1
+						id: "stahlhimmel:raw_nickel"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"343E5157260419B3"
+				"191BF6E0B123E6FD"
+			]
+			optional: true
+		}
+		{
+			id: "071CDCB7FF92F12B"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -3.5d
+			tasks: [
+				{
+					id: "78565A70BC7393CB"
+					item: {
+						count: 1
+						id: "stahlhimmel:drill_head_4"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7453E4DF10637F39"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "28EEFBE08B973E5F"
+					item: {
+						count: 1
+						id: "stahlhimmel:raw_titanium"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"7262185C6E6EF16B"
+				"641A6F5CCB465DF9"
+			]
+			optional: true
+		}
+		{
+			id: "78E8712DC232C6D9"
+			shape: "diamond"
+			size: 1.25d
+			x: 12.5d
+			y: -3.5d
+			tasks: [
+				{
+					id: "464054EF4D7EA191"
+					item: {
+						count: 1
+						id: "stahlhimmel:drill_head_5"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1C55BCDF1B63D5F9"
+					type: "xp"
+					xp: 400
+				}
+				{
+					id: "4813DCF32E6893D9"
+					item: {
+						count: 1
+						id: "stahlhimmel:raw_iridium"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"071CDCB7FF92F12B"
+				"2C73DF925E39F809"
+			]
+			optional: true
+		}
+		{
+			id: "3EDCB552508A6ECB"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 1.0d
+			tasks: [
+				{
+					id: "0400FD3A1B827209"
+					item: {
+						count: 1
+						id: "stahlhimmel:scrapyard"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "10611C574D7701B5"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "288342172C9C093D"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"555BFE8DDE2BA66F"
+			]
+			optional: true
+		}
+		{
+			id: "6181BA3BD2FE9757"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: 0.5d
+			tasks: [
+				{
+					id: "3F70097923F25499"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "047D4C2AD3597EA9"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "6E572D3E96B57907"
+					item: {
+						count: 1
+						id: "minecraft:kelp"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"3EDCB552508A6ECB"
+			]
+			icon: {
+				id: "minecraft:cactus"
+			}
+			optional: true
+		}
+		{
+			id: "43E5B939CAA8941F"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 3.0d
+			tasks: [
+				{
+					id: "3C1DE56D5356CEA7"
+					item: {
+						count: 1
+						id: "stahlhimmel:brine_basin"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "14663EF9A1356159"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "198B77DA1D4F28E5"
+					item: {
+						count: 1
+						id: "minecraft:gravel"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"555BFE8DDE2BA66F"
+				"69C560C91A923423"
+			]
+			optional: true
+		}
+		{
+			id: "43A0288C39003FC5"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: -1.5d
+			tasks: [
+				{
+					id: "4AD264A2018805A7"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "60854DF0AF60DD79"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "477151FF73458BBB"
+					item: {
+						count: 1
+						id: "stahlhimmel:circuit_2"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "6CE401A0EC6F40BD"
+					item: {
+						count: 1
+						id: "stahlhimmel:motor_2"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"28FBA0302D40EF3F"
+				"6E1D30B4EBE116B7"
+			]
+			icon: {
+				id: "stahlhimmel:item_cable_2"
+			}
+			optional: true
+		}
+	]
+}

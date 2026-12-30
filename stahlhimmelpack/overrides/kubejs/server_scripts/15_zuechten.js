@@ -1,0 +1,65 @@
+// Pflanzen und Funde, für die es auf der Insel kein Biom gibt. Pflanzen gehen von Hand, alles andere in den Maschinen.
+ServerEvents.recipes(event => {
+  const zuechte = (ergebnis, zutaten) => event.shapeless(ergebnis, zutaten).id('stahlhimmelpack:zucht_' + ergebnis.split(':')[1])
+  const SETZLING = 'minecraft:oak_sapling', SAMEN = 'minecraft:wheat_seeds', ROHR = 'minecraft:sugar_cane'
+  zuechte('minecraft:birch_sapling', [SETZLING, 'minecraft:bone_meal'])
+  zuechte('minecraft:spruce_sapling', [SETZLING, 'minecraft:coal'])
+  zuechte('minecraft:jungle_sapling', [SETZLING, ROHR])
+  zuechte('minecraft:acacia_sapling', [SETZLING, 'minecraft:sand'])
+  zuechte('minecraft:dark_oak_sapling', [SETZLING, SETZLING, 'minecraft:flint'])
+  zuechte('minecraft:cherry_sapling', [SETZLING, 'minecraft:redstone'])
+  zuechte('minecraft:mangrove_propagule', [SETZLING, 'minecraft:clay_ball'])
+  zuechte('minecraft:kelp', [ROHR, 'minecraft:clay_ball'])
+  zuechte('minecraft:cactus', [ROHR, 'minecraft:sand'])
+  zuechte('minecraft:bamboo', [ROHR, 'minecraft:stick'])
+  zuechte('minecraft:vine', [ROHR, '#minecraft:leaves'])
+  zuechte('minecraft:lily_pad', ['minecraft:kelp', '#minecraft:leaves'])
+  zuechte('minecraft:carrot', [SAMEN, 'minecraft:apple'])
+  zuechte('minecraft:potato', [SAMEN, 'minecraft:dirt'])
+  zuechte('minecraft:beetroot_seeds', [SAMEN, 'minecraft:redstone'])
+  zuechte('minecraft:pumpkin_seeds', [SAMEN, 'minecraft:flint'])
+  zuechte('minecraft:melon_seeds', ['minecraft:pumpkin_seeds', ROHR])
+  zuechte('minecraft:cocoa_beans', [SAMEN, 'minecraft:coal'])
+  zuechte('minecraft:sweet_berries', ['minecraft:apple', 'minecraft:bone_meal'])
+  zuechte('minecraft:brown_mushroom', ['minecraft:dirt', 'minecraft:coal'])
+  zuechte('minecraft:red_mushroom', ['minecraft:dirt', 'minecraft:redstone'])
+  zuechte('minecraft:nether_wart', ['minecraft:red_mushroom', 'minecraft:soul_sand'])
+  zuechte('minecraft:chorus_fruit', ['minecraft:apple', 'minecraft:ender_pearl'])
+  zuechte('farmersdelight:tomato_seeds', ['minecraft:beetroot_seeds', 'minecraft:apple'])
+  zuechte('farmersdelight:cabbage_seeds', ['minecraft:beetroot_seeds', '#minecraft:leaves'])
+  zuechte('farmersdelight:onion', ['minecraft:potato', 'minecraft:bone_meal'])
+  zuechte('farmersdelight:rice', [SAMEN, 'minecraft:clay_ball'])
+  zuechte('supplementaries:flax_seeds', [SAMEN, 'minecraft:string'])
+  event.shaped('8x minecraft:red_sand', ['SSS', 'SRS', 'SSS'], { S: 'minecraft:sand', R: 'minecraft:redstone' }).id('stahlhimmelpack:roter_sand')
+  event.shapeless('4x minecraft:soul_sand', ['minecraft:sand', 'minecraft:sand', 'minecraft:netherrack', 'minecraft:bone_meal']).id('stahlhimmelpack:seelensand')
+
+  event.shapeless('minecraft:glow_ink_sac', ['minecraft:ink_sac', 'minecraft:glowstone_dust']).id('stahlhimmelpack:leuchttinte')
+  event.stonecutting('4x minecraft:pointed_dripstone', 'minecraft:dripstone_block').id('stahlhimmelpack:tropfstein')
+
+  const maschine = (art, stufe, zeit, rein, raus, zahl, wasser) => {
+    const rezept = {
+      type: 'stahlhimmel:process', machine: art, tier: stufe, time: zeit,
+      items: rein.map(z => ({ item: 'minecraft:' + z[0], count: z[1] })), results: [{ id: 'minecraft:' + raus, count: zahl }]
+    }
+    if (wasser) rezept.fluids = [{ fluid: 'minecraft:water', amount: wasser }]
+    event.custom(rezept).id('stahlhimmelpack:' + art + '/' + raus)
+  }
+  maschine('washer', 2, 200, [['lapis_lazuli', 1]], 'ice', 4, 1000)
+  maschine('crusher', 2, 80, [['ice', 1]], 'snowball', 4)
+  maschine('furnace', 2, 300, [['slime_ball', 2], ['lapis_lazuli', 4], ['quartz', 2]], 'ender_pearl', 1)
+  maschine('furnace', 2, 300, [['quartz', 4], ['lapis_lazuli', 1], ['redstone', 1]], 'amethyst_shard', 4)
+  maschine('furnace', 3, 300, [['magma_block', 2], ['glowstone_dust', 2], ['gold_ingot', 1]], 'blaze_rod', 2)
+  maschine('furnace', 3, 300, [['sandstone', 8], ['ender_pearl', 1]], 'end_stone', 8)
+  maschine('furnace', 3, 300, [['quartz', 4], ['glowstone_dust', 4], ['bone', 1]], 'ghast_tear', 1)
+  maschine('assembler', 3, 300, [['prismarine_shard', 4], ['clay_ball', 4]], 'nautilus_shell', 1)
+  maschine('assembler', 3, 400, [['prismarine_crystals', 16], ['diamond', 2]], 'heart_of_the_sea', 1)
+  maschine('assembler', 3, 300, [['leather', 1], ['feather', 4], ['ender_pearl', 1]], 'phantom_membrane', 2)
+  maschine('assembler', 3, 300, [['yellow_wool', 1], ['prismarine_shard', 2]], 'sponge', 1)
+  maschine('assembler', 3, 300, [['glass_bottle', 4], ['chorus_fruit', 4], ['blaze_powder', 1]], 'dragon_breath', 4)
+  maschine('assembler', 4, 400, [['purpur_block', 4], ['ender_pearl', 4]], 'shulker_shell', 2)
+  maschine('assembler', 4, 400, [['amethyst_shard', 8], ['obsidian', 1], ['ender_pearl', 1]], 'echo_shard', 1)
+  maschine('assembler', 4, 400, [['echo_shard', 2], ['soul_sand', 4]], 'sculk_catalyst', 1)
+  maschine('assembler', 5, 600, [['phantom_membrane', 8], ['leather', 4], ['netherite_scrap', 1]], 'elytra', 1)
+  maschine('assembler', 5, 600, [['gold_block', 4], ['emerald', 4], ['ghast_tear', 1]], 'totem_of_undying', 1)
+  maschine('assembler', 5, 600, [['netherite_scrap', 2], ['soul_sand', 8], ['diamond', 4], ['glowstone', 4]], 'nether_star', 1)
+})

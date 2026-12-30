@@ -37,7 +37,7 @@ MINERALIEN = {
     "sulfur": ("Schwefel", "Sulfur", ["#5c5004", "#a8940c", "#ecd828", "#fff47c", "#fffcd0"], 2, M + "sulfur"),
     "salt": ("Salz", "Salt", ["#807a80", "#b8b0b8", "#e4dee4", "#f8f4f8", "#ffffff"], 2, M + "salt"),
     "glowstone": ("Leuchtstein", "Glowstone", ["#6c4a0c", "#b8882c", "#f4cc5c", "#ffec9c", "#ffffe0"], 3, "minecraft:glowstone_dust"),
-    "diamond": ("Diamant", "Diamond", ["#0c4c4c", "#1c9490", "#44dcd0", "#9cfff0", "#e8fffc"], 3, "minecraft:diamond"),
+    "diamond": ("Diamant", "Diamond", ["#0c4c4c", "#1c9490", "#44dcd0", "#9cfff0", "#e8fffc"], 2, "minecraft:diamond"),
     "emerald": ("Smaragd", "Emerald", ["#04401c", "#0c8840", "#24d068", "#80f8a8", "#e0ffe8"], 3, "minecraft:emerald"),
 }
 AE2 = {"certus"}
@@ -202,7 +202,7 @@ for n, saeure, st in (("tungsten", SALZSAEURE, 4), ("iridium", KOENIGSWASSER, 5)
 for n, (_, _, _, st, ziel) in MINERALIEN.items():
     zusatz = dict(ae2=n in AE2)
     mach("crusher", n, [(f(f"{n}_chunk"), 1)], [(f(f"crushed_{n}"), 1)], 100, st, **zusatz)
-    if st < 3:
+    if st < 3 and n != "diamond":  # Diamanten braucht AE2 schon früh, sie bleiben aber mühsam
         mach("washer", n, [(f(f"crushed_{n}"), 1)], [(ziel, 2)], 120, st, [(WASSER, 250)], **zusatz)
         mach("centrifuge", n, [(f(f"crushed_{n}"), 1)], [(ziel, 3)], 200, 2, **zusatz)
     else:
@@ -314,7 +314,7 @@ for p in ("calculation", "engineering", "logic", "silicon"):
     mach("assembler", f"{p}_press", [("#c:storage_blocks/iron", 1), (stoff, 4), ("ae2:sky_stone_block", 1)], [(f"ae2:{p}_processor_press" if p != "silicon" else "ae2:silicon_press", 1)], 300, 2)
 
 # Rohstoffe: Bohrturm, Schrottplatz, Solebecken. Jeder Weg reicht bis zum Ende.
-BOHREN = {1: [*["iron", "copper", "tin"], "coal", "redstone"], 2: ["gold", "quartz", "lapis", "certus", "sulfur", "salt"], 3: ["nickel", "chromium", "glowstone", "diamond", "emerald"],
+BOHREN = {1: [*["iron", "copper", "tin"], "coal", "redstone"], 2: ["gold", "quartz", "lapis", "certus", "sulfur", "salt", "diamond"], 3: ["nickel", "chromium", "glowstone", "emerald"],
           4: ["titanium", "tungsten"], 5: ["iridium"]}
 for st, liste in BOHREN.items():
     for n in liste:

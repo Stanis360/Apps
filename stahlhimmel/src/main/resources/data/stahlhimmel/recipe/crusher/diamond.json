@@ -2,7 +2,7 @@
  "type": "stahlhimmel:process",
  "machine": "crusher",
  "time": 100,
- "tier": 3,
+ "tier": 2,
  "items": [
   {
    "item": "stahlhimmel:diamond_chunk",

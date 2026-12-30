@@ -1,8 +1,8 @@
 {
  "type": "stahlhimmel:process",
  "machine": "brine_basin",
- "time": 1200,
- "tier": 3,
+ "time": 400,
+ "tier": 2,
  "items": [
   {
    "item": "minecraft:gravel",

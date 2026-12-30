@@ -1,0 +1,475 @@
+{
+	autofocus_id: "2EA929CCBD2E5B81"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "k6_hoechstspannung"
+	group: "43144DEA5E84250D"
+	icon: {
+		id: "stahlhimmel:core_iridium"
+	}
+	id: "2D48A4BCBB7AC907"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			id: "2EA929CCBD2E5B81"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "20CB27A084FE1439"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0D08DE7C5C49C0F7"
+					type: "xp"
+					xp: 300
+				}
+				{
+					id: "72E212C84E44B245"
+					item: {
+						count: 1
+						id: "stahlhimmel:power_cable_5"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"5BB92C94AD2BC217"
+			]
+			icon: {
+				id: "stahlhimmel:steam_turbine"
+			}
+		}
+		{
+			id: "48C8871D8959A9EB"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -2.0d
+			tasks: [
+				{
+					id: "30DAEA889AD54F7D"
+					item: {
+						count: 1
+						id: "stahlhimmel:iridium_ingot"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "15DA05EA2ABC7BEB"
+					type: "xp"
+					xp: 400
+				}
+				{
+					id: "100FFE040DC3193B"
+					item: {
+						count: 1
+						id: "stahlhimmel:iridium_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"2EA929CCBD2E5B81"
+				"4F6B261E983899FF"
+			]
+		}
+		{
+			id: "5590B6D707F876A7"
+			shape: "gear"
+			size: 1.25d
+			x: 2.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "1CA623C2F2D18F6B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "5F469143C09B73CF"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "2971C3027834189F"
+					item: {
+						count: 1
+						id: "stahlhimmel:frame_lamp"
+					}
+					type: "item"
+					count: 32
+				}
+			]
+			dependencies: [
+				"2EA929CCBD2E5B81"
+			]
+			icon: {
+				id: "minecraft:map"
+			}
+		}
+		{
+			id: "250735434DDA6125"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "1EE3E712D982591B"
+					item: {
+						count: 1
+						id: "stahlhimmel:core_furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6C97D0DA25F2EF81"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "5CA2C09C814EAD2D"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "4B2C7446E22EA591"
+					item: {
+						count: 1
+						id: "stahlhimmel:core_copper"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0A10F2D6E5A18C95"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "6A31F5833AF283FF"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "5B5DEB2EA94A2E45"
+					item: {
+						count: 1
+						id: "stahlhimmel:core_power"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "44E577FB24DEDB41"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "292454104B06D815"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "75D4B3CCA91E10FF"
+					item: {
+						count: 1
+						id: "stahlhimmel:core_acid"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "729EB40CA8510191"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "59FE70F34D03BA31"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 4.0d
+			tasks: [
+				{
+					id: "24E9634881286CAF"
+					item: {
+						count: 1
+						id: "stahlhimmel:core_circuit"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2288FE3C32C651A9"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "382F9B20A12293C9"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 6.0d
+			tasks: [
+				{
+					id: "51BEDC8BBBDCE967"
+					item: {
+						count: 1
+						id: "stahlhimmel:core_titanium"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4E5B9DDFEB19050F"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "2166BB34FBD939CD"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 8.0d
+			tasks: [
+				{
+					id: "5EFDF31BCD595739"
+					item: {
+						count: 1
+						id: "stahlhimmel:core_tungsten"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4FEED5E613A5ACFB"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "31B31D822B4ACDFB"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: -8.0d
+			tasks: [
+				{
+					id: "02CBC470F974F393"
+					item: {
+						count: 1
+						id: "stahlhimmel:core_iridium"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "02E81D2D6FF7DB95"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+				"48C8871D8959A9EB"
+			]
+		}
+		{
+			id: "60C3CE68BEF19EC5"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: -6.0d
+			tasks: [
+				{
+					id: "73A5B6405735EEDD"
+					item: {
+						count: 1
+						id: "stahlhimmel:world_machine"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1182025CFF65745F"
+					type: "xp"
+					xp: 1000
+				}
+				{
+					id: "7C3D4DB7380721D9"
+					item: {
+						count: 1
+						id: "stahlhimmel:frame_brass"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+				"48C8871D8959A9EB"
+			]
+		}
+		{
+			id: "5AB52509FF1567BD"
+			shape: "hexagon"
+			size: 2.0d
+			x: 7.5d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "stahlhimmel:world_machine_running"
+					criterion: ""
+					id: "09A7CCE53470E9BD"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "1E03EF11377E23D1"
+					type: "xp"
+					xp: 5000
+				}
+				{
+					id: "233789A895151253"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "3D1AC0497642BD49"
+					item: {
+						count: 1
+						id: "minecraft:elytra"
+					}
+					type: "item"
+				}
+				{
+					id: "5AEB807EF6426827"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"250735434DDA6125"
+				"5CA2C09C814EAD2D"
+				"6A31F5833AF283FF"
+				"292454104B06D815"
+				"59FE70F34D03BA31"
+				"382F9B20A12293C9"
+				"2166BB34FBD939CD"
+				"31B31D822B4ACDFB"
+				"60C3CE68BEF19EC5"
+			]
+			icon: {
+				id: "stahlhimmel:world_machine"
+			}
+		}
+		{
+			id: "64EACE16FC89C50B"
+			shape: "diamond"
+			size: 1.25d
+			x: 2.5d
+			y: 2.0d
+			tasks: [
+				{
+					id: "400192E8329B7A1B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "74C2FF1D4685818D"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "33B9C79ADBE0ECB7"
+					item: {
+						count: 1
+						id: "stahlhimmel:frame_lamp"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"2EA929CCBD2E5B81"
+				"61E0DF019DF2144F"
+			]
+			icon: {
+				id: "stahlhimmel:frame_lamp"
+			}
+			optional: true
+		}
+	]
+}

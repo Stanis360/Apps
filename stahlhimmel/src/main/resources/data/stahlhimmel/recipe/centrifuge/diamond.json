@@ -2,7 +2,7 @@
  "type": "stahlhimmel:process",
  "machine": "centrifuge",
  "time": 240,
- "tier": 3,
+ "tier": 2,
  "items": [
   {
    "item": "stahlhimmel:crushed_diamond",

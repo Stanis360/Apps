@@ -1,0 +1,308 @@
+{
+	autofocus_id: "2F102E1C3DEAB4BF"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "w3_erze"
+	group: "4CAA4C299922EED3"
+	icon: {
+		id: "stahlhimmel:raw_titanium"
+	}
+	id: "101215B1AA89A871"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			id: "2F102E1C3DEAB4BF"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2EE267DD0FDCC933"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "514EB42FD59DAB53"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "578A25E2F6A90B3F"
+					item: {
+						count: 1
+						id: "minecraft:raw_iron"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"685CC81BDCF8A3D7"
+			]
+			icon: {
+				id: "minecraft:book"
+			}
+		}
+		{
+			id: "2D83EF5BBBF993B1"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -6.0d
+			tasks: [
+				{
+					id: "7986C8E370AE8F05"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "7D8A66957E24A511"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "69399BB453FCCA8D"
+					item: {
+						count: 1
+						id: "minecraft:raw_iron"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"2F102E1C3DEAB4BF"
+			]
+			icon: {
+				id: "minecraft:raw_iron"
+			}
+			optional: true
+		}
+		{
+			id: "2B6CB42B34509BB7"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -4.0d
+			tasks: [
+				{
+					id: "07F8FF81E569275D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "6F71FBDDBBED3255"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "6403766EA15C5219"
+					item: {
+						count: 1
+						id: "minecraft:raw_gold"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"2F102E1C3DEAB4BF"
+				"0932484D6E9944ED"
+			]
+			icon: {
+				id: "minecraft:raw_gold"
+			}
+			optional: true
+		}
+		{
+			id: "1301FFCF67CB98F5"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -2.0d
+			tasks: [
+				{
+					id: "6B6FFA897C62E229"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4F8B4588FD9C96F3"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "76D001E0D757407F"
+					item: {
+						count: 1
+						id: "stahlhimmel:raw_nickel"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"2F102E1C3DEAB4BF"
+				"33C4C896675E0513"
+			]
+			icon: {
+				id: "stahlhimmel:raw_nickel"
+			}
+			optional: true
+		}
+		{
+			id: "334A3D7D5A30FCA1"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2C3DF68325B9AF6F"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "1C9F6710F969C1DF"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "0D116D5C0858F37D"
+					item: {
+						count: 1
+						id: "stahlhimmel:raw_chromium"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"2F102E1C3DEAB4BF"
+				"092EF0C5E77CD77D"
+			]
+			icon: {
+				id: "stahlhimmel:raw_chromium"
+			}
+			optional: true
+		}
+		{
+			id: "6DEF9B376F7A28B5"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 2.0d
+			tasks: [
+				{
+					id: "6DB8325697AA0BFB"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "3CC2E5F7743738FB"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "127464ACED5BEC3B"
+					item: {
+						count: 1
+						id: "stahlhimmel:raw_titanium"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"2F102E1C3DEAB4BF"
+				"15A306A7AC1F9F8D"
+			]
+			icon: {
+				id: "stahlhimmel:raw_titanium"
+			}
+			optional: true
+		}
+		{
+			id: "4F0FB17F9186331B"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 4.0d
+			tasks: [
+				{
+					id: "6FB14E967F3754A1"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "335EEF8350A98353"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "01B1625658E6E387"
+					item: {
+						count: 1
+						id: "stahlhimmel:raw_tungsten"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"2F102E1C3DEAB4BF"
+				"684770583EF46EE9"
+			]
+			icon: {
+				id: "stahlhimmel:raw_tungsten"
+			}
+			optional: true
+		}
+		{
+			id: "3FF8809FCBEF257D"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 6.0d
+			tasks: [
+				{
+					id: "1A1D29EA66B51DD9"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "29227CC01E8A7789"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "1A71B8849533E7E7"
+					item: {
+						count: 1
+						id: "stahlhimmel:raw_iridium"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"2F102E1C3DEAB4BF"
+				"48C8871D8959A9EB"
+			]
+			icon: {
+				id: "stahlhimmel:raw_iridium"
+			}
+			optional: true
+		}
+	]
+}
