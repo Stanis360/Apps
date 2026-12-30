@@ -7,8 +7,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -90,11 +92,31 @@ public final class RecipeIndex {
             }
             add(level, holder, grid, grid.size(), 1);
         }
+        // Blöcke wieder zu Barren zu zerlegen ist der letzte Ausweg, nicht der erste.
+        Set<Source> unpacking = Collections.newSetFromMap(new IdentityHashMap<>());
+        byResult.values().forEach(sources -> sources.stream().filter(this::unpacks).forEach(unpacking::add));
         // Das Rezept der Mod, aus der ein Gegenstand kommt, ist fast immer das naheliegende.
         byResult.forEach((item, sources) -> sources.sort(Comparator
                 .comparing((Source source) -> !isAtHome(source, item))
+                .thenComparing(source -> unpacking.contains(source))
                 .thenComparing(source -> source.holder().id())));
         LogUtils.getLogger().info("Rezeptbuch der Stadt: {} Gegenstände in {} ms", byResult.size(), (System.nanoTime() - start) / 1_000_000);
+    }
+
+    /** Ob das Rezept nur etwas auspackt, das aus genau diesem Gegenstand gepackt wurde. */
+    private boolean unpacks(Source source) {
+        List<Ingredient> used = source.grid().stream().filter(ingredient -> !ingredient.isEmpty()).toList();
+        if (!source.crafting() || used.size() != 1 || source.result().getCount() < 4) {
+            return false;
+        }
+        for (ItemStack packed : used.getFirst().getItems()) {
+            for (Source back : of(packed.getItem())) {
+                if (back.crafting() && back.grid().stream().allMatch(ingredient -> ingredient.isEmpty() || ingredient.test(source.result()))) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private static boolean isAtHome(Source source, Item item) {

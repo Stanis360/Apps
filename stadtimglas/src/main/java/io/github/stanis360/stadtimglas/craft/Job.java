@@ -28,6 +28,8 @@ public final class Job {
     public final Direction side;
     public double craftLeft;
     public double smeltLeft;
+    /** So viele Ticks wartet Fertiges schon auf ein unterbrochenes ME-Netz. */
+    public int waited;
 
     public Job(List<ItemStack> outputs, double craftWork, double smeltWork, BlockPos from, Direction side) {
         this.outputs = new ArrayList<>(outputs);

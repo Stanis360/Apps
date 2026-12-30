@@ -4,6 +4,7 @@ import io.github.stanis360.stadtimglas.block.Cities;
 import io.github.stanis360.stadtimglas.block.CityBlockEntity;
 import io.github.stanis360.stadtimglas.compat.Ae2Compat;
 import io.github.stanis360.stadtimglas.data.WishList;
+import io.github.stanis360.stadtimglas.net.NetworkPayload;
 import io.github.stanis360.stadtimglas.net.OrderPayload;
 import io.github.stanis360.stadtimglas.test.Ae2GameTests;
 import net.minecraft.resources.ResourceLocation;
@@ -30,7 +31,8 @@ public final class StadtImGlas {
         container.registerConfig(ModConfig.Type.CLIENT, CityConfig.CLIENT);
         modBus.addListener(StadtImGlas::registerCapabilities);
         modBus.addListener((RegisterPayloadHandlersEvent event) ->
-                event.registrar("1").playToServer(OrderPayload.TYPE, OrderPayload.CODEC, OrderPayload::handle));
+                event.registrar("2").playToServer(OrderPayload.TYPE, OrderPayload.CODEC, OrderPayload::handle)
+                        .playToClient(NetworkPayload.TYPE, NetworkPayload.CODEC, NetworkPayload::handle));
         modBus.addListener((RegisterGameTestsEvent event) -> {
             if (ModList.get().isLoaded("ae2")) {
                 event.register(Ae2GameTests.class);

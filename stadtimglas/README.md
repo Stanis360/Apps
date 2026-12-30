@@ -84,7 +84,15 @@ An großen Teilen baut die Stadt über längere Zeit. Der Auftrag zeigt den Fort
 
 ### Applied Energistics 2
 
-Einen **Musterverteiler** direkt an die Kuppel setzen und Muster hineinlegen. Die Stadt baut dann auf Bestellung aus dem ME-Netz und gibt das Ergebnis an den Verteiler zurück. Es gehen Werkbank-Muster und Verarbeitungsmuster, auch für die vier eigenen Teile.
+Ein **ME-Kabel** an eine beliebige Stelle der Kuppel legen, mehr braucht es nicht (kein Kanal, kein Storage Bus). Das Zeichen neben „Ausbauen“ im Menü zeigt, ob die Verbindung steht.
+
+- **Ein Lager für beide:** Das Lager der Stadt steht im ME-Terminal. Fehlt der Stadt Material für einen Auftrag, holt sie es aus dem ME-Netz. Bauen, Ausbauen und Wünsche nehmen von dort, was im Lager und in der Tasche fehlt.
+- **Auftragsmengen** zählen beides zusammen. Liegen schon 64 Truhen im ME-Netz, baut die Stadt keine weiteren 64. Ein Auftrag auf ∞ verbraucht, was da ist, bis das Fach der Stadt voll ist.
+- **Bestellen im Terminal:** alles, was nur die Stadt kann (ab der passenden Stufe), und alles, was auf ihrer Auftragsliste steht. Muster braucht man dafür nicht, nur einen Crafting Storage im Netz.
+- Was ein laufender Auftrag braucht, zeigt das Terminal nicht. Eingelegtes wandert nie von selbst in die Stadt. Essen für die Speisekammer kommt weiter von Hand oder per Rohr.
+- Die Stadt hängt immer nur an einem Netz und leitet nichts weiter. Zwei getrennte Netze an derselben Kuppel bleiben getrennt. Soll ein Kabel die Stadt nur streifen, hilft ein Kabelanker.
+
+Ohne Kabel geht es auch: einen **Musterverteiler** direkt an die Kuppel setzen und Muster hineinlegen. Die Stadt baut dann auf Bestellung aus dem ME-Netz und gibt das Ergebnis an den Verteiler zurück. Es gehen Werkbank-Muster und Verarbeitungsmuster, auch für die vier eigenen Teile.
 
 - Der Verteiler aus **Extended AE** geht genauso.
 - Der eigene Verteiler aus **Advanced AE** legt das Material bei Verarbeitungsmustern nur ins Lager. Mit ihm braucht die Stadt einen festen Auftrag, und ein Importbus holt das Ergebnis ab. Einfacher ist der normale Verteiler.

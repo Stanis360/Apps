@@ -53,14 +53,26 @@ public final class Planner {
     private static final class State {
         private record Change(Map<Key, Integer> map, Key key, @Nullable Integer before) {}
 
-        final Map<Key, Integer> have;
+        /** Nur was sich geändert hat. Der Rest steht in {@link #base}. */
+        final Map<Key, Integer> have = new HashMap<>();
+        private final ToIntFunction<Key> base;
         final Map<Key, Integer> bonus = new HashMap<>();
         private final List<Change> changes = new ArrayList<>();
         int craftWork;
         int smeltWork;
 
-        State(Map<Key, Integer> stock) {
-            have = new HashMap<>(stock);
+        State(ToIntFunction<Key> base) {
+            this.base = base;
+        }
+
+        int count(Key key) {
+            Integer changed = have.get(key);
+            return changed != null ? changed : base.applyAsInt(key);
+        }
+
+        void add(Key key, int count) {
+            changes.add(new Change(have, key, have.get(key)));
+            have.put(key, count(key) + count);
         }
 
         void add(Map<Key, Integer> map, Key key, int count) {
@@ -89,7 +101,21 @@ public final class Planner {
     /** Welche der bekannten Gegenstände zu einer Zutat passen. Jeder wird je Zutat nur einmal geprüft. */
     private static final class Matches {
         final List<Key> keys = new ArrayList<>();
+        /** Fehlt bei Zutaten, die mehr als den Gegenstand selbst prüfen. */
+        @Nullable
+        final Set<Item> items;
         int checked;
+
+        Matches(Ingredient ingredient) {
+            if (ingredient.isSimple()) {
+                items = new HashSet<>();
+                for (ItemStack option : ingredient.getItems()) {
+                    items.add(option.getItem());
+                }
+            } else {
+                items = null;
+            }
+        }
     }
 
     private final Level level;
@@ -101,16 +127,25 @@ public final class Planner {
     private final List<Map<Item, Boolean>> reachable = new ArrayList<>();
     private final List<Map<Ingredient, Boolean>> reachableIngredients = new ArrayList<>();
     private final Map<Ingredient, Matches> matches = new IdentityHashMap<>();
+    /** Was im ME-Netz liegt. Das sind oft tausende Sorten, darum wird nur nachgeschlagen, was ein Rezept wirklich braucht. */
+    private final Map<Item, Long> network;
+    private final ToIntFunction<ItemStack> reserved;
     /** Alles, was im Lager liegt oder bei der Suche entstanden ist. Wird nur länger. */
     private final List<Key> known = new ArrayList<>();
     private final Set<Key> knownSet = new HashSet<>();
     private int steps;
 
-    /** Reserviert ist, was andere Aufträge behalten wollen. Das sieht der Planer gar nicht erst. */
     public Planner(Level level, int tier, boolean smelter, List<Stock> stocks, ToIntFunction<ItemStack> reserved) {
+        this(level, tier, smelter, stocks, Map.of(), reserved);
+    }
+
+    /** Reserviert ist, was andere Aufträge behalten wollen. Das sieht der Planer gar nicht erst. */
+    public Planner(Level level, int tier, boolean smelter, List<Stock> stocks, Map<Item, Long> network, ToIntFunction<ItemStack> reserved) {
         this.level = level;
         this.tier = tier;
         this.smelter = smelter;
+        this.network = network;
+        this.reserved = reserved;
         index = RecipeIndex.get(level);
         for (Stock part : stocks) {
             for (int i = 0; i < Stock.SLOTS; i++) {
@@ -119,6 +154,7 @@ public final class Planner {
                 }
             }
         }
+        stock.replaceAll((key, count) -> count + inNetwork(key));
         for (int i = 0; i <= MAX_DEPTH; i++) {
             reachable.add(new HashMap<>());
             reachableIngredients.add(new IdentityHashMap<>());
@@ -134,11 +170,39 @@ public final class Planner {
         }
     }
 
+    private int inNetwork(Key key) {
+        return key.stack.isComponentsPatchEmpty() ? (int) Math.min(network.getOrDefault(key.stack.getItem(), 0L), Integer.MAX_VALUE / 4) : 0;
+    }
+
+    /** Wie viel vor dem Planen da ist, ohne was andere Aufträge behalten wollen. */
+    private int base(Key key) {
+        Integer here = stock.get(key);
+        if (here == null) {
+            int there = network.isEmpty() ? 0 : inNetwork(key);
+            here = there == 0 ? 0 : Math.max(0, there - reserved.applyAsInt(key.stack));
+            if (there > 0) {
+                stock.put(key, here);
+            }
+        }
+        return here;
+    }
+
     private List<Key> matching(Ingredient ingredient) {
-        Matches found = matches.computeIfAbsent(ingredient, i -> new Matches());
+        Matches found = matches.get(ingredient);
+        if (found == null) {
+            found = new Matches(ingredient);
+            matches.put(ingredient, found);
+            if (!network.isEmpty()) {
+                for (ItemStack option : ingredient.getItems()) {
+                    if (network.containsKey(option.getItem())) {
+                        learn(new Key(new ItemStack(option.getItem())));
+                    }
+                }
+            }
+        }
         for (; found.checked < known.size(); found.checked++) {
             Key key = known.get(found.checked);
-            if (ingredient.test(key.stack)) {
+            if (found.items != null ? found.items.contains(key.stack.getItem()) : ingredient.test(key.stack)) {
                 found.keys.add(key);
             }
         }
@@ -200,22 +264,43 @@ public final class Planner {
     /** Sucht erst ohne, dann mit immer mehr Zwischenschritten. Damit gewinnt der kürzeste Weg. */
     @Nullable
     public Plan plan(ItemStack target, @Nullable ResourceLocation chosen) {
-        for (int depth = 0; depth <= MAX_DEPTH; depth++) {
-            steps = 0;
-            State state = new State(stock);
-            Set<Item> path = new HashSet<>();
-            path.add(target.getItem());
-            for (RecipeIndex.Source source : index.of(target.getItem())) {
-                if (chosen != null && !source.holder().id().equals(chosen)) {
-                    continue;
-                }
-                if (make(source, target, true, state, depth, path)) {
-                    Plan plan = toPlan(target, state);
-                    if (plan.output > 0) {
+        List<RecipeIndex.Source> sources = index.of(target.getItem()).stream()
+                .filter(source -> chosen == null || source.holder().id().equals(chosen)).toList();
+        if (!network.isEmpty()) {
+            // In einem vollen ME-Lager liegt für fast jedes ausgefallene Rezept etwas. Darum gewinnt dort das naheliegende
+            // Rezept, auch wenn es Zwischenschritte braucht. Sonst zerlegte die Stadt klebrige Kolben, um Kolben zu bauen.
+            for (RecipeIndex.Source source : sources) {
+                for (int depth = 0; depth <= MAX_DEPTH; depth++) {
+                    Plan plan = plan(target, List.of(source), depth);
+                    if (plan != null) {
                         return plan;
                     }
-                    state.undo(0, 0, 0);
                 }
+            }
+            return null;
+        }
+        for (int depth = 0; depth <= MAX_DEPTH; depth++) {
+            Plan plan = plan(target, sources, depth);
+            if (plan != null) {
+                return plan;
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private Plan plan(ItemStack target, List<RecipeIndex.Source> sources, int depth) {
+        steps = 0;
+        State state = new State(this::base);
+        Set<Item> path = new HashSet<>();
+        path.add(target.getItem());
+        for (RecipeIndex.Source source : sources) {
+            if (make(source, target, true, state, depth, path)) {
+                Plan plan = toPlan(target, state);
+                if (plan.output > 0) {
+                    return plan;
+                }
+                state.undo(0, 0, 0);
             }
         }
         return null;
@@ -225,10 +310,8 @@ public final class Planner {
         List<Amount> uses = new ArrayList<>();
         List<Amount> makes = new ArrayList<>();
         int output = 0;
-        Set<Key> keys = new HashSet<>(stock.keySet());
-        keys.addAll(done.have.keySet());
-        for (Key key : keys) {
-            int change = done.have.getOrDefault(key, 0) - stock.getOrDefault(key, 0);
+        for (Key key : done.have.keySet()) {
+            int change = done.count(key) - base(key);
             if (change < 0) {
                 uses.add(new Amount(key.stack, -change));
             } else if (change > 0) {
@@ -284,7 +367,7 @@ public final class Planner {
     private void put(State state, ItemStack stack) {
         Key key = new Key(stack.copyWithCount(1));
         learn(key);
-        state.add(state.have, key, stack.getCount());
+        state.add(key, stack.getCount());
     }
 
     private ItemStack assemble(RecipeIndex.Source source, List<ItemStack> inputs, State state) {
@@ -329,7 +412,7 @@ public final class Planner {
         Key best = null;
         int most = 0;
         for (Key key : matching(ingredient)) {
-            int count = state.have.getOrDefault(key, 0);
+            int count = state.count(key);
             if (count > most) {
                 best = key;
                 most = count;
@@ -338,7 +421,7 @@ public final class Planner {
         if (best == null) {
             return null;
         }
-        state.add(state.have, best, -1);
+        state.add(best, -1);
         return best.stack.copy();
     }
 
@@ -372,7 +455,7 @@ public final class Planner {
             if (chosen != null && !source.holder().id().equals(chosen) || !usable(source)) {
                 continue;
             }
-            State state = new State(stock);
+            State state = new State(this::base);
             Set<Item> path = new HashSet<>();
             path.add(target.getItem());
             ItemStack first = ItemStack.EMPTY;

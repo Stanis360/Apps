@@ -16,6 +16,7 @@ import io.github.stanis360.stadtimglas.logic.CityStats;
 import io.github.stanis360.stadtimglas.menu.CityMenu;
 import io.github.stanis360.stadtimglas.net.OrderPayload;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -27,6 +28,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
@@ -80,6 +82,10 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
 
     private static final int[] COLORS = {0xFFC8553D, 0xFFB98A4F, 0xFF6A5A60, 0xFFD9B23F, 0xFF4FA045, 0xFF9A62C8, 0xFF3FA8C8};
     private static final Item[] ICONS = {Items.RED_BED, Items.CRAFTING_TABLE, Items.FURNACE, Items.WHEAT, Items.OAK_SAPLING, Items.EMERALD, Items.LIGHTNING_ROD};
+
+    /** Das Zeichen für das ME-Netz. Ohne AE2 gibt es den Gegenstand nicht, dann bleibt die Stelle leer. */
+    private static final ItemStack NETWORK = BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("ae2:controller")).map(ItemStack::new).orElse(ItemStack.EMPTY);
+    private static final int NETWORK_X = RIGHT - 101;
 
     private enum Tab {
         CITY(Items.FILLED_MAP), ORDERS(Items.WRITABLE_BOOK), STOCK(Items.CHEST);
@@ -148,7 +154,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
 
     /** In großen Modpacks sind das zehntausende, darum nur einmal beim Öffnen und nicht bei jedem Buchstaben. */
     private void collectChoices() {
-        Planner planner = new Planner(city.getLevel(), city.tier(), city.stats().count(BuildingType.SMELTER) > 0, List.of(city.stock()), kind -> 0);
+        Planner planner = new Planner(city.getLevel(), city.tier(), city.stats().count(BuildingType.SMELTER) > 0, List.of(city.stock()), city.networkGoods(), kind -> 0);
         RecipeIndex index = RecipeIndex.get(city.getLevel());
         Map<Item, RecipeIndex.Source> cityOnly = new LinkedHashMap<>();
         index.cityOnly().forEach(source -> cityOnly.putIfAbsent(source.result().getItem(), source));
@@ -302,6 +308,19 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
         x = stat(g, x, Items.IRON_PICKAXE, city.workers() + "/" + city.workplaces(), city.workers() < city.workplaces() ? WARN : TEXT);
         x = stat(g, x, Items.LIGHTNING_ROD, Math.round(city.poweredShare() * 100) + " %", TEXT);
         stat(g, x, Items.CHEST, number(city.madePerMinute()), TEXT);
+        if (!NETWORK.isEmpty()) {
+            small(g, NETWORK, NETWORK_X, 5, 12);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 200);
+            g.fill(NETWORK_X + 8, 13, NETWORK_X + 13, 18, 0xFF120A0F);
+            g.fill(NETWORK_X + 9, 14, NETWORK_X + 12, 17, switch (city.networkStatus()) {
+                case NONE -> 0xFF8C7A7A;
+                case NO_POWER -> 0xFFE0503C;
+                case NO_CPU -> 0xFFF0B040;
+                case READY -> 0xFF6DD356;
+            });
+            g.pose().popPose();
+        }
     }
 
     private Component title() {
@@ -415,7 +434,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
             g.fill(LIST_X + 2, y + 1, LIST_X + 14, y + ROW - 1, COLORS[i]);
             g.fill(LIST_X + 2, y + 1, LIST_X + 14, y + 2, 0x40FFFFFF);
             small(g, new ItemStack(ICONS[i]), LIST_X + 3, y + 1, 10);
-            boolean affordable = Cost.affordable(Cost.building(type, tier), city.stock(), minecraft.player.getInventory());
+            boolean affordable = city.affordable(Cost.building(type, tier), minecraft.player.getInventory());
             g.drawString(font, name(type), LIST_X + 17, y + 2, !affordable ? 0xFFA08C88 : i == selected ? GOLD : TEXT, false);
             right(g, Component.literal(Integer.toString(stats.count(type))), RIGHT - 4, y + 2, MUTED);
         }
@@ -483,12 +502,12 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
 
     private boolean canUpgrade() {
         return (int) city.population() >= CityMath.populationFor(city.tier() + 1)
-                && Cost.affordable(Cost.upgrade(city.tier() + 1), city.stock(), minecraft.player.getInventory());
+                && city.affordable(Cost.upgrade(city.tier() + 1), minecraft.player.getInventory());
     }
 
     private void costLines(List<Component> lines, List<Cost> costs) {
         for (Cost cost : costs) {
-            int have = cost.available(city.stock(), minecraft.player.getInventory());
+            int have = city.available(cost, minecraft.player.getInventory());
             lines.add(Component.literal(number(Math.min(have, cost.count())) + "/" + number(cost.count()) + " ").append(new ItemStack(cost.example()).getHoverName())
                     .withStyle(have >= cost.count() ? ChatFormatting.GREEN : ChatFormatting.RED));
         }
@@ -533,7 +552,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
                     : Component.translatable("gui.stadtimglas.order." + order.state.name().toLowerCase(Locale.ROOT));
             clipped(g, state, x + 22, y + 11, nameWidth + 6, order.state == Order.State.DONE ? GOOD : busy ? GOLD : WARN);
             boolean project = order.state == Order.State.WORKING && order.effort > 0;
-            double share = project ? order.progress / (double) order.effort : city.stock().count(order.target) / (double) Math.max(1, order.amount);
+            double share = project ? order.progress / (double) order.effort : city.have(order) / (double) Math.max(1, order.amount);
             bar(g, x + 2, y + ORDER_HEIGHT - 4, ORDER_WIDTH - 4, share, project ? BORDER : share >= 1 ? 0xFF6DB356 : 0xFFCF8A45);
             right(g, Component.literal(amount(order.amount)), x + ORDER_WIDTH - 4, y + 2, TEXT);
             for (int side = 0; side < 2; side++) {
@@ -628,7 +647,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
         slot(g, x, TOP + 16);
         g.renderItem(wish, x, TOP + 16);
         Cost cost = city.wishCost();
-        int have = Math.min(wish.getCount(), cost.available(city.stock(), minecraft.player.getInventory()));
+        int have = Math.min(wish.getCount(), city.available(cost, minecraft.player.getInventory()));
         Component progress = Component.literal(have + "/" + wish.getCount());
         g.drawString(font, progress, WISH_X + (RIGHT - WISH_X - font.width(progress)) / 2, TOP + 35, have >= wish.getCount() ? GOOD : TEXT, false);
         button(g, WISH_X + 4, TOP + 46, RIGHT - WISH_X - 8, 12, Component.translatable("gui.stadtimglas.wish.give"), have >= wish.getCount(),
@@ -707,7 +726,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
         boolean tearDown = button == 1 || selected == DEMOLISH;
         BuildingType there = city.building(lot);
         if (tearDown ? there != null : there == null) {
-            if (tearDown || Cost.affordable(Cost.building(BuildingType.values()[selected], city.tier()), city.stock(), minecraft.player.getInventory())) {
+            if (tearDown || city.affordable(Cost.building(BuildingType.values()[selected], city.tier()), minecraft.player.getInventory())) {
                 send(CityMenu.buildButton(lot, tearDown ? 0 : selected + 1));
                 click();
             }
@@ -887,6 +906,11 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
             lines.add(gray("upgrade.space", width, width));
             return null;
         }
+        if (!NETWORK.isEmpty() && inside(mx, my, NETWORK_X - 1, 4, 15, 15)) {
+            lines.add(Component.translatable("gui.stadtimglas.network").withStyle(ChatFormatting.GOLD));
+            lines.add(gray("network." + city.networkStatus().name().toLowerCase(Locale.ROOT)));
+            return null;
+        }
         if (inside(mx, my, LEFT, 35, RIGHT - LEFT, 14)) {
             int which = 0;
             while (which < 4 && mx >= statEnds[which]) {
@@ -964,7 +988,8 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
             for (SizedIngredient sized : recipe.ingredients()) {
                 ItemStack[] options = sized.ingredient().getItems();
                 if (options.length > 0) {
-                    int have = city.stock().count(sized.ingredient());
+                    int have = (int) Math.min(Integer.MAX_VALUE, city.stock().count(sized.ingredient()) + Arrays.stream(options).map(ItemStack::getItem).distinct()
+                            .mapToLong(item -> city.networkGoods().getOrDefault(item, 0L)).sum());
                     lines.add(Component.literal(number(Math.min(have, sized.count())) + "/" + sized.count() + " ").append(options[0].getHoverName())
                             .withStyle(have >= sized.count() ? ChatFormatting.GREEN : ChatFormatting.RED));
                 }
@@ -982,7 +1007,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
                 return null;
             }
             Order order = city.orders().get(i);
-            lines.add(Component.translatable("gui.stadtimglas.order.have", number(city.stock().count(order.target)), amount(order.amount)).withStyle(ChatFormatting.GOLD));
+            lines.add(Component.translatable("gui.stadtimglas.order.have", number(city.have(order)), amount(order.amount)).withStyle(ChatFormatting.GOLD));
             lines.add(Component.translatable("gui.stadtimglas.order." + order.state.name().toLowerCase(Locale.ROOT) + ".hint", order.state == Order.State.LOCKED
                     ? Component.translatable("gui.stadtimglas.tier." + Math.max(1, Planner.tierFor(city.getLevel(), order.target.getItem(), order.recipe)))
                     : order.missing.getHoverName()).withStyle(ChatFormatting.GRAY));

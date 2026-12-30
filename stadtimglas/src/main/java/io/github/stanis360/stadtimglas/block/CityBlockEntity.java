@@ -15,6 +15,7 @@ import io.github.stanis360.stadtimglas.logic.CityGrid;
 import io.github.stanis360.stadtimglas.logic.CityMath;
 import io.github.stanis360.stadtimglas.logic.CityStats;
 import io.github.stanis360.stadtimglas.menu.CityMenu;
+import io.github.stanis360.stadtimglas.net.NetworkPayload;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -80,6 +81,8 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
     private static final int SHOWN_GOODS = 4;
     /** Was länger als so viele Ticks dauert, ist ein Großprojekt. Es läuft neben den kleinen Aufträgen her. */
     private static final int PROJECT_TICKS = 100;
+    /** Für so viel Arbeit holt die Stadt auf einmal Material aus dem ME-Netz. */
+    private static final int SUPPLY_TICKS = 200;
 
     private int tier = 1;
     private boolean founded;
@@ -119,6 +122,18 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
 
     private final Stock stock = new Stock(this::setChanged);
 
+    /** Solange eine Stadt etwas aus dem ME-Netz holt, bietet keine Stadt dort etwas an. Sonst holte sie es bei sich selbst. */
+    public static boolean fetching;
+    /** Nur auf dem Server und nur mit AE2. */
+    @Nullable
+    private CityNetwork network;
+    private CityNetwork.Status networkStatus = CityNetwork.Status.NONE;
+    /** Was in den anderen Lagern des ME-Netzes liegt, höchstens eine Sekunde alt. */
+    private Map<Item, Long> networkGoods = Map.of();
+    private int age;
+    private double craftSpeed;
+    private double smeltSpeed;
+
     private final ItemStackHandler pantry = new ItemStackHandler(PANTRY) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
@@ -154,8 +169,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
             ItemStack kind = stock.kind(slot);
-            boolean ordered = !kind.isEmpty() && orders.stream().anyMatch(order -> ItemStack.isSameItemSameComponents(order.target, kind));
-            return ordered ? stock.extract(slot, Math.min(amount, kind.getMaxStackSize()), simulate) : ItemStack.EMPTY;
+            return isOrdered(kind) && !fetching ? stock.extract(slot, Math.min(amount, kind.getMaxStackSize()), simulate) : ItemStack.EMPTY;
         }
 
         @Override
@@ -236,7 +250,14 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
     @Override
     public void setRemoved() {
         super.setRemoved();
+        closeNetwork();
         Cities.remove(this);
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        super.onChunkUnloaded();
+        closeNetwork();
     }
 
     /** Teile in Nachbar-Chunks können schon geladen sein und sich „keine Stadt“ gemerkt haben. */
@@ -287,7 +308,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         if (obstacle != null) {
             return CityBlock.noSpace(level, obstacle, tier + 1);
         }
-        if (!Cost.pay(Cost.upgrade(tier + 1), stock, player.getInventory())) {
+        if (!pay(Cost.upgrade(tier + 1), player.getInventory())) {
             return Component.translatable("message.stadtimglas.no_material");
         }
         dismantling = true;
@@ -296,6 +317,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         setTier(tier + 1);
         DomeShape.build(level, worldPosition, tier);
         invalidateParts();
+        touchNetwork();
         liftEntities();
         level.playSound(null, worldPosition.above(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 0.7f, 1);
         sync();
@@ -336,7 +358,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public boolean build(int lot, BuildingType type, @Nullable Inventory inventory) {
-        if (level == null || !CityGrid.isLot(tier, lot) || plan[lot] != 0 || !Cost.pay(Cost.building(type, tier), stock, inventory)) {
+        if (level == null || !CityGrid.isLot(tier, lot) || plan[lot] != 0 || !pay(Cost.building(type, tier), inventory)) {
             return false;
         }
         plan[lot] = type.code();
@@ -383,6 +405,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         }
         long time = server.getGameTime();
         long shifted = time + (worldPosition.asLong() & 15);
+        tickNetwork(server, shifted);
         work(time);
         if (shifted % SECOND == 0) {
             finishSites(time);
@@ -511,7 +534,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
             return false;
         }
         Cost cost = wishCost();
-        if (!Cost.pay(List.of(cost), stock, player.getInventory())) {
+        if (!pay(List.of(cost), player.getInventory())) {
             return false;
         }
         ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, StadtImGlas.id("gifts/tier_" + tier));
@@ -550,6 +573,8 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         double speed = CityConfig.WORK_SPEED.get();
         double crafting = CityMath.workPerTick(stats.jobs(BuildingType.WORKSHOP) * perJob, happiness, poweredShare) * speed;
         double smelting = CityMath.workPerTick(stats.jobs(BuildingType.SMELTER) * perJob, happiness, poweredShare) * speed;
+        craftSpeed = crafting;
+        smeltSpeed = smelting;
         int craftNeed = CityMath.CRAFT_WORK;
         int smeltNeed = CityMath.SMELT_WORK;
         int small = 0;
@@ -621,6 +646,9 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
 
     /** Bringt das Fertige zurück. Ist der Auftraggeber weg, kommt es ins Lager. */
     private boolean deliver(Job job) {
+        if (job.from.equals(worldPosition)) {
+            return deliverToNetwork(job);
+        }
         if (level == null || !level.isLoaded(job.from)) {
             return false;
         }
@@ -666,7 +694,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
 
     /** Sucht einen Plan, wenn etwas fehlt. Erfolglose Suchen wiederholen sich erst, wenn sich das Lager ändert. */
     private void prepare(Order order, long time) {
-        if (stock.count(order.target) >= order.amount) {
+        if (have(order) >= order.amount) {
             order.plan = null;
             order.state = Order.State.DONE;
             order.plannedVersion = -1;
@@ -677,13 +705,30 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         }
         order.plan = null;
         boolean arrived = !order.missing.isEmpty() && stock.count(order.missing) > 0;
-        if (order.plannedVersion == stock.version() || time < order.nextTry - (arrived ? order.pause - SECOND : 0)) {
+        boolean linked = !networkGoods.isEmpty();
+        if (order.plannedVersion == stock.version() && !linked || time < order.nextTry - (arrived ? order.pause - SECOND : 0)) {
             return;
         }
         boolean smelter = stats.count(BuildingType.SMELTER) > 0;
         Planner planner = new Planner(level, tier, smelter, List.of(stock), kind -> reserved(order, kind));
         order.plannedVersion = stock.version();
         order.plan = planner.plan(order.target, order.recipe);
+        boolean full = false;
+        if (order.plan == null && linked) {
+            if (time < order.nextSupply) {
+                order.plannedVersion = -1;
+                return;
+            }
+            order.nextSupply = time + SECOND / 2;
+            planner = new Planner(level, tier, smelter, List.of(stock), networkGoods, kind -> reserved(order, kind));
+            Planner.Plan shared = planner.plan(order.target, order.recipe);
+            boolean workshop = shared == null || shared.craftWork() == 0 || stats.count(BuildingType.WORKSHOP) > 0;
+            if (shared == null || !workshop || supply(order, shared)) {
+                order.plan = shared;
+            } else {
+                full = true;
+            }
+        }
         if (order.plan != null) {
             order.missing = ItemStack.EMPTY;
             order.pause = SECOND;
@@ -699,13 +744,16 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         // Klappt es länger nicht, wird seltener gesucht. Das schont große Modpacks.
         order.pause = Math.min(10 * SECOND, order.pause * 2);
         order.nextTry = time + order.pause;
-        if (RecipeIndex.get(level).of(order.target.getItem()).isEmpty()) {
+        if (full) {
+            order.state = Order.State.FULL;
+            order.missing = ItemStack.EMPTY;
+        } else if (RecipeIndex.get(level).of(order.target.getItem()).isEmpty()) {
             order.state = Order.State.NO_RECIPE;
         } else if (Planner.tierFor(level, order.target.getItem(), order.recipe) > tier) {
             order.state = Order.State.LOCKED;
             order.missing = ItemStack.EMPTY;
         } else if (!smelter && (planner.usuallySmelted(order.target, order.recipe)
-                || new Planner(level, tier, true, List.of(stock), kind -> reserved(order, kind)).plan(order.target, order.recipe) != null)) {
+                || new Planner(level, tier, true, List.of(stock), networkGoods, kind -> reserved(order, kind)).plan(order.target, order.recipe) != null)) {
             order.state = Order.State.NO_SMELTER;
             order.missing = ItemStack.EMPTY;
         } else {
@@ -732,7 +780,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
     /** Wie oft sich der Plan mit dem jetzigen Lager und der jetzigen Bestellung noch lohnt. */
     private int batch(Order order) {
         Planner.Plan p = order.plan;
-        int open = order.amount - stock.count(order.target);
+        int open = order.amount - have(order);
         int times = Math.ceilDiv(Math.max(0, open), p.output());
         for (Planner.Amount use : p.uses()) {
             times = Math.min(times, Math.max(0, stock.count(use.kind()) - reserved(order, use.kind())) / use.count());
@@ -885,6 +933,199 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         sync();
     }
 
+    // ---------------------------------------------------------------- ME-Netz
+
+    private void tickNetwork(ServerLevel server, long shifted) {
+        if (CityNetwork.Source.create == null) {
+            return;
+        }
+        if (network == null) {
+            network = CityNetwork.Source.create.apply(this);
+        }
+        network.tick();
+        // Nach dem Laden braucht ein Netz einen Moment. Bis dahin gelten die gespeicherten Zahlen.
+        if (++age < 2 * SECOND || shifted % SECOND != 0) {
+            return;
+        }
+        networkStatus = network.status();
+        boolean linked = network.linked();
+        List<ServerPlayer> watching = server.players().stream().filter(p -> p.containerMenu instanceof CityMenu menu && menu.city == this).toList();
+        networkGoods = linked && (!orders.isEmpty() || !watching.isEmpty()) ? network.goods() : Map.of();
+        for (Order order : orders) {
+            if (networkStatus == CityNetwork.Status.NO_POWER) {
+                // Bei Stromausfall ist die Ware ja noch da. Sonst baute die Stadt alles doppelt.
+                break;
+            }
+            order.network = linked ? (int) Math.min(network.count(order.target), Integer.MAX_VALUE / 2) : 0;
+        }
+        for (ServerPlayer player : watching) {
+            NetworkPayload.send(player, networkGoods);
+        }
+    }
+
+    public void touchNetwork() {
+        if (network != null) {
+            network.touch();
+        }
+    }
+
+    private void closeNetwork() {
+        if (network != null) {
+            network.close();
+            network = null;
+        }
+    }
+
+    @Nullable
+    public CityNetwork network() {
+        return network;
+    }
+
+    public CityNetwork.Status networkStatus() {
+        return networkStatus;
+    }
+
+    public Map<Item, Long> networkGoods() {
+        return networkGoods;
+    }
+
+    /** Nur auf der Spielerseite. */
+    public void setNetworkGoods(Map<Item, Long> goods) {
+        networkGoods = goods;
+    }
+
+    /** Was von der bestellten Ware da ist, im eigenen Lager und im ME-Netz. */
+    public int have(Order order) {
+        return stock.count(order.target) + order.network;
+    }
+
+    public boolean isOrdered(ItemStack kind) {
+        return !kind.isEmpty() && orders.stream().anyMatch(order -> ItemStack.isSameItemSameComponents(order.target, kind));
+    }
+
+    /** Wie viel aus einem Fach das ME-Netz haben darf. Was laufende Aufträge brauchen, bleibt hier. */
+    public int free(int slot) {
+        ItemStack kind = stock.kind(slot);
+        long left = stock.count(slot);
+        for (Order order : orders) {
+            if (order.plan == null) {
+                continue;
+            }
+            for (Planner.Amount use : order.plan.uses()) {
+                if (ItemStack.isSameItemSameComponents(use.kind(), kind)) {
+                    left -= (long) use.count() * Math.ceilDiv(Math.max(0, order.amount - have(order)), order.plan.output());
+                }
+            }
+        }
+        return (int) Math.max(0, left);
+    }
+
+    /** Holt das Material für die nächsten Sekunden Arbeit aus dem ME-Netz. Falsch heißt, dass im Lager kein Platz dafür ist. */
+    private boolean supply(Order order, Planner.Plan p) {
+        if (network == null) {
+            return false;
+        }
+        int times = Math.ceilDiv(Math.max(1, order.amount - have(order)), p.output());
+        if (p.craftWork() > 0) {
+            times = Math.min(times, Math.max(1, (int) (craftSpeed * SUPPLY_TICKS / p.craftWork())));
+        }
+        if (p.smeltWork() > 0) {
+            times = Math.min(times, Math.max(1, (int) (smeltSpeed * SUPPLY_TICKS / p.smeltWork())));
+        }
+        int free = 0;
+        for (int i = 0; i < Stock.SLOTS; i++) {
+            free += stock.count(i) == 0 ? 1 : 0;
+        }
+        for (Planner.Amount use : p.uses()) {
+            long here = stock.count(use.kind());
+            long there = use.kind().isComponentsPatchEmpty() ? networkGoods.getOrDefault(use.kind().getItem(), 0L) : 0;
+            long most = Math.min(here + there, here + stock.room(use.kind())) - reserved(order, use.kind());
+            times = (int) Math.min(times, Math.max(0, most) / use.count());
+            free -= here == 0 ? 1 : 0;
+        }
+        for (Planner.Amount make : p.makes()) {
+            free -= stock.count(make.kind()) == 0 ? 1 : 0;
+        }
+        if (times <= 0 || free < 0) {
+            return false;
+        }
+        for (Planner.Amount use : p.uses()) {
+            int lacking = use.count() * times + reserved(order, use.kind()) - stock.count(use.kind());
+            if (lacking > 0) {
+                int got = network.fetch(use.kind(), lacking);
+                stock.insert(use.kind(), got, false);
+                networkGoods.computeIfPresent(use.kind().getItem(), (item, count) -> count > got ? count - got : null);
+            }
+        }
+        order.plannedVersion = -1;
+        return true;
+    }
+
+    /** Fertiges für einen Auftrag aus dem ME-Terminal. Ist das Kabel kurz ab, wartet es, nach einer Minute kommt es ins Lager. */
+    private boolean deliverToNetwork(Job job) {
+        boolean linked = network != null && network.linked();
+        if (!linked && network != null && job.waited++ < 60 * SECOND) {
+            return false;
+        }
+        for (int i = job.outputs.size() - 1; i >= 0; i--) {
+            ItemStack stack = job.outputs.get(i);
+            int moved = linked ? network.put(stack) : stock.insert(stack, stack.getCount(), false);
+            made += moved;
+            if (moved >= stack.getCount()) {
+                remember(stack);
+                job.outputs.remove(i);
+            } else {
+                job.outputs.set(i, stack.copyWithCount(stack.getCount() - moved));
+            }
+        }
+        return job.outputs.isEmpty();
+    }
+
+    /** Was der Spieler für diese Kosten hat: im Lager, in der Tasche und im ME-Netz. */
+    public int available(Cost cost, @Nullable Inventory inventory) {
+        return (int) Math.min(Integer.MAX_VALUE, cost.available(stock, inventory) + cost.available(networkGoods));
+    }
+
+    public boolean affordable(List<Cost> costs, @Nullable Inventory inventory) {
+        return costs.stream().allMatch(cost -> available(cost, inventory) >= cost.count());
+    }
+
+    /** Nimmt alles oder nichts. Das ME-Netz gibt nur dazu, was im Lager und in der Tasche fehlt. */
+    private boolean pay(List<Cost> costs, @Nullable Inventory inventory) {
+        List<ItemStack> fetched = new ArrayList<>();
+        List<Cost> rest = new ArrayList<>();
+        boolean enough = true;
+        for (Cost cost : costs) {
+            int lacking = cost.count() - cost.available(stock, inventory);
+            int open = lacking;
+            if (lacking > 0 && network != null && network.linked()) {
+                for (Item item : cost.items()) {
+                    if (open > 0 && networkGoods.containsKey(item)) {
+                        int got = network.fetch(new ItemStack(item), open);
+                        if (got > 0) {
+                            fetched.add(new ItemStack(item, got));
+                            open -= got;
+                        }
+                    }
+                }
+            }
+            enough &= open <= 0;
+            if (cost.count() > Math.max(0, lacking)) {
+                rest.add(new Cost(cost.tag(), cost.example(), cost.count() - Math.max(0, lacking)));
+            }
+        }
+        if (enough && Cost.pay(rest, stock, inventory)) {
+            return true;
+        }
+        for (ItemStack stack : fetched) {
+            int back = network.put(stack);
+            if (back < stack.getCount()) {
+                give(stack.copyWithCount(stack.getCount() - back), inventory == null ? null : inventory.player);
+            }
+        }
+        return false;
+    }
+
     // ---------------------------------------------------------------- Handel
 
     /** Fehlt etwas für einen Auftrag, holt der Markt es aus anderen Städten, wenn der Auftrag damit wirklich klappt. */
@@ -914,7 +1155,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
             if (p == null) {
                 continue;
             }
-            int times = Math.clamp(Math.ceilDiv(order.amount - stock.count(order.target), p.output()), 1, 4 * markets * CityMath.perBuilding(tier));
+            int times = Math.clamp(Math.ceilDiv(order.amount - have(order), p.output()), 1, 4 * markets * CityMath.perBuilding(tier));
             for (Planner.Amount use : p.uses()) {
                 int lacking = use.count() * Math.min(times, Integer.MAX_VALUE / use.count()) - stock.count(use.kind());
                 for (CityBlockEntity city : cities) {
@@ -1102,7 +1343,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         int hash = Objects.hash(lookHash(), (int) population / Math.max(1, tier * tier), goods.size(), partners, hungry);
         if (watched) {
             hash = Objects.hash(hash, stock.version(), (int) population, (int) (happiness * 100), energy, madePerMinute, wish.getItem(),
-                    orders.stream().map(order -> order.state).toList(), eaten.size(),
+                    orders.stream().map(order -> order.state).toList(), eaten.size(), networkStatus, orders.stream().map(order -> order.network).toList(),
                     orders.stream().map(order -> order.effort == 0 ? 0 : (int) (order.progress * 100 / order.effort)).toList(), jobList.size());
         }
         if (hash != lastSyncHash) {
@@ -1202,6 +1443,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         poweredShare = live.getDouble("powered");
         madePerMinute = live.getInt("made");
         jobCount = live.getInt("jobs");
+        networkStatus = CityNetwork.Status.values()[Math.clamp(live.getInt("network"), 0, CityNetwork.Status.values().length - 1)];
         goods.clear();
         live.getList("goods", Tag.TAG_COMPOUND).forEach(entry -> goods.add(ItemStack.parseOptional(registries, (CompoundTag) entry)));
         partners = live.getList("partners", Tag.TAG_LONG).stream().map(entry -> BlockPos.of(((LongTag) entry).getAsLong())).toList();
@@ -1216,6 +1458,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         live.putDouble("powered", poweredShare);
         live.putInt("made", madePerMinute);
         live.putInt("jobs", jobList.size());
+        live.putInt("network", networkStatus.ordinal());
         tag.remove("jobs");
         ListTag goodTags = new ListTag();
         goods.forEach(stack -> goodTags.add(stack.save(registries)));

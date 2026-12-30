@@ -80,6 +80,17 @@ public final class PartBlock extends Block {
     }
 
     @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block source, BlockPos from, boolean moved) {
+        super.neighborChanged(state, level, pos, source, from, moved);
+        if (!level.isClientSide && source != this) {
+            CityBlockEntity city = Cities.at(level, pos);
+            if (city != null) {
+                city.touchNetwork();
+            }
+        }
+    }
+
+    @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && !level.isClientSide) {
             CityBlockEntity city = Cities.at(level, pos);

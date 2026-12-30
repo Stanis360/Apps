@@ -2,7 +2,10 @@ package io.github.stanis360.stadtimglas.craft;
 
 import io.github.stanis360.stadtimglas.logic.BuildingType;
 import io.github.stanis360.stadtimglas.logic.CityMath;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -62,6 +65,27 @@ public record Cost(@Nullable TagKey<Item> tag, Item example, int count) {
             }
         }
         return sum;
+    }
+
+    /** Wie viel davon in einem ME-Lager liegt. */
+    public long available(Map<Item, Long> goods) {
+        if (goods.isEmpty()) {
+            return 0;
+        }
+        long sum = 0;
+        for (Item item : items()) {
+            sum += goods.getOrDefault(item, 0L);
+        }
+        return sum;
+    }
+
+    public List<Item> items() {
+        if (tag == null) {
+            return List.of(example);
+        }
+        List<Item> items = new ArrayList<>();
+        BuiltInRegistries.ITEM.getTagOrEmpty(tag).forEach(holder -> items.add(holder.value()));
+        return items;
     }
 
     public static boolean affordable(List<Cost> costs, Stock stock, @Nullable Inventory inventory) {

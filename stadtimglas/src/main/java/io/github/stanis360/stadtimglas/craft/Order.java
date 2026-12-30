@@ -21,12 +21,17 @@ public final class Order {
     public double progress;
     public int effort;
 
+    /** So viel davon liegt im angeschlossenen ME-Netz. Zählt mit, denn beide teilen sich das Lager. */
+    public int network;
+
     /** Nur auf dem Server. */
     @Nullable
     public Planner.Plan plan;
     public int plannedVersion = -1;
     public long nextTry;
     public int pause = 20;
+    /** Vorher wird nicht noch einmal mit dem ganzen ME-Lager gerechnet. */
+    public long nextSupply;
 
     public Order(ItemStack target, int amount) {
         this.target = target.copyWithCount(1);
@@ -37,6 +42,7 @@ public final class Order {
         plan = null;
         plannedVersion = -1;
         nextTry = 0;
+        nextSupply = 0;
         pause = 20;
         state = State.WAITING;
         missing = ItemStack.EMPTY;
@@ -52,6 +58,9 @@ public final class Order {
         if (effort > 0) {
             tag.putDouble("progress", progress);
             tag.putInt("effort", effort);
+        }
+        if (network > 0) {
+            tag.putInt("network", network);
         }
         tag.putByte("state", (byte) state.ordinal());
         if (!missing.isEmpty()) {
@@ -72,6 +81,7 @@ public final class Order {
         }
         order.state = State.values()[Math.clamp(tag.getByte("state"), 0, State.values().length - 1)];
         order.progress = tag.getDouble("progress");
+        order.network = tag.getInt("network");
         order.effort = tag.getInt("effort");
         order.missing = ItemStack.parseOptional(registries, tag.getCompound("missing"));
         return order;

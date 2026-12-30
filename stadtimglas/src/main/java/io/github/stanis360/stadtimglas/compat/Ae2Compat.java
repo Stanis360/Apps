@@ -2,6 +2,7 @@ package io.github.stanis360.stadtimglas.compat;
 
 import appeng.api.AECapabilities;
 import appeng.api.crafting.IPatternDetails;
+import appeng.api.networking.IInWorldGridNodeHost;
 import appeng.api.implementations.blockentities.ICraftingMachine;
 import appeng.api.implementations.blockentities.PatternContainerGroup;
 import appeng.api.stacks.AEItemKey;
@@ -12,6 +13,7 @@ import appeng.blockentity.crafting.IMolecularAssemblerSupportedPattern;
 import io.github.stanis360.stadtimglas.ModContent;
 import io.github.stanis360.stadtimglas.block.Cities;
 import io.github.stanis360.stadtimglas.block.CityBlockEntity;
+import io.github.stanis360.stadtimglas.block.CityNetwork;
 import io.github.stanis360.stadtimglas.craft.Job;
 import io.github.stanis360.stadtimglas.logic.CityMath;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
@@ -39,6 +41,10 @@ public final class Ae2Compat {
                 (city, side) -> machine(city, city.getBlockPos(), side));
         event.registerBlock(AECapabilities.CRAFTING_MACHINE,
                 (level, pos, state, be, side) -> machine(Cities.at(level, pos), pos, side), ModContent.PART.get());
+        CityNetwork.Source.create = MeNetwork::new;
+        event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, ModContent.CITY_ENTITY.get(), (city, nothing) -> socket(city, city.getBlockPos()));
+        event.registerBlock(AECapabilities.IN_WORLD_GRID_NODE_HOST,
+                (level, pos, state, be, nothing) -> socket(Cities.at(level, pos), pos), ModContent.PART.get());
     }
 
     @Nullable
@@ -46,7 +52,13 @@ public final class Ae2Compat {
         return city == null || side == null ? null : new CityMachine(city, pos.relative(side), side.getOpposite());
     }
 
-    private record CityMachine(CityBlockEntity city, BlockPos provider, Direction providerSide) implements ICraftingMachine {
+    /** Die Stelle, an der das Kabel hängt. Alle anderen Teile der Kuppel leiten nichts weiter, sonst flössen zwei Netze ineinander. */
+    @Nullable
+    private static IInWorldGridNodeHost socket(@Nullable CityBlockEntity city, BlockPos pos) {
+        return city != null && city.network() instanceof MeNetwork network && network.isAt(pos) ? network : null;
+    }
+
+    record CityMachine(CityBlockEntity city, BlockPos provider, Direction providerSide) implements ICraftingMachine {
         @Override
         public PatternContainerGroup getCraftingMachineInfo() {
             return new PatternContainerGroup(AEItemKey.of(ModContent.CITY.get()), ModContent.CITY.get().getDescription(),
