@@ -194,7 +194,7 @@ def fichte(x, z):
 def truhe(x, y, z, inhalt, richtung):
     waren = [{"Slot": Byte(platz), "id": ware if ":" in ware else "minecraft:" + ware, "count": anzahl}
              for platz, (ware, anzahl) in inhalt.items()]
-    setze(x, y, z, "chest", {"id": "minecraft:chest", "Items": waren, "CustomName": '"Notgepäck"'},
+    setze(x, y, z, "chest", {"id": "minecraft:chest", "Items": waren, "CustomName": '{"translate":"insel.stahlhimmelpack.notgepaeck","fallback":"Notgepäck"}'},
           facing=richtung, type="single", waterlogged="false")
 
 

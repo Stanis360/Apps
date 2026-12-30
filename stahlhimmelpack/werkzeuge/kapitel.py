@@ -24,13 +24,13 @@ HAUPT, AE2, WEGE, FREI = "Der Weg zur Weltmaschine", "Applied Energistics 2", "W
 q = kapitel("k1_dampf", "Dampf", "Stufe 1: Vom Meißel zur ersten Maschine", S + "crusher", HAUPT)
 q("willkommen", "Willkommen", ("haken", "Verstanden"), """Du hast eine kleine Insel, einen Baum und einen Steingenerator. Mehr brauchst du nicht.
 Aus Bruchstein wird hier alles: erst Kupfer und Eisen, viel später Titan und Iridium. Jedes Erz läuft durch mehrere Maschinen, und jeder zusätzliche Schritt bringt mehr heraus.
-Dein Ziel ist die &6Weltmaschine&r. Sie macht dir jeden Rohstoff, den du schon einmal hergestellt hast.
-So hilft dir dieses Buch:
-&6Klick auf ein Item&r in einer Aufgabe, dann zeigt JEI sein Rezept. Über jedem Item zeigt Taste &bR&r das Rezept und Taste &bU&r, wofür es gut ist.
-Unter jedem Text steht, &awas danach kommt&r. &eGroße Felder&r sind der Hauptweg, kleine runde sind freiwillig.
-Sieh eine Maschine an, und oben im Bild steht, &bob sie läuft und was ihr fehlt&r.""", (), [10, (M + "bread", 4)], "info", S + "world_machine")
+Dein Ziel ist die &6Weltmaschine&r. Sie macht dir jeden Rohstoff, den du schon einmal hergestellt hast.""", (), [10, (M + "bread", 4)], "info", S + "world_machine")
+q("buch", "So hilft dir dieses Buch", ("haken", "Verstanden"), """&6Klick auf ein Item&r in einer Aufgabe, dann zeigt JEI sein Rezept. Über jedem Item im Inventar zeigt Taste &bR&r das Rezept und Taste &bU&r, wofür es gut ist.
+Unter jeder Quest steht, &awas danach kommt&r. &eEckige Felder&r sind der Hauptweg, Sechsecke ein großes Ziel. Kleine runde sind freiwillig.
+Sieh eine Maschine an: Oben im Bild steht dann, &bob sie läuft und was ihr fehlt&r.
+Links findest du alle Kapitel. Zwei davon gehören dem digitalen Lager &bAE2&r, eins deiner &dlebenden Spitzhacke&r.""", "willkommen", [10, (M + "apple", 4)], "info", "ftbquests:book")
 q("stein", "Bruchstein", (M + "cobblestone", 16), """In der Notkiste liegt ein Meißel. Eine Spitzhacke aus Holz baust du dir selbst.
-Bau den Bruchstein &bzwischen Wasser und Lava&r ab. Er wächst sofort nach, so oft du willst.""", "willkommen", [10, (M + "apple", 4)], "haupt")
+Bau den Bruchstein &bzwischen Wasser und Lava&r ab. Er wächst sofort nach, so oft du willst.""", "buch", [10, (M + "apple", 4)], "haupt")
 q("meissel", "Klopf die Erze heraus", [(S + "crushed_copper", 16), (S + "crushed_iron", 16), (S + "crushed_tin", 4)], """Stell Bruchstein auf und klick ihn mit dem &6Meißel&r rechts an. Heraus fallen Krümel von Eisen, Kupfer und Zinn, dazu Kohle, Redstone, Feuerstein und Ton.
 Ein neuer Meißel kostet nur einen Bruchstein und einen Stock.""", "stein", [20, S + "chisel", (M + "bread", 4)], "haupt", S + "chisel")
 q("ofen", "Der erste Ofen", [M + "furnace", (M + "iron_ingot", 16), (M + "copper_ingot", 16)], """Gebrochenes Erz schmilzt in jedem Ofen. &cRohes Erz nicht&r, das muss später erst durch den Brecher.

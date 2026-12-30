@@ -1,6 +1,6 @@
 # Stahlhimmel
 
-Skyblock-Modpack für Minecraft 1.21.1 mit NeoForge 21.1.265, Thema Industrie. Aus Bruchstein wird in immer größeren Maschinen jedes Metall, bis die Weltmaschine läuft. Dazu AE2 mit Zusätzen, Flux Networks und viel Deko. Die Maschinen kommen aus der eigenen Mod [`stahlhimmel`](../stahlhimmel).
+Skyblock-Modpack für Minecraft 1.21.1 mit NeoForge 21.1.265, Thema Industrie. Aus Bruchstein wird in immer größeren Maschinen jedes Metall, bis die Weltmaschine läuft. Dazu AE2 mit Zusätzen, Flux Networks und viel Deko. Die Maschinen kommen aus der eigenen Mod [`stahlhimmel`](../stahlhimmel), dazu gehört das [Lebende Werkzeug](lebendeswerkzeug), eine Spitzhacke, die Metall frisst und mitwächst.
 
 ## Spielen
 
@@ -8,7 +8,7 @@ Skyblock-Modpack für Minecraft 1.21.1 mit NeoForge 21.1.265, Thema Industrie. A
 2. In der CurseForge-App „Create“, dann „Import“ wählen und die Datei auswählen. Die App lädt alle Mods selbst.
 3. Beim Profil 6 bis 8 GB Arbeitsspeicher einstellen.
 4. Neue Welt anlegen. Im Reiter „Welt“ öffnet „Anpassen“ die Auswahl der Startinsel (Wiese, Kirschhain, Winter).
-5. Das Questbuch liegt im Inventar. Die Quests gibt es nur auf Deutsch.
+5. Das Questbuch liegt im Inventar. Quests und eigene Texte gibt es auf Deutsch und Englisch, je nach Sprache im Spiel.
 
 Auf einem Server muss `allow-flight=true` und `level-type=skyblockbuilder\:skyblock` in `server.properties` stehen. Die Datei `lighty-…jar` gehört nur in den Client.
 
@@ -19,16 +19,21 @@ Auf einem Server muss `allow-flight=true` und `level-type=skyblockbuilder\:skybl
 | 1 | Dampf | Meißel, Brecher, Waschtrommel, Bronze |
 | 2 | Niederspannung, Das digitale Lager | Zentrifuge, Montagetisch, Stahl, AE2 |
 | 3 | Mittelspannung | Säuren, Nickel, Chrom, Edelstahl, erste große Anlagen, Flux Networks |
-| 4 | Hochspannung | Titan, Wolfram, Prozessorfabrik, Schaltkreisfabrik |
-| 5 | Höchstspannung | Iridium, acht Kerne, Weltmaschine |
+| 4 | Hochspannung | Titan, Wolfram, Prozessorfabrik, Schaltkreisfabrik, Montagehalle |
+| 5 | Höchstspannung | Iridium, Großbauteile, acht Kerne, Weltmaschine |
+| danach | Nach der Weltmaschine | Weltsplitter, Weltchips, Sternkern |
 
-Geplant sind 120 bis 150 Stunden. Das ist gerechnet und nicht gespielt.
+Dazu ein zweites AE2-Kapitel (Das große Netz), drei Rohstoffwege, drei Stromwege, alle Erzketten, die großen Anlagen, das Lebende Werkzeug und Zuhause. Zusammen 181 Quests.
+
+Geplant sind 120 bis 150 Stunden. Das ist gerechnet und nicht gespielt, siehe `../stahlhimmel/tools/spielzeit.py`.
 
 ## Ordner
 
 - `mods.json`: Mods mit Projekt- und Dateinummer bei CurseForge
 - `overrides/`: Einstellungen, KubeJS-Skripte, Inseln, Questbuch
-- `werkzeuge/kapitel.py`: Inhalt der Quests, `questbuch.py` schreibt daraus das Buch
+- `lebendeswerkzeug/`: die Mod mit dem Lebenden Werkzeug. Welche Metalle es im Pack frisst, steht in `overrides/kubejs/data/lebendeswerkzeug`
+- `werkzeuge/kapitel.py` und `kapitel_en.py`: Inhalt der Quests auf Deutsch und Englisch, `questbuch.py` schreibt daraus das Buch
+- `werkzeuge/logo.py`: Logo für den Startbildschirm
 - `werkzeuge/insel.py`: Startinseln
 - `werkzeuge/export.js`: auf einem Testserver als `z_export.js` nach `kubejs/server_scripts/` legen, schreibt Items und Rezepte heraus
 - `werkzeuge/erreichbar.py`: prüft mit dem Export, ob jedes Quest-Item herstellbar ist und ab welcher Stufe
@@ -37,5 +42,6 @@ Geplant sind 120 bis 150 Stunden. Das ist gerechnet und nicht gespielt.
 
 ```
 (cd ../stahlhimmel && ./gradlew build)
-python3 werkzeuge/pack.py ausgabe ../stahlhimmel/build/libs/stahlhimmel-neoforge-1.21.1-0.1.0.jar --pruefen
+(cd lebendeswerkzeug && ./gradlew build)
+python3 werkzeuge/pack.py ausgabe ../stahlhimmel/build/libs/stahlhimmel-neoforge-1.21.1-0.2.0.jar lebendeswerkzeug/build/libs/lebendeswerkzeug-neoforge-1.21.1-0.2.0.jar --pruefen
 ```

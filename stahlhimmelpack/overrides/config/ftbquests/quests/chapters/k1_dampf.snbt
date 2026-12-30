@@ -44,10 +44,45 @@
 			}
 		}
 		{
+			id: "3718804ACCF53C0D"
+			shape: "gear"
+			size: 1.25d
+			x: 2.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "4F17DFB775F2DF21"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "39B20D3E8E8FD73D"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "030B2B60792ABA51"
+					item: {
+						count: 1
+						id: "minecraft:apple"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"516A4FC831844AC5"
+			]
+			icon: {
+				id: "ftbquests:book"
+			}
+		}
+		{
 			id: "0FA21C96449BBEC5"
 			shape: "square"
 			size: 1.25d
-			x: 2.5d
+			x: 5.0d
 			y: 0.0d
 			tasks: [
 				{
@@ -77,14 +112,14 @@
 				}
 			]
 			dependencies: [
-				"516A4FC831844AC5"
+				"3718804ACCF53C0D"
 			]
 		}
 		{
 			id: "60DC5FEC2C535D71"
 			shape: "square"
 			size: 1.25d
-			x: 5.0d
+			x: 7.5d
 			y: 0.0d
 			tasks: [
 				{
@@ -150,7 +185,7 @@
 			id: "55F30B6CC902ECFD"
 			shape: "square"
 			size: 1.25d
-			x: 7.5d
+			x: 10.0d
 			y: 0.0d
 			tasks: [
 				{
@@ -204,7 +239,7 @@
 			id: "124AD1FDEC3D1E25"
 			shape: "square"
 			size: 1.25d
-			x: 10.0d
+			x: 12.5d
 			y: -1.0d
 			tasks: [
 				{
@@ -249,7 +284,7 @@
 			id: "50623E9109F2A0FB"
 			shape: "square"
 			size: 1.25d
-			x: 12.5d
+			x: 15.0d
 			y: -1.0d
 			tasks: [
 				{
@@ -308,7 +343,7 @@
 			id: "69C560C91A923423"
 			shape: "square"
 			size: 1.25d
-			x: 10.0d
+			x: 12.5d
 			y: 1.0d
 			tasks: [
 				{
@@ -343,7 +378,7 @@
 			id: "7D4B7D51CB1D53BB"
 			shape: "square"
 			size: 1.25d
-			x: 15.0d
+			x: 17.5d
 			y: 0.0d
 			tasks: [
 				{
@@ -380,7 +415,7 @@
 			id: "2F5E1BDAE3230143"
 			shape: "square"
 			size: 1.25d
-			x: 17.5d
+			x: 20.0d
 			y: 0.0d
 			tasks: [
 				{
@@ -417,7 +452,7 @@
 			id: "685CC81BDCF8A3D7"
 			shape: "square"
 			size: 1.25d
-			x: 20.0d
+			x: 22.5d
 			y: 0.0d
 			tasks: [
 				{
@@ -462,7 +497,7 @@
 			id: "1917784B3FD5C7D7"
 			shape: "square"
 			size: 1.25d
-			x: 22.5d
+			x: 25.0d
 			y: 2.0d
 			tasks: [
 				{
@@ -499,7 +534,7 @@
 			id: "34F670499ADF9A6F"
 			shape: "square"
 			size: 1.25d
-			x: 22.5d
+			x: 25.0d
 			y: -2.0d
 			tasks: [
 				{
@@ -542,7 +577,7 @@
 			id: "5F0BF6BDB119892F"
 			shape: "square"
 			size: 1.25d
-			x: 22.5d
+			x: 25.0d
 			y: 0.0d
 			tasks: [
 				{
@@ -578,7 +613,7 @@
 			id: "79D0AD201B8BE935"
 			shape: "square"
 			size: 1.25d
-			x: 25.0d
+			x: 27.5d
 			y: 1.0d
 			tasks: [
 				{
@@ -616,7 +651,7 @@
 			id: "624BC3FFA29CBC31"
 			shape: "circle"
 			size: 1.0d
-			x: 27.5d
+			x: 30.0d
 			y: 0.0d
 			tasks: [
 				{
@@ -652,7 +687,7 @@
 			id: "50E741B1CF4F0259"
 			shape: "hexagon"
 			size: 2.0d
-			x: 27.5d
+			x: 30.0d
 			y: 2.0d
 			tasks: [
 				{

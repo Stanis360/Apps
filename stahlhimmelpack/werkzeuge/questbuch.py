@@ -5,6 +5,7 @@ Mit einer Liste aller Item-Ids prüft das Skript auch, ob es jedes Item im Pack 
 """
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -171,7 +172,13 @@ def hinweise(kap, quest, orte):
 
 
 def absaetze(text):
-    return [z.strip() for z in text.strip().split("\n")]
+    """Tipps und Warnungen bekommen eine Leerzeile davor, damit sie auffallen."""
+    zeilen = []
+    for z in text.strip().split("\n"):
+        if zeilen and re.match(r"&[6c](Tipp|Tip|Wichtig|Important|Gut zu wissen|Good to know|So packst|How to tackle)", z.strip()):
+            zeilen.append("")
+        zeilen.append(z.strip())
+    return zeilen
 
 
 def main():

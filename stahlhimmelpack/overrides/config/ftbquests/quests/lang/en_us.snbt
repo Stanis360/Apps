@@ -76,6 +76,7 @@
 		"&62.&r Make processors with four inscriber presses."
 		"&63.&r Put cable, power, drive and terminal together. That is your storage."
 		"&64.&r Connect machines and let the storage craft on its own."
+		""
 		"&6Tip:&r Hold &bG&r over any AE2 item to open its own guide."
 		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
@@ -104,6 +105,7 @@
 	"quest.041B333E0A297753.quest_desc": [
 		"Click &ba machine or generator&r with the chip. Machines then work four times as fast, generators make four times as much power."
 		"Each takes one chip. If you pick the machine up, the chip stays inside."
+		""
 		"&6Tip:&r Start with your generators, then the next shards come sooner."
 		""
 		"&aNext:&r “Star core”."
@@ -111,6 +113,7 @@
 	"quest.041B333E0A297753.title": "World chip"
 	"quest.05F7EE0BB26C07DF.quest_desc": [
 		"Place the &baccess point&r on your network and link the terminal in its menu. After that you hold storage, crafting and patterns in your hand."
+		""
 		"&6Tip:&r Boosters in the access point raise the range. You can charge the terminal in the charger."
 		""
 		"&aNext:&r “Signal everywhere”."
@@ -145,6 +148,7 @@
 	"quest.0932484D6E9944ED.title": "Gold"
 	"quest.0AE993F01C825559.quest_desc": [
 		"A tier 5 casing wrapped in blocks of titanium, stainless steel and hardmetal, plus iridium plates. You need 128 of them for all eight cores."
+		""
 		"&6Tip:&r Hardmetal is the bottleneck. Give it an arc furnace of its own."
 		""
 		"&aNext:&r “Ember core”, “Conductor core”, “Power core”, “Acid core”."
@@ -194,6 +198,7 @@
 	"quest.100D39FD2FE57425.quest_desc": [
 		"Certus quartz is the base material of AE2. Set your drill rig, scrapyard or brine basin to &bcertus quartz&r, from &6tier 2&r on."
 		"If you get a chunk, it still has to go through the crusher."
+		""
 		"&6Tip:&r Put up a second resource machine now. You will need about 100 to begin with."
 		""
 		"&aNext:&r “Charger”, “The four presses”, “Diamonds”."
@@ -237,6 +242,7 @@
 	"quest.112EEE1A45DB5715.quest_desc": [
 		"Without a controller only &beight devices&r work. After that the game says \"Device Missing Channel\"."
 		"A controller gives each of its six sides 32 channels. A normal cable carries eight of them, a &bdense cable&r all 32."
+		""
 		"&6Tip:&r Smart cables light up by used channels, so you can see right away where it gets tight."
 		""
 		"&aNext:&r “Writing recipes down”."
@@ -297,6 +303,7 @@
 	"quest.16E715DA92752793.title": "Drawers"
 	"quest.186ADF4F9369D7E5.quest_desc": [
 		"Throw &bcharged certus quartz, redstone and nether quartz&r into a block of water, one of each. After a moment two fluix crystals lie there."
+		""
 		"&6Tip:&r You can throw in whole stacks. A hole with one block of water keeps everything from floating away."
 		""
 		"&aNext:&r “Inscriber”."
@@ -310,6 +317,7 @@
 	"quest.1917784B3FD5C7D7.title": "Washing drum"
 	"quest.191BF6E0B123E6FD.quest_desc": [
 		"It makes circuits, motors and casings with &bless material&r than the crafting table. Everything from tier 3 on is made only here."
+		""
 		"&6Tip:&r Click the progress bar in the menu and JEI shows all its recipes."
 		""
 		"&aNext:&r “Parts for tier 3”, “The four presses” (Digital Storage), “Assembly hall” (High Voltage)."
@@ -369,6 +377,7 @@
 	"quest.1D7D616533EF26E9.title": "Magnetic separator"
 	"quest.1F03D18CADAF312B.quest_desc": [
 		"36 patterns instead of 9 in one block. Add cards and it hands things out faster."
+		""
 		"&6Tip:&r Click an old provider with the upgrade item and its patterns stay inside."
 		""
 		"&aNext:&r “Assembler matrix”, “Cells with millions”."
@@ -386,6 +395,7 @@
 	"quest.2166BB34FBD939CD.title": "Tungsten core"
 	"quest.219F409BFA1E021F.quest_desc": [
 		"A &bstorage bus&r on a chest or drawer controller makes its contents part of your storage without moving anything."
+		""
 		"&6Tip:&r Give it a higher priority than the drive. Then cobblestone and ore go to the drawers first."
 	]
 	"quest.219F409BFA1E021F.title": "Chests belong to it"
@@ -408,6 +418,7 @@
 	"quest.22156365B23EE2F3.title": "Hydrochloric acid"
 	"quest.247896B4CA6FCA99.quest_desc": [
 		"Conveyor belts, smoking chimneys, hall windows, gratings, hazard stripes and steel girders. All of it just for looks and cheap in large amounts."
+		""
 		"&6Tip:&r Stacked chimneys only smoke at the top."
 	]
 	"quest.247896B4CA6FCA99.title": "A factory with style"
@@ -535,6 +546,7 @@
 	"quest.31C526B569492A67.quest_desc": [
 		"Your World Machine makes any material. From now on you do not build because you have to, but because you can."
 		"Its menu has a new entry right at the front: the &dworld shard&r. It costs &c100 million FE&r and goes into everything that follows here."
+		""
 		"&6Tip:&r The World Machine stores two billion FE. Always keep it connected."
 		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
@@ -594,9 +606,20 @@
 		"&aNext:&r “Nickel”, “Plastic”, “Hydrochloric acid”."
 	]
 	"quest.36AB49D1C1675E25.title": "Electrolyzer"
+	"quest.3718804ACCF53C0D.quest_desc": [
+		"&6Click an item&r in a task and JEI shows its recipe. Over any item in your inventory, press &bR&r for the recipe and &bU&r for what it is used in."
+		"Below every quest you see &awhat comes next&r. &eSquares&r are the main path, hexagons a big goal. Small round ones are optional."
+		"Look at a machine: the top of your screen then says &bwhether it runs and what it is missing&r."
+		"All chapters are on the left. Two of them are about the digital storage &bAE2&r, one about your &dliving pickaxe&r."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&aNext:&r “Cobblestone”."
+	]
+	"quest.3718804ACCF53C0D.title": "How this book helps you"
 	"quest.3743AEB2D5AB8F57.quest_desc": [
 		"Put the &bcrafting terminal&r on a cable and open it. Search at the top, your storage in the middle, and below it a crafting grid that takes straight from it."
 		"Now move everything from your chests in."
+		""
 		"&6Tip:&r The &b+&r in JEI places any recipe in that grid for you."
 		""
 		"&aNext:&r “Machines deliver to storage”, “Controller and channels”."
@@ -620,6 +643,7 @@
 	"quest.387B0C4A1F0B21CB.title": "Plate works"
 	"quest.38B03FFC94829FC3.quest_desc": [
 		"Iron and two coal go into the industrial furnace. It has to be &6tier 2&r for this, so upgrade it first."
+		""
 		"&6Tip:&r You will need steel until the very end. A furnace just for steel pays off right away."
 		""
 		"&aNext:&r “Silicon”, “Parts for tier 3”, “What is this for?” (Digital Storage)."
@@ -653,6 +677,7 @@
 	"quest.3ACC42B969A312B5.quest_desc": [
 		"It presses a pattern onto metal or silicon. The yellow cable powers it."
 		"The sticky piston needs slime. Mix it from &bclay, kelp and bone meal&r, the scrapyard finds all of them."
+		""
 		"&6Tip:&r Build four. Then each one keeps its own press and you never have to swap."
 		""
 		"&aNext:&r “Your first processors”."
@@ -758,7 +783,9 @@
 	"quest.459A9B742DBCFF2F.title": "Flight belt"
 	"quest.466001B8C6737C55.quest_desc": [
 		"The assembly table, but big and with nine slots. It does everything the table does, just far more at once."
+		""
 		"&cImportant:&r The large parts and cores of the World Machine &bonly fit in here&r. Build it before you reach tier 5."
+		""
 		"&6Tip:&r Put a pattern provider on a brass block and you can order motors and casings straight from your storage."
 		""
 		"&6Needed first:&r “Assembly table” (Low Voltage)."
@@ -785,6 +812,7 @@
 	"quest.479F8E9DDA9345F9.quest_desc": [
 		"Place a &bpattern provider&r directly against the assembly table. Write the pattern as &bprocessing&r, JEI fills it in."
 		"The provider puts the ingredients in, and the machine hands the result back to it. You need no other cable."
+		""
 		"&6Tip:&r Turn on &bblocking mode&r in the provider if several recipes share one machine. That way ingredients never mix."
 		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe assembly table builds on order&r."
@@ -841,6 +869,7 @@
 	"quest.50623E9109F2A0FB.title": "Casing, motor, circuit"
 	"quest.50E741B1CF4F0259.quest_desc": [
 		"Open a machine and click the &6golden bar&r. This casing, two motors and two circuits turn it into a tier 2 machine: twice as fast, and able to do more."
+		""
 		"&cImportant:&r Tier 2 needs tier 2 power. Upgrade your turbine first, then use cables with two rings. Machines on a pedestal need twice as many parts."
 		""
 		"&aNext:&r “Tier 2 power” (Low Voltage), “Cables with two rings” (Low Voltage)."
@@ -850,13 +879,9 @@
 		"You have a small island, a tree and a stone generator. That is all you need."
 		"Everything here comes from cobblestone: first copper and iron, much later titanium and iridium. Every ore runs through several machines, and every extra step gives you more."
 		"Your goal is the &6World Machine&r. It makes any material you have produced before."
-		"How this book helps you:"
-		"&6Click an item&r in a task and JEI shows its recipe. Over any item, press &bR&r for the recipe and &bU&r for what it is used in."
-		"Below every text you see &awhat comes next&r. &eLarge shapes&r are the main path, small round ones are optional."
-		"Look at a machine, and the top of your screen says &bwhether it runs and what it is missing&r."
 		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
-		"&aNext:&r “Cobblestone”."
+		"&aNext:&r “How this book helps you”."
 	]
 	"quest.516A4FC831844AC5.title": "Welcome"
 	"quest.528C90754464F135.quest_desc": [
@@ -895,6 +920,7 @@
 	"quest.5590B6D707F876A7.quest_desc": [
 		"The &6World Machine&r consists of the machine itself and &deight cores&r. Each core tests a different part of your factory."
 		"All of them are made in the &bassembly hall at tier 5&r. Each contains the same three &6large parts&r: 16 armor segments, 8 great drives and 8 mainframes. On top come whole stacks of the material the core stands for."
+		""
 		"&6How to tackle it:&r Have the large parts made in advance, ideally with an ME requester. Then start with the core whose material you already have in storage."
 		"The &bcontrol room&r keeps count of what is still missing."
 		""
@@ -906,6 +932,7 @@
 	"quest.55F30B6CC902ECFD.quest_desc": [
 		"Crushed ore smelts in any furnace. &cRaw ore does not&r, later on it has to go through the crusher first."
 		"Charcoal from your trees is enough for heating."
+		""
 		"&6Tip:&r Eight copper and one coal make the egg for the &dLiving Tool&r, a pickaxe that never breaks. It has its own chapter."
 		""
 		"&aNext:&r “Hammer and plates”, “Well”."
@@ -931,6 +958,7 @@
 	"quest.58A410A689A71F85.title": "Where does your power come from?"
 	"quest.59203666DF69AB01.quest_desc": [
 		"Each size holds four times as much as the one before. Old storage components are not lost, they are an ingredient of the next one."
+		""
 		"&6Tip:&r In the &bcell workbench&r you choose what a cell accepts. One big cell just for cobblestone keeps the rest tidy."
 	]
 	"quest.59203666DF69AB01.title": "More space"
@@ -988,6 +1016,7 @@
 	"quest.5F0BF6BDB119892F.title": "Industrial furnace"
 	"quest.60C3CE68BEF19EC5.quest_desc": [
 		"It is more than 20 blocks wide. Find a free spot next to your island and build a floor there first."
+		""
 		"&6Tip:&r Lay the thickest power cables right away and put a large flux storage in between."
 		""
 		"&aNext:&r “It is running”."
@@ -1017,6 +1046,7 @@
 	"quest.624BC3FFA29CBC31.quest_desc": [
 		"It lists &ball your machines&r, the stopped ones first, and says what each one is missing. Click a row and that machine glows for 20 seconds with a beam of light above it."
 		"At the bottom you see which parts you still need for the cores of the World Machine. It needs no power."
+		""
 		"&6Tip:&r It sees everything in loaded areas, no matter where it stands."
 	]
 	"quest.624BC3FFA29CBC31.title": "Control room"
@@ -1199,6 +1229,7 @@
 	"quest.7262185C6E6EF16B.title": "Steel drill head"
 	"quest.73F95564F7E82033.quest_desc": [
 		"Right-click the charger with a certus quartz and wait until it sparkles. It gets its power from your &eyellow cable&r."
+		""
 		"&6Tip:&r An item cable can fill and empty it, then it charges whole stacks without you."
 		""
 		"&aNext:&r “Fluix crystals”."
@@ -1206,6 +1237,7 @@
 	"quest.73F95564F7E82033.title": "Charger"
 	"quest.747C7404E8706785.quest_desc": [
 		"The cell is the hard disk, and the drive holds up to ten of them. Place the drive on the cable, right-click it, put the cell in."
+		""
 		"&6Good to know:&r A cell holds at most &b63 different&r kinds. Many kinds need several small cells, large amounts need one big cell."
 		""
 		"&aNext:&r “Your storage is alive”."
@@ -1227,6 +1259,7 @@
 	"quest.76259652C5910E69.quest_desc": [
 		"Every block costs one food. &bSneak and right-click the air&r to open its menu. Click a metal at the bottom and it moves into the &6food pouch&r. The tool eats from it on its own, the cheapest first."
 		"When hungry it only works slowly, but it never breaks."
+		""
 		"&6Tip:&r Copper and tin are plenty to begin with. The better the metal, the longer it lasts."
 		""
 		"&aNext:&r “A mind of its own”, “It watches you”."
@@ -1269,6 +1302,7 @@
 	"quest.7B200E5B5002E641.quest_desc": [
 		"This egg hatches the only tool you will ever need: pickaxe, axe, shovel, hoe and sword in one. It never breaks."
 		"Put &beight copper ingots&r around a piece of coal or charcoal."
+		""
 		"&6Tip:&r It pays off at the very start, right after your first furnace."
 		""
 		"&6Needed first:&r “The first furnace” (Steam)."
@@ -1277,6 +1311,7 @@
 	"quest.7B200E5B5002E641.title": "A copper egg"
 	"quest.7BAA88D576E93C5D.quest_desc": [
 		"The engineering processor needs them. Every resource path fetches them from &6tier 2&r on, but slowly."
+		""
 		"&6Tip:&r Crush the chunk, wash it and put it in the centrifuge, then one becomes two. Hydrochloric acid later makes it three."
 		""
 		"&aNext:&r “Your first processors”, “Parts for tier 4” (Medium Voltage)."
@@ -1334,6 +1369,7 @@
 	"task.48C7F58DDD579F95.title": "Got it"
 	"task.4AD264A2018805A7.title": "Three resource machines run side by side"
 	"task.4E9356FD974DA5E5.title": "Got it"
+	"task.4F17DFB775F2DF21.title": "Got it"
 	"task.4F52150C6E383611.title": "Set up a Tapping Offshoot"
 	"task.51C21C231DCB7C1F.title": "Every large plant runs on tier 5 with 9 x 9 and a chip"
 	"task.55C09FCC63EBE6ED.title": "A plant is supplied automatically"

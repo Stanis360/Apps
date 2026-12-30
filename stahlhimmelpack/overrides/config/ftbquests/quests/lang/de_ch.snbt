@@ -76,6 +76,7 @@
 		"&62.&r Mit vier Gravurdrucken Prozessoren herstellen."
 		"&63.&r Kabel, Strom, Laufwerk und Konsole zusammenstecken. Ab da hast du ein Lager."
 		"&64.&r Maschinen anschließen und das Lager selbst bauen lassen."
+		""
 		"&6Tipp:&r Halt &bG&r über einem Item aus AE2 gedrückt, dann öffnet sich sein eigenes Handbuch."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
@@ -104,6 +105,7 @@
 	"quest.041B333E0A297753.quest_desc": [
 		"Klick mit dem Chip auf &beine Maschine oder einen Generator&r. Maschinen arbeiten danach viermal so schnell, Generatoren machen viermal so viel Strom."
 		"Jede nimmt einen Chip. Baust du sie ab, bleibt er in ihr stecken."
+		""
 		"&6Tipp:&r Fang mit deinen Generatoren an, dann kommen die nächsten Splitter schneller."
 		""
 		"&aDanach:&r „Sternkern“."
@@ -111,6 +113,7 @@
 	"quest.041B333E0A297753.title": "Weltchip"
 	"quest.05F7EE0BB26C07DF.quest_desc": [
 		"Setz den &bZugangspunkt&r an dein Netz und verbinde die Konsole in seinem Menü. Danach hast du Lager, Werkbank und Schablonen in der Hand."
+		""
 		"&6Tipp:&r Verstärker im Zugangspunkt erhöhen die Reichweite. Laden kannst du die Konsole im Ladegerät."
 		""
 		"&aDanach:&r „Überall Empfang“."
@@ -145,6 +148,7 @@
 	"quest.0932484D6E9944ED.title": "Gold"
 	"quest.0AE993F01C825559.quest_desc": [
 		"Ein Gehäuse der Stufe 5, umhüllt mit Titan, Edelstahl und Hartmetall in Blöcken und mit Iridiumplatten. Für alle acht Kerne brauchst du 128 davon."
+		""
 		"&6Tipp:&r Hartmetall ist der Engpass. Stell dafür einen eigenen Lichtbogenofen ab."
 		""
 		"&aDanach:&r „Glutkern“, „Leiterkern“, „Stromkern“, „Säurekern“."
@@ -194,6 +198,7 @@
 	"quest.100D39FD2FE57425.quest_desc": [
 		"Certusquarz ist der Grundstoff von AE2. Stell deinen Bohrturm, Schrottplatz oder dein Solebecken auf &bCertusquarz&r, das geht ab &6Stufe 2&r."
 		"Kommt ein Brocken heraus, muss er noch in den Brecher."
+		""
 		"&6Tipp:&r Stell gleich eine zweite Rohstoffquelle auf. Du wirst am Anfang etwa 100 Stück brauchen."
 		""
 		"&aDanach:&r „Ladegerät“, „Die vier Gravurdrucke“, „Diamanten“."
@@ -237,6 +242,7 @@
 	"quest.112EEE1A45DB5715.quest_desc": [
 		"Ohne Controller gehen nur &bacht Geräte&r. Danach steht im Spiel „Gerät ohne Kanal“."
 		"Ein Controller gibt jeder seiner sechs Seiten 32 Kanäle. Ein normales Kabel trägt acht davon, ein &bdichtes Kabel&r alle 32."
+		""
 		"&6Tipp:&r Das smarte Kabel leuchtet je nach belegten Kanälen, so siehst du sofort, wo es eng wird."
 		""
 		"&aDanach:&r „Rezepte zum Aufschreiben“."
@@ -297,6 +303,7 @@
 	"quest.16E715DA92752793.title": "Schubladen"
 	"quest.186ADF4F9369D7E5.quest_desc": [
 		"Wirf &bgeladenen Certusquarz, Redstone und Netherquarz&r zusammen in einen Wasserblock, je eins davon. Nach kurzer Zeit liegen dort zwei Fluixkristalle."
+		""
 		"&6Tipp:&r Du kannst ganze Stapel auf einmal hineinwerfen. Ein Loch mit einem Block Wasser verhindert, dass etwas wegschwimmt."
 		""
 		"&aDanach:&r „Gravurmaschine“."
@@ -310,6 +317,7 @@
 	"quest.1917784B3FD5C7D7.title": "Waschtrommel"
 	"quest.191BF6E0B123E6FD.quest_desc": [
 		"Hier entstehen Schaltkreise, Motoren und Gehäuse mit &bweniger Material&r als an der Werkbank. Alles ab Stufe 3 geht nur noch hier."
+		""
 		"&6Tipp:&r Klick im Menü auf den Fortschrittsbalken, dann zeigt JEI alle Rezepte."
 		""
 		"&aDanach:&r „Teile für Stufe 3“, „Die vier Gravurdrucke“ (Das digitale Lager), „Montagehalle“ (Hochspannung)."
@@ -369,6 +377,7 @@
 	"quest.1D7D616533EF26E9.title": "Magnetscheider"
 	"quest.1F03D18CADAF312B.quest_desc": [
 		"36 statt 9 Schablonen in einem Block. Rüste ihn mit Karten auf, dann verteilt er schneller."
+		""
 		"&6Tipp:&r Mit dem Aufrüst-Item klickst du einen alten Provider an, und seine Schablonen bleiben drin."
 		""
 		"&aDanach:&r „Fertigungsmatrix“, „Zellen mit Millionen“."
@@ -386,6 +395,7 @@
 	"quest.2166BB34FBD939CD.title": "Wolframkern"
 	"quest.219F409BFA1E021F.quest_desc": [
 		"Ein &bSpeicherbus&r an einer Kiste oder einem Schubladen-Controller macht deren Inhalt zum Teil deines Lagers, ohne etwas umzuräumen."
+		""
 		"&6Tipp:&r Gib ihm eine höhere Priorität als dem Laufwerk. Dann landen Bruchstein und Erz zuerst in den Schubladen."
 	]
 	"quest.219F409BFA1E021F.title": "Kisten gehören dazu"
@@ -408,6 +418,7 @@
 	"quest.22156365B23EE2F3.title": "Salzsäure"
 	"quest.247896B4CA6FCA99.quest_desc": [
 		"Förderbänder, qualmende Schornsteine, Hallenfenster, Gitterroste, Warnstreifen und Stahlträger. Alles nur zum Ansehen und billig in großen Mengen."
+		""
 		"&6Tipp:&r Schornsteine übereinander gestapelt qualmen nur oben."
 	]
 	"quest.247896B4CA6FCA99.title": "Fabrik mit Stil"
@@ -535,6 +546,7 @@
 	"quest.31C526B569492A67.quest_desc": [
 		"Deine Weltmaschine macht jeden Rohstoff. Ab jetzt baust du nicht mehr, weil du musst, sondern weil du kannst."
 		"In ihrem Menü steht ganz vorne ein neuer Eintrag: der &dWeltsplitter&r. Er kostet &c100 Millionen FE&r und steckt in allem, was hier folgt."
+		""
 		"&6Tipp:&r Die Weltmaschine speichert zwei Milliarden FE. Lass sie immer am Netz hängen."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
@@ -594,9 +606,20 @@
 		"&aDanach:&r „Nickel“, „Kunststoff“, „Salzsäure“."
 	]
 	"quest.36AB49D1C1675E25.title": "Elektrolyse"
+	"quest.3718804ACCF53C0D.quest_desc": [
+		"&6Klick auf ein Item&r in einer Aufgabe, dann zeigt JEI sein Rezept. Über jedem Item im Inventar zeigt Taste &bR&r das Rezept und Taste &bU&r, wofür es gut ist."
+		"Unter jeder Quest steht, &awas danach kommt&r. &eEckige Felder&r sind der Hauptweg, Sechsecke ein großes Ziel. Kleine runde sind freiwillig."
+		"Sieh eine Maschine an: Oben im Bild steht dann, &bob sie läuft und was ihr fehlt&r."
+		"Links findest du alle Kapitel. Zwei davon gehören dem digitalen Lager &bAE2&r, eins deiner &dlebenden Spitzhacke&r."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&aDanach:&r „Bruchstein“."
+	]
+	"quest.3718804ACCF53C0D.title": "So hilft dir dieses Buch"
 	"quest.3743AEB2D5AB8F57.quest_desc": [
 		"Setz die &bFertigungskonsole&r an ein Kabel und mach sie auf. Oben suchst du, in der Mitte liegt dein Lager, unten ist eine Werkbank, die sich direkt daraus bedient."
 		"Leg jetzt den Inhalt deiner Kisten hinein."
+		""
 		"&6Tipp:&r Das &b+&r in JEI legt dir jedes Rezept fertig in diese Werkbank."
 		""
 		"&aDanach:&r „Maschinen liefern ins Lager“, „Controller und Kanäle“."
@@ -620,6 +643,7 @@
 	"quest.387B0C4A1F0B21CB.title": "Plattenwerk"
 	"quest.38B03FFC94829FC3.quest_desc": [
 		"Eisen und zwei Kohle in den Industrieofen. Er muss dafür auf &6Stufe 2&r sein, bau ihn also zuerst aus."
+		""
 		"&6Tipp:&r Stahl brauchst du bis zum Schluss. Ein eigener Ofen nur dafür lohnt sich sofort."
 		""
 		"&aDanach:&r „Silizium“, „Teile für Stufe 3“, „Wozu das alles?“ (Das digitale Lager)."
@@ -653,6 +677,7 @@
 	"quest.3ACC42B969A312B5.quest_desc": [
 		"Sie presst ein Muster auf Metall oder Silizium. Strom kommt übers gelbe Kabel."
 		"Für den klebrigen Kolben brauchst du Schleim. Den mischst du aus &bTon, Seetang und Knochenmehl&r, alles davon findet der Schrottplatz."
+		""
 		"&6Tipp:&r Bau vier davon. Dann bleibt in jeder ein Druck liegen, und du musst nie umstecken."
 		""
 		"&aDanach:&r „Deine ersten Prozessoren“."
@@ -758,7 +783,9 @@
 	"quest.459A9B742DBCFF2F.title": "Fluggurt"
 	"quest.466001B8C6737C55.quest_desc": [
 		"Der Montagetisch in groß, mit neun Fächern. Alles, was der Tisch kann, kann sie auch, nur viel mehr davon auf einmal."
+		""
 		"&cWichtig:&r Die Großbauteile und Kerne der Weltmaschine passen &bnur hier&r hinein. Bau sie, bevor du Stufe 5 erreichst."
+		""
 		"&6Tipp:&r Setz einen Schablonen-Provider an einen Messingblock, dann bestellst du Motoren und Gehäuse direkt im Lager."
 		""
 		"&6Vorher nötig:&r „Montagetisch“ (Niederspannung)."
@@ -785,6 +812,7 @@
 	"quest.479F8E9DDA9345F9.quest_desc": [
 		"Setz einen &bSchablonen-Provider&r direkt an den Montagetisch. Schreib die Schablone als &bVerarbeitung&r, JEI füllt sie aus."
 		"Der Provider legt die Zutaten hinein, und die Maschine gibt das Fertige an ihn zurück. Du brauchst kein weiteres Kabel."
+		""
 		"&6Tipp:&r Stell im Provider den &bBlockiermodus&r an, wenn mehrere Rezepte dieselbe Maschine benutzen. Dann mischen sich keine Zutaten."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Montagetisch baut auf Bestellung&r."
@@ -841,6 +869,7 @@
 	"quest.50623E9109F2A0FB.title": "Gehäuse, Motor, Schaltkreis"
 	"quest.50E741B1CF4F0259.quest_desc": [
 		"Öffne eine Maschine und klick auf den &6goldenen Balken&r. Dieses Gehäuse, zwei Motoren und zwei Schaltkreise machen aus ihr eine Maschine der Stufe 2: doppelt so schnell, und sie kann mehr."
+		""
 		"&cWichtig:&r Stufe 2 braucht Strom der Stufe 2. Bau zuerst deine Turbine aus und nimm dann Kabel mit zwei Ringen. Geräte auf einem Sockel brauchen die doppelte Menge."
 		""
 		"&aDanach:&r „Strom der Stufe 2“ (Niederspannung), „Kabel mit zwei Ringen“ (Niederspannung)."
@@ -850,13 +879,9 @@
 		"Du hast eine kleine Insel, einen Baum und einen Steingenerator. Mehr brauchst du nicht."
 		"Aus Bruchstein wird hier alles: erst Kupfer und Eisen, viel später Titan und Iridium. Jedes Erz läuft durch mehrere Maschinen, und jeder zusätzliche Schritt bringt mehr heraus."
 		"Dein Ziel ist die &6Weltmaschine&r. Sie macht dir jeden Rohstoff, den du schon einmal hergestellt hast."
-		"So hilft dir dieses Buch:"
-		"&6Klick auf ein Item&r in einer Aufgabe, dann zeigt JEI sein Rezept. Über jedem Item zeigt Taste &bR&r das Rezept und Taste &bU&r, wofür es gut ist."
-		"Unter jedem Text steht, &awas danach kommt&r. &eGroße Felder&r sind der Hauptweg, kleine runde sind freiwillig."
-		"Sieh eine Maschine an, und oben im Bild steht, &bob sie läuft und was ihr fehlt&r."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
-		"&aDanach:&r „Bruchstein“."
+		"&aDanach:&r „So hilft dir dieses Buch“."
 	]
 	"quest.516A4FC831844AC5.title": "Willkommen"
 	"quest.528C90754464F135.quest_desc": [
@@ -895,6 +920,7 @@
 	"quest.5590B6D707F876A7.quest_desc": [
 		"Die &6Weltmaschine&r besteht aus der Maschine selbst und &dacht Kernen&r. Jeder Kern prüft einen anderen Teil deiner Fabrik."
 		"Alle entstehen in der &bMontagehalle auf Stufe 5&r. In jedem stecken dieselben drei &6Großbauteile&r: 16 Panzersegmente, 8 Großantriebe und 8 Zentralrechner. Dazu kommen ganze Stapel von dem Stoff, für den der Kern steht."
+		""
 		"&6So packst du es an:&r Erst die Großbauteile auf Vorrat bauen lassen, am besten mit einem ME-Requester. Dann mit dem Kern anfangen, dessen Stoff schon im Lager liegt."
 		"Der &bLeitstand&r zählt für dich mit, was noch fehlt."
 		""
@@ -906,6 +932,7 @@
 	"quest.55F30B6CC902ECFD.quest_desc": [
 		"Gebrochenes Erz schmilzt in jedem Ofen. &cRohes Erz nicht&r, das muss später erst durch den Brecher."
 		"Zum Heizen reicht Holzkohle aus deinen Bäumen."
+		""
 		"&6Tipp:&r Aus acht Kupfer und einer Kohle wird das Ei für das &dLebende Werkzeug&r, eine Spitzhacke, die nie kaputtgeht. Es hat sein eigenes Kapitel."
 		""
 		"&aDanach:&r „Hammer und Platten“, „Brunnen“."
@@ -931,6 +958,7 @@
 	"quest.58A410A689A71F85.title": "Woher kommt dein Strom?"
 	"quest.59203666DF69AB01.quest_desc": [
 		"Jede Größe fasst viermal so viel wie die davor. Alte Speicherkomponenten sind nicht verloren, sie stecken als Zutat in der nächsten."
+		""
 		"&6Tipp:&r In der &bZellenwerkbank&r stellst du ein, was in eine Zelle darf. Eine große nur für Bruchstein hält den Rest sauber."
 	]
 	"quest.59203666DF69AB01.title": "Mehr Platz"
@@ -988,6 +1016,7 @@
 	"quest.5F0BF6BDB119892F.title": "Industrieofen"
 	"quest.60C3CE68BEF19EC5.quest_desc": [
 		"Sie ist über 20 Blöcke breit. Such dir einen freien Platz neben deiner Insel und bau dort zuerst einen Boden."
+		""
 		"&6Tipp:&r Leg gleich die dicksten Stromkabel hin, und häng einen großen Flux-Speicher dazwischen."
 		""
 		"&aDanach:&r „Sie läuft“."
@@ -1017,6 +1046,7 @@
 	"quest.624BC3FFA29CBC31.quest_desc": [
 		"Er zeigt dir &balle deine Maschinen&r in einer Liste, die stehenden zuerst, und dazu, was ihnen fehlt. Klick auf eine Zeile, dann leuchtet diese Maschine 20 Sekunden lang mit einem Lichtstrahl über sich."
 		"Unten siehst du, welche Teile dir noch für die Kerne der Weltmaschine fehlen. Strom braucht er nicht."
+		""
 		"&6Tipp:&r Er sieht alles in geladenen Gebieten, egal wo er steht."
 	]
 	"quest.624BC3FFA29CBC31.title": "Leitstand"
@@ -1199,6 +1229,7 @@
 	"quest.7262185C6E6EF16B.title": "Bohrkopf aus Stahl"
 	"quest.73F95564F7E82033.quest_desc": [
 		"Klick mit einem Certusquarz auf das Ladegerät und warte, bis er funkelt. Strom bekommt es über dein &egelbes Kabel&r."
+		""
 		"&6Tipp:&r Ein Itemkabel kann es füllen und leeren, dann lädt es ganze Stapel ohne dich."
 		""
 		"&aDanach:&r „Fluixkristalle“."
@@ -1206,6 +1237,7 @@
 	"quest.73F95564F7E82033.title": "Ladegerät"
 	"quest.747C7404E8706785.quest_desc": [
 		"Die Zelle ist die Festplatte, das Laufwerk hält bis zu zehn davon. Laufwerk ans Kabel setzen, Rechtsklick, Zelle hinein."
+		""
 		"&6Gut zu wissen:&r Eine Zelle fasst höchstens &b63 verschiedene&r Sorten. Viele Sorten brauchen also mehrere kleine Zellen, viele Stück eine große."
 		""
 		"&aDanach:&r „Dein Lager lebt“."
@@ -1227,6 +1259,7 @@
 	"quest.76259652C5910E69.quest_desc": [
 		"Jeder Block kostet ein Futter. &bSchleichen und Rechtsklick in die Luft&r öffnet sein Menü. Klick unten auf ein Metall, dann wandert es in den &6Futterbeutel&r. Daraus frisst es von selbst, das billigste zuerst."
 		"Hungrig arbeitet es nur langsam, kaputt geht es nie."
+		""
 		"&6Tipp:&r Kupfer und Zinn reichen am Anfang völlig. Je besser das Metall, desto länger hält es satt."
 		""
 		"&aDanach:&r „Eigener Kopf“, „Es schaut dir zu“."
@@ -1269,6 +1302,7 @@
 	"quest.7B200E5B5002E641.quest_desc": [
 		"Dieses Ei brütet das einzige Werkzeug aus, das du je brauchst: Spitzhacke, Axt, Schaufel, Hacke und Schwert in einem. Es geht nie kaputt."
 		"Leg &bacht Kupferbarren&r rund um ein Stück Kohle oder Holzkohle."
+		""
 		"&6Tipp:&r Das lohnt sich ganz am Anfang, gleich nach dem ersten Ofen."
 		""
 		"&6Vorher nötig:&r „Der erste Ofen“ (Dampf)."
@@ -1277,6 +1311,7 @@
 	"quest.7B200E5B5002E641.title": "Ein Ei aus Kupfer"
 	"quest.7BAA88D576E93C5D.quest_desc": [
 		"Die braucht der Technikprozessor. Jeder Rohstoffweg holt sie ab &6Stufe 2&r, aber langsam."
+		""
 		"&6Tipp:&r Brich den Brocken, wasch ihn und gib ihn in die Zentrifuge, dann werden aus einem zwei. Mit Salzsäure werden es später drei."
 		""
 		"&aDanach:&r „Deine ersten Prozessoren“, „Teile für Stufe 4“ (Mittelspannung)."
@@ -1334,6 +1369,7 @@
 	"task.48C7F58DDD579F95.title": "Verstanden"
 	"task.4AD264A2018805A7.title": "Drei Rohstoffquellen laufen nebeneinander"
 	"task.4E9356FD974DA5E5.title": "Verstanden"
+	"task.4F17DFB775F2DF21.title": "Verstanden"
 	"task.4F52150C6E383611.title": "Stell einen Tipp-Ableger auf"
 	"task.51C21C231DCB7C1F.title": "Jede große Anlage läuft auf Stufe 5 mit 9 x 9 und Chip"
 	"task.55C09FCC63EBE6ED.title": "Eine Anlage wird automatisch versorgt"

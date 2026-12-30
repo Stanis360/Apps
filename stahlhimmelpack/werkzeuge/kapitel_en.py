@@ -27,11 +27,11 @@ KAPITEL_EN = {
 # 1
 e("willkommen", "Welcome", """You have a small island, a tree and a stone generator. That is all you need.
 Everything here comes from cobblestone: first copper and iron, much later titanium and iridium. Every ore runs through several machines, and every extra step gives you more.
-Your goal is the &6World Machine&r. It makes any material you have produced before.
-How this book helps you:
-&6Click an item&r in a task and JEI shows its recipe. Over any item, press &bR&r for the recipe and &bU&r for what it is used in.
-Below every text you see &awhat comes next&r. &eLarge shapes&r are the main path, small round ones are optional.
-Look at a machine, and the top of your screen says &bwhether it runs and what it is missing&r.""", "Got it")
+Your goal is the &6World Machine&r. It makes any material you have produced before.""", "Got it")
+e("buch", "How this book helps you", """&6Click an item&r in a task and JEI shows its recipe. Over any item in your inventory, press &bR&r for the recipe and &bU&r for what it is used in.
+Below every quest you see &awhat comes next&r. &eSquares&r are the main path, hexagons a big goal. Small round ones are optional.
+Look at a machine: the top of your screen then says &bwhether it runs and what it is missing&r.
+All chapters are on the left. Two of them are about the digital storage &bAE2&r, one about your &dliving pickaxe&r.""", "Got it")
 e("stein", "Cobblestone", """There is a chisel in the emergency chest. You make a wooden pickaxe yourself.
 Mine the cobblestone &bbetween the water and the lava&r. It grows back at once, as often as you like.""")
 e("meissel", "Knock the ore out", """Place cobblestone and right-click it with the &6chisel&r. Crumbs of iron, copper and tin fall out, along with coal, redstone, flint and clay.
