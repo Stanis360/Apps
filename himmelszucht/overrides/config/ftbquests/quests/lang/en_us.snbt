@@ -1895,10 +1895,11 @@
 	"quest.32000BC2BA511223.quest_subtitle": "Grow a little planet and drill into it"
 	"quest.32000BC2BA511223.title": "Mini Planet"
 	"quest.322027FB50527DA3.quest_desc": [
-		"Optional, if you already have an ME network: a Pattern Provider right on the dome is enough. Put patterns in, order in the terminal, and the city builds it. Gearboxes and lenses too."
-		"For standing orders, an export bus brings the materials and an import bus picks up what is finished."
+		"Optional, if you already have an ME network: put a &bpowered ME cable anywhere on the dome&r. You need no storage bus and no patterns. The city and your ME network then share their storage, and the city takes missing materials from there."
+		"In the ME terminal you can order gearboxes, lenses and everything on the order list of the city. &cFor that the network needs a crafting storage&r, the smallest one with 1k is enough."
+		"The icon next to “Expand” in the city menu shows whether the connection works. Food for the pantry still comes by hand or by pipe."
 		""
-		"&6Only turns green after:&r “A Real City” and “Patterns and Commands” (AE2: The Digital Storage)."
+		"&6Only turns green after:&r “Tiny Gearboxes” and “Your First ME Network” (AE2: The Digital Storage)."
 	]
 	"quest.322027FB50527DA3.title": "The City on the Wire"
 	"quest.3220DD71D9BEDBE3.quest_desc": [
@@ -3131,7 +3132,7 @@
 	]
 	"quest.588B02E72C31A4CD.title": "Part 1: The Unique One"
 	"quest.588D6E34EDD5E48F.quest_desc": [
-		"Order them under &bOrders&r and make sure the material doesn't run out. With a Pattern Provider on the dome you can also do it from the ME network."
+		"Order them under &bOrders&r and make sure the material does not run out. With an ME cable on the dome the city takes the material from your ME network, and you can order the hearts in the terminal, too."
 	]
 	"quest.588D6E34EDD5E48F.title": "Sixteen Hearts"
 	"quest.588E987A88D2106D.quest_desc": [

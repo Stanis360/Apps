@@ -31,7 +31,7 @@ def kapitel(Kapitel):
         Die letzte Ausbaustufe der Stadt im Glas. Stell sie dorthin, wo du nachts am liebsten sitzt.
         """, "grossstadt", [("minecraft:cake", 8), 500], "haupt", "stadtimglas:city")
     q("herzen", "Sechzehn Herzen", 13, 3, [("stadtimglas:clockwork_heart", 16)], """
-        Bestell sie unter &bAufträge&r und sorg dafür, dass das Material nicht ausgeht. Mit einem Musterverteiler an der Kuppel geht das auch aus dem ME-Netz.
+        Bestell sie unter &bAufträge&r und sorg dafür, dass das Material nicht ausgeht. Liegt ein ME-Kabel an der Kuppel, holt die Stadt das Material aus dem ME-Netz, und du kannst die Herzen auch im Terminal bestellen.
         """, "metropole", [("stadtimglas:lens", 8), 200], "haupt")
     q("teil_meisterwerk", "Teil 3: Meisterwerk der Stadt", 14, 0.5, ["stadtimglas:masterpiece"], """
         Zwei Millionen Handgriffe, acht Kuchen und ein Netherstern. Leg Stoff ins Lager und schau zu, wie eine ganze Metropole daran baut.

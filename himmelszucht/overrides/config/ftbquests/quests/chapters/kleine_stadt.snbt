@@ -596,7 +596,7 @@
 					id: "022C3A379AB7F56B"
 					item: {
 						count: 1
-						id: "ae2:interface"
+						id: "ae2:fluix_glass_cable"
 					}
 					type: "item"
 				}
@@ -604,15 +604,7 @@
 					id: "0DCEE280DF238825"
 					item: {
 						count: 1
-						id: "ae2:import_bus"
-					}
-					type: "item"
-				}
-				{
-					id: "4A346DD1F5A193BF"
-					item: {
-						count: 1
-						id: "ae2:export_bus"
+						id: "ae2:1k_crafting_storage"
 					}
 					type: "item"
 				}
@@ -643,11 +635,11 @@
 				}
 			]
 			dependencies: [
-				"0255ED41E4A15D5B"
-				"531BA92981D1E0FF"
+				"75792E093BFD466F"
+				"3743AEB2D5AB8F57"
 			]
 			icon: {
-				id: "ae2:interface"
+				id: "ae2:fluix_glass_cable"
 			}
 			optional: true
 		}

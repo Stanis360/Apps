@@ -53,10 +53,11 @@ def kapitel(Kapitel):
         """, "stadt3", [("minecraft:netherite_scrap", 4), 300], "haupt", "minecraft:lantern")
 
     # --- AE2 --------------------------------------------------------------
-    q("stadt_im_netz", "Die Stadt am Draht", 12, 1.5, ["ae2:interface", "ae2:import_bus", "ae2:export_bus"], """
-        Freiwillig, falls du schon ein ME-Netz hast: Ein Musterverteiler direkt an der Kuppel genügt. Muster hinein, im Terminal bestellen, und die Stadt baut es. Auch Getriebe und Linsen.
-        Für Daueraufträge bringt ein Exportbus Material und ein Importbus holt Fertiges ab.
-        """, ["stadt3", "muster"], [("ae2:speed_card", 2), ("ae2:capacity_card", 2), 120], symbol="ae2:interface")
+    q("stadt_im_netz", "Die Stadt am Draht", 12, 1.5, ["ae2:fluix_glass_cable", "ae2:1k_crafting_storage"], """
+        Freiwillig, falls du schon ein ME-Netz hast: Leg ein &bME-Kabel mit Strom an irgendeine Stelle der Kuppel&r. Einen Storage Bus und Muster brauchst du nicht. Stadt und ME-Netz teilen sich dann ihr Lager, und die Stadt holt sich fehlendes Material von dort.
+        Im ME-Terminal bestellst du Getriebe, Linsen und alles, was auf der Auftragsliste der Stadt steht. &cDafür muss ein Crafting Storage im Netz hängen&r, der kleinste mit 1k reicht.
+        Das Zeichen neben „Ausbauen“ im Menü der Stadt zeigt, ob die Verbindung steht. Essen für die Speisekammer kommt weiter von Hand oder per Rohr.
+        """, ["getriebe", "me_netz"], [("ae2:speed_card", 2), ("ae2:capacity_card", 2), 120], symbol="ae2:fluix_glass_cable")
 
     # --- Rohstoffe und Strom wachsen mit -----------------------------------
     k.meilenstein("strom3", "Strom im Überfluss", 12, -2, """

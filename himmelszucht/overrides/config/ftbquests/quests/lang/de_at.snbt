@@ -1895,10 +1895,11 @@
 	"quest.32000BC2BA511223.quest_subtitle": "Züchte einen kleinen Planeten und bohr ihn an"
 	"quest.32000BC2BA511223.title": "Mini-Planet"
 	"quest.322027FB50527DA3.quest_desc": [
-		"Freiwillig, falls du schon ein ME-Netz hast: Ein Musterverteiler direkt an der Kuppel genügt. Muster hinein, im Terminal bestellen, und die Stadt baut es. Auch Getriebe und Linsen."
-		"Für Daueraufträge bringt ein Exportbus Material und ein Importbus holt Fertiges ab."
+		"Freiwillig, falls du schon ein ME-Netz hast: Leg ein &bME-Kabel mit Strom an irgendeine Stelle der Kuppel&r. Einen Storage Bus und Muster brauchst du nicht. Stadt und ME-Netz teilen sich dann ihr Lager, und die Stadt holt sich fehlendes Material von dort."
+		"Im ME-Terminal bestellst du Getriebe, Linsen und alles, was auf der Auftragsliste der Stadt steht. &cDafür muss ein Crafting Storage im Netz hängen&r, der kleinste mit 1k reicht."
+		"Das Zeichen neben „Ausbauen“ im Menü der Stadt zeigt, ob die Verbindung steht. Essen für die Speisekammer kommt weiter von Hand oder per Rohr."
 		""
-		"&6Wird erst grün nach:&r „Eine richtige Stadt“ und „Muster und Befehle“ (AE2: Das digitale Lager)."
+		"&6Wird erst grün nach:&r „Winzgetriebe“ und „Dein erstes ME-Netz“ (AE2: Das digitale Lager)."
 	]
 	"quest.322027FB50527DA3.title": "Die Stadt am Draht"
 	"quest.3220DD71D9BEDBE3.quest_desc": [
@@ -3131,7 +3132,7 @@
 	]
 	"quest.588B02E72C31A4CD.title": "Teil 1: Das Einzigartige"
 	"quest.588D6E34EDD5E48F.quest_desc": [
-		"Bestell sie unter &bAufträge&r und sorg dafür, dass das Material nicht ausgeht. Mit einem Musterverteiler an der Kuppel geht das auch aus dem ME-Netz."
+		"Bestell sie unter &bAufträge&r und sorg dafür, dass das Material nicht ausgeht. Liegt ein ME-Kabel an der Kuppel, holt die Stadt das Material aus dem ME-Netz, und du kannst die Herzen auch im Terminal bestellen."
 	]
 	"quest.588D6E34EDD5E48F.title": "Sechzehn Herzen"
 	"quest.588E987A88D2106D.quest_desc": [
