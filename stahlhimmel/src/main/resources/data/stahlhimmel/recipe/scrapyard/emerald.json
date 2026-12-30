@@ -1,7 +1,7 @@
 {
  "type": "stahlhimmel:process",
  "machine": "scrapyard",
- "time": 640,
+ "time": 960,
  "tier": 3,
  "results": [
   {

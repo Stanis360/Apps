@@ -6,6 +6,8 @@ import io.github.stanis360.stahlhimmel.cable.CableAction;
 import io.github.stanis360.stahlhimmel.cable.CableState;
 import io.github.stanis360.stahlhimmel.cable.Lines;
 import io.github.stanis360.stahlhimmel.data.Recipes;
+import io.github.stanis360.stahlhimmel.item.FlightBelt;
+import io.github.stanis360.stahlhimmel.menu.Overview;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.level.block.Block;
@@ -33,7 +35,8 @@ public final class Stahlhimmel {
         modBus.addListener(Stahlhimmel::capabilities);
         modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
                 .playToServer(CableAction.TYPE, CableAction.CODEC, CableAction::handle)
-                .playToClient(CableState.TYPE, CableState.CODEC, CableState::handle));
+                .playToClient(CableState.TYPE, CableState.CODEC, CableState::handle)
+                .playToClient(Overview.TYPE, Overview.CODEC, Overview::handle));
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> Lines.tick(event.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
             Lines.stop();
@@ -41,6 +44,7 @@ public final class Stahlhimmel {
             Machine.clear();
         });
         NeoForge.EVENT_BUS.addListener(Plant::click);
+        NeoForge.EVENT_BUS.addListener(FlightBelt::tick);
         NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> Recipes.clear());
     }
 

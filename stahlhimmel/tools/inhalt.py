@@ -7,6 +7,14 @@ M = "stahlhimmel:"
 STUFEN = {1: ("Dampf", "Steam"), 2: ("Niederspannung", "Low Voltage"), 3: ("Mittelspannung", "Medium Voltage"),
           4: ("Hochspannung", "High Voltage"), 5: ("Höchstspannung", "Extreme Voltage")}
 
+# Ab welcher Stufe es eine Maschine gibt, und welche Maschinen die Rezepte einer anderen mit erledigen
+STUFE_AB = {"centrifuge": 2, "magnet": 2, "roller": 2, "wire_drawer": 2, "assembler": 2, "acid_bath": 3, "electrolyzer": 3, "grand_crusher": 3, "acid_plant": 3, "electrolysis_hall": 3,
+            "washing_plant": 3, "separation_hall": 3, "arc_furnace": 4, "processor_factory": 4, "circuit_factory": 4, "plate_works": 4, "wire_works": 4, "assembly_hall": 4,
+            "world_machine": 5, "star_core": 5}
+KANN = {"crusher": ["crusher", "grand_crusher"], "washer": ["washer", "washing_plant"], "centrifuge": ["centrifuge", "separation_hall"], "magnet": ["magnet", "separation_hall"],
+        "acid_bath": ["acid_bath", "acid_plant"], "electrolyzer": ["electrolyzer", "electrolysis_hall"], "furnace": ["furnace", "arc_furnace"], "roller": ["roller", "plate_works"],
+        "wire_drawer": ["wire_drawer", "wire_works"], "assembler": ["assembler", "assembly_hall"]}
+
 # --- Metalle: Name, Farbe von dunkel nach hell, Stufe ------------------------
 
 METALLE = {
@@ -137,6 +145,17 @@ KERNE = {"furnace": ("Glutkern", "Ember Core", "#ffb14e"), "copper": ("Leiterker
 for n, (de, en, f) in KERNE.items():
     neu(f"core_{n}", de, en, "core", f, "EPIC", ("Einer von acht Kernen für die Weltmaschine", "One of eight cores for the World Machine"), True)
 
+neu("armor_segment", "Panzersegment", "Armor Segment", "casing", STUFENFARBE[5], "EPIC", ("Großbauteil für die Kerne der Weltmaschine", "Large part for the cores of the World Machine"))
+neu("great_drive", "Großantrieb", "Great Drive", "motor", ["#5c3a04", "#c07c14", "#ffc94a", "#fff0a0", "#ffffff"], "EPIC", ("Großbauteil für die Kerne der Weltmaschine", "Large part for the cores of the World Machine"))
+neu("mainframe", "Zentralrechner", "Mainframe", "board", ["#0c1c50", "#1c3c94", "#3464d0", "#6c98f0", "#e0b44c"], "EPIC", ("Großbauteil für die Kerne der Weltmaschine", "Large part for the cores of the World Machine"))
+neu("flight_belt", "Fluggurt", "Flight Belt", "belt", STUFENFARBE[3], "RARE", ("Lass ihn im Inventar, dann kannst du fliegen: zweimal springen", "Keep it in your inventory and you can fly: jump twice"), True)
+neu("world_shard", "Weltsplitter", "World Shard", "shard", ["#5c3a04", "#c07c14", "#ffc94a", "#fff0a0", "#ffffff"], "EPIC", ("Kommt aus der laufenden Weltmaschine. Wähl ihn dort im Menü", "Comes from the running World Machine. Pick it in its menu"))
+neu("world_chip", "Weltchip", "World Chip", "circuit", ["#5c3a04", "#c07c14", "#ffc94a", "#fff0a0", "#ffffff"], "EPIC", ("Rechtsklick auf eine Maschine: Sie arbeitet für immer viermal so schnell, ohne mehr Strom", "Right-click a machine: it works four times as fast forever, without extra power"))
+# Nur zum Bauen und Anschauen: Name -> (deutsch, englisch)
+DEKO = {"belt": ("Förderband", "Conveyor Belt"), "chimney": ("Schornstein", "Chimney"), "grating": ("Gitterrost", "Grating"), "hazard": ("Warnstreifen", "Hazard Stripes"),
+        "factory_brick": ("Fabrikziegel", "Factory Bricks"), "factory_floor": ("Hallenboden", "Hall Floor"), "factory_glass": ("Hallenfenster", "Hall Window"), "vent": ("Lüftung", "Vent"),
+        "rusty_plate": ("Rostige Platte", "Rusty Plate"), "warning_lamp": ("Warnleuchte", "Warning Light"), "girder": ("Stahlträger", "Steel Girder")}
+
 # --- Rezepte ------------------------------------------------------------------
 REZEPTE = {}
 WERK = {}
@@ -233,7 +252,6 @@ mach("furnace", "silicon", [("minecraft:quartz", 1), ("minecraft:coal", 1)], [(f
 STUFE_METALL = {**{n: v[3] for n, v in METALLE.items()}, "bronze": 1, "steel": 2, "stainless": 3, "hardmetal": 4}
 for n, st in STUFE_METALL.items():
     mach("roller", n, [(tag(n, "ingot"), 1)], [(item(n, "plate"), 1)], 100, max(2, st))
-    mach("plate_works", f"{n}_plate", [(tag(n, "ingot"), 1)], [(item(n, "plate"), 1)], 100, max(4, st))
     if n in METALLE:
         mach("plate_works", f"{n}_dust", [(tag(n, "dust"), 1)], [(item(n, "plate"), 1)], 160, max(4, st))
 for n in DRAHT:
@@ -257,27 +275,27 @@ RED = "#c:dusts/redstone"
 mach("assembler", "board", [("#minecraft:planks", 1), (tag("copper", "plate"), 1)], [B("board", 2)], 80, 2)
 mach("assembler", "circuit_1", [B("board"), (tag("copper", "wire"), 2), (RED, 1)], [B("circuit_1", 2)], 100, 2)
 mach("assembler", "circuit_2", [B("circuit_1"), (tag("tin", "wire"), 2), (RED, 2)], [B("circuit_2")], 120, 2)
-mach("assembler", "circuit_3", [B("circuit_2", 2), (tag("gold", "wire"), 4), B("silicon", 2), ("minecraft:quartz", 1)], [B("circuit_3")], 200, 2)
-mach("assembler", "circuit_4", [B("circuit_3", 2), (tag("nickel", "wire"), 4), B("silicon", 4), B("plastic", 2), ("minecraft:diamond", 1)], [B("circuit_4")], 300, 3, [(SALZSAEURE, 250)])
-mach("assembler", "circuit_5", [B("circuit_4", 2), (tag("titanium", "wire"), 4), (tag("tungsten", "wire"), 4), B("plastic", 4), ("minecraft:emerald", 1)], [B("circuit_5")], 400, 4, [(KOENIGSWASSER, 250)])
+mach("assembler", "circuit_3", [B("circuit_2", 3), (tag("gold", "wire"), 8), B("silicon", 4), ("minecraft:quartz", 2)], [B("circuit_3")], 200, 2)
+mach("assembler", "circuit_4", [B("circuit_3", 3), (tag("nickel", "wire"), 16), B("silicon", 16), B("plastic", 8), ("minecraft:diamond", 2)], [B("circuit_4")], 300, 3, [(SALZSAEURE, 250)])
+mach("assembler", "circuit_5", [B("circuit_4", 3), (tag("titanium", "wire"), 24), (tag("tungsten", "wire"), 24), B("plastic", 16), ("minecraft:emerald", 4)], [B("circuit_5")], 400, 4, [(KOENIGSWASSER, 250)])
 mach("assembler", "motor_1", [(tag("iron", "plate"), 1), (tag("copper", "wire"), 2), (RED, 1)], [B("motor_1")], 100, 2)
 mach("assembler", "motor_2", [B("motor_1"), (tag("bronze", "gear"), 1), (tag("copper", "wire"), 4)], [B("motor_2")], 120, 2)
-mach("assembler", "motor_3", [B("motor_2", 2), (tag("steel", "gear"), 2), (tag("gold", "wire"), 4)], [B("motor_3")], 200, 2)
-mach("assembler", "motor_4", [B("motor_3", 2), (tag("stainless", "gear"), 2), (tag("nickel", "wire"), 4)], [B("motor_4")], 300, 3)
-mach("assembler", "motor_5", [B("motor_4", 2), (tag("hardmetal", "gear"), 2), (tag("titanium", "wire"), 4)], [B("motor_5")], 400, 4)
+mach("assembler", "motor_3", [B("motor_2", 2), (tag("steel", "gear"), 4), (tag("gold", "wire"), 8)], [B("motor_3")], 200, 2)
+mach("assembler", "motor_4", [B("motor_3", 3), (tag("stainless", "gear"), 6), (tag("nickel", "wire"), 16)], [B("motor_4")], 300, 3)
+mach("assembler", "motor_5", [B("motor_4", 3), (tag("hardmetal", "gear"), 6), (tag("titanium", "wire"), 32)], [B("motor_5")], 400, 4)
 mach("assembler", "casing_2", [B("casing_1"), (tag("bronze", "plate"), 4)], [B("casing_2")], 120, 2)
-mach("assembler", "casing_3", [B("casing_2"), (tag("steel", "plate"), 6), (tag("gold", "plate"), 1)], [B("casing_3")], 200, 2)
-mach("assembler", "casing_4", [B("casing_3"), (tag("stainless", "plate"), 6), B("plastic", 2)], [B("casing_4")], 300, 3)
-mach("assembler", "casing_5", [B("casing_4"), (tag("titanium", "plate"), 6), (tag("hardmetal", "plate"), 4)], [B("casing_5")], 400, 4)
+mach("assembler", "casing_3", [B("casing_2"), (tag("steel", "plate"), 12), (tag("gold", "plate"), 2)], [B("casing_3")], 200, 2)
+mach("assembler", "casing_4", [B("casing_3", 2), (tag("stainless", "plate"), 24), B("plastic", 8)], [B("casing_4")], 300, 3)
+mach("assembler", "casing_5", [B("casing_4", 2), (tag("titanium", "plate"), 32), (tag("hardmetal", "plate"), 24)], [B("casing_5")], 400, 4)
 mach("assembler", "drill_head_3", [B("drill_head_2"), (tag("steel", "plate"), 6), (tag("gold", "ingot"), 2)], [B("drill_head_3")], 300, 2)
 mach("assembler", "drill_head_4", [B("drill_head_3"), (tag("stainless", "plate"), 6), ("minecraft:diamond", 4)], [B("drill_head_4")], 400, 3)
 mach("assembler", "drill_head_5", [B("drill_head_4"), (tag("hardmetal", "plate"), 6), ("minecraft:emerald", 4)], [B("drill_head_5")], 600, 4)
 
 # Schaltkreisfabrik: dieselben Schaltkreise mit weniger Zwischenschritten
 mach("circuit_factory", "circuit_2", [B("board"), (tag("copper", "ingot"), 1), (tag("tin", "ingot"), 1), (RED, 2)], [B("circuit_2", 2)], 120, 4)
-mach("circuit_factory", "circuit_3", [B("board"), (tag("gold", "ingot"), 1), B("silicon", 2), (RED, 4)], [B("circuit_3")], 160, 4)
-mach("circuit_factory", "circuit_4", [B("board", 2), (tag("nickel", "ingot"), 1), B("silicon", 4), B("plastic", 2), ("minecraft:diamond", 1)], [B("circuit_4")], 240, 4, [(SALZSAEURE, 250)])
-mach("circuit_factory", "circuit_5", [B("board", 4), (tag("titanium", "ingot"), 2), (tag("tungsten", "ingot"), 2), B("silicon", 8), B("plastic", 4), ("minecraft:emerald", 1)], [B("circuit_5")], 320, 5, [(KOENIGSWASSER, 250)])
+mach("circuit_factory", "circuit_3", [B("board"), (tag("gold", "ingot"), 3), B("silicon", 4), (RED, 4)], [B("circuit_3")], 160, 4)
+mach("circuit_factory", "circuit_4", [B("board", 2), (tag("nickel", "ingot"), 6), (tag("gold", "ingot"), 4), B("silicon", 16), B("plastic", 6), ("minecraft:diamond", 1)], [B("circuit_4")], 240, 4, [(SALZSAEURE, 250)])
+mach("circuit_factory", "circuit_5", [B("board", 4), (tag("titanium", "ingot"), 10), (tag("tungsten", "ingot"), 10), (tag("nickel", "ingot"), 8), B("silicon", 32), B("plastic", 16), ("minecraft:emerald", 2)], [B("circuit_5")], 320, 5, [(KOENIGSWASSER, 250)])
 
 # Kabel
 KABEL = {"power": {1: ["copper"], 2: ["copper", "tin"], 3: ["gold", "tin"], 4: ["nickel", "chromium"], 5: ["titanium", "tungsten"]}}
@@ -290,15 +308,24 @@ for t, metall in HUELLE.items():
     mach("assembler", f"item_cable_{t}", [(tag(metall, "plate"), 2), ("minecraft:redstone", 2), (tag("copper", "ingot"), 1)], [B(f"item_cable_{t}", 8)], 100, st)
     mach("assembler", f"fluid_cable_{t}", [(tag(metall, "plate"), 2), ("#c:glass_blocks", 2), ("minecraft:lapis_lazuli", 1)], [B(f"fluid_cable_{t}", 8)], 100, st)
 
-# Kerne der Weltmaschine
-mach("assembler", "core_furnace", [B("casing_5"), (tag("steel", "block"), 16), (tag("bronze", "block"), 16), ("minecraft:magma_block", 16), ("minecraft:coal_block", 16)], [B("core_furnace")], 1200, 5)
-mach("assembler", "core_copper", [B("casing_5"), (tag("copper", "block"), 32), (tag("tin", "block"), 16), (tag("gold", "block"), 16), (tag("copper", "wire"), 64)], [B("core_copper")], 1200, 5)
-mach("assembler", "core_power", [B("casing_5"), B("motor_5", 8), B("power_cable_5", 32), ("minecraft:redstone_block", 32), ("minecraft:glowstone", 32)], [B("core_power")], 1200, 5)
-mach("assembler", "core_acid", [B("casing_5"), B("plastic", 64), (tag("chromium", "block"), 8), (tag("nickel", "block"), 8), B("sulfur", 64)], [B("core_acid")], 1200, 5, [(KOENIGSWASSER, 16000)])
-mach("assembler", "core_circuit", [B("casing_5"), B("circuit_5", 16), B("circuit_4", 32), B("silicon", 64), ("minecraft:quartz_block", 32)], [B("core_circuit")], 1200, 5)
-mach("assembler", "core_titanium", [B("casing_5"), (tag("titanium", "block"), 16), (tag("titanium", "gear"), 16), (tag("titanium", "wire"), 64), (tag("stainless", "block"), 16)], [B("core_titanium")], 1200, 5)
-mach("assembler", "core_tungsten", [B("casing_5"), (tag("tungsten", "block"), 16), (tag("hardmetal", "block"), 16), (tag("tungsten", "wire"), 64), ("minecraft:diamond_block", 8)], [B("core_tungsten")], 1200, 5)
-mach("assembler", "core_iridium", [B("casing_5"), (tag("iridium", "block"), 8), (tag("iridium", "plate"), 32), (tag("iridium", "wire"), 64), ("minecraft:emerald_block", 8), ("minecraft:netherite_ingot", 4)], [B("core_iridium")], 1200, 5)
+# Kerne der Weltmaschine. Jeder braucht dieselben drei Großbauteile und dazu Unmengen von dem, wofür er steht.
+mach("assembly_hall", "armor_segment", [B("casing_5"), (tag("titanium", "block"), 8), (tag("stainless", "block"), 16), (tag("hardmetal", "block"), 4), (tag("iridium", "plate"), 12)], [B("armor_segment")], 600, 5)
+mach("assembly_hall", "great_drive", [B("motor_5", 4), (tag("titanium", "gear"), 16), (tag("steel", "block"), 32), (tag("copper", "block"), 16)], [B("great_drive")], 600, 5)
+mach("assembly_hall", "mainframe", [B("circuit_5", 8), B("circuit_4", 16), B("silicon", 64), (tag("gold", "block"), 8)], [B("mainframe")], 600, 5)
+GROSS = [B("armor_segment", 16), B("great_drive", 8), B("mainframe", 8)]
+mach("assembly_hall", "core_furnace", GROSS + [(tag("steel", "block"), 64), (tag("stainless", "block"), 64), ("minecraft:magma_block", 64), ("minecraft:coal_block", 64)], [B("core_furnace")], 1200, 5)
+mach("assembly_hall", "core_copper", GROSS + [(tag("copper", "block"), 64), (tag("tin", "block"), 64), (tag("gold", "block"), 64), (tag("bronze", "block"), 64)], [B("core_copper")], 1200, 5)
+mach("assembly_hall", "core_power", GROSS + [B("motor_5", 32), B("power_cable_5", 64), ("minecraft:redstone_block", 64), ("minecraft:glowstone", 64)], [B("core_power")], 1200, 5)
+mach("assembly_hall", "core_acid", GROSS + [B("plastic", 64), (tag("chromium", "block"), 64), (tag("nickel", "block"), 64), B("sulfur", 64)], [B("core_acid")], 1200, 5, [(KOENIGSWASSER, 16000)])
+mach("assembly_hall", "core_circuit", GROSS + [B("circuit_5", 64), B("circuit_4", 64), B("silicon", 64), ("minecraft:quartz_block", 64)], [B("core_circuit")], 1200, 5)
+mach("assembly_hall", "core_titanium", GROSS + [(tag("titanium", "block"), 64), (tag("titanium", "gear"), 64), (tag("titanium", "wire"), 64), (tag("stainless", "block"), 64)], [B("core_titanium")], 1200, 5)
+mach("assembly_hall", "core_tungsten", GROSS + [(tag("tungsten", "block"), 64), (tag("hardmetal", "block"), 64), (tag("tungsten", "wire"), 64), ("minecraft:diamond_block", 16)], [B("core_tungsten")], 1200, 5)
+mach("assembly_hall", "core_iridium", GROSS + [(tag("iridium", "block"), 64), (tag("iridium", "plate"), 64), (tag("iridium", "wire"), 64), ("minecraft:emerald_block", 16), ("minecraft:netherite_ingot", 16)], [B("core_iridium")], 1200, 5)
+
+# Nach dem Ende
+mach("assembler", "world_chip", [B("world_shard", 4), B("circuit_5", 4), (tag("iridium", "plate"), 4)], [B("world_chip")], 600, 5)
+mach("assembly_hall", "star_core", [B("world_shard", 32), B("casing_5", 4), (tag("hardmetal", "block"), 8), (tag("iridium", "block"), 4), ("minecraft:netherite_ingot", 4)], [B("star_core")], 2400, 5)
+mach("assembler", "flight_belt", [B("motor_3", 4), B("circuit_3", 4), (tag("stainless", "plate"), 8), ("minecraft:string", 16), (tag("gold", "plate"), 4)], [B("flight_belt")], 600, 3)
 
 # AE2: Prozessoren in Mengen, dazu das, was es auf einer Insel nicht gibt
 SI = "#c:silicon"
@@ -320,7 +347,7 @@ for st, liste in BOHREN.items():
     for n in liste:
         metall = n in METALLE
         ae = n in AE2
-        zeit = {"diamond": 400, "emerald": 400, "iridium": 400}.get(n, 200)
+        zeit = {"diamond": 400, "emerald": 600, "iridium": 800}.get(n, {3: 300, 4: 400}.get(st, 200))
         mach("drill", n, [("#c:cobblestones/normal", 4)], [(item(n, "raw") if metall else f(f"{n}_chunk"), 1)], zeit, st, werkzeug=f(f"drill_head_{st}"), ae2=ae)
         mach("scrapyard", n, [], [(item(n, "crushed") if metall else f(f"crushed_{n}"), 1)], zeit * 8 // 5, st, ae2=ae)
         ziel = (item(n, "washed"), 1) if metall and st < 3 else (item(n, "concentrate"), 1) if n == "chromium" else (item(n, "salt"), 1) if metall else (MINERALIEN[n][4], 1)
@@ -410,4 +437,22 @@ bank("arc_furnace", ["HBH", "MCM", "4B4"], {"H": tag("stainless", "block"), "B":
 bank("processor_factory", ["PBP", "MCM", "4B4"], {"P": f("plastic"), "B": f("assembler"), "M": f("motor_4"), "C": f("casing_4"), "4": f("circuit_4")})
 bank("circuit_factory", ["DBD", "MCM", "4B4"], {"D": "minecraft:diamond", "B": f("assembler"), "M": f("motor_4"), "C": f("casing_4"), "4": f("circuit_4")})
 bank("plate_works", ["ZBZ", "MCM", "4B4"], {"Z": tag("stainless", "gear"), "B": f("roller"), "M": f("motor_4"), "C": f("casing_4"), "4": f("circuit_4")})
+bank("washing_plant", ["GBG", "MCM", "3B3"], {"G": GLAS, "B": f("washer"), "M": f("motor_3"), "C": f("casing_3"), "3": f("circuit_3")})
+bank("separation_hall", ["ZBZ", "MCM", "3A3"], {"Z": tag("steel", "gear"), "B": f("centrifuge"), "A": f("magnet"), "M": f("motor_3"), "C": f("casing_3"), "3": f("circuit_3")})
+bank("wire_works", ["KBK", "MCM", "4B4"], {"K": tag("gold", "block"), "B": f("wire_drawer"), "M": f("motor_4"), "C": f("casing_4"), "4": f("circuit_4")})
+bank("assembly_hall", ["ZBZ", "MCM", "4B4"], {"Z": tag("stainless", "plate"), "B": f("assembler"), "M": f("motor_4"), "C": f("casing_4"), "4": f("circuit_4")})
+bank("control_room", ["GGG", "2C2", "RPR"], {"G": GLAS, "2": f("circuit_2"), "C": f("casing_2"), "R": RED, "P": tag("copper", "plate")})
+
+# Deko, in Mengen und aus frühen Stoffen
+bank("belt", ["RRR", "PIP"], {"R": "minecraft:clay_ball", "P": tag("iron", "plate"), "I": tag("iron", "ingot")}, zahl=16)
+bank("factory_brick", ["BCB", "CSC", "BCB"], {"B": COB, "C": "minecraft:clay_ball", "S": "#c:stones"}, zahl=16)
+bank("chimney", ["B B", "B B", "B B"], {"B": f("factory_brick")}, zahl=6)
+bank("grating", ["PIP", "I I", "PIP"], {"P": tag("iron", "plate"), "I": tag("iron", "ingot")}, zahl=32)
+bank("factory_floor", ["SPS", "P P", "SPS"], {"P": tag("iron", "plate"), "S": "#c:stones"}, zahl=32)
+bank("factory_glass", ["GPG", "PGP", "GPG"], {"P": tag("iron", "plate"), "G": GLAS}, zahl=16)
+bank("girder", ["PPP", " I ", "PPP"], {"P": tag("iron", "plate"), "I": tag("iron", "ingot")}, zahl=24)
+misch("hazard", [f("factory_floor")] * 4 + [tag("gold", "ingot"), "minecraft:coal"], f("hazard"), 4)
+misch("vent", [f("factory_floor")] * 4 + [f("grating")], f("vent"), 4)
+misch("rusty_plate", [f("factory_floor")] * 4 + [tag("copper", "ingot")], f("rusty_plate"), 4)
+misch("warning_lamp", [f("factory_floor"), "minecraft:redstone", "#c:glass_blocks"], f("warning_lamp"), 2)
 bank("world_machine", ["5I5", "MCM", "5W5"], {"5": f("circuit_5"), "I": tag("iridium", "block"), "M": f("motor_5"), "C": f("casing_5"), "W": tag("hardmetal", "block")})

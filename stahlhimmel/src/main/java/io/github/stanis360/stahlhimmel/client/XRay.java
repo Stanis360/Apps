@@ -29,7 +29,16 @@ import org.joml.Matrix4f;
 final class XRay {
     private static final double RANGE = 24;
 
+    private static BlockPos marked;
+    private static long until;
+
     private XRay() {}
+
+    /** Lässt eine Maschine eine Weile durch alle Wände leuchten, damit man sie findet. */
+    static void mark(BlockPos pos) {
+        marked = pos;
+        until = System.currentTimeMillis() + 20_000;
+    }
 
     private static boolean shows(ItemStack stack) {
         return stack.is(ModContent.WRENCHES) || stack.getItem() instanceof CableItem;
@@ -41,13 +50,20 @@ final class XRay {
             return;
         }
         LocalPlayer player = Minecraft.getInstance().player;
-        if (player == null || CableBlockEntity.SEEN.isEmpty() || !shows(player.getMainHandItem()) && !shows(player.getOffhandItem())) {
+        boolean cables = player != null && (shows(player.getMainHandItem()) || shows(player.getOffhandItem()));
+        boolean mark = marked != null && System.currentTimeMillis() < until;
+        if (player == null || !cables && !mark) {
             return;
         }
         Vec3 eye = event.getCamera().getPosition();
         Matrix4f view = event.getModelViewMatrix();
         BufferBuilder out = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-        for (CableBlockEntity pipe : CableBlockEntity.SEEN) {
+        if (mark) {
+            Matrix4f at = new Matrix4f(view).translate((float) (marked.getX() - eye.x), (float) (marked.getY() - eye.y), (float) (marked.getZ() - eye.z)).scale(1 / 16f);
+            int alpha = 110 + (int) (70 * Math.sin(System.currentTimeMillis() / 200.0));
+            box(out, at, new Box(-1, -1, -1, 17, 17, 17, Part.BODY, 0, Direction.UP, null, 0, 0), 0xFFB347, alpha);
+        }
+        for (CableBlockEntity pipe : cables ? CableBlockEntity.SEEN : java.util.Set.<CableBlockEntity>of()) {
             BlockPos pos = pipe.getBlockPos();
             double far = Math.sqrt(pos.distToCenterSqr(eye));
             if (pipe.cover() == null || far > RANGE || pipe.getLevel() != player.level()) {

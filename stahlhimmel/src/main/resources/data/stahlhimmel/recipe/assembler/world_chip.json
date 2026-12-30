@@ -1,0 +1,26 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 600,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:world_shard",
+   "count": 4
+  },
+  {
+   "item": "stahlhimmel:circuit_5",
+   "count": 4
+  },
+  {
+   "tag": "c:plates/iridium",
+   "count": 4
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:world_chip",
+   "count": 1
+  }
+ ]
+}

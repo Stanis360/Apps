@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/washing_plant"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/washing_plant",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/washing_plant",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/washing_plant",
+   "y": 270
+  }
+ }
+}

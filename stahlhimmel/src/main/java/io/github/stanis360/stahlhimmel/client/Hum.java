@@ -38,9 +38,9 @@ final class Hum {
 
         static Type of(Kind kind) {
             return switch (kind) {
-                case WELL -> null;
+                case WELL, CONTROL_ROOM -> null;
                 case WORLD_MACHINE -> GIANT;
-                case STEAM_TURBINE, GAS_ENGINE, HEAT_RECOVERY -> POWER;
+                case STEAM_TURBINE, GAS_ENGINE, HEAT_RECOVERY, STAR_CORE -> POWER;
                 case DRILL, SCRAPYARD, BRINE_BASIN -> PLANT;
                 default -> kind.isPlant() ? PLANT : SMALL;
             };

@@ -6,23 +6,23 @@
  "items": [
   {
    "item": "stahlhimmel:circuit_3",
-   "count": 2
+   "count": 3
   },
   {
    "tag": "c:wires/nickel",
-   "count": 4
+   "count": 16
   },
   {
    "item": "stahlhimmel:silicon",
-   "count": 4
+   "count": 16
   },
   {
    "item": "stahlhimmel:plastic",
-   "count": 2
+   "count": 8
   },
   {
    "item": "minecraft:diamond",
-   "count": 1
+   "count": 2
   }
  ],
  "fluids": [

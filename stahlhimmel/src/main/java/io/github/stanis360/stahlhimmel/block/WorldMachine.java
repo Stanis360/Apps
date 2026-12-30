@@ -5,6 +5,7 @@ import io.github.stanis360.stahlhimmel.Kind;
 import io.github.stanis360.stahlhimmel.ModContent;
 import io.github.stanis360.stahlhimmel.data.Ledger;
 import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,6 +23,9 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class WorldMachine extends Machine {
     /** Strom je Item. */
     private static final int PER_ITEM = 2000;
+    /** Ein Weltsplitter steckt voller Strom. */
+    private static final int PER_SHARD = 100_000_000;
+    private static final String SHARD = "stahlhimmel:world_shard";
     private long charged;
     private List<String> made = List.of();
 
@@ -44,7 +48,7 @@ public final class WorldMachine extends Machine {
     }
 
     @Override
-    protected Status work() {
+    protected void beforeWork() {
         if (level.getGameTime() % 100 == 0 && level.getServer() != null) {
             List<String> now = List.copyOf(Ledger.of(level.getServer()).made());
             if (!now.equals(made)) {
@@ -52,6 +56,10 @@ public final class WorldMachine extends Machine {
                 changed();
             }
         }
+    }
+
+    @Override
+    protected Status work() {
         for (int slot = 0; slot < kind.inputs; slot++) {
             if (items.getStackInSlot(slot).isEmpty()) {
                 needed = 1;
@@ -74,23 +82,29 @@ public final class WorldMachine extends Machine {
             return Status.CHARGING;
         }
         List<Option> options = options();
-        if (options.isEmpty()) {
+        if (!hasChosen()) {
             return Status.NEED;
         }
-        int count = Math.min(64, energy.stored / PER_ITEM);
+        Option chosen = options.get(choice());
+        int price = price(chosen.id());
+        int count = Math.min(64, energy.stored / price);
         if (count == 0) {
             return noPower();
         }
-        flow = energy.take(count * PER_ITEM, false);
-        produce(List.of(options.get(choice()).icon().copyWithCount(count)));
+        flow = energy.take(count * price, false);
+        produce(List.of(chosen.icon().copyWithCount(count)));
         return Status.RUNNING;
+    }
+
+    private static int price(String id) {
+        return id.equals(SHARD) ? PER_SHARD : PER_ITEM;
     }
 
     @Override
     public List<Option> options() {
-        return !isOpen() ? List.of() : made.stream().map(ResourceLocation::parse).filter(BuiltInRegistries.ITEM::containsKey).map(id -> {
+        return !isOpen() ? List.of() : Stream.concat(Stream.of(SHARD), made.stream()).map(ResourceLocation::parse).filter(BuiltInRegistries.ITEM::containsKey).map(id -> {
             ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(id));
-            return new Option(id.toString(), stack, stack.getHoverName(), Component.translatable("option.stahlhimmel.world"), 5);
+            return new Option(id.toString(), stack, stack.getHoverName(), Component.translatable("option.stahlhimmel.world", String.format("%,d", price(id.toString()))), 5);
         }).toList();
     }
 
@@ -98,7 +112,7 @@ public final class WorldMachine extends Machine {
     public Component detail() {
         if (isOpen()) {
             List<Option> options = options();
-            return options.isEmpty() ? Component.empty() : options.get(choice()).name();
+            return !hasChosen() ? Component.empty() : options.get(choice()).name();
         }
         return charged == 0 ? Component.empty() : Component.translatable("detail.stahlhimmel.charge", String.format("%.1f", charged * 100.0 / Config.startEnergy()));
     }

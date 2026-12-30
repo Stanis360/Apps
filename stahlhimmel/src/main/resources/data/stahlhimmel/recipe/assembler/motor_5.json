@@ -6,15 +6,15 @@
  "items": [
   {
    "item": "stahlhimmel:motor_4",
-   "count": 2
+   "count": 3
   },
   {
    "tag": "c:gears/hardmetal",
-   "count": 2
+   "count": 6
   },
   {
    "tag": "c:wires/titanium",
-   "count": 4
+   "count": 32
   }
  ],
  "results": [

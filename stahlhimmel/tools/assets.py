@@ -11,13 +11,13 @@ from pathlib import Path
 from PIL import Image
 
 import inhalt
-from inhalt import BLOECKE, GEGENSTAENDE, LEGIERUNGEN, METALLE, MINERALIEN, REZEPTE, VANILLA, WERK, item
+from inhalt import BLOECKE, DEKO, GEGENSTAENDE, LEGIERUNGEN, METALLE, MINERALIEN, REZEPTE, VANILLA, WERK, item
 from texte import MASCHINEN, TEXTE
 
 WURZEL = Path(__file__).parent.parent / "src/main/resources"
 A = WURZEL / "assets/stahlhimmel"
 D = WURZEL / "data"
-KLEIN = ["crusher", "washer", "furnace", "centrifuge", "magnet", "roller", "wire_drawer", "assembler", "acid_bath", "electrolyzer", "well"]
+KLEIN = ["crusher", "washer", "furnace", "centrifuge", "magnet", "roller", "wire_drawer", "assembler", "acid_bath", "electrolyzer", "well", "control_room"]
 KUERZEL = "stahlhimmel:"
 zufall = random.Random(7)
 
@@ -80,6 +80,8 @@ EXTRA = {
     "head": (["", "....0000000", "...0ststst 10".replace(" ", ""), "...0kkkkkkk0", "....0uuuuu0", "..000000000000", "..033332222110", "...0322221110", "...0033321110", "....022221110", "....00332110", ".....0222110", ".....0033 10".replace(" ", ""), "......02210", ".......010", "........0"], None),
     "core": (["", ".....uuuuuu", "...uukkkkkkuu", "..ukk000000kku", "..uk02333320ku", ".uk0233443320ku", ".uk0334444330ku", ".uk0344444430ku", ".uk0344444430ku", ".uk0334444330ku", ".uk0233443320ku", "..uk02333320ku", "..ukk000000kku", "...uukkkkkkuu", ".....uuuuuu", ""], None),
 }
+MUSTER["belt"] = ["", "", "", "", "....00000000", "..004444444400", ".04433333333440", "0433aaaaaaaa3340", "0322a0000a002230", "0222a0440a022220", "0211aaaaaaaa1120", ".01111111111110", "..001111111100", "....00000000", "", ""]
+MUSTER["shard"] = [".......00", "......0440", "......0440", ".....044430", ".....043430", "..0..0443330", ".040.0433320", ".04300443320.0", ".0433043332 0040".replace(" ", ""), "..043304332 0430".replace(" ", ""), "..0332043210330", "...03320321 0320".replace(" ", ""), "...0322032 0320".replace(" ", ""), "....0222022210", ".....000000000", ""]
 FEST = {"a": "#e0b44c", "g": "#1c6c3c", "s": "#8a99a2", "t": "#cfd8de", "k": "#47416b", "u": "#e0b44c", "v": "#a37a24", "l": "#efe5d2"}
 
 
@@ -113,6 +115,8 @@ for name, (_, _, art, farben, selten, einzeln) in GEGENSTAENDE.items():
     sichere(male(art, farben), f"item/{name}")
     flach(name)
     liste.append(f"{'single' if einzeln else 'hint' if name in inhalt.ERKLAERT else 'simple'} {name} {selten}")
+for name in DEKO:
+    liste.append(f"deko {name} COMMON")
 for name in BLOECKE:
     liste.append(f"block {name} COMMON")
 (WURZEL / "stahlhimmel_items.txt").write_text("\n".join(liste) + "\n")
@@ -146,6 +150,47 @@ sichere(bild(lambda x, y: platte(x, y, "#6f6a96", "#47416b", "#2b2745")), "block
 sichere(bild(lambda x, y: platte(x, y, "#fffaf0", "#efe5d2", "#c2b49a")), "block/frame_light")
 sichere(bild(messing), "block/frame_brass")
 sichere(bild(lambda x, y: messing(x, y) if min(x, y) < 2 or max(x, y) > 13 else "#ffd98a" if min(x, y) < 4 or max(x, y) > 11 else "#fff6dc"), "block/frame_lamp")
+# Deko
+beton = lambda x, y, a, b, c: (a if x == 0 or y == 0 else c if x == 15 or y == 15 else misch(rgb(b), rgb(c), .22 * zufall.random()))
+ziegel = lambda x, y: "#3b2a34" if y % 4 == 3 or (x + (y // 4 % 2) * 4) % 8 == 7 else misch(rgb("#8f4a40"), rgb("#5e2c2c"), .6 * zufall.random())
+sichere(bild(ziegel), "block/factory_brick")
+sichere(bild(lambda x, y: messing(x, y) if y in (0, 1, 2) else ziegel(x, y)), "block/chimney_side")
+sichere(bild(lambda x, y: ziegel(x, y) if min(x, y) < 3 or max(x, y) > 12 else "#0c0a12"), "block/chimney_top")
+sichere(bild(lambda x, y: "#6f7d86" if x in (0, 15) or y in (0, 15) else ("#8a99a2" if y % 4 == 0 else "#4c5860") if x % 4 == 0 or y % 4 == 0 else None), "block/grating")
+sichere(bild(lambda x, y: beton(x, y, "#5b5a66", "#4a4954", "#33323c")), "block/factory_floor")
+sichere(bild(lambda x, y: misch(rgb("#ffc928" if (x + y) // 4 % 2 else "#26282c"), rgb("#000000"), .1 * zufall.random())), "block/hazard")
+sichere(bild(lambda x, y: "#3b3560" if x in (0, 15) or y in (0, 15) else "#1a1630" if y % 4 == 1 else "#6f6a96" if y % 4 == 2 else "#47416b"), "block/vent")
+sichere(bild(lambda x, y: misch(rgb("#a86a49"), rgb("#6f7a80" if zufall.random() < .3 else "#7f4930"), .8 * zufall.random()) if 0 < x < 15 and 0 < y < 15 else "#5e3826"), "block/rusty_plate")
+sichere(bild(lambda x, y: "#e0b44c" if x in (0, 15) or y in (0, 15) else "#8a641a" if x in (7, 8) or y in (7, 8) else (255, 246, 214, 60) if (x - y) % 7 else (255, 255, 255, 120)), "block/factory_glass")
+sichere(bild(lambda x, y: "#47416b" if x in (0, 15) or y in (0, 15) else "#2b2745" if x in (1, 14) or y in (1, 14) else "#fff0b0" if 5 < x < 10 and 5 < y < 10 else "#ffb02e" if (x + y) % 5 else "#ff8a1f"), "block/warning_lamp")
+sichere(bild(lambda x, y: "#e0b44c" if x < 2 or x > 13 else "#a37a24" if x in (2, 13) else "#2b2745" if (x - y) % 8 in (0, 1) or (x + y) % 8 in (0, 1) else "#47416b"), "block/girder_side")
+sichere(bild(lambda x, y: "#e0b44c" if y < 3 or y > 12 or 6 <= x <= 9 else "#2b2745"), "block/girder_top")
+# Das Band läuft: vier Bilder, jedes eine Reihe weiter.
+b = Image.new("RGBA", (16, 64))
+for y in range(64):
+    for x in range(16):
+        z = (y % 16 + y // 16 * 2) % 8
+        b.putpixel((x, y), rgb("#e0b44c" if x < 2 or x > 13 else "#59656d" if (z + abs(x - 7.5) // 1) % 8 < 2 else "#2b3338"))
+sichere(b, "block/belt_top")
+schreibe(A / "textures/block/belt_top.png.mcmeta", {"animation": {"frametime": 3}})
+sichere(bild(lambda x, y: "#e0b44c" if y == 10 else "#47416b" if y > 10 and x % 5 else "#8a99a2"), "block/belt_side")
+VOLL = ["factory_brick", "grating", "factory_floor", "hazard", "vent", "rusty_plate", "factory_glass", "warning_lamp"]
+for name in VOLL:
+    schreibe(A / f"models/block/{name}.json", {"parent": "minecraft:block/cube_all", **({"render_type": "minecraft:translucent" if name == "factory_glass" else "minecraft:cutout"} if name in ("factory_glass", "grating") else {}),
+             "textures": {"all": f"stahlhimmel:block/{name}"}})
+    schreibe(A / f"blockstates/{name}.json", {"variants": {"": {"model": f"stahlhimmel:block/{name}"}}})
+schreibe(A / "models/block/girder.json", {"parent": "minecraft:block/cube_column", "textures": {"end": "stahlhimmel:block/girder_top", "side": "stahlhimmel:block/girder_side"}})
+schreibe(A / "blockstates/girder.json", {"variants": {"axis=y": {"model": "stahlhimmel:block/girder"}, "axis=z": {"model": "stahlhimmel:block/girder", "x": 90}, "axis=x": {"model": "stahlhimmel:block/girder", "x": 90, "y": 90}}})
+seite = lambda t, uv=None: {"texture": t, **({"uv": uv} if uv else {})}
+schreibe(A / "models/block/chimney.json", {"parent": "minecraft:block/block", "textures": {"s": "stahlhimmel:block/chimney_side", "t": "stahlhimmel:block/chimney_top", "b": "stahlhimmel:block/factory_brick", "particle": "stahlhimmel:block/factory_brick"},
+         "elements": [{"from": [2, 0, 2], "to": [14, 16, 14], "faces": {**{k: seite("#b") for k in ("north", "south", "east", "west", "down")}, "up": seite("#t", [2, 2, 14, 14])}},
+                      {"from": [1, 13, 1], "to": [15, 16, 15], "faces": {**{k: seite("#s", [1, 0, 15, 3]) for k in ("north", "south", "east", "west")}, "up": seite("#t"), "down": seite("#b")}}]})
+schreibe(A / "blockstates/chimney.json", {"variants": {"": {"model": "stahlhimmel:block/chimney"}}})
+schreibe(A / "models/block/belt.json", {"parent": "minecraft:block/block", "textures": {"t": "stahlhimmel:block/belt_top", "s": "stahlhimmel:block/belt_side", "particle": "stahlhimmel:block/belt_side"},
+         "elements": [{"from": [0, 0, 0], "to": [16, 6, 16], "faces": {**{k: seite("#s", [0, 10, 16, 16]) for k in ("north", "south", "east", "west", "down")}, "up": seite("#t")}}]})
+schreibe(A / "blockstates/belt.json", {"variants": {f"facing={s}": {"model": "stahlhimmel:block/belt", **({"y": w} if w else {})} for s, w in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
+for name in DEKO:
+    schreibe(A / f"models/item/{name}.json", {"parent": f"stahlhimmel:block/{name}"})
 kacheln = json.loads((Path(__file__).parent / "modelle/kacheln.json").read_text())
 for name, punkte in kacheln.items():
     b = Image.new("RGBA", (16, 16))
@@ -284,7 +329,7 @@ schild("c/tags/item/tools/wrench", ["stahlhimmel:wrench"])
 schild("c/tags/item/tools", ["#c:tools/wrench"])
 maschinen = [KUERZEL + n for n in MASCHINEN]
 rahmen = [KUERZEL + n for n in ("frame_dark", "frame_light", "frame_brass", "frame_lamp")]
-schild("minecraft/tags/block/mineable/pickaxe", [*maschinen, *rahmen, *[KUERZEL + n for n in BLOECKE], "stahlhimmel:cable"])
+schild("minecraft/tags/block/mineable/pickaxe", [*maschinen, *rahmen, *[KUERZEL + n for n in [*BLOECKE, *DEKO]], "stahlhimmel:cable"])
 schild("minecraft/tags/block/needs_stone_tool", [KUERZEL + n for n in BLOECKE])
 schild("stahlhimmel/tags/block/frames", rahmen)
 schild("stahlhimmel/tags/block/no_cover", [])
@@ -296,7 +341,7 @@ schild("stahlhimmel/tags/item/world_goods", gut)
 
 # --- Beute ------------------------------------------------------------------------------
 
-for name in [*BLOECKE, "frame_dark", "frame_light", "frame_brass", "frame_lamp"]:
+for name in [*BLOECKE, *DEKO, "frame_dark", "frame_light", "frame_brass", "frame_lamp"]:
     schreibe(D / f"stahlhimmel/loot_table/blocks/{name}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"stahlhimmel:{name}"}],
              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 fund = lambda name, gewicht: {"type": "minecraft:item", "name": name, "weight": gewicht}

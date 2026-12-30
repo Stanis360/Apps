@@ -1,7 +1,7 @@
 {
  "type": "stahlhimmel:process",
  "machine": "drill",
- "time": 400,
+ "time": 800,
  "tier": 5,
  "tool": {
   "item": "stahlhimmel:drill_head_5"

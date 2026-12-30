@@ -7,6 +7,8 @@ import io.github.stanis360.stahlhimmel.Stahlhimmel;
 import io.github.stanis360.stahlhimmel.cable.CableBlock;
 import io.github.stanis360.stahlhimmel.cable.CableBlockEntity;
 import io.github.stanis360.stahlhimmel.data.Recipes;
+import io.github.stanis360.stahlhimmel.menu.MachineMenu;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -35,7 +37,8 @@ public final class StahlhimmelClient {
     public StahlhimmelClient(IEventBus modBus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modBus.addListener((RegisterMenuScreensEvent event) -> {
-            event.register(ModContent.MENU.get(), MachineScreen::new);
+            event.<MachineMenu, AbstractContainerScreen<MachineMenu>>register(ModContent.MENU.get(), (menu, inventory, title) ->
+                    menu.machine.kind == Kind.CONTROL_ROOM ? new ControlScreen(menu, inventory, title) : new MachineScreen(menu, inventory, title));
             event.register(ModContent.CABLE_MENU.get(), CableScreen::new);
         });
         modBus.addListener((RegisterClientReloadListenersEvent event) -> event.registerReloadListener(Shapes3D.INSTANCE));

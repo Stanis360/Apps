@@ -10,23 +10,27 @@
   },
   {
    "tag": "c:ingots/titanium",
-   "count": 2
+   "count": 10
   },
   {
    "tag": "c:ingots/tungsten",
-   "count": 2
+   "count": 10
   },
   {
-   "item": "stahlhimmel:silicon",
+   "tag": "c:ingots/nickel",
    "count": 8
   },
   {
+   "item": "stahlhimmel:silicon",
+   "count": 32
+  },
+  {
    "item": "stahlhimmel:plastic",
-   "count": 4
+   "count": 16
   },
   {
    "item": "minecraft:emerald",
-   "count": 1
+   "count": 2
   }
  ],
  "fluids": [

@@ -1,0 +1,42 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembly_hall",
+ "time": 1200,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:armor_segment",
+   "count": 16
+  },
+  {
+   "item": "stahlhimmel:great_drive",
+   "count": 8
+  },
+  {
+   "item": "stahlhimmel:mainframe",
+   "count": 8
+  },
+  {
+   "item": "stahlhimmel:motor_5",
+   "count": 32
+  },
+  {
+   "item": "stahlhimmel:power_cable_5",
+   "count": 64
+  },
+  {
+   "item": "minecraft:redstone_block",
+   "count": 64
+  },
+  {
+   "item": "minecraft:glowstone",
+   "count": 64
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:core_power",
+   "count": 1
+  }
+ ]
+}

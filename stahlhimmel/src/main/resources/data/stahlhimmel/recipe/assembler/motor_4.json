@@ -6,15 +6,15 @@
  "items": [
   {
    "item": "stahlhimmel:motor_3",
-   "count": 2
+   "count": 3
   },
   {
    "tag": "c:gears/stainless",
-   "count": 2
+   "count": 6
   },
   {
    "tag": "c:wires/nickel",
-   "count": 4
+   "count": 16
   }
  ],
  "results": [

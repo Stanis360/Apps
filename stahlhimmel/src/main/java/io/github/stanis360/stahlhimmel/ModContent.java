@@ -1,5 +1,6 @@
 package io.github.stanis360.stahlhimmel;
 
+import io.github.stanis360.stahlhimmel.block.DecoBlock;
 import io.github.stanis360.stahlhimmel.block.Machine;
 import io.github.stanis360.stahlhimmel.block.MachineBlock;
 import io.github.stanis360.stahlhimmel.cable.CableBlock;
@@ -9,6 +10,7 @@ import io.github.stanis360.stahlhimmel.cable.CableMenu;
 import io.github.stanis360.stahlhimmel.cable.Lane;
 import io.github.stanis360.stahlhimmel.cable.WrenchItem;
 import io.github.stanis360.stahlhimmel.data.ProcessRecipe;
+import io.github.stanis360.stahlhimmel.item.ChipItem;
 import io.github.stanis360.stahlhimmel.item.ChiselItem;
 import io.github.stanis360.stahlhimmel.item.HintItem;
 import io.github.stanis360.stahlhimmel.item.MachineItem;
@@ -18,6 +20,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
@@ -125,6 +128,9 @@ public final class ModContent {
     /** Metallblöcke aus derselben Liste. */
     public static final Map<String, DeferredBlock<Block>> METAL_BLOCKS = new HashMap<>();
 
+    /** Blöcke, die nur schön sind. */
+    public static final List<DeferredBlock<Block>> DECO = new ArrayList<>();
+
     static {
         try (BufferedReader in = new BufferedReader(new InputStreamReader(ModContent.class.getResourceAsStream("/stahlhimmel_items.txt"), StandardCharsets.UTF_8))) {
             for (String line : in.lines().filter(l -> !l.isBlank()).toList()) {
@@ -136,7 +142,14 @@ public final class ModContent {
                         METAL_BLOCKS.put(parts[1], block);
                         ITEMS.registerSimpleBlockItem(block, properties);
                     }
-                    case "hint" -> SIMPLE.put(parts[1], ITEMS.registerItem(parts[1], p -> (Item) new HintItem(p), properties));
+                    case "hint" -> SIMPLE.put(parts[1], ITEMS.registerItem(parts[1],
+                            p -> parts[1].equals("world_chip") ? (Item) new ChipItem(p) : new HintItem(p), properties));
+                    case "deko" -> {
+                        DeferredBlock<Block> block = BLOCKS.registerBlock(parts[1], p -> DecoBlock.create(parts[1], p), look(MapColor.METAL, 1.5f)
+                                .lightLevel(s -> parts[1].equals("warning_lamp") ? 14 : 0));
+                        DECO.add(block);
+                        ITEMS.registerSimpleBlockItem(block, properties);
+                    }
                     case "single" -> SIMPLE.put(parts[1], ITEMS.registerItem(parts[1], p -> (Item) new HintItem(p), properties.stacksTo(1)));
                     default -> SIMPLE.put(parts[1], ITEMS.registerItem(parts[1], Item::new, properties));
                 }

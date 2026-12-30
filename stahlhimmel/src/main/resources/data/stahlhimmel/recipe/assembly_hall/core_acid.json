@@ -1,0 +1,48 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembly_hall",
+ "time": 1200,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:armor_segment",
+   "count": 16
+  },
+  {
+   "item": "stahlhimmel:great_drive",
+   "count": 8
+  },
+  {
+   "item": "stahlhimmel:mainframe",
+   "count": 8
+  },
+  {
+   "item": "stahlhimmel:plastic",
+   "count": 64
+  },
+  {
+   "tag": "c:storage_blocks/chromium",
+   "count": 64
+  },
+  {
+   "tag": "c:storage_blocks/nickel",
+   "count": 64
+  },
+  {
+   "item": "stahlhimmel:sulfur",
+   "count": 64
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "stahlhimmel:aqua_regia",
+   "amount": 16000
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:core_acid",
+   "count": 1
+  }
+ ]
+}

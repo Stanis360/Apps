@@ -10,15 +10,19 @@
   },
   {
    "tag": "c:ingots/nickel",
-   "count": 1
+   "count": 6
   },
   {
-   "item": "stahlhimmel:silicon",
+   "tag": "c:ingots/gold",
    "count": 4
   },
   {
+   "item": "stahlhimmel:silicon",
+   "count": 16
+  },
+  {
    "item": "stahlhimmel:plastic",
-   "count": 2
+   "count": 6
   },
   {
    "item": "minecraft:diamond",

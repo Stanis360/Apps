@@ -20,6 +20,12 @@ MASCHINEN = {
     "processor_factory": ("Prozessorfabrik", "Processor Factory", "Macht AE2-Prozessoren in einem Schritt, ohne Stempel.", "Makes AE2 processors in one step, without presses.", "Leg Gold, Certusquarz oder Diamant mit Redstone und Silizium hinein", "Put in gold, certus quartz or diamond with redstone and silicon"),
     "circuit_factory": ("Schaltkreisfabrik", "Circuit Factory", "Macht Schaltkreise direkt aus Barren, ohne Zwischenteile.", "Makes circuits straight from ingots, without parts in between.", "Leg Platinen, Barren und Silizium hinein", "Put in boards, ingots and silicon"),
     "plate_works": ("Plattenwerk", "Plate Works", "Walzt Platten in Massen, auch direkt aus Staub.", "Rolls plates in bulk, even straight from dust.", "Leg Barren oder Metallstaub hinein", "Put in ingots or metal dust"),
+    "washing_plant": ("Waschanlage", "Washing Plant", "Kann alles, was die Waschtrommel kann, nur viel auf einmal.", "Does everything the washing drum can, but lots at once.", "Leg gebrochenes Erz hinein", "Put in crushed ore"),
+    "separation_hall": ("Trennhalle", "Separation Hall", "Zentrifuge und Magnetscheider in einem, nur viel auf einmal.", "Centrifuge and magnetic separator in one, but lots at once.", "Leg gewaschenes Erz, Konzentrat oder Salz hinein", "Put in washed ore, concentrate or salts"),
+    "wire_works": ("Drahtwerk", "Wire Works", "Kann alles, was der Drahtzieher kann, nur viel auf einmal.", "Does everything the wire drawer can, but lots at once.", "Leg Barren oder Drähte hinein", "Put in ingots or wires"),
+    "assembly_hall": ("Montagehalle", "Assembly Hall", "Kann alles, was der Montagetisch kann, nur viel auf einmal. Nur hier entstehen die Kerne der Weltmaschine.", "Does everything the assembly table can, but lots at once. The only place to build the cores of the World Machine.", "Leg Bauteile hinein. Was sie ergeben, zeigt JEI", "Put in parts. JEI shows what they make"),
+    "control_room": ("Leitstand", "Control Room", "Zeigt alle Maschinen, welche steht und was ihr fehlt.", "Lists all machines, which one stopped and what it is missing.", "", ""),
+    "star_core": ("Sternenkern", "Star Core", "Macht 1 Million FE pro Tick aus dem Nichts. Braucht Weltsplitter.", "Makes 1 million FE per tick out of nothing. Built from world shards.", "", ""),
     "drill": ("Bohrturm", "Drill Rig", "Bohrt aus Bruchstein das Erz, das du aussuchst. Der Bohrkopf bestimmt, wie tief.", "Drills the ore you pick out of cobblestone. The drill head decides how deep.", "Es gibt nichts zu bohren", "There is nothing to drill"),
     "scrapyard": ("Schrottplatz", "Scrapyard", "Zieht Metall aus Schrott, ganz ohne Zutaten. Wirf Überzähliges hinein, dann geht es doppelt so schnell.", "Pulls metal out of scrap without any input. Throw in surplus items to double the speed.", "Hier liegt kein Schrott", "There is no scrap here"),
     "brine_basin": ("Solebecken", "Brine Basin", "Verdunstet Sole aus Kies und Wasser. Überspringt die ersten Schritte.", "Evaporates brine from gravel and water. Skips the first steps.", "Leg Kies hinein", "Put in gravel"),
@@ -28,7 +34,7 @@ MASCHINEN = {
     "heat_recovery": ("Abwärmeanlage", "Heat Recovery", "Macht Strom aus der Hitze laufender Öfen im Umkreis von 2 Blöcken.", "Makes power from the heat of running furnaces within 2 blocks.", "", ""),
     "well": ("Brunnen", "Well", "Endlos Wasser, ohne Strom. Füllt Maschinen daneben von selbst.", "Endless water without power. Fills machines next to it by itself.", "", ""),
     "world_machine": ("Weltmaschine", "World Machine", "Das Ziel. Braucht acht Kerne und sehr viel Strom, dann macht sie jeden Rohstoff, den du schon einmal hergestellt hast.",
-                      "The goal. Needs eight cores and a lot of power, then makes any material you have produced before.", "Stell erst einen Rohstoff in einer Maschine her", "Produce some material in a machine first"),
+                      "The goal. Needs eight cores and a lot of power, then makes any material you have produced before.", "Wähl oben aus, was sie machen soll", "Choose above what it should make"),
 }
 
 TEXTE = {
@@ -67,7 +73,7 @@ TEXTE = {
     "option.stahlhimmel.frame": ("Rahmen auf %1$s x %1$s bauen", "Build the %1$s x %1$s frame"),
     "option.stahlhimmel.frame.detail": ("Setzt fehlende Rahmenblöcke aus deinem Inventar", "Places missing frame blocks from your inventory"),
     "option.stahlhimmel.frame.max": ("Der Rahmen hat die volle Größe", "The frame has its full size"),
-    "option.stahlhimmel.world": ("Aus Strom, 2.000 FE je Stück", "From power, 2,000 FE each"),
+    "option.stahlhimmel.world": ("Aus Strom, %s FE je Stück", "From power, %s FE each"),
     "detail.stahlhimmel.frame": ("Rahmen %1$s x %1$s: %2$s auf einmal", "%1$s x %1$s frame: %2$s at once"),
     "detail.stahlhimmel.frame.none": ("Rahmen %1$s x %1$s, noch %2$s Blöcke", "%1$s x %1$s frame, %2$s blocks to go"),
     "detail.stahlhimmel.charge": ("%s %% geladen", "%s %% charged"),
@@ -75,6 +81,17 @@ TEXTE = {
     "message.stahlhimmel.frame.blocked": ("%s gesetzt, %s Plätze sind verbaut", "%s placed, %s spots are blocked"),
     "message.stahlhimmel.frame.lacking": ("%s gesetzt, %s Rahmenblöcke fehlen dir noch", "%s placed, you still need %s frame blocks"),
     "message.stahlhimmel.frame.placed": ("%s Rahmenblöcke gesetzt", "%s frame blocks placed"),
+    "message.stahlhimmel.chip": ("%s arbeitet jetzt viermal so schnell", "%s now works four times as fast"),
+    "message.stahlhimmel.chip.no": ("%s nimmt keinen Weltchip oder hat schon einen", "%s takes no World Chip or already has one"),
+    "gui.stahlhimmel.power": ("Strom: +%s / -%s FE/t", "Power: +%s / -%s FE/t"),
+    "gui.stahlhimmel.empty": ("Noch keine Maschine in der Nähe geladen", "No machine loaded nearby yet"),
+    "gui.stahlhimmel.all_running": ("Alles in Ordnung: %s Maschinen", "All good: %s machines"),
+    "gui.stahlhimmel.standing": ("%s von %s Maschinen stehen", "%s of %s machines stopped"),
+    "gui.stahlhimmel.goal": ("Was fehlt noch für: %s", "Still missing for: %s"),
+    "gui.stahlhimmel.place": ("Steht bei %s, %s, %s", "At %s, %s, %s"),
+    "gui.stahlhimmel.show": ("Klick: Sie leuchtet 20 Sekunden durch die Wände", "Click: it glows through walls for 20 seconds"),
+    "gui.stahlhimmel.other_world": ("In der Welt %s", "In %s"),
+    "config.jade.plugin_stahlhimmel.status": ("Zustand der Maschinen", "Machine status"),
     "gui.stahlhimmel.max": ("Voll ausgebaut", "Fully upgraded"),
     "gui.stahlhimmel.upgrade": ("Auf Stufe %s", "To tier %s"),
     "gui.stahlhimmel.of": ("%s/%s", "%s/%s"),
@@ -116,6 +133,8 @@ for n, (de, en, *_) in inhalt.GEGENSTAENDE.items():
     TEXTE[f"item.stahlhimmel.{n}"] = (de, en)
     if n in inhalt.ERKLAERT:
         TEXTE[f"item.stahlhimmel.{n}.hint"] = inhalt.ERKLAERT[n]
+for n, (de, en) in inhalt.DEKO.items():
+    TEXTE[f"block.stahlhimmel.{n}"] = (de, en)
 for n, (de, en, _) in inhalt.BLOECKE.items():
     TEXTE[f"block.stahlhimmel.{n}"] = (de, en)
 for f in ("sulfuric_acid", "hydrochloric_acid", "aqua_regia", "brine", "chlorine", "gas"):

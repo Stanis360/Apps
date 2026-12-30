@@ -24,7 +24,8 @@ final class Generators {
             super(kind, pos, state);
         }
 
-        protected final Status give(int amount) {
+        protected final Status give(int made) {
+            int amount = chipped() ? made * CHIP : made;
             flow = amount;
             energy.stored = Math.min(energyCapacity(), energy.stored + amount);
             setChanged();
@@ -143,6 +144,18 @@ final class Generators {
                 tank.take(gas);
             }
             return give(amount);
+        }
+    }
+
+    /** Nach dem Ende: ein kleiner Stern, der von selbst brennt. */
+    static final class StarCore extends Generator {
+        StarCore(BlockPos pos, BlockState state) {
+            super(Kind.STAR_CORE, pos, state);
+        }
+
+        @Override
+        protected Status work() {
+            return full() ? Status.IDLE : give(kind.perTick(tier, 1));
         }
     }
 

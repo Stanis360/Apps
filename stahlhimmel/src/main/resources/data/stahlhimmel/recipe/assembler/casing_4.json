@@ -6,15 +6,15 @@
  "items": [
   {
    "item": "stahlhimmel:casing_3",
-   "count": 1
+   "count": 2
   },
   {
    "tag": "c:plates/stainless",
-   "count": 6
+   "count": 24
   },
   {
    "item": "stahlhimmel:plastic",
-   "count": 2
+   "count": 8
   }
  ],
  "results": [

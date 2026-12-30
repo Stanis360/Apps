@@ -25,6 +25,10 @@ public enum Kind implements StringRepresentable {
     PROCESSOR_FACTORY(9, 6, 0, 0, Power.USES, Form.PLANT, 4),
     CIRCUIT_FACTORY(9, 6, 2, 0, Power.USES, Form.PLANT, 4),
     PLATE_WORKS(6, 6, 0, 0, Power.USES, Form.PLANT, 4),
+    WASHING_PLANT(6, 6, 1, 0, Power.USES, Form.PLANT, 3),
+    SEPARATION_HALL(6, 6, 0, 0, Power.USES, Form.PLANT, 3),
+    WIRE_WORKS(6, 6, 0, 0, Power.USES, Form.PLANT, 4),
+    ASSEMBLY_HALL(9, 6, 1, 0, Power.USES, Form.PLANT, 4),
     // Rohstoffe
     DRILL(2, 3, 0, 0, Power.USES, Form.TALL, 1),
     SCRAPYARD(4, 4, 0, 0, Power.USES, Form.TALL, 1),
@@ -34,6 +38,9 @@ public enum Kind implements StringRepresentable {
     GAS_ENGINE(1, 0, 1, 0, Power.MAKES, Form.TALL, 1),
     HEAT_RECOVERY(0, 0, 0, 0, Power.MAKES, Form.TALL, 1),
     WELL(0, 0, 0, 1, Power.NONE, Form.SMALL, 1),
+    CONTROL_ROOM(0, 0, 0, 0, Power.NONE, Form.SMALL, 1),
+    /** Nach dem Ende: Strom ohne Brennstoff. */
+    STAR_CORE(0, 0, 0, 0, Power.MAKES, Form.TALL, 5),
     WORLD_MACHINE(8, 9, 0, 0, Power.USES, Form.GIANT, 5);
 
     public enum Power { NONE, USES, MAKES }
@@ -96,6 +103,11 @@ public enum Kind implements StringRepresentable {
             case ACID_PLANT -> other == ACID_BATH;
             case ELECTROLYSIS_HALL -> other == ELECTROLYZER;
             case ARC_FURNACE -> other == FURNACE;
+            case WASHING_PLANT -> other == WASHER;
+            case SEPARATION_HALL -> other == CENTRIFUGE || other == MAGNET;
+            case PLATE_WORKS -> other == ROLLER;
+            case WIRE_WORKS -> other == WIRE_DRAWER;
+            case ASSEMBLY_HALL -> other == ASSEMBLER;
             default -> false;
         };
     }
@@ -109,6 +121,9 @@ public enum Kind implements StringRepresentable {
         double base = (power == Power.MAKES ? MAKES : USES)[Math.clamp(tier, 1, MAX_TIER) - 1];
         if (isPlant()) {
             base *= parallel(ring) / 4.0;
+        }
+        if (this == STAR_CORE) {
+            base *= 25;
         }
         return Math.max(1, (int) Math.round(base * Config.get(power == Power.MAKES ? Config.POWER : Config.USAGE)));
     }

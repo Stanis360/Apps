@@ -1,7 +1,7 @@
 {
  "type": "stahlhimmel:process",
  "machine": "brine_basin",
- "time": 600,
+ "time": 900,
  "tier": 3,
  "items": [
   {

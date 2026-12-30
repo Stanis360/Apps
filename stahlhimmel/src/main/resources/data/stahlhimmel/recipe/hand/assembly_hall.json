@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ZBZ",
+  "MCM",
+  "4B4"
+ ],
+ "key": {
+  "Z": {
+   "tag": "c:plates/stainless"
+  },
+  "B": {
+   "item": "stahlhimmel:assembler"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_4"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_4"
+  },
+  "4": {
+   "item": "stahlhimmel:circuit_4"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:assembly_hall",
+  "count": 1
+ }
+}

@@ -5,12 +5,9 @@ Aufruf: python3 tools/pruefen.py. Endet mit Fehler, wenn etwas unerreichbar ist 
 import sys
 
 import inhalt
-from inhalt import AE2, BLOECKE, GEGENSTAENDE, METALLE, REZEPTE, VANILLA, WERK, item
+from inhalt import AE2, BLOECKE, DEKO, GEGENSTAENDE, KANN, METALLE, STUFE_AB, REZEPTE, VANILLA, WERK, item
 from texte import MASCHINEN
 
-STUFE_AB = {"centrifuge": 2, "magnet": 2, "roller": 2, "wire_drawer": 2, "assembler": 2, "acid_bath": 3, "electrolyzer": 3, "grand_crusher": 3, "acid_plant": 3, "electrolysis_hall": 3,
-            "arc_furnace": 4, "processor_factory": 4, "circuit_factory": 4, "plate_works": 4, "world_machine": 5}
-KANN = {"crusher": ["crusher", "grand_crusher"], "acid_bath": ["acid_bath", "acid_plant"], "electrolyzer": ["electrolyzer", "electrolysis_hall"], "furnace": ["furnace", "arc_furnace"]}
 # Was eine Insel mit Baum, Erde, Wasser und Lava hergibt
 INSEL = {"minecraft:cobblestone", "minecraft:dirt", "minecraft:oak_planks", "minecraft:stick", "minecraft:furnace", "minecraft:water", "minecraft:stone", "minecraft:oak_log",
          "minecraft:bone", "minecraft:gunpowder", "minecraft:string", "minecraft:charcoal"}
@@ -52,6 +49,8 @@ def lauf(weg):
             for ziel, zutaten in VANILLE.items():
                 if zutaten and all(z in da for z in zutaten):
                     dazu(ziel)
+            if "stahlhimmel:world_machine" in da and all(f"stahlhimmel:core_{k}" in da for k in inhalt.KERNE):
+                dazu("stahlhimmel:world_shard")
             if "stahlhimmel:well" in da:
                 dazu("minecraft:water")
             for r in REZEPTE.values():
@@ -76,7 +75,7 @@ def lauf(weg):
 fehler = []
 for weg in (None, "drill", "scrapyard", "brine_basin"):
     da = lauf(weg)
-    alles = {f"stahlhimmel:{n}" for n in [*GEGENSTAENDE, *BLOECKE, *MASCHINEN]}
+    alles = {f"stahlhimmel:{n}" for n in [*GEGENSTAENDE, *BLOECKE, *MASCHINEN, *DEKO]}
     offen = sorted(alles - set(da))
     if weg:
         # Auf einem einzelnen Weg fehlen Zwischenstufen der anderen, das Ende muss trotzdem gehen.
@@ -86,6 +85,4 @@ for weg in (None, "drill", "scrapyard", "brine_basin"):
     if not weg:
         for t in range(1, 6):
             print(" Stufe", t, len([k for k, v in da.items() if v == t]), "neue Dinge")
-for name in WERK:
-    pass
 sys.exit(1 if fehler else 0)

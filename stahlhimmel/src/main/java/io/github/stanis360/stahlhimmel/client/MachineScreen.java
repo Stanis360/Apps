@@ -89,7 +89,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         }
         for (int i = scroll * MachineMenu.PER_ROW; i < Math.min(options.size(), (scroll + MachineMenu.MAX_ROWS) * MachineMenu.PER_ROW); i++) {
             Rect2i r = optionArea(i);
-            boolean chosen = i == menu.choice();
+            boolean chosen = i == menu.choice() && !(kind == Kind.WORLD_MACHINE && machine.status() == Status.NEED);
             Look.box(g, r.getX(), r.getY(), r.getWidth(), 18, chosen ? 0xFF8A6D14 : 0xFF47416B, chosen ? Look.BRASS : Look.EDGE_LIGHT, chosen ? Look.BRASS : Look.EDGE_DARK);
             g.renderItem(options.get(i).icon(), r.getX() + 1, r.getY() + 1);
             if (options.get(i).tier() > machine.tier()) {
@@ -186,7 +186,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        Component tier = Component.translatable("tier.stahlhimmel." + machine.tier());
+        Component tier = Component.translatable("tier.stahlhimmel." + machine.tier()).append(machine.chipped() ? " x4" : "");
         int tierWidth = kind.power != Kind.Power.NONE ? font.width(tier) : 0;
         Look.fit(g, title, 9, 7, imageWidth - 24 - tierWidth, Look.TEXT);
         if (tierWidth > 0) {

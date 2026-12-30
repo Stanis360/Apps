@@ -1,0 +1,48 @@
+{
+  "values": {
+    "#c:ingots/tin": 40,
+    "#c:storage_blocks/tin": 360,
+    "#c:ingots/bronze": 70,
+    "#c:storage_blocks/bronze": 630,
+    "#c:ingots/steel": 150,
+    "#c:storage_blocks/steel": 1350,
+    "#c:ingots/nickel": 200,
+    "#c:storage_blocks/nickel": 1800,
+    "#c:ingots/chromium": 200,
+    "#c:storage_blocks/chromium": 1800,
+    "#c:ingots/stainless": 500,
+    "#c:storage_blocks/stainless": 4500,
+    "#c:ingots/titanium": {
+      "food": 900,
+      "boost": 300
+    },
+    "#c:storage_blocks/titanium": {
+      "food": 8100,
+      "boost": 2700
+    },
+    "#c:ingots/tungsten": {
+      "food": 1200,
+      "boost": 500
+    },
+    "#c:storage_blocks/tungsten": {
+      "food": 10800,
+      "boost": 4500
+    },
+    "#c:ingots/hardmetal": {
+      "food": 2000,
+      "boost": 1000
+    },
+    "#c:storage_blocks/hardmetal": {
+      "food": 18000,
+      "boost": 9000
+    },
+    "#c:ingots/iridium": {
+      "food": 6000,
+      "boost": 4000
+    },
+    "#c:storage_blocks/iridium": {
+      "food": 54000,
+      "boost": 36000
+    }
+  }
+}

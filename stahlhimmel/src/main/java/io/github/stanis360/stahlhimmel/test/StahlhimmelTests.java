@@ -5,6 +5,7 @@ import io.github.stanis360.stahlhimmel.Config;
 import io.github.stanis360.stahlhimmel.Kind;
 import io.github.stanis360.stahlhimmel.ModContent;
 import io.github.stanis360.stahlhimmel.Stahlhimmel;
+import io.github.stanis360.stahlhimmel.block.ControlRoom;
 import io.github.stanis360.stahlhimmel.block.Machine;
 import io.github.stanis360.stahlhimmel.block.Plant;
 import io.github.stanis360.stahlhimmel.block.Status;
@@ -16,6 +17,7 @@ import io.github.stanis360.stahlhimmel.cable.Lane;
 import io.github.stanis360.stahlhimmel.data.Ledger;
 import io.github.stanis360.stahlhimmel.data.ProcessRecipe;
 import io.github.stanis360.stahlhimmel.data.Upgrade;
+import io.github.stanis360.stahlhimmel.item.FlightBelt;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -540,5 +542,110 @@ public final class StahlhimmelTests {
             world.choose(option(world, "titanium_ingot"), null);
             helper.assertTrue(count(world, item("titanium_ingot")) > 0, "macht nichts: " + world.status());
         });
+    }
+
+    // --- Neu in 0.2 ---
+
+    /** Jede große Anlage erledigt, was ihre kleinen Geschwister tun, und viel davon auf einmal. */
+    @GameTest(template = "gross", timeoutTicks = 300)
+    public static void separationHallDoesBothJobs(GameTestHelper helper) {
+        Machine hall = place(helper, Kind.SEPARATION_HALL, MIDDLE, 4);
+        ((Plant) hall).build(rich(helper));
+        put(helper, hall, item("washed_iron"), 8);
+        put(helper, hall, item("washed_nickel"), 8);
+        helper.succeedWhen(() -> {
+            fill(hall);
+            helper.assertTrue(count(hall, item("iron_dust")) == 12 && count(hall, item("nickel_concentrate")) == 12, "nicht fertig: " + hall.status());
+        });
+    }
+
+    @GameTest(template = "gross", timeoutTicks = 300)
+    public static void washingPlantNeedsWater(GameTestHelper helper) {
+        Machine plant = place(helper, Kind.WASHING_PLANT, MIDDLE, 4);
+        ((Plant) plant).build(rich(helper));
+        put(helper, plant, item("crushed_tin"), 8);
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(plant.status() == Status.NEED_FLUID && plant.missingFluid() == Fluids.WATER, "sagt nicht, dass Wasser fehlt: " + plant.status());
+            pour(helper, plant, Fluids.WATER, 2000);
+        });
+        helper.succeedWhen(() -> helper.assertTrue(count(plant, item("washed_tin")) == 16, "nicht fertig: " + plant.status()));
+    }
+
+    @GameTest(template = "gross", timeoutTicks = 300)
+    public static void wireWorksDrawInBulk(GameTestHelper helper) {
+        Machine works = place(helper, Kind.WIRE_WORKS, MIDDLE, 4);
+        ((Plant) works).build(rich(helper));
+        put(helper, works, Items.COPPER_INGOT, 8);
+        helper.succeedWhen(() -> helper.assertTrue(count(works, item("copper_wire")) == 16, "nicht fertig: " + works.status()));
+    }
+
+    /** Ein Kern hat bis zu acht Zutaten, die passen nur in die Montagehalle. */
+    @GameTest(template = "gross", timeoutTicks = 3000)
+    public static void assemblyHallBuildsACore(GameTestHelper helper) {
+        Machine hall = place(helper, Kind.ASSEMBLY_HALL, MIDDLE, 5);
+        ((Plant) hall).build(rich(helper));
+        ProcessRecipe core = helper.getLevel().getRecipeManager().getAllRecipesFor(ModContent.PROCESS.get()).stream().map(r -> r.value())
+                .filter(r -> r.results().stream().anyMatch(s -> s.is(ModContent.CORES.getFirst().get()))).findFirst().orElseThrow();
+        for (var need : core.items()) {
+            put(helper, hall, need.getItems()[0].getItem(), need.count());
+        }
+        helper.succeedWhen(() -> {
+            fill(hall);
+            helper.assertTrue(count(hall, ModContent.CORES.getFirst().get()) == 1, "kein Kern: " + hall.status() + " " + hall.missingItem());
+        });
+    }
+
+    @GameTest(template = "gross", timeoutTicks = 100)
+    public static void controlRoomNamesWhatIsMissing(GameTestHelper helper) {
+        ControlRoom room = (ControlRoom) place(helper, Kind.CONTROL_ROOM, MIDDLE, 1);
+        Machine washer = place(helper, Kind.WASHER, MIDDLE.offset(3, 0, 0), 1);
+        put(helper, washer, item("crushed_iron"), 1);
+        ServerPlayer player = player(helper, new ItemStack(item("mainframe"), 3));
+        // Das erste Ziel, das den Zentralrechner braucht, ist der erste Kern hinter den drei Großbauteilen.
+        room.choose(3, player);
+        helper.runAfterDelay(10, () -> {
+            var overview = room.overview(1, player);
+            var row = overview.rows().stream().filter(r -> r.pos().equals(washer.getBlockPos())).findFirst().orElseThrow();
+            helper.assertTrue(row.status() == Status.NEED_FLUID && row.fluid() == Fluids.WATER, "Zeile falsch: " + row);
+            helper.assertTrue(overview.standing() > 0 && overview.rows().getFirst().status() != Status.RUNNING, "Stehende nicht oben");
+            helper.assertTrue(overview.parts().stream().anyMatch(p -> p.stack().is(item("mainframe")) && p.have() == 3 && p.need() == 8), "Teile falsch: " + overview.parts());
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 60)
+    public static void worldChipMakesFourTimesAsFast(GameTestHelper helper) {
+        Machine plain = place(helper, Kind.CRUSHER, AT, 1);
+        Machine quick = place(helper, Kind.CRUSHER, AT.offset(2, 0, 0), 1);
+        ServerPlayer player = player(helper, new ItemStack(item("world_chip"), 2));
+        BlockPos at = quick.getBlockPos();
+        var use = new UseOnContext(helper.getLevel(), player, InteractionHand.MAIN_HAND, player.getInventory().getItem(0), new BlockHitResult(at.getCenter(), Direction.UP, at, false));
+        item("world_chip").onItemUseFirst(player.getInventory().getItem(0), use);
+        item("world_chip").onItemUseFirst(player.getInventory().getItem(0), use);
+        helper.assertTrue(quick.chipped() && player.getInventory().getItem(0).getCount() == 1, "Chip steckt nicht oder ging doppelt weg");
+        put(helper, plain, Items.RAW_IRON, 1);
+        put(helper, quick, Items.RAW_IRON, 1);
+        helper.runAfterDelay(35, () -> {
+            helper.assertTrue(count(quick, item("crushed_iron")) == 1, "mit Chip nicht fertig: " + quick.progress());
+            helper.assertTrue(count(plain, item("crushed_iron")) == 0, "ohne Chip schon fertig");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "gross", timeoutTicks = 100)
+    public static void starCoreMakesPowerFromNothing(GameTestHelper helper) {
+        Machine star = place(helper, Kind.STAR_CORE, MIDDLE, 5);
+        helper.succeedWhen(() -> helper.assertTrue(star.energy().getEnergyStored() >= 5_000_000, "macht keinen Strom: " + star.status()));
+    }
+
+    @GameTest(template = "empty")
+    public static void flightBeltWorksFromTheInventory(GameTestHelper helper) {
+        ServerPlayer player = player(helper, new ItemStack(item("flight_belt")));
+        FlightBelt.update(player);
+        helper.assertTrue(player.mayFly(), "fliegt nicht");
+        player.getInventory().clearContent();
+        FlightBelt.update(player);
+        helper.assertTrue(!player.mayFly(), "fliegt ohne Gurt weiter");
+        helper.succeed();
     }
 }

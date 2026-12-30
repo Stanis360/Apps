@@ -10,6 +10,7 @@ import io.github.stanis360.stahlhimmel.data.Upgrade;
 import io.github.stanis360.stahlhimmel.menu.MachineMenu;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
@@ -61,6 +62,9 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
     /** Dasselbe auf der Seite des Spielers, für die Geräusche. */
     public static final Set<Machine> SEEN = ConcurrentHashMap.newKeySet();
 
+    /** So viel schneller macht ein Weltchip. */
+    protected static final int CHIP = 4;
+
     public final Kind kind;
     protected final ItemStackHandler items;
     protected final MachineEnergy energy = new MachineEnergy(this);
@@ -82,7 +86,10 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
     protected final List<Tank> tanksIn;
     protected final List<Tank> tanksOut;
     private final IFluidHandler fluids = new FluidAutomation();
+    /** Ein Weltchip steckt drin: viermal so schnell, ohne mehr Strom. */
+    private boolean chipped;
     private boolean dirtyForClient;
+    private int told;
     private int shown;
 
     protected Machine(Kind kind, BlockPos pos, BlockState state) {
@@ -115,6 +122,8 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
             case DRILL, SCRAPYARD, BRINE_BASIN -> new Source(kind, pos, state);
             case WELL -> new Well(pos, state);
             case WORLD_MACHINE -> new WorldMachine(pos, state);
+            case CONTROL_ROOM -> new ControlRoom(pos, state);
+            case STAR_CORE -> new Generators.StarCore(pos, state);
             default -> kind.isPlant() ? new Plant(kind, pos, state) : new Worker(kind, pos, state);
         };
     }
@@ -122,6 +131,14 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
     // --- Was die einzelnen Maschinen festlegen ---
 
     protected abstract Status work();
+
+    /** Läuft auch dann, wenn die Maschine gerade steht. */
+    protected void beforeWork() {
+    }
+
+    protected final boolean hasChosen() {
+        return !choice.isEmpty();
+    }
 
     protected boolean accepts(int slot, ItemStack stack) {
         return true;
@@ -182,6 +199,7 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
 
     public final void serverTick() {
         Status before = status;
+        beforeWork();
         if (level.hasNeighborSignal(worldPosition)) {
             status = Status.PAUSED;
             flow = 0;
@@ -202,6 +220,9 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
         }
         if (before != status) {
             level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+        }
+        // Auch was fehlt, damit es schon beim Anschauen dasteht.
+        if (told != (told = Objects.hash(status, needed, missingItem, missingFluid))) {
             dirtyForClient = true;
         }
         if (level.getGameTime() % 4 == 0 && shown != (shown = shownItems())) {
@@ -228,7 +249,8 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
         flow = fePerTick;
         energy.take(fePerTick, false);
         setChanged();
-        if (++progress < duration) {
+        progress += chipped ? CHIP : 1;
+        if (progress < duration) {
             return false;
         }
         progress = 0;
@@ -492,12 +514,27 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
         return status;
     }
 
+    public final boolean chipped() {
+        return chipped;
+    }
+
+    /** Steckt einen Weltchip hinein. Falsch, wenn schon einer drin ist oder diese Maschine keinen nimmt. */
+    public final boolean chip() {
+        if (chipped || kind.power == Kind.Power.NONE || kind == Kind.WORLD_MACHINE) {
+            return false;
+        }
+        chipped = true;
+        changed();
+        sound(ModContent.Sounds.UPGRADE, 1, 1.4f);
+        return true;
+    }
+
     public final Direction facing() {
         return getBlockState().getValue(MachineBlock.FACING);
     }
 
     public final boolean isUsed() {
-        boolean filled = !waiting.isEmpty() || energy.stored > 0 || tier > kind.minTier || !choice.isEmpty() || tanks().stream().anyMatch(t -> !t.fluid().isEmpty());
+        boolean filled = !waiting.isEmpty() || energy.stored > 0 || tier > kind.minTier || chipped || !choice.isEmpty() || tanks().stream().anyMatch(t -> !t.fluid().isEmpty());
         for (int i = 0; i < items.getSlots() && !filled; i++) {
             filled = !items.getStackInSlot(i).isEmpty();
         }
@@ -534,6 +571,7 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
     /** Teil, den auch der Client zum Zeichnen braucht. */
     protected void saveShared(CompoundTag tag) {
         tag.putInt("tier", tier);
+        tag.putBoolean("chipped", chipped);
         tag.putString("choice", choice);
     }
 
@@ -541,9 +579,13 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         tier = Math.clamp(tag.getInt("tier"), kind.minTier, kind.maxTier);
+        chipped = tag.getBoolean("chipped");
         choice = tag.getString("choice");
         if (tag.contains("status")) {
             status = Status.values()[tag.getInt("status")];
+            needed = tag.getInt("needed");
+            missingItem = BuiltInRegistries.ITEM.byId(tag.getInt("missing_item"));
+            missingFluid = BuiltInRegistries.FLUID.byId(tag.getInt("missing_fluid"));
         }
         if (tag.contains("items")) {
             CompoundTag saved = tag.getCompound("items");
@@ -569,6 +611,9 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
         CompoundTag tag = new CompoundTag();
         saveShared(tag);
         tag.putInt("status", status.ordinal());
+        tag.putInt("needed", needed);
+        tag.putInt("missing_item", BuiltInRegistries.ITEM.getId(missingItem));
+        tag.putInt("missing_fluid", BuiltInRegistries.FLUID.getId(missingFluid));
         if (items.getSlots() > 0) {
             tag.put("items", items.serializeNBT(registries));
         }

@@ -6,15 +6,15 @@
  "items": [
   {
    "item": "stahlhimmel:casing_4",
-   "count": 1
+   "count": 2
   },
   {
    "tag": "c:plates/titanium",
-   "count": 6
+   "count": 32
   },
   {
    "tag": "c:plates/hardmetal",
-   "count": 4
+   "count": 24
   }
  ],
  "results": [

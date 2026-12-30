@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:hatched",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.learned"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.learned.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

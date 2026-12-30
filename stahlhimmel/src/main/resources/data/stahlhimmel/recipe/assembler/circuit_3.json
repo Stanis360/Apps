@@ -6,19 +6,19 @@
  "items": [
   {
    "item": "stahlhimmel:circuit_2",
-   "count": 2
+   "count": 3
   },
   {
    "tag": "c:wires/gold",
-   "count": 4
+   "count": 8
   },
   {
    "item": "stahlhimmel:silicon",
-   "count": 2
+   "count": 4
   },
   {
    "item": "minecraft:quartz",
-   "count": 1
+   "count": 2
   }
  ],
  "results": [

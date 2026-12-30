@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BCB",
+  "CSC",
+  "BCB"
+ ],
+ "key": {
+  "B": {
+   "tag": "c:cobblestones/normal"
+  },
+  "C": {
+   "item": "minecraft:clay_ball"
+  },
+  "S": {
+   "tag": "c:stones"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:factory_brick",
+  "count": 16
+ }
+}
