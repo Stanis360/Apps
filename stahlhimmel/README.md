@@ -1,6 +1,6 @@
 # Stahlhimmel (Mod)
 
-NeoForge-Mod für Minecraft 1.21.1: 31 Maschinen, drei getrennte Kabel, fünf Stromstufen und die Weltmaschine. Das Pack dazu liegt in [`stahlhimmelpack/`](../stahlhimmelpack).
+NeoForge-Mod für Minecraft 1.21.1: 30 Maschinen samt Weltmaschine, drei getrennte Kabel und fünf Stromstufen. Das Pack dazu liegt in [`stahlhimmelpack/`](../stahlhimmelpack).
 
 - `tools/inhalt.py`: Metalle, Bauteile und alle Rezepte. Danach `python3 tools/assets.py`, das schreibt Bilder, Modelle, Texte und Daten neu.
 - `tools/pruefen.py`: prüft ohne Spiel, ob auf jedem der drei Rohstoffwege alles herstellbar ist.
