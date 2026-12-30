@@ -170,9 +170,9 @@ public final class JeiSupport implements IModPlugin {
         public void draw(ProcessRecipe recipe, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
             arrow.draw(g, 74, 12);
             var font = Minecraft.getInstance().font;
-            g.drawString(font, Component.translatable("jei.stahlhimmel.needs", Component.translatable("tier.stahlhimmel." + recipe.tier())), 2, 59, 0xFF5A4A12, false);
+            g.drawString(font, Component.translatable("jei.stahlhimmel.needs", Component.translatable("tier.stahlhimmel." + recipe.tier())), 2, 59, 0xFFE0B44C, true);
             Component time = Component.translatable("jei.stahlhimmel.time", String.format("%.1f", recipe.time() / 20.0));
-            g.drawString(font, time, WIDTH - 2 - font.width(time), 59, 0xFF555555, false);
+            g.drawString(font, time, WIDTH - 2 - font.width(time), 59, 0xFFC8C8C8, true);
         }
     }
 }

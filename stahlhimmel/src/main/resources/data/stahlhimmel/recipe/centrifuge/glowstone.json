@@ -1,8 +1,8 @@
 {
  "type": "stahlhimmel:process",
  "machine": "centrifuge",
- "time": 240,
- "tier": 3,
+ "time": 200,
+ "tier": 2,
  "items": [
   {
    "item": "stahlhimmel:crushed_glowstone",
@@ -12,7 +12,7 @@
  "results": [
   {
    "id": "minecraft:glowstone_dust",
-   "count": 2
+   "count": 3
   }
  ]
 }

@@ -2,7 +2,7 @@
  "type": "stahlhimmel:process",
  "machine": "scrapyard",
  "time": 320,
- "tier": 3,
+ "tier": 2,
  "results": [
   {
    "id": "stahlhimmel:crushed_glowstone",

@@ -36,7 +36,7 @@ MINERALIEN = {
     "certus": ("Certusquarz", "Certus Quartz", ["#3a5a78", "#6c98b8", "#a4d0e8", "#d4f0ff", "#ffffff"], 2, "ae2:certus_quartz_crystal"),
     "sulfur": ("Schwefel", "Sulfur", ["#5c5004", "#a8940c", "#ecd828", "#fff47c", "#fffcd0"], 2, M + "sulfur"),
     "salt": ("Salz", "Salt", ["#807a80", "#b8b0b8", "#e4dee4", "#f8f4f8", "#ffffff"], 2, M + "salt"),
-    "glowstone": ("Leuchtstein", "Glowstone", ["#6c4a0c", "#b8882c", "#f4cc5c", "#ffec9c", "#ffffe0"], 3, "minecraft:glowstone_dust"),
+    "glowstone": ("Leuchtstein", "Glowstone", ["#6c4a0c", "#b8882c", "#f4cc5c", "#ffec9c", "#ffffe0"], 2, "minecraft:glowstone_dust"),
     "diamond": ("Diamant", "Diamond", ["#0c4c4c", "#1c9490", "#44dcd0", "#9cfff0", "#e8fffc"], 2, "minecraft:diamond"),
     "emerald": ("Smaragd", "Emerald", ["#04401c", "#0c8840", "#24d068", "#80f8a8", "#e0ffe8"], 3, "minecraft:emerald"),
 }
@@ -314,7 +314,7 @@ for p in ("calculation", "engineering", "logic", "silicon"):
     mach("assembler", f"{p}_press", [("#c:storage_blocks/iron", 1), (stoff, 4), ("ae2:sky_stone_block", 1)], [(f"ae2:{p}_processor_press" if p != "silicon" else "ae2:silicon_press", 1)], 300, 2)
 
 # Rohstoffe: Bohrturm, Schrottplatz, Solebecken. Jeder Weg reicht bis zum Ende.
-BOHREN = {1: [*["iron", "copper", "tin"], "coal", "redstone"], 2: ["gold", "quartz", "lapis", "certus", "sulfur", "salt", "diamond"], 3: ["nickel", "chromium", "glowstone", "emerald"],
+BOHREN = {1: [*["iron", "copper", "tin"], "coal", "redstone"], 2: ["gold", "quartz", "lapis", "certus", "sulfur", "salt", "diamond", "glowstone"], 3: ["nickel", "chromium", "emerald"],
           4: ["titanium", "tungsten"], 5: ["iridium"]}
 for st, liste in BOHREN.items():
     for n in liste:

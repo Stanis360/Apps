@@ -328,7 +328,7 @@
 	]
 	"quest.33C4C896675E0513.title": "Nickel"
 	"quest.343E5157260419B3.quest_desc": [
-		"Öffnet Gold, Quarz, Lapis, Certusquarz, Diamant, Schwefel und Salz."
+		"Öffnet Gold, Quarz, Lapis, Certusquarz, Leuchtstein, Diamant, Schwefel und Salz."
 		""
 		"&6Vorher nötig:&r „Bronze“ (Dampf)."
 	]
@@ -687,7 +687,7 @@
 	]
 	"quest.6FA2FA8D893B7A2F.title": "Lichtbogenofen"
 	"quest.7262185C6E6EF16B.quest_desc": [
-		"Öffnet Nickel, Chrom, Leuchtstein, Smaragd und Obsidian."
+		"Öffnet Nickel, Chrom, Smaragd und Obsidian."
 		""
 		"&6Vorher nötig:&r „Montagetisch“ (Niederspannung)."
 	]
