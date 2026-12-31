@@ -47,7 +47,7 @@ def zerlege(was, stufe, merk):
     for maschine, st, zeit, rein, n in MACHT.get(was, []):
         if st > stufe or STUFE_AB.get(maschine, 1) > stufe:
             continue
-        summe = Counter({maschine: (zeit / 2 ** (stufe - st)) / n} if maschine != "hand" else {})
+        summe = Counter({maschine: (zeit / 2 ** (stufe - st) / (2 if stufe <= 2 else 1)) / n} if maschine != "hand" else {})
         geht = True
         for z, m in rein:
             teil = zerlege(z, stufe, merk)

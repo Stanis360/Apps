@@ -7,16 +7,16 @@ import net.minecraft.util.StringRepresentable;
 /** Alle Maschinen: Fächer, Tanks, Strom und Stufen. Was sie herstellen, steht in den Rezepten. */
 public enum Kind implements StringRepresentable {
     // Klein, ein Block
-    CRUSHER(1, 2, 0, 0, Power.USES, Form.SMALL, 1),
-    WASHER(1, 2, 1, 0, Power.USES, Form.SMALL, 1),
-    FURNACE(3, 1, 0, 1, Power.USES, Form.SMALL, 1),
-    CENTRIFUGE(1, 3, 0, 1, Power.USES, Form.SMALL, 2),
-    MAGNET(1, 2, 0, 0, Power.USES, Form.SMALL, 2),
-    ROLLER(1, 1, 0, 0, Power.USES, Form.SMALL, 2),
+    CRUSHER(4, 4, 0, 0, Power.USES, Form.SMALL, 1),
+    WASHER(4, 4, 1, 0, Power.USES, Form.SMALL, 1),
+    FURNACE(4, 4, 0, 1, Power.USES, Form.SMALL, 1),
+    CENTRIFUGE(4, 4, 0, 1, Power.USES, Form.SMALL, 2),
+    MAGNET(4, 4, 0, 0, Power.USES, Form.SMALL, 2),
+    ROLLER(4, 4, 0, 0, Power.USES, Form.SMALL, 2),
     WIRE_DRAWER(3, 1, 0, 0, Power.USES, Form.SMALL, 2),
     ASSEMBLER(6, 1, 1, 0, Power.USES, Form.SMALL, 2),
-    ACID_BATH(1, 2, 1, 1, Power.USES, Form.SMALL, 3),
-    ELECTROLYZER(1, 2, 1, 2, Power.USES, Form.SMALL, 3),
+    ACID_BATH(4, 4, 1, 1, Power.USES, Form.SMALL, 3),
+    ELECTROLYZER(4, 4, 1, 2, Power.USES, Form.SMALL, 3),
     // Anlagen in einem Rahmen, der wachsen kann
     GRAND_CRUSHER(6, 6, 0, 0, Power.USES, Form.PLANT, 3),
     ACID_PLANT(6, 6, 2, 2, Power.USES, Form.PLANT, 3),
@@ -30,9 +30,9 @@ public enum Kind implements StringRepresentable {
     WIRE_WORKS(6, 6, 0, 0, Power.USES, Form.PLANT, 4),
     ASSEMBLY_HALL(9, 6, 1, 0, Power.USES, Form.PLANT, 4),
     // Rohstoffe
-    DRILL(2, 3, 0, 0, Power.USES, Form.TALL, 1),
+    DRILL(2, 4, 0, 0, Power.USES, Form.TALL, 1),
     SCRAPYARD(4, 4, 0, 0, Power.USES, Form.TALL, 1),
-    BRINE_BASIN(1, 3, 1, 0, Power.USES, Form.TALL, 1),
+    BRINE_BASIN(1, 4, 1, 0, Power.USES, Form.TALL, 1),
     // Strom
     STEAM_TURBINE(1, 0, 1, 0, Power.MAKES, Form.TALL, 1),
     GAS_ENGINE(1, 0, 1, 0, Power.MAKES, Form.TALL, 1),
@@ -49,6 +49,8 @@ public enum Kind implements StringRepresentable {
     public enum Form { SMALL, TALL, PLANT, GIANT }
 
     public static final int MAX_TIER = 5;
+    /** Bis zu dieser Stufe läuft alles doppelt so schnell, damit der Anfang nicht zäh ist. */
+    public static final int FAST_TIERS = 2;
     public static final Codec<Kind> CODEC = StringRepresentable.fromEnum(Kind::values);
 
     private static final int[] USES = {16, 64, 256, 1024, 4096};
@@ -110,6 +112,28 @@ public enum Kind implements StringRepresentable {
             case ASSEMBLY_HALL -> other == ASSEMBLER;
             default -> false;
         };
+    }
+
+    /** So viele Eingabefächer hatte diese Maschine bis 0.2.2. Danach richtet sich, wo in alten Welten die Ausgabe anfängt. */
+    public int oldInputs() {
+        return switch (this) {
+            case CRUSHER, WASHER, CENTRIFUGE, MAGNET, ROLLER, ACID_BATH, ELECTROLYZER -> 1;
+            case FURNACE -> 3;
+            default -> inputs;
+        };
+    }
+
+    /** Erzverarbeitung in einer Reihe. Was hier nichts zu tun hat, darf ein Kabel daran vorbeischicken. */
+    public boolean inOreLine() {
+        return switch (this) {
+            case CRUSHER, WASHER, FURNACE, CENTRIFUGE, MAGNET, ACID_BATH, ELECTROLYZER -> true;
+            default -> false;
+        };
+    }
+
+    /** Dauer eines Arbeitsgangs. Jede Stufe über der nötigen halbiert sie, und auf den ersten beiden Stufen geht alles doppelt so schnell. */
+    public static double time(double base, int recipeTier, int tier) {
+        return base / (1 << Math.max(0, tier - recipeTier)) / (tier <= FAST_TIERS ? 2 : 1);
     }
 
     public static int parallel(int ring) {

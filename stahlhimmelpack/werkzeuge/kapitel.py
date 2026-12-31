@@ -56,11 +56,14 @@ q("rohstoff", "Rohstoffe von allein", ("haken", "Bohrturm, Schrottplatz oder Sol
 &6Schrottplatz:&r braucht gar keine Zutaten, ist aber langsamer.
 &9Solebecken:&r braucht Kies und Wasser und überspringt die ersten Schritte.
 Mehr dazu steht im Kapitel &eDrei Rohstoffwege&r.""", "brecher", [60, (M + "cobblestone", 64), S + "motor_1"], "haupt", S + "drill")
-q("indofen", "Industrieofen", S + "furnace", """Er schmilzt mit Strom und mischt &6Legierungen&r. Die erste ist Bronze.""", "brecher", [40, (M + "copper_ingot", 8)], "haupt")
+q("indofen", "Industrieofen", S + "furnace", """Er schmilzt mit Strom, bis zu &bvier Erze nebeneinander&r. Solange im Menü &6Nur schmelzen&r gewählt ist, mischt er nichts.
+Für eine &6Legierung&r klickst du im Menü auf ihren Knopf. Fahr mit der Maus darüber, dann siehst du die Zutaten.""", "brecher", [40, (M + "copper_ingot", 8)], "haupt")
 q("lava", "Lava aus Bruchstein", M + "lava_bucket", """Bruchstein wird im &6Brecher&r zu Kies, und &bvier Kies&r schmelzen im &6Industrieofen&r zu einem Viertel Eimer Lava. Für einen vollen Eimer brauchst du also 16 Bruchstein.
 Klick mit einem leeren Eimer auf den Ofen, sobald genug drin ist. Ein &9blaues Kabel&r rechts am Ofen holt die Lava auch von allein ab.
 &6Tipp:&r Heb dir einen Eimer auf. Damit füllst du den Steingenerator wieder, falls seine Lava einmal zu Obsidian wird.""", "indofen", [40, M + "bucket"])
-q("bronze", "Bronze", (S + "bronze_ingot", 16), """Drei Kupfer und ein Zinn in den Industrieofen, heraus kommen vier Bronze. Damit fängt die zweite Stufe an.""", ("indofen", "wasche"), [50, (S + "bronze_ingot", 8)], "haupt")
+q("bronze", "Bronze", (S + "bronze_ingot", 16), """Öffne den Industrieofen und klick auf den Knopf mit dem &6Bronzebarren&r. Drei Kupfer und ein Zinn hinein, heraus kommen vier Bronze.
+&6Tipp:&r Stell danach wieder auf &bNur schmelzen&r, oder bau einen zweiten Ofen nur für Bronze.
+Damit fängt die zweite Stufe an.""", ("indofen", "wasche"), [50, (S + "bronze_ingot", 8)], "haupt")
 q("leitstand", "Leitstand", S + "control_room", """Er zeigt dir &balle deine Maschinen&r in einer Liste, die stehenden zuerst, und dazu, was ihnen fehlt. Klick auf eine Zeile, dann leuchtet diese Maschine 20 Sekunden lang mit einem Lichtstrahl über sich.
 Unten siehst du, welche Teile dir noch für die Kerne der Weltmaschine fehlen. Strom braucht er nicht.
 &6Tipp:&r Er sieht alles in geladenen Gebieten, egal wo er steht.""", "bronze", [60, S + "circuit_1"])
@@ -83,14 +86,16 @@ q("z_schluessel", "Kabelschlüssel", S + "wrench", """Rechtsklick auf ein Kabele
 Schleichen und Rechtsklick nimmt das Kabel ab.""", "kabel2", [20, (S + "item_cable_1", 8)], "haupt")
 q("itemkabel", "Die erste Kette", ("haken", "Erz läuft von allein durch drei Maschinen"), """Verbinde Brecher, Waschtrommel und Zentrifuge mit &6Itemkabeln&r.
 &bRechts und unten&r an einer Maschine holt ein Kabel heraus, überall sonst legt es hinein. Mit dem &6Kabelschlüssel&r änderst du das und setzt Filter.
-So bekommst du es hin: alle Maschinen in eine Reihe, die Vorderseite zu dir, und in jede Lücke ein Kabel. Dann wandert das Erz von links nach rechts, ganz ohne Einstellen.""", ("zentrifuge", "z_schluessel"), [80, (S + "item_cable_1", 16)], "haupt", S + "item_cable_1")
-q("stahl", "Stahl", (S + "steel_ingot", 16), """Eisen und zwei Kohle in den Industrieofen. Er muss dafür auf &6Stufe 2&r sein, bau ihn also zuerst aus.
+So bekommst du es hin: alle Maschinen in eine Reihe, die Vorderseite zu dir, und in jede Lücke ein Kabel. Dann wandert das Erz von links nach rechts, ganz ohne Einstellen.
+&bEine Reihe reicht für vier Erze.&r Klick im Menü deiner Rohstoffquelle bis zu vier an, sie holt sie reihum. Fertiges wie Redstone läuft einfach mit durch.""", ("zentrifuge", "z_schluessel"), [80, (S + "item_cable_1", 16)], "haupt", S + "item_cable_1")
+q("stahl", "Stahl", (S + "steel_ingot", 16), """Eisen und zwei Kohle in den Industrieofen, und im Menü &6Stahl&r anklicken. Er muss dafür auf &6Stufe 2&r sein, bau ihn also zuerst aus.
 &6Tipp:&r Stahl brauchst du bis zum Schluss. Ein eigener Ofen nur dafür lohnt sich sofort.""", ("strom2", "kabel2"), [50, (M + "coal", 32)], "haupt")
 q("gold", "Gold", (M + "gold_ingot", 16), """Gold gibt es ab Stufe 2. Der Bohrturm braucht dafür den &6Bohrkopf aus Bronze&r, Schrottplatz und Solebecken müssen nur ausgebaut sein.""", ("strom2", "kabel2"), [50, (M + "gold_ingot", 4)], "haupt")
-q("silizium", "Silizium", (S + "silicon", 16), """Quarz und Kohle in den Industrieofen. Quarz holt deine Rohstoffquelle ab Stufe 2.
+q("silizium", "Silizium", (S + "silicon", 16), """Quarz und Kohle in den Industrieofen, und im Menü &6Silizium&r anklicken. Quarz holt deine Rohstoffquelle ab Stufe 2.
 Ohne Silizium gibt es keinen besseren Schaltkreis und kein AE2.""", "stahl", [50, (M + "quartz", 16)], "haupt")
 q("magnet", "Magnetscheider", S + "magnet", "Auf Stufe 2 hat er noch nichts zu tun. Nickel und Titan kommen ohne ihn aber kaum weiter, also bau ihn früh ein.", "gold", [50, (M + "redstone", 32)])
 q("stufe3", "Teile für Stufe 3", [S + "casing_3", (S + "motor_3", 2), (S + "circuit_3", 2)], """Stahl für das Gehäuse, Gold für die Drähte, Silizium für die Schaltkreise. Der Montagetisch baut alles.
+&6Tipp:&r Stufe 3 ist gleich schnell wie Stufe 2, kann aber neue Erze und braucht viermal so viel Strom. Bau also nur aus, was du dafür brauchst.
 Danach geht es im Kapitel &eMittelspannung&r weiter. &bDas digitale Lager&r kannst du jetzt schon parallel anfangen, es spart dir ab hier viel Lauferei.""", ("montage", "draht", "stahl", "gold", "silizium"), [200, S + "casing_3", (S + "circuit_3", 2)], "ziel")
 
 # ---------------------------------------------------------------- AE2
@@ -198,7 +203,7 @@ q("elektrolyse", "Elektrolyse", S + "electrolyzer", """Sie trennt Salze mit Stro
 q("nickel", "Nickel", (S + "nickel_ingot", 16), """Der kurze Weg: brechen, Säurebad, Ofen. Der beste Weg: brechen, waschen, &bMagnetscheider&r, Säurebad, Elektrolyse, Ofen. Er bringt viermal so viel.
 Im Kapitel &eErz für Erz&r steht jede Kette Schritt für Schritt.""", ("saeurebad", "elektrolyse"), [100, (S + "nickel_ingot", 8)], "haupt")
 q("chrom", "Chrom", (S + "chromium_ingot", 16), "Wie Nickel, nur mit der Zentrifuge statt des Magneten und ohne Elektrolyse.", "saeurebad", [100, (S + "chromium_ingot", 8)], "haupt")
-q("edelstahl", "Edelstahl", (S + "stainless_ingot", 24), "Vier Stahl, ein Chrom, ein Nickel. Der Industrieofen braucht dafür Stufe 3.", ("nickel", "chrom"), [120, (S + "stainless_ingot", 12)], "haupt")
+q("edelstahl", "Edelstahl", (S + "stainless_ingot", 24), "Vier Stahl, ein Chrom, ein Nickel. Klick im Industrieofen auf Edelstahl, er braucht dafür Stufe 3.", ("nickel", "chrom"), [120, (S + "stainless_ingot", 12)], "haupt")
 q("kunststoff", "Kunststoff", (S + "plastic", 16), "Gas und Kohle ins Säurewerk. Das Gas kommt aus Säurebad und Elektrolyse.", ("saeurewerk", "elektrolyse"), [100, (S + "plastic", 8)], "haupt")
 q("salzsaeure", "Salzsäure", S + "hydrochloric_acid_bucket", """Drei Schritte: &bSalz und Wasser&r werden im Säurewerk zu Sole. Die Elektrolyse trennt sie in &bChlor und Gas&r. Beides zusammen wird im Säurewerk zu Salzsäure.
 Du brauchst sie für Schaltkreise der Stufe 4 und später für Wolfram.""", ("saeurewerk", "elektrolyse"), [120, (S + "salt", 64)], "haupt")
@@ -245,7 +250,7 @@ q("panzer", "Panzersegment", (S + "armor_segment", 16), """Ein Gehäuse der Stuf
 &6Tipp:&r Hartmetall ist der Engpass. Stell dafür einen eigenen Lichtbogenofen ab.""", ("plan", "iridium"), [400, (S + "iridium_plate", 16)], "haupt")
 q("antrieb", "Großantrieb", (S + "great_drive", 8), "Vier Motoren der Stufe 5 mit Zahnrädern aus Titan. Stahl und Kupfer gehen hier blockweise hinein. Insgesamt brauchst du 64 davon.", "plan", [400, (S + "motor_5", 4)], "haupt")
 q("rechner", "Zentralrechner", (S + "mainframe", 8), "Acht Schaltkreise der Stufe 5 und sechzehn der Stufe 4. Ohne &bSchaltkreisfabrik&r dauert das ewig, mit ihr läuft es nebenher. Insgesamt brauchst du 64 davon.", ("plan", "schaltkreise"), [400, (S + "circuit_5", 8)], "haupt")
-KERNE = [("furnace", "Glutkern", "Dazu je 64 Blöcke Stahl, Edelstahl, Magma und Kohle. Magma schmilzt der Industrieofen aus Bruchstein und Redstone."),
+KERNE = [("furnace", "Glutkern", "Dazu je 64 Blöcke Stahl, Edelstahl, Magma und Kohle. Magma schmilzt der Industrieofen aus Bruchstein und Redstone, wenn du es im Menü anklickst."),
          ("copper", "Leiterkern", "Dazu je 64 Blöcke Kupfer, Zinn, Gold und Bronze. Alles aus Stufe 1 und 2, nur sehr viel davon. Ein guter erster Kern."),
          ("power", "Stromkern", "Dazu 32 Motoren und 64 Stromkabel der Stufe 5, Redstone und Leuchtstein in Blöcken."),
          ("acid", "Säurekern", "Dazu 16 Eimer Königswasser, 64 Kunststoff, 64 Schwefel und je 64 Blöcke Chrom und Nickel. Leg ein blaues Kabel an die Montagehalle."),
@@ -280,8 +285,8 @@ q = kapitel("w1_rohstoffe", "Drei Rohstoffwege", "Bohrturm, Schrottplatz und Sol
 q("r_wahl", "Welcher Weg passt zu dir?", ("haken", "Verstanden"), """&bBohrturm:&r am schnellsten und genau, was du willst. Braucht Bruchstein und je Stufe einen Bohrkopf.
 &6Schrottplatz:&r braucht nur Strom. Was herauskommt, ist schon gebrochen. Wirf Überschuss hinein, dann läuft er doppelt so schnell.
 &9Solebecken:&r braucht Kies und Wasser. Es dauert länger, dafür fallen gleich mehrere Schritte der Kette weg.
-Alle drei reichen bis zum Ende. Im Menü suchst du aus, was sie holen.""", "brecher", [20, (M + "cobblestone", 64)], "info", M + "compass")
-q("r_bohr", "Bohrturm", [S + "drill", S + "drill_head_1"], "Bohrkopf einlegen, Bruchstein dazu, Erz auswählen. Der Kopf nutzt sich nicht ab.", "r_wahl", [40, (M + "cobblestone", 64), (M + "cobblestone", 64)])
+Alle drei reichen bis zum Ende. Im Menü suchst du aus, was sie holen, &bbis zu vier Sachen auf einmal&r.""", "brecher", [20, (M + "cobblestone", 64)], "info", M + "compass")
+q("r_bohr", "Bohrturm", [S + "drill", S + "drill_head_1"], "Bohrkopf einlegen, Bruchstein dazu, bis zu vier Erze anklicken. Er bohrt sie reihum. Der Kopf nutzt sich nicht ab, und ein besserer holt auch alles, was der alte konnte.", "r_wahl", [40, (M + "cobblestone", 64), (M + "cobblestone", 64)])
 q("r_stein", "Bruchstein ohne Ende", "cobblegengalore:block_gen_stone", "Der Steingenerator füttert den Bohrturm. Mit dem Brecher wird daraus auch Kies für das Solebecken.", "r_wahl", [40, (S + "item_cable_1", 8)])
 q("r_kopf2", "Bohrkopf aus Bronze", S + "drill_head_2", "Öffnet Gold, Quarz, Lapis, Certusquarz, Leuchtstein, Diamant, Schwefel und Salz.", ("r_bohr", "bronze"), [60, (M + "raw_gold", 8)])
 q("r_kopf3", "Bohrkopf aus Stahl", S + "drill_head_3", "Öffnet Nickel, Chrom, Smaragd und Obsidian.", ("r_kopf2", "montage"), [100, (S + "raw_nickel", 8)])
@@ -290,7 +295,7 @@ q("r_kopf5", "Bohrkopf aus Hartmetall", S + "drill_head_5", "Der letzte. Er reic
 q("r_schrott", "Schrottplatz", S + "scrapyard", "Stell eine Kiste mit Überschuss daneben und verbinde sie mit einem Itemkabel. Bruchstein reicht völlig.", "r_wahl", [40, (M + "cobblestone", 64)])
 q("r_garten", "Pflanzen vom Schrott", ("haken", "Zuckerrohr, Seetang oder Kaktus geholt"), "Der Schrottplatz findet auch Erde, Knochenmehl, Zuckerrohr, Seetang und Kaktus.", "r_schrott", [40, (M + "kelp", 8)], "neben", M + "cactus")
 q("r_sole", "Solebecken", S + "brine_basin", "Mit Brunnen daneben und Kies aus dem Brecher läuft es allein. Eisen, Kupfer und Zinn sind schon gewaschen, wenn sie herauskommen.", ("r_wahl", "brunnen"), [40, (M + "gravel", 64)])
-q("r_viele", "Mehrere gleichzeitig", ("haken", "Drei Rohstoffquellen laufen nebeneinander"), "Eine Quelle holt immer nur eine Sache. Bau lieber mehrere, statt ständig umzustellen.", ("r_bohr", "strom2"), [100, (S + "circuit_2", 2), (S + "motor_2", 2)], "neben", S + "item_cable_2")
+q("r_viele", "Mehrere gleichzeitig", ("haken", "Drei Rohstoffquellen laufen nebeneinander"), "Jede Rohstoffquelle holt bis zu vier Sachen reihum. Brauchst du viel von einer, stell ihr eine eigene Maschine hin.", ("r_bohr", "strom2"), [100, (S + "circuit_2", 2), (S + "motor_2", 2)], "neben", S + "item_cable_2")
 
 q = kapitel("w2_strom", "Drei Stromwege", "Dampf, Gas und Abwärme", S + "steam_turbine", WEGE)
 q("s_wahl", "Woher kommt dein Strom?", ("haken", "Verstanden"), """&6Dampfturbine:&r verbrennt Holz, Kohle und alles, was im Ofen brennt. Braucht Wasser. Bessere Turbinen holen mehr aus jedem Stück.

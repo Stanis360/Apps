@@ -4,7 +4,7 @@
  "time": 200,
  "tier": 1,
  "tool": {
-  "item": "stahlhimmel:drill_head_1"
+  "tag": "stahlhimmel:drill_heads/1"
  },
  "items": [
   {

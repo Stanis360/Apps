@@ -303,7 +303,7 @@
 	]
 	"quest.15A306A7AC1F9F8D.title": "Titan"
 	"quest.16997082402FB579.quest_desc": [
-		"Quarz und Kohle in den Industrieofen. Quarz holt deine Rohstoffquelle ab Stufe 2."
+		"Quarz und Kohle in den Industrieofen, und im Menü &6Silizium&r anklicken. Quarz holt deine Rohstoffquelle ab Stufe 2."
 		"Ohne Silizium gibt es keinen besseren Schaltkreis und kein AE2."
 		""
 		"&aDanach:&r „Teile für Stufe 3“, „Die vier Gravurdrucke“ (Das digitale Lager)."
@@ -447,7 +447,7 @@
 	]
 	"quest.247896B4CA6FCA99.title": "Fabrik mit Stil"
 	"quest.250735434DDA6125.quest_desc": [
-		"Dazu je 64 Blöcke Stahl, Edelstahl, Magma und Kohle. Magma schmilzt der Industrieofen aus Bruchstein und Redstone."
+		"Dazu je 64 Blöcke Stahl, Edelstahl, Magma und Kohle. Magma schmilzt der Industrieofen aus Bruchstein und Redstone, wenn du es im Menü anklickst."
 		""
 		"&aDanach:&r „Sie läuft“."
 	]
@@ -462,7 +462,7 @@
 	]
 	"quest.26AD2115CF19BB03.title": "Vielfraß"
 	"quest.28FBA0302D40EF3F.quest_desc": [
-		"Bohrkopf einlegen, Bruchstein dazu, Erz auswählen. Der Kopf nutzt sich nicht ab."
+		"Bohrkopf einlegen, Bruchstein dazu, bis zu vier Erze anklicken. Er bohrt sie reihum. Der Kopf nutzt sich nicht ab, und ein besserer holt auch alles, was der alte konnte."
 		""
 		"&aDanach:&r „Bohrkopf aus Bronze“, „Mehrere gleichzeitig“."
 	]
@@ -544,6 +544,7 @@
 		"Verbinde Brecher, Waschtrommel und Zentrifuge mit &6Itemkabeln&r."
 		"&bRechts und unten&r an einer Maschine holt ein Kabel heraus, überall sonst legt es hinein. Mit dem &6Kabelschlüssel&r änderst du das und setzt Filter."
 		"So bekommst du es hin: alle Maschinen in eine Reihe, die Vorderseite zu dir, und in jede Lücke ein Kabel. Dann wandert das Erz von links nach rechts, ganz ohne Einstellen."
+		"&bEine Reihe reicht für vier Erze.&r Klick im Menü deiner Rohstoffquelle bis zu vier an, sie holt sie reihum. Fertiges wie Redstone läuft einfach mit durch."
 		""
 		"&6So steht es am besten:&r Die erste Kette, ganz von allein"
 		"{image:stahlhimmelpack:textures/aufbau/kette.png width:320 height:102 align:center}"
@@ -607,6 +608,8 @@
 	"quest.343E5157260419B3.title": "Bohrkopf aus Bronze"
 	"quest.347D2D5C1E1A9C03.quest_desc": [
 		"Stahl für das Gehäuse, Gold für die Drähte, Silizium für die Schaltkreise. Der Montagetisch baut alles."
+		""
+		"&6Tipp:&r Stufe 3 ist gleich schnell wie Stufe 2, kann aber neue Erze und braucht viermal so viel Strom. Bau also nur aus, was du dafür brauchst."
 		"Danach geht es im Kapitel &eMittelspannung&r weiter. &bDas digitale Lager&r kannst du jetzt schon parallel anfangen, es spart dir ab hier viel Lauferei."
 		""
 		"&aDanach:&r „Strom der Stufe 3“ (Mittelspannung), „Rahmenblöcke“ (Mittelspannung)."
@@ -678,7 +681,7 @@
 	]
 	"quest.387B0C4A1F0B21CB.title": "Plattenwerk"
 	"quest.38B03FFC94829FC3.quest_desc": [
-		"Eisen und zwei Kohle in den Industrieofen. Er muss dafür auf &6Stufe 2&r sein, bau ihn also zuerst aus."
+		"Eisen und zwei Kohle in den Industrieofen, und im Menü &6Stahl&r anklicken. Er muss dafür auf &6Stufe 2&r sein, bau ihn also zuerst aus."
 		""
 		"&6Tipp:&r Stahl brauchst du bis zum Schluss. Ein eigener Ofen nur dafür lohnt sich sofort."
 		""
@@ -796,7 +799,7 @@
 	]
 	"quest.42736AE8F033AB21.title": "Zentralrechner"
 	"quest.43A0288C39003FC5.quest_desc": [
-		"Eine Quelle holt immer nur eine Sache. Bau lieber mehrere, statt ständig umzustellen."
+		"Jede Rohstoffquelle holt bis zu vier Sachen reihum. Brauchst du viel von einer, stell ihr eine eigene Maschine hin."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDrei Rohstoffquellen laufen nebeneinander&r."
 		"&6Vorher nötig:&r „Strom der Stufe 2“ (Niederspannung)."
@@ -965,7 +968,7 @@
 		"&bBohrturm:&r am schnellsten und genau, was du willst. Braucht Bruchstein und je Stufe einen Bohrkopf."
 		"&6Schrottplatz:&r braucht nur Strom. Was herauskommt, ist schon gebrochen. Wirf Überschuss hinein, dann läuft er doppelt so schnell."
 		"&9Solebecken:&r braucht Kies und Wasser. Es dauert länger, dafür fallen gleich mehrere Schritte der Kette weg."
-		"Alle drei reichen bis zum Ende. Im Menü suchst du aus, was sie holen."
+		"Alle drei reichen bis zum Ende. Im Menü suchst du aus, was sie holen, &bbis zu vier Sachen auf einmal&r."
 		""
 		"&6So steht es am besten:&r Drei Quellen, eine genügt"
 		"{image:stahlhimmelpack:textures/aufbau/rohstoff.png width:320 height:108 align:center}"
@@ -1075,7 +1078,8 @@
 	]
 	"quest.5EA49C117E5F4AAD.title": "Knirps"
 	"quest.5F0BF6BDB119892F.quest_desc": [
-		"Er schmilzt mit Strom und mischt &6Legierungen&r. Die erste ist Bronze."
+		"Er schmilzt mit Strom, bis zu &bvier Erze nebeneinander&r. Solange im Menü &6Nur schmelzen&r gewählt ist, mischt er nichts."
+		"Für eine &6Legierung&r klickst du im Menü auf ihren Knopf. Fahr mit der Maus darüber, dann siehst du die Zutaten."
 		""
 		"&6So steht es am besten:&r Deine fertige Werkstatt der Stufe 1"
 		"{image:stahlhimmelpack:textures/aufbau/werkstatt1.png width:320 height:100 align:center}"
@@ -1121,7 +1125,7 @@
 	]
 	"quest.624BC3FFA29CBC31.title": "Leitstand"
 	"quest.641A6F5CCB465DF9.quest_desc": [
-		"Vier Stahl, ein Chrom, ein Nickel. Der Industrieofen braucht dafür Stufe 3."
+		"Vier Stahl, ein Chrom, ein Nickel. Klick im Industrieofen auf Edelstahl, er braucht dafür Stufe 3."
 		""
 		"&aDanach:&r „Teile für Stufe 4“."
 	]
@@ -1364,7 +1368,10 @@
 	]
 	"quest.78E8712DC232C6D9.title": "Bohrkopf aus Hartmetall"
 	"quest.79D0AD201B8BE935.quest_desc": [
-		"Drei Kupfer und ein Zinn in den Industrieofen, heraus kommen vier Bronze. Damit fängt die zweite Stufe an."
+		"Öffne den Industrieofen und klick auf den Knopf mit dem &6Bronzebarren&r. Drei Kupfer und ein Zinn hinein, heraus kommen vier Bronze."
+		""
+		"&6Tipp:&r Stell danach wieder auf &bNur schmelzen&r, oder bau einen zweiten Ofen nur für Bronze."
+		"Damit fängt die zweite Stufe an."
 		""
 		"&aDanach:&r „Teile für Stufe 2“."
 	]

@@ -89,10 +89,10 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         }
         for (int i = scroll * MachineMenu.PER_ROW; i < Math.min(options.size(), (scroll + MachineMenu.MAX_ROWS) * MachineMenu.PER_ROW); i++) {
             Rect2i r = optionArea(i);
-            boolean chosen = i == menu.choice() && !(kind == Kind.WORLD_MACHINE && machine.status() == Status.NEED);
+            boolean chosen = menu.isChosen(i) && !(kind == Kind.WORLD_MACHINE && machine.status() == Status.NEED);
             Look.box(g, r.getX(), r.getY(), r.getWidth(), 18, chosen ? 0xFF8A6D14 : 0xFF47416B, chosen ? Look.BRASS : Look.EDGE_LIGHT, chosen ? Look.BRASS : Look.EDGE_DARK);
             g.renderItem(options.get(i).icon(), r.getX() + 1, r.getY() + 1);
-            if (options.get(i).tier() > machine.tier()) {
+            if (!machine.obstacle(i).getString().isEmpty()) {
                 shade(g, r.getX() + 1, r.getY() + 1, 0xB01A1630);
             }
         }
@@ -246,8 +246,14 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             Option option = options.get(hovered);
             lines.add(option.name().copy().withStyle(ChatFormatting.WHITE));
             lines.add(option.detail().copy().withStyle(ChatFormatting.GRAY));
-            if (option.tier() > machine.tier()) {
-                lines.add(Component.translatable("gui.stahlhimmel.from_tier", Component.translatable("tier.stahlhimmel." + option.tier())).withStyle(ChatFormatting.GOLD));
+            Component obstacle = kind.isPlant() ? Component.empty() : machine.obstacle(hovered);
+            if (!obstacle.getString().isEmpty()) {
+                lines.add(obstacle.copy().withStyle(ChatFormatting.GOLD));
+            }
+            if (kind.isSource()) {
+                int count = Long.bitCount(machine.selection());
+                String tip = menu.isChosen(hovered) ? count == 1 ? "one" : "off" : count >= 4 ? "full" : "on";
+                lines.add(Component.translatable("gui.stahlhimmel.pick." + tip).withStyle(ChatFormatting.DARK_AQUA));
             }
         }
         if (kind.power != Kind.Power.NONE && inside(energyArea(), x, y)) {
@@ -271,7 +277,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             }
             lines.add(Component.translatable(ready(cost) ? "gui.stahlhimmel.click" : "gui.stahlhimmel.stock").withStyle(ChatFormatting.GRAY));
             if (kind.power != Kind.Power.NONE) {
-                lines.add(Component.translatable("gui.stahlhimmel.faster", Numbers.format(kind.perTick(machine.tier() + 1, 1))).withStyle(ChatFormatting.GRAY));
+                lines.add(Component.translatable(kind.power == Kind.Power.USES && machine.tier() == Kind.FAST_TIERS ? "gui.stahlhimmel.same_speed" : "gui.stahlhimmel.faster", Numbers.format(kind.perTick(machine.tier() + 1, 1))).withStyle(ChatFormatting.GRAY));
             }
         }
         for (int i = 0; i < kind.inputs; i++) {

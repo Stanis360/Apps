@@ -59,11 +59,14 @@ e("rohstoff", "Resources on their own", """Time to give the chisel a rest. Choos
 &6Scrapyard:&r needs no ingredients at all, but is slower.
 &9Brine basin:&r needs gravel and water and skips the first steps.
 You can read more in the chapter &eThree Resource Paths&r.""", "A drill rig, scrapyard or brine basin is running")
-e("indofen", "Industrial furnace", """It smelts with power and mixes &6alloys&r. The first one is bronze.""")
+e("indofen", "Industrial furnace", """It smelts with power, up to &bfour ores side by side&r. As long as its menu is set to &6Smelt only&r, it mixes nothing.
+For an &6alloy&r, click its button in the menu. Hover over a button to see the ingredients.""")
 e("lava", "Lava from cobblestone", """The &6crusher&r turns cobblestone into gravel, and &bfour gravel&r melt into a quarter bucket of lava in the &6industrial furnace&r. A full bucket takes 16 cobblestone.
 Click the furnace with an empty bucket once there is enough inside. A &9blue cable&r on the right of the furnace also collects the lava on its own.
 &6Tip:&r Keep one bucket in reserve. It refills your stone generator in case its lava ever turns to obsidian.""")
-e("bronze", "Bronze", """Three copper and one tin go into the industrial furnace, four bronze come out. This is where tier 2 begins.""")
+e("bronze", "Bronze", """Open the industrial furnace and click the button with the &6bronze ingot&r. Put in three copper and one tin, four bronze come out.
+&6Tip:&r Switch back to &bSmelt only&r afterwards, or build a second furnace just for bronze.
+This is where tier 2 begins.""")
 e("leitstand", "Control room", """It lists &ball your machines&r, the stopped ones first, and says what each one is missing. Click a row and that machine glows for 20 seconds with a beam of light above it.
 At the bottom you see which parts you still need for the cores of the World Machine. It needs no power.
 &6Tip:&r It sees everything in loaded areas, no matter where it stands.""")
@@ -84,14 +87,16 @@ e("z_schluessel", "Cable wrench", """Right-click the end of a cable to open its 
 Sneak and right-click removes the cable.""")
 e("itemkabel", "The first chain", """Connect crusher, washing drum and centrifuge with &6item cables&r.
 A cable takes items out at the &bright and bottom&r of a machine and puts them in everywhere else. The &6cable wrench&r changes that and sets filters.
-How to do it: put all machines in one row with their front facing you, and one cable into each gap. The ore then travels from left to right without any settings.""", "Ore runs through three machines on its own")
-e("stahl", "Steel", """Iron and two coal go into the industrial furnace. It has to be &6tier 2&r for this, so upgrade it first.
+How to do it: put all machines in one row with their front facing you, and one cable into each gap. The ore then travels from left to right without any settings.
+&bOne row is enough for four ores.&r Click up to four in the menu of your resource machine and it fetches them in turn. Finished goods like redstone simply pass through.""", "Ore runs through three machines on its own")
+e("stahl", "Steel", """Put iron and two coal into the industrial furnace and click &6steel&r in its menu. It has to be &6tier 2&r for this, so upgrade it first.
 &6Tip:&r You will need steel until the very end. A furnace just for steel pays off right away.""")
 e("gold", "Gold", """Gold is available from tier 2. The drill rig needs the &6bronze drill head&r for it, the scrapyard and brine basin only have to be upgraded.""")
-e("silizium", "Silicon", """Quartz and coal go into the industrial furnace. Your resource machine fetches quartz from tier 2 on.
+e("silizium", "Silicon", """Put quartz and coal into the industrial furnace and click &6silicon&r in its menu. Your resource machine fetches quartz from tier 2 on.
 Without silicon there are no better circuits and no AE2.""")
 e("magnet", "Magnetic separator", "On tier 2 it has nothing to do yet. But nickel and titanium barely get anywhere without it, so put it in early.")
 e("stufe3", "Parts for tier 3", """Steel for the casing, gold for the wires, silicon for the circuits. The assembly table builds it all.
+&6Tip:&r Tier 3 is as fast as tier 2, but it can handle new ores and needs four times the power. So only upgrade what you need for them.
 Next up is the chapter &eMedium Voltage&r. You can start &bDigital Storage&r alongside it right now, it saves you a lot of walking from here on.""")
 # AE2
 e("a_plan", "What is this for?", """&bApplied Energistics 2&r is a storage system that shows everything in one place and crafts for you at the push of a button. You need it as soon as your chests overflow.
@@ -192,7 +197,7 @@ e("elektrolyse", "Electrolyzer", """It splits salts with power. Water becomes ga
 e("nickel", "Nickel", """The short way: crush, acid bath, furnace. The best way: crush, wash, &bmagnetic separator&r, acid bath, electrolyzer, furnace. It gives four times as much.
 The chapter &eOre by Ore&r lists every chain step by step.""")
 e("chrom", "Chromium", "Like nickel, but with the centrifuge instead of the magnet and without the electrolyzer.")
-e("edelstahl", "Stainless steel", "Four steel, one chromium, one nickel. The industrial furnace has to be tier 3 for this.")
+e("edelstahl", "Stainless steel", "Four steel, one chromium, one nickel. Click stainless steel in the industrial furnace, it has to be tier 3 for this.")
 e("kunststoff", "Plastic", "Gas and coal go into the acid plant. The gas comes from the acid bath and the electrolyzer.")
 e("salzsaeure", "Hydrochloric acid", """Three steps: the acid plant turns &bsalt and water&r into brine. The electrolyzer splits it into &bchlorine and gas&r. The acid plant combines both into hydrochloric acid.
 You need it for tier 4 circuits and later for tungsten.""")
@@ -236,7 +241,7 @@ e("panzer", "Armor segment", """A tier 5 casing wrapped in blocks of titanium, s
 e("antrieb", "Great drive", "Four tier 5 motors with titanium gears. Steel and copper go in by the block. You need 64 of them in total.")
 e("rechner", "Mainframe", "Eight tier 5 circuits and sixteen of tier 4. Without a &bcircuit factory&r this takes forever, with one it runs on the side. You need 64 of them in total.")
 for n, t, x in [
-    ("furnace", "Ember core", "Plus 64 blocks each of steel, stainless steel, magma and coal. The industrial furnace melts magma from cobblestone and redstone."),
+    ("furnace", "Ember core", "Plus 64 blocks each of steel, stainless steel, magma and coal. The industrial furnace melts magma from cobblestone and redstone once you pick it in the menu."),
     ("copper", "Conductor core", "Plus 64 blocks each of copper, tin, gold and bronze. All of it from tiers 1 and 2, just a lot of it. A good first core."),
     ("power", "Power core", "Plus 32 motors and 64 power cables of tier 5, and blocks of redstone and glowstone."),
     ("acid", "Acid core", "Plus 16 buckets of aqua regia, 64 plastic, 64 sulfur and 64 blocks each of chromium and nickel. Run a blue cable to the assembly hall."),
@@ -266,8 +271,8 @@ e("d_fabrik", "Everything at full throttle", "Eleven plants, eleven frames, elev
 e("r_wahl", "Which path suits you?", """&bDrill rig:&r the fastest, and exactly what you want. Needs cobblestone and a drill head per tier.
 &6Scrapyard:&r needs only power. What comes out is already crushed. Throw surplus in and it runs twice as fast.
 &9Brine basin:&r needs gravel and water. It takes longer, but skips several steps of the chain at once.
-All three last until the end. In the menu you choose what they fetch.""", "Got it")
-e("r_bohr", "Drill rig", "Insert the drill head, add cobblestone, choose an ore. The head does not wear out.")
+All three last until the end. In the menu you choose what they fetch, &bup to four things at once&r.""", "Got it")
+e("r_bohr", "Drill rig", "Insert the drill head, add cobblestone, click up to four ores. It drills them in turn. The head does not wear out, and a better one also fetches everything the old one could.")
 e("r_stein", "Endless cobblestone", "The stone generator feeds the drill rig. The crusher also turns it into gravel for the brine basin.")
 e("r_kopf2", "Bronze drill head", "Unlocks gold, quartz, lapis, certus quartz, glowstone, diamond, sulfur and salt.")
 e("r_kopf3", "Steel drill head", "Unlocks nickel, chromium, emerald and obsidian.")
@@ -276,7 +281,7 @@ e("r_kopf5", "Hardmetal drill head", "The last one. It reaches all the way to ir
 e("r_schrott", "Scrapyard", "Put a chest with surplus next to it and connect it with an item cable. Cobblestone is all it takes.")
 e("r_garten", "Plants from scrap", "The scrapyard also finds dirt, bone meal, sugar cane, kelp and cactus.", "Fetched sugar cane, kelp or cactus")
 e("r_sole", "Brine basin", "With a well next to it and gravel from the crusher it runs on its own. Iron, copper and tin are already washed when they come out.")
-e("r_viele", "Several at once", "One machine only ever fetches one thing. Build several instead of switching all the time.", "Three resource machines run side by side")
+e("r_viele", "Several at once", "Each resource machine fetches up to four things in turn. If you need a lot of one, give it a machine of its own.", "Three resource machines run side by side")
 # Strom
 e("s_wahl", "Where does your power come from?", """&6Steam turbine:&r burns wood, coal and anything that burns in a furnace. Needs water. Better turbines get more out of every piece.
 &aGas engine:&r makes gas from plants. Later it also takes the gas that the acid bath and electrolyzer give off.

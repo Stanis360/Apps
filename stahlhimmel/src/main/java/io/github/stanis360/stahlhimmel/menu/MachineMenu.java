@@ -92,7 +92,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         sync(FLOW, machine::flow);
         sync(EXTRA, machine::extra);
         sync(STATUS, () -> machine.status().ordinal());
-        sync(CHOICE, machine::choice);
+        sync(CHOICE, machine::selection);
         sync(NEEDED, machine::needed);
         sync(MISSING_ITEM, () -> BuiltInRegistries.ITEM.getId(machine.missingItem()));
         sync(MISSING_FLUID, () -> BuiltInRegistries.FLUID.getId(machine.missingFluid()));
@@ -128,7 +128,7 @@ public final class MachineMenu extends AbstractContainerMenu {
     public static int rows(Machine machine) {
         return switch (machine.kind) {
             case WORLD_MACHINE -> MAX_ROWS;
-            case DRILL, SCRAPYARD, BRINE_BASIN -> Math.clamp((machine.options().size() + PER_ROW - 1) / PER_ROW, 1, MAX_ROWS);
+            case DRILL, SCRAPYARD, BRINE_BASIN, FURNACE -> Math.clamp((machine.options().size() + PER_ROW - 1) / PER_ROW, 1, MAX_ROWS);
             default -> machine.kind.isPlant() ? 1 : 0;
         };
     }
@@ -206,6 +206,10 @@ public final class MachineMenu extends AbstractContainerMenu {
 
     public int choice() {
         return (int) synced[CHOICE];
+    }
+
+    public boolean isChosen(int option) {
+        return machine.kind.isSource() ? option < Long.SIZE && (synced[CHOICE] >>> option & 1) == 1 : option == choice();
     }
 
     public int needed() {

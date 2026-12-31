@@ -5,7 +5,9 @@ import io.github.stanis360.stahlhimmel.cable.EndConfig;
 import io.github.stanis360.stahlhimmel.cable.EndConfig.Mode;
 import io.github.stanis360.stahlhimmel.cable.CableBlockEntity;
 import it.unimi.dsi.fastutil.objects.Object2LongOpenCustomHashMap;
+import io.github.stanis360.stahlhimmel.block.Machine;
 import io.github.stanis360.stahlhimmel.block.MachineEnergy;
+import io.github.stanis360.stahlhimmel.block.Worker;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -184,7 +186,7 @@ public final class End {
         }
         for (int scanned = 0; budget > 0 && scanned < Math.min(slots, SCAN); scanned++) {
             while (budget > 0 && stuck.isEmpty()) {
-                int moved = moveSlot(source, cursor, budget, groups, time);
+                int moved = moveSlot(source, cursor, budget, groups, line, time);
                 budget -= moved;
                 if (moved == 0) {
                     break;
@@ -197,7 +199,7 @@ public final class End {
         return budget < start;
     }
 
-    private int moveSlot(IItemHandler source, int slot, int budget, List<List<End>> groups, long time) {
+    private int moveSlot(IItemHandler source, int slot, int budget, List<List<End>> groups, Line line, long time) {
         ItemStack there = source.getStackInSlot(slot);
         if (there.isEmpty() || refused.getLong(there) > time || !config.filter.test(there)) {
             return 0;
@@ -243,11 +245,56 @@ public final class End {
             end.count(ITEMS, went, time);
             return went;
         }, end -> end.config.filter.test(kind));
+        if (left > 0) {
+            left = passOn(source, slot, kind, left, groups, line, time);
+        }
         if (left == total) {
             refuse(kind, time);
         }
         count(ITEMS, total - left, time);
         return total - left;
+    }
+
+    /**
+     * Von Maschine zu Maschine: Was die nächste nicht verarbeitet, wandert an ihr vorbei gleich in ihre Ausgabe. So bleibt fertiges Redstone nicht vor der
+     * Zentrifuge liegen. Das gilt nur, wenn hier niemand sonst etwas damit anfangen kann und diese Leitung dort nicht auch wieder abholt, sonst liefe es im Kreis.
+     */
+    private int passOn(IItemHandler source, int slot, ItemStack kind, int amount, List<List<End>> groups, Line line, long time) {
+        if (!(machine() instanceof Machine)) {
+            return amount;
+        }
+        List<End> ways = new ArrayList<>();
+        for (List<End> group : groups) {
+            for (End end : group) {
+                if (end.machine() instanceof Worker worker && end.config.filter.test(kind)) {
+                    if (worker.uses(kind)) {
+                        return amount;
+                    }
+                    if (worker.passes(kind) && line.ends().stream().noneMatch(e -> e.config.mode == Mode.TAKE && e.machine() == worker)) {
+                        ways.add(end);
+                    }
+                }
+            }
+        }
+        for (End end : ways) {
+            Worker worker = (Worker) end.machine();
+            int fits = amount - worker.pass(kind.copyWithCount(amount), true).getCount();
+            ItemStack taken = fits <= 0 ? ItemStack.EMPTY : source.extractItem(slot, fits, false);
+            if (!taken.isEmpty()) {
+                worker.pass(taken, false);
+                end.count(ITEMS, taken.getCount(), time);
+                amount -= taken.getCount();
+            }
+            if (amount <= 0) {
+                break;
+            }
+        }
+        return amount;
+    }
+
+    @Nullable
+    private Machine machine() {
+        return level().isLoaded(target()) ? Machine.at(level(), target()) : null;
     }
 
     private void refuse(ItemStack kind, long time) {

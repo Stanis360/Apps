@@ -124,6 +124,7 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
             case WORLD_MACHINE -> new WorldMachine(pos, state);
             case CONTROL_ROOM -> new ControlRoom(pos, state);
             case STAR_CORE -> new Generators.StarCore(pos, state);
+            case FURNACE -> new Furnace(pos, state);
             default -> kind.isPlant() ? new Plant(kind, pos, state) : new Worker(kind, pos, state);
         };
     }
@@ -389,6 +390,17 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
         return 0;
     }
 
+    /** Was das Menü als gewählt zeigt: die Nummer des Knopfs, bei Rohstoffquellen ein Bit je Knopf. */
+    public long selection() {
+        return choice();
+    }
+
+    /** Was für diesen Knopf noch fehlt, leer heißt: er geht. */
+    public Component obstacle(int index) {
+        int needs = options().get(index).tier();
+        return needs > tier ? Component.translatable("gui.stahlhimmel.from_tier", Component.translatable("tier.stahlhimmel." + needs)) : Component.empty();
+    }
+
     public void choose(int index, Player player) {
         List<Option> options = options();
         if (index >= 0 && index < options.size() && !options.get(index).id().equals(choice)) {
@@ -571,6 +583,7 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
     /** Teil, den auch der Client zum Zeichnen braucht. */
     protected void saveShared(CompoundTag tag) {
         tag.putInt("tier", tier);
+        tag.putInt("inputs", kind.inputs);
         tag.putBoolean("chipped", chipped);
         tag.putString("choice", choice);
     }
@@ -588,9 +601,18 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
             missingFluid = BuiltInRegistries.FLUID.byId(tag.getInt("missing_fluid"));
         }
         if (tag.contains("items")) {
-            CompoundTag saved = tag.getCompound("items");
+            CompoundTag saved = tag.getCompound("items").copy();
             // Die Zahl der Fächer gibt die Maschine vor, nicht der Spielstand.
             saved.putInt("Size", kind.inputs + kind.outputs);
+            int before = tag.contains("inputs") ? tag.getInt("inputs") : kind.oldInputs();
+            if (before != kind.inputs) {
+                for (Tag entry : saved.getList("Items", Tag.TAG_COMPOUND)) {
+                    CompoundTag stack = (CompoundTag) entry;
+                    if (stack.getInt("Slot") >= before) {
+                        stack.putInt("Slot", stack.getInt("Slot") + kind.inputs - before);
+                    }
+                }
+            }
             items.deserializeNBT(registries, saved);
         }
         if (tag.contains("energy")) {

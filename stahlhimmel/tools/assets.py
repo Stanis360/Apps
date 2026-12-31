@@ -338,6 +338,13 @@ gut = [item(n, "ingot") for n in METALLE] + [v[4] for v in MINERALIEN.values()] 
        "minecraft:clay_ball", "minecraft:flint", "minecraft:netherrack", "minecraft:soul_sand", "stahlhimmel:silicon", "stahlhimmel:plastic", "ae2:fluix_crystal", "minecraft:prismarine_shard",
        "minecraft:prismarine_crystals", "minecraft:gunpowder", "minecraft:string", "minecraft:bone_meal"]
 schild("stahlhimmel/tags/item/world_goods", gut)
+# Ein besserer Bohrkopf holt auch alles, was ein schlechterer holt. Der passende steht vorn, ihn nennt das Menü.
+for st in range(1, 6):
+    schild(f"stahlhimmel/tags/item/drill_heads/{st}", [f"stahlhimmel:drill_head_{n}" for n in range(st, 6)])
+# Was ein Kabel an einer Maschine vorbeischicken darf, die damit nichts zu tun hat
+vorbei = [item(n, art) for n in METALLE for art in (*inhalt.ERZTEILE, "dust", "ingot")]
+vorbei = [k for k in vorbei if k.startswith("minecraft:") or k.split(":")[1] in GEGENSTAENDE]
+schild("stahlhimmel/tags/item/passes", vorbei + [f"stahlhimmel:crushed_{n}" for n in MINERALIEN] + [v[4] for v in MINERALIEN.values()] + [ziel for _, ziel, *_ in inhalt.SONST])
 
 # --- Beute ------------------------------------------------------------------------------
 

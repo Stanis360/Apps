@@ -173,8 +173,8 @@ a.teil((8, 0), "Industrieofen", "Industrial furnace")
 a.teil((9, 0), "Kiste für die Barren", "Chest for the ingots")
 a.teil([(1, 0), (3, 0), (5, 0), (7, 0)], "Je ein Itemkabel dazwischen", "One item cable in each gap")
 a.teil((-2, -1), "Turbine und Brunnen, wie gehabt", "Turbine and well, as before")
-a.hinweis = ("Kabel holen rechts heraus und legen links hinein. Schauen alle Maschinen zu dir, musst du nichts einstellen.",
-             "Cables take out on the right and put in on the left. If all machines face you, there is nothing to set.")
+a.hinweis = ("Kabel holen rechts heraus und legen links hinein. Schauen alle Maschinen zu dir, musst du nichts einstellen. Bis zu vier Erze laufen zugleich durch.",
+             "Cables take out on the right and put in on the left. If all machines face you, there is nothing to set. Up to four ores run through at once.")
 
 a = Aufbau("stahl", "Ein Ofen nur für Stahl", "A furnace just for steel", 2)
 a.leitung(STROM, *reihe(-1, -1, 2))
@@ -185,7 +185,7 @@ a.m(2, 0, "furnace")
 a.kiste(3, 0)
 a.teil((0, 0), "Kiste mit Eisen und Kohle", "Chest with iron and coal")
 a.teil((1, 0), "Itemkabel, an der Kiste auf Herausholen", "Item cable, set to take out at the chest")
-a.teil((2, 0), "Industrieofen auf Stufe 2", "Industrial furnace at tier 2")
+a.teil((2, 0), "Industrieofen auf Stufe 2, im Menü Stahl gewählt", "Tier 2 industrial furnace, steel picked in its menu")
 a.teil((3, 0), "Kiste für den Stahl", "Chest for the steel")
 a.teil((-1, -1), "Stromkabel mit zwei Ringen", "Power cables with two rings")
 a.hinweis = ("Klick mit dem Kabelschlüssel auf das Kabelende an der linken Kiste und stell es auf Herausholen.",

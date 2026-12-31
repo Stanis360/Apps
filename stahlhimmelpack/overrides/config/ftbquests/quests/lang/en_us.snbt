@@ -303,7 +303,7 @@
 	]
 	"quest.15A306A7AC1F9F8D.title": "Titanium"
 	"quest.16997082402FB579.quest_desc": [
-		"Quartz and coal go into the industrial furnace. Your resource machine fetches quartz from tier 2 on."
+		"Put quartz and coal into the industrial furnace and click &6silicon&r in its menu. Your resource machine fetches quartz from tier 2 on."
 		"Without silicon there are no better circuits and no AE2."
 		""
 		"&aNext:&r “Parts for tier 3”, “The four presses” (Digital Storage)."
@@ -447,7 +447,7 @@
 	]
 	"quest.247896B4CA6FCA99.title": "A factory with style"
 	"quest.250735434DDA6125.quest_desc": [
-		"Plus 64 blocks each of steel, stainless steel, magma and coal. The industrial furnace melts magma from cobblestone and redstone."
+		"Plus 64 blocks each of steel, stainless steel, magma and coal. The industrial furnace melts magma from cobblestone and redstone once you pick it in the menu."
 		""
 		"&aNext:&r “It is running”."
 	]
@@ -462,7 +462,7 @@
 	]
 	"quest.26AD2115CF19BB03.title": "Glutton"
 	"quest.28FBA0302D40EF3F.quest_desc": [
-		"Insert the drill head, add cobblestone, choose an ore. The head does not wear out."
+		"Insert the drill head, add cobblestone, click up to four ores. It drills them in turn. The head does not wear out, and a better one also fetches everything the old one could."
 		""
 		"&aNext:&r “Bronze drill head”, “Several at once”."
 	]
@@ -544,6 +544,7 @@
 		"Connect crusher, washing drum and centrifuge with &6item cables&r."
 		"A cable takes items out at the &bright and bottom&r of a machine and puts them in everywhere else. The &6cable wrench&r changes that and sets filters."
 		"How to do it: put all machines in one row with their front facing you, and one cable into each gap. The ore then travels from left to right without any settings."
+		"&bOne row is enough for four ores.&r Click up to four in the menu of your resource machine and it fetches them in turn. Finished goods like redstone simply pass through."
 		""
 		"&6The best layout:&r The first chain, all on its own"
 		"{image:stahlhimmelpack:textures/aufbau/kette.png width:320 height:102 align:center}"
@@ -607,6 +608,8 @@
 	"quest.343E5157260419B3.title": "Bronze drill head"
 	"quest.347D2D5C1E1A9C03.quest_desc": [
 		"Steel for the casing, gold for the wires, silicon for the circuits. The assembly table builds it all."
+		""
+		"&6Tip:&r Tier 3 is as fast as tier 2, but it can handle new ores and needs four times the power. So only upgrade what you need for them."
 		"Next up is the chapter &eMedium Voltage&r. You can start &bDigital Storage&r alongside it right now, it saves you a lot of walking from here on."
 		""
 		"&aNext:&r “Tier 3 power” (Medium Voltage), “Frame blocks” (Medium Voltage)."
@@ -678,7 +681,7 @@
 	]
 	"quest.387B0C4A1F0B21CB.title": "Plate works"
 	"quest.38B03FFC94829FC3.quest_desc": [
-		"Iron and two coal go into the industrial furnace. It has to be &6tier 2&r for this, so upgrade it first."
+		"Put iron and two coal into the industrial furnace and click &6steel&r in its menu. It has to be &6tier 2&r for this, so upgrade it first."
 		""
 		"&6Tip:&r You will need steel until the very end. A furnace just for steel pays off right away."
 		""
@@ -796,7 +799,7 @@
 	]
 	"quest.42736AE8F033AB21.title": "Mainframe"
 	"quest.43A0288C39003FC5.quest_desc": [
-		"One machine only ever fetches one thing. Build several instead of switching all the time."
+		"Each resource machine fetches up to four things in turn. If you need a lot of one, give it a machine of its own."
 		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThree resource machines run side by side&r."
 		"&6Needed first:&r “Tier 2 power” (Low Voltage)."
@@ -965,7 +968,7 @@
 		"&bDrill rig:&r the fastest, and exactly what you want. Needs cobblestone and a drill head per tier."
 		"&6Scrapyard:&r needs only power. What comes out is already crushed. Throw surplus in and it runs twice as fast."
 		"&9Brine basin:&r needs gravel and water. It takes longer, but skips several steps of the chain at once."
-		"All three last until the end. In the menu you choose what they fetch."
+		"All three last until the end. In the menu you choose what they fetch, &bup to four things at once&r."
 		""
 		"&6The best layout:&r Three sources, one is enough"
 		"{image:stahlhimmelpack:textures/aufbau/rohstoff.png width:320 height:108 align:center}"
@@ -1075,7 +1078,8 @@
 	]
 	"quest.5EA49C117E5F4AAD.title": "Youngling"
 	"quest.5F0BF6BDB119892F.quest_desc": [
-		"It smelts with power and mixes &6alloys&r. The first one is bronze."
+		"It smelts with power, up to &bfour ores side by side&r. As long as its menu is set to &6Smelt only&r, it mixes nothing."
+		"For an &6alloy&r, click its button in the menu. Hover over a button to see the ingredients."
 		""
 		"&6The best layout:&r Your finished tier 1 workshop"
 		"{image:stahlhimmelpack:textures/aufbau/werkstatt1.png width:320 height:100 align:center}"
@@ -1121,7 +1125,7 @@
 	]
 	"quest.624BC3FFA29CBC31.title": "Control room"
 	"quest.641A6F5CCB465DF9.quest_desc": [
-		"Four steel, one chromium, one nickel. The industrial furnace has to be tier 3 for this."
+		"Four steel, one chromium, one nickel. Click stainless steel in the industrial furnace, it has to be tier 3 for this."
 		""
 		"&aNext:&r “Parts for tier 4”."
 	]
@@ -1364,7 +1368,10 @@
 	]
 	"quest.78E8712DC232C6D9.title": "Hardmetal drill head"
 	"quest.79D0AD201B8BE935.quest_desc": [
-		"Three copper and one tin go into the industrial furnace, four bronze come out. This is where tier 2 begins."
+		"Open the industrial furnace and click the button with the &6bronze ingot&r. Put in three copper and one tin, four bronze come out."
+		""
+		"&6Tip:&r Switch back to &bSmelt only&r afterwards, or build a second furnace just for bronze."
+		"This is where tier 2 begins."
 		""
 		"&aNext:&r “Parts for tier 2”."
 	]

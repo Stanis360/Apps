@@ -53,6 +53,8 @@ public final class CableBlockEntity extends BlockEntity {
     private final End[][] ends = new End[LANES][6];
     /** Verbundene Rohre und Funkstücke je Farbe, nur auf dem Server. */
     private final List<List<BlockPos>> links = new ArrayList<>();
+    /** Ob die Leitungen dieses Kabels schon einmal gemeldet sind. Nach dem Laden der Welt muss das auch ohne jede Änderung passieren. */
+    private boolean reported;
 
     @Nullable
     private List<Box> boxes;
@@ -317,12 +319,13 @@ public final class CableBlockEntity extends BlockEntity {
                 corners(lane, old, next, found);
             }
             List<BlockPos> now = List.copyOf(found);
-            if (!now.equals(links.get(lane)) || old.ends()[lane] != next.ends()[lane]) {
+            if (!reported || !now.equals(links.get(lane)) || old.ends()[lane] != next.ends()[lane]) {
                 links.set(lane, now);
                 relinked = true;
                 Lines.of(level).changed(new Node(level.dimension(), worldPosition, lane));
             }
         }
+        reported = true;
         modes();
         if (relinked || !same(old, next)) {
             setChanged();

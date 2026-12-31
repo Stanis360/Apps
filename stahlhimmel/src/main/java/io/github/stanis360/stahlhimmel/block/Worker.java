@@ -1,27 +1,42 @@
 package io.github.stanis360.stahlhimmel.block;
 
 import io.github.stanis360.stahlhimmel.Kind;
+import io.github.stanis360.stahlhimmel.Stahlhimmel;
 import io.github.stanis360.stahlhimmel.data.ProcessRecipe;
 import io.github.stanis360.stahlhimmel.data.Recipes;
 import io.github.stanis360.stahlhimmel.data.Tank;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 /** Arbeitet Rezepte ab. Welche, ergibt sich aus dem, was drin liegt. */
-class Worker extends Machine {
+public class Worker extends Machine {
+    /** Alles, was in einer Erzreihe vorkommt: Zwischenstufen und fertige Sachen. */
+    private static final TagKey<Item> PASSES = TagKey.create(Registries.ITEM, Stahlhimmel.id("passes"));
     private boolean lookAgain = true;
     private List<ProcessRecipe> ready = List.of();
     /** Warum nichts geht, solange ready leer ist. */
     private Status reason = Status.NEED;
     /** Welche Sorte als Nächstes zuerst darf, damit in Anlagen keine zu kurz kommt. */
     private int turn;
+    /** Die Rezepte der Betriebsart und alles, was dafür hineindarf. */
+    private List<RecipeHolder<ProcessRecipe>> source;
+    private String sourceChoice;
+    private List<RecipeHolder<ProcessRecipe>> usable = List.of();
+    private Set<Item> usableItems = Set.of();
 
     Worker(Kind kind, BlockPos pos, BlockState state) {
         super(kind, pos, state);
@@ -38,7 +53,67 @@ class Worker extends Machine {
 
     @Override
     protected boolean accepts(int slot, ItemStack stack) {
-        return level == null || Recipes.uses(level, kind, stack);
+        return level == null || uses(stack);
+    }
+
+    /** Welche Rezepte gerade in Frage kommen. Der Industrieofen schränkt das ein. */
+    protected boolean allows(ProcessRecipe recipe) {
+        return true;
+    }
+
+    /** Ob mehrere Zutaten zusammengehören. Sonst ist jedes Fach für sich, und verschiedene Erze laufen nebeneinander. */
+    protected boolean mixes() {
+        return kind == Kind.WIRE_DRAWER || kind == Kind.ASSEMBLER;
+    }
+
+    protected final List<RecipeHolder<ProcessRecipe>> usable() {
+        List<RecipeHolder<ProcessRecipe>> all = Recipes.of(level, kind);
+        if (all != source || !choice.equals(sourceChoice)) {
+            source = all;
+            sourceChoice = choice;
+            usable = all.stream().filter(r -> allows(r.value())).toList();
+            Set<Item> items = new HashSet<>();
+            usable.forEach(r -> r.value().items().forEach(i -> Stream.of(i.ingredient().getItems()).forEach(s -> items.add(s.getItem()))));
+            usableItems = items;
+        }
+        return usable;
+    }
+
+    /** Ob diese Maschine damit gerade etwas anfangen kann. */
+    public final boolean uses(ItemStack stack) {
+        usable();
+        return usableItems.contains(stack.getItem());
+    }
+
+    /** Ob ein Kabel das hier vorbeischicken darf: gehört zur Erzverarbeitung, aber diese Maschine hat damit nichts zu tun. */
+    public boolean passes(ItemStack stack) {
+        return kind.inOreLine() && stack.is(PASSES) && !uses(stack);
+    }
+
+    /** Legt etwas gleich in die Ausgabe. Jede Sorte bekommt ein Fach, und eines bleibt für die eigene Arbeit frei. Zurück kommt der Rest. */
+    public ItemStack pass(ItemStack stack, boolean simulate) {
+        int empty = -1;
+        int free = 0;
+        for (int slot = kind.inputs; slot < items.getSlots(); slot++) {
+            ItemStack there = items.getStackInSlot(slot);
+            if (there.isEmpty()) {
+                free++;
+                empty = empty < 0 ? slot : empty;
+            } else if (ItemStack.isSameItemSameComponents(there, stack)) {
+                int moved = Math.min(stack.getCount(), there.getMaxStackSize() - there.getCount());
+                if (!simulate && moved > 0) {
+                    items.setStackInSlot(slot, there.copyWithCount(there.getCount() + moved));
+                }
+                return stack.copyWithCount(stack.getCount() - moved);
+            }
+        }
+        if (free < 2) {
+            return stack;
+        }
+        if (!simulate) {
+            items.setStackInSlot(empty, stack.copy());
+        }
+        return ItemStack.EMPTY;
     }
 
     @Override
@@ -49,7 +124,10 @@ class Worker extends Machine {
                 return false;
             }
         }
-        if (kind.isPlant() || kind.inputs == 1 || level == null) {
+        if (level != null && !uses(stack)) {
+            return false;
+        }
+        if (!mixes() || level == null) {
             return true;
         }
         // Kleine Maschinen nehmen nur an, was zusammen mit dem, was schon drin liegt, etwas ergibt.
@@ -60,7 +138,7 @@ class Worker extends Machine {
             }
         }
         together.add(stack);
-        return Recipes.of(level, kind).stream().anyMatch(r -> together.stream().allMatch(s -> r.value().items().stream().anyMatch(i -> i.ingredient().test(s))));
+        return usable().stream().anyMatch(r -> together.stream().allMatch(s -> r.value().items().stream().anyMatch(i -> i.ingredient().test(s))));
     }
 
     @Override
@@ -86,7 +164,7 @@ class Worker extends Machine {
         List<ProcessRecipe> begun = new ArrayList<>();
         List<Integer> masks = new ArrayList<>();
         int locked = Integer.MAX_VALUE;
-        for (var holder : Recipes.of(level, kind)) {
+        for (var holder : usable()) {
             ProcessRecipe recipe = holder.value();
             int mask = mask(recipe, stacks, fluids);
             boolean wanted = recipe.items().isEmpty() ? mask != 0 : (mask & 0xFFFF) != 0;
@@ -120,11 +198,16 @@ class Worker extends Machine {
             }
         }
         if (ready.isEmpty()) {
-            reason = closest != null ? lacking(closest, stacks, fluids) : locked < Integer.MAX_VALUE ? needTier(locked) : Status.NEED;
+            reason = closest != null ? lacking(closest, stacks, fluids) : locked < Integer.MAX_VALUE ? needTier(locked) : nothing();
         }
     }
 
-    private Status lacking(ProcessRecipe recipe, List<ItemStack> stacks, List<FluidStack> fluids) {
+    /** Es liegt nichts drin, womit sich etwas anfangen lässt. */
+    protected Status nothing() {
+        return Status.NEED;
+    }
+
+    protected final Status lacking(ProcessRecipe recipe, List<ItemStack> stacks, List<FluidStack> fluids) {
         for (SizedFluidIngredient need : recipe.fluids()) {
             if (fluids.stream().filter(need.ingredient()::test).mapToLong(FluidStack::getAmount).sum() < need.amount()) {
                 return needFluid(need.getFluids()[0].getFluid());
@@ -158,8 +241,7 @@ class Worker extends Machine {
         if (!powered(power)) {
             return noPower();
         }
-        // Jede Stufe über der nötigen halbiert die Zeit.
-        if (advance(Math.max(1, first.time() >> tier - first.tier()), power)) {
+        if (advance((int) Math.max(1, Kind.time(first.time(), first.tier(), tier)), power)) {
             finish();
         }
         return Status.RUNNING;

@@ -350,13 +350,13 @@ for st, liste in BOHREN.items():
         metall = n in METALLE
         ae = n in AE2
         zeit = {"diamond": 400, "emerald": 600, "iridium": 800}.get(n, {3: 300, 4: 400}.get(st, 200))
-        mach("drill", n, [("#c:cobblestones/normal", 4)], [(item(n, "raw") if metall else f(f"{n}_chunk"), 1)], zeit, st, werkzeug=f(f"drill_head_{st}"), ae2=ae)
+        mach("drill", n, [("#c:cobblestones/normal", 4)], [(item(n, "raw") if metall else f(f"{n}_chunk"), 1)], zeit, st, werkzeug=f"#stahlhimmel:drill_heads/{st}", ae2=ae)
         mach("scrapyard", n, [], [(item(n, "crushed") if metall else f(f"crushed_{n}"), 1)], zeit * 8 // 5, st, ae2=ae)
         ziel = (item(n, "washed"), 1) if metall and st < 3 else (item(n, "concentrate"), 1) if n == "chromium" else (item(n, "salt"), 1) if metall else (MINERALIEN[n][4], 1)
         mach("brine_basin", n, [("minecraft:gravel", 2)], [ziel], zeit * (3 if st > 2 else 1), st, [(WASSER, 1000)], ae2=ae)
 SONST = [("sky_stone", "ae2:sky_stone_block", 2, 200), ("ancient_debris", "minecraft:ancient_debris", 4, 1600), ("obsidian", "minecraft:obsidian", 3, 200)]
 for n, ziel, st, zeit in SONST:
-    mach("drill", n, [("#c:cobblestones/normal", 4)], [(ziel, 1)], zeit, st, werkzeug=f(f"drill_head_{st}"))
+    mach("drill", n, [("#c:cobblestones/normal", 4)], [(ziel, 1)], zeit, st, werkzeug=f"#stahlhimmel:drill_heads/{st}")
     mach("scrapyard", n, [], [(ziel, 1)], zeit * 8 // 5, st)
     mach("brine_basin", n, [("minecraft:gravel", 2)], [(ziel, 1)], zeit * 2, st, [(WASSER, 1000)])
 mach("scrapyard", "garden", [], [("minecraft:dirt", 2), ("minecraft:bone_meal", 1), ("minecraft:clay_ball", 1)], 200, 1)

@@ -44,5 +44,5 @@ Geplant sind 120 bis 150 Stunden. Das ist gerechnet und nicht gespielt, siehe `.
 ```
 (cd ../stahlhimmel && ./gradlew build)
 (cd lebendeswerkzeug && ./gradlew build)
-python3 werkzeuge/pack.py ausgabe ../stahlhimmel/build/libs/stahlhimmel-neoforge-1.21.1-0.2.2.jar lebendeswerkzeug/build/libs/lebendeswerkzeug-neoforge-1.21.1-0.2.0.jar --pruefen
+python3 werkzeuge/pack.py ausgabe ../stahlhimmel/build/libs/stahlhimmel-neoforge-1.21.1-0.3.0.jar lebendeswerkzeug/build/libs/lebendeswerkzeug-neoforge-1.21.1-0.2.0.jar --pruefen
 ```

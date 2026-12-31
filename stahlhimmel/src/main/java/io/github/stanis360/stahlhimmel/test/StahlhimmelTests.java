@@ -249,6 +249,7 @@ public final class StahlhimmelTests {
     @GameTest(template = "empty", timeoutTicks = 500)
     public static void alloyWaitsForAllMetals(GameTestHelper helper) {
         Machine furnace = place(helper, Kind.FURNACE, AT, 2);
+        furnace.choose(option(furnace, "bronze_ingot"), null);
         put(helper, furnace, item("copper_dust"), 2);
         put(helper, furnace, item("tin_dust"), 1);
         helper.runAfterDelay(20, () -> {
@@ -433,6 +434,170 @@ public final class StahlhimmelTests {
         throw new net.minecraft.gametest.framework.GameTestAssertException("Kein Knopf für " + end);
     }
 
+    // --- Eine Reihe für vier Erze ---
+
+    @GameTest(template = "empty", timeoutTicks = 700)
+    public static void drillFetchesFourOresInTurn(GameTestHelper helper) {
+        Machine drill = place(helper, Kind.DRILL, AT, 2);
+        for (String ore : List.of("iron", "copper", "tin", "gold")) {
+            drill.choose(option(drill, "drill/" + ore), null);
+        }
+        int first = Long.numberOfTrailingZeros(drill.selection());
+        helper.assertValueEqual(Long.bitCount(drill.selection()), 4, "gewählt");
+        drill.choose(option(drill, "drill/lapis"), null);
+        helper.assertValueEqual(Long.bitCount(drill.selection()), 4, "ein fünftes geht nicht");
+        helper.assertFalse(drill.obstacle(first).getString().isEmpty(), "sagt nicht, dass der Bohrkopf fehlt");
+        // Der bessere Kopf holt auch die einfachen Erze
+        drill.items().setStackInSlot(0, new ItemStack(item("drill_head_2")));
+        drill.items().setStackInSlot(1, new ItemStack(Items.COBBLESTONE, 64));
+        // Ein volles Fach hält die anderen Erze nicht auf
+        drill.items().setStackInSlot(2, new ItemStack(Items.RAW_COPPER, 64));
+        helper.runAfterDelay(500, () -> {
+            helper.assertValueEqual(count(drill, Items.RAW_COPPER), 64, "Kupfer");
+            helper.assertTrue(count(drill, item("raw_tin")) >= 2 && count(drill, Items.RAW_GOLD) >= 2, "nicht reihum: " + drill.status());
+            fill(drill);
+            drill.choose(first, null);
+            helper.assertValueEqual(Long.bitCount(drill.selection()), 3, "abgewählt");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 700)
+    public static void fourOresSmeltSideBySide(GameTestHelper helper) {
+        Machine furnace = place(helper, Kind.FURNACE, AT, 2);
+        put(helper, furnace, item("copper_dust"), 3);
+        put(helper, furnace, item("tin_dust"), 1);
+        put(helper, furnace, item("iron_dust"), 2);
+        put(helper, furnace, item("gold_dust"), 2);
+        helper.assertFalse(furnace.items().isItemValid(0, new ItemStack(Items.COAL)), "nimmt Kohle, obwohl er nur schmilzt");
+        helper.succeedWhen(() -> {
+            fill(furnace);
+            helper.assertTrue(count(furnace, Items.COPPER_INGOT) == 3 && count(furnace, item("tin_ingot")) == 1 && count(furnace, Items.IRON_INGOT) == 2 && count(furnace, Items.GOLD_INGOT) == 2,
+                    "nicht jedes für sich: " + furnace.status());
+            helper.assertValueEqual(count(furnace, item("bronze_ingot")), 0, "Bronze");
+        });
+    }
+
+    /** Waschtrommel, Zentrifuge, Ofen, Kiste, dazwischen je ein Kabel. */
+    @GameTest(template = "gross", timeoutTicks = 1200)
+    public static void mixedLineLetsRedstoneThrough(GameTestHelper helper) {
+        BlockPos start = new BlockPos(2, 2, 5);
+        Machine washer = place(helper, Kind.WASHER, start, 2);
+        Machine centrifuge = place(helper, Kind.CENTRIFUGE, start.east(2), 2);
+        Machine furnace = place(helper, Kind.FURNACE, start.east(4), 2);
+        var chest = barrel(helper, start.east(6));
+        for (int i = 1; i < 6; i += 2) {
+            cable(helper, start.east(i), Lane.ITEM, 1);
+            end(helper, start.east(i), Lane.ITEM, Direction.WEST).config.mode = EndConfig.Mode.TAKE;
+            end(helper, start.east(i), Lane.ITEM, Direction.EAST).config.mode = EndConfig.Mode.PUT;
+        }
+        pour(helper, washer, Fluids.WATER, 16_000);
+        put(helper, washer, item("crushed_iron"), 2);
+        put(helper, washer, item("crushed_copper"), 2);
+        put(helper, washer, item("crushed_tin"), 2);
+        put(helper, washer, item("crushed_redstone"), 4);
+        helper.succeedWhen(() -> {
+            List.of(washer, centrifuge, furnace).forEach(StahlhimmelTests::fill);
+            helper.assertTrue(chest.countItem(Items.REDSTONE) == 8 && chest.countItem(Items.IRON_INGOT) == 6 && chest.countItem(Items.COPPER_INGOT) == 6 && chest.countItem(item("tin_ingot")) == 6,
+                    "es fehlt etwas: Redstone " + chest.countItem(Items.REDSTONE) + ", Eisen " + chest.countItem(Items.IRON_INGOT) + ", " + centrifuge.status() + ", " + furnace.status());
+        });
+    }
+
+    /** Ein einzelnes Kabel zwischen zwei Maschinen muss auch nach dem Neustart der Welt weiterarbeiten. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void loneCableWorksAfterReload(GameTestHelper helper) {
+        barrel(helper, AT.west(), new ItemStack(Items.RAW_IRON, 8));
+        Machine crusher = place(helper, Kind.CRUSHER, AT.east(), 1);
+        CableBlockEntity cable = cable(helper, AT, Lane.ITEM, 1);
+        end(helper, AT, Lane.ITEM, Direction.WEST).config.mode = EndConfig.Mode.TAKE;
+        end(helper, AT, Lane.ITEM, Direction.EAST).config.mode = EndConfig.Mode.PUT;
+        var level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(AT);
+        var saved = cable.saveWithFullMetadata(level.registryAccess());
+        level.removeBlockEntity(pos);
+        // Eine Leitung gehört zum Kabel, das gerade verschwunden ist, und ist damit hinfällig
+        for (Lane lane : Lane.ALL) {
+            io.github.stanis360.stahlhimmel.cable.Lines.of(level).changed(new io.github.stanis360.stahlhimmel.cable.Node(level.dimension(), pos, lane.ordinal()));
+        }
+        helper.runAfterDelay(5, () -> level.setBlockEntity(net.minecraft.world.level.block.entity.BlockEntity.loadStatic(pos, level.getBlockState(pos), saved, level.registryAccess())));
+        helper.succeedWhen(() -> helper.assertTrue(crusher.items().getStackInSlot(0).is(Items.RAW_IRON) || count(crusher, item("crushed_iron")) > 0, "Kabel tot nach dem Laden"));
+    }
+
+    /** Hängen Maschinen und Kiste an einer einzigen Leitung, geht Fertiges in die Kiste und läuft nicht im Kreis. */
+    @GameTest(template = "gross", timeoutTicks = 400)
+    public static void sharedLineDoesNotRunInCircles(GameTestHelper helper) {
+        BlockPos start = new BlockPos(2, 2, 5);
+        Machine washer = place(helper, Kind.WASHER, start, 2);
+        Machine centrifuge = place(helper, Kind.CENTRIFUGE, start.east(2), 2);
+        for (BlockPos pos : List.of(start.east(), start.east().south(), start.east(2).south())) {
+            cable(helper, pos, Lane.ITEM, 1);
+        }
+        end(helper, start.east(), Lane.ITEM, Direction.WEST).config.mode = EndConfig.Mode.TAKE;
+        end(helper, start.east(), Lane.ITEM, Direction.EAST).config.mode = EndConfig.Mode.PUT;
+        end(helper, start.east(2).south(), Lane.ITEM, Direction.NORTH).config.mode = EndConfig.Mode.TAKE;
+        washer.items().setStackInSlot(washer.kind.inputs, new ItemStack(Items.REDSTONE, 8));
+        helper.runAfterDelay(120, () -> {
+            helper.assertValueEqual(count(washer, Items.REDSTONE), 8, "Redstone ohne Ziel, in der Zentrifuge " + count(centrifuge, Items.REDSTONE));
+            helper.assertValueEqual(count(centrifuge, Items.REDSTONE), 0, "in der Zentrifuge");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void oldWorldKeepsEveryItem(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        Machine crusher = place(helper, Kind.CRUSHER, AT, 2);
+        load(crusher, 3, new ItemStack(Items.RAW_IRON, 5), new ItemStack(item("crushed_iron"), 7), new ItemStack(item("crushed_tin"), 3));
+        helper.assertTrue(crusher.items().getStackInSlot(0).is(Items.RAW_IRON), "Eingabe weg");
+        helper.assertTrue(count(crusher, item("crushed_iron")) == 7 && count(crusher, item("crushed_tin")) == 3, "Ausgabe weg");
+        // Einmal neu gespeichert darf nichts weiterrutschen
+        crusher.loadWithComponents(crusher.saveWithoutMetadata(registries), registries);
+        helper.assertTrue(count(crusher, item("crushed_iron")) == 7 && crusher.items().getStackInSlot(0).getCount() == 5, "beim zweiten Laden verrutscht");
+        Machine bronze = place(helper, Kind.FURNACE, AT.east(2), 2);
+        load(bronze, 4, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, new ItemStack(item("bronze_ingot"), 4));
+        Machine iron = place(helper, Kind.FURNACE, AT.west(2), 2);
+        load(iron, 4, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, new ItemStack(Items.IRON_INGOT, 4));
+        Machine steel = place(helper, Kind.FURNACE, AT.south(2), 2);
+        load(steel, 4, new ItemStack(item("iron_dust"), 9), new ItemStack(Items.COAL, 9));
+        Machine open = place(helper, Kind.FURNACE, AT.north(2), 2);
+        load(open, 4);
+        helper.runAfterDelay(3, () -> {
+            helper.assertValueEqual(bronze.choice(), option(bronze, "bronze_ingot"), "Bronzeofen");
+            helper.assertValueEqual(iron.choice(), option(iron, "smelt"), "Eisenofen");
+            helper.assertValueEqual(steel.choice(), option(steel, "steel_ingot"), "Stahlofen");
+            helper.assertValueEqual(open.choice(), option(open, "auto"), "leerer Ofen");
+            helper.assertValueEqual(count(bronze, item("bronze_ingot")), 4, "Bronze");
+            helper.succeed();
+        });
+    }
+
+    /** Lädt eine Maschine so, wie 0.2.2 sie gespeichert hat. */
+    private static void load(Machine machine, int size, ItemStack... stacks) {
+        var registries = machine.getLevel().registryAccess();
+        var old = new net.neoforged.neoforge.items.ItemStackHandler(size);
+        for (int i = 0; i < stacks.length; i++) {
+            old.setStackInSlot(i, stacks[i]);
+        }
+        var tag = machine.saveWithoutMetadata(registries);
+        tag.remove("inputs");
+        tag.put("items", old.serializeNBT(registries));
+        machine.loadWithComponents(tag, registries);
+    }
+
+    @GameTest(template = "empty")
+    public static void firstTwoTiersAreTwiceAsFast(GameTestHelper helper) {
+        double[] expected = {50, 25, 25, 12.5, 6.25};
+        for (int tier = 1; tier <= Kind.MAX_TIER; tier++) {
+            helper.assertValueEqual(Kind.time(100, 1, tier), expected[tier - 1], "Dauer auf Stufe " + tier);
+        }
+        Machine crusher = place(helper, Kind.CRUSHER, AT, 1);
+        put(helper, crusher, Items.RAW_IRON, 1);
+        helper.runAfterDelay(55, () -> {
+            helper.assertValueEqual(count(crusher, item("crushed_iron")), 1, "nach 55 Ticks");
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty", timeoutTicks = 500)
     public static void scrapyardIsFasterWithSurplus(GameTestHelper helper) {
         Machine slow = place(helper, Kind.SCRAPYARD, AT.west(2), 1);
@@ -441,7 +606,7 @@ public final class StahlhimmelTests {
             m.choose(option(m, "scrapyard/iron"), null);
         }
         fast.items().setStackInSlot(0, new ItemStack(Items.DIRT, 64));
-        helper.runAfterDelay(340, () -> {
+        helper.runAfterDelay(170, () -> {
             helper.assertValueEqual(count(slow, item("crushed_iron")), 1, "ohne Zugabe");
             helper.assertValueEqual(count(fast, item("crushed_iron")), 2, "mit Zugabe");
             helper.succeed();
