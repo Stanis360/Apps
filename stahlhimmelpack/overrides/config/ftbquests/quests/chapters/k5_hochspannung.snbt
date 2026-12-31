@@ -8,6 +8,7 @@
 		id: "stahlhimmel:arc_furnace"
 	}
 	id: "2C16406FFDFD445B"
+	images: [ ]
 	order_index: 5
 	quest_links: [ ]
 	quests: [

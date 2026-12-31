@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from kapitel import KAPITEL, KETTEN  # noqa: E402
+from aufbau import AUFBAUTEN, BREITE, KAPITELBILDER, QUESTBILDER, TEXTUREN  # noqa: E402
 import kapitel_en  # noqa: E402
 
 kapitel_en.ketten(KETTEN)
@@ -181,6 +182,39 @@ def absaetze(text):
     return zeilen
 
 
+def groesse(name):
+    """Breite und Höhe einer PNG-Datei, ohne sie zu öffnen."""
+    kopf = (TEXTUREN / f"{name}.png").read_bytes()[16:24]
+    return int.from_bytes(kopf[:4], "big"), int.from_bytes(kopf[4:], "big")
+
+
+def aufbaubild(quest, en):
+    """Unter dem Text: das Foto mit Nummern, darunter Grundriss und Teileliste."""
+    if quest["name"] not in QUESTBILDER:
+        return []
+    a = AUFBAUTEN[QUESTBILDER[quest["name"]]]
+    zeilen = ["", f"&6{'The best layout' if en else 'So steht es am besten'}:&r {a.titel[en]}"]
+    for datei in (a.name, f"{a.name}_{'en' if en else 'de'}"):
+        b, h = groesse(datei)
+        zeilen.append(f"{{image:stahlhimmelpack:textures/aufbau/{datei}.png width:{BREITE} height:{round(h * BREITE / b)} align:center}}")
+    return zeilen
+
+
+def kapitelbild(kap, sprache):
+    """Die Übersicht unter dem Baum. Ein Klick öffnet die Quest mit Grundriss und Liste."""
+    if kap["name"] not in KAPITELBILDER:
+        return []
+    name, quest = KAPITELBILDER[kap["name"]]
+    b, h = groesse(f"{name}_frei")
+    a, ident = AUFBAUTEN[name], kennung("bild", kap["name"])
+    xs, ys = [q["x"] for q in kap["quests"]], [q["y"] for q in kap["quests"]]
+    breit = 12.0
+    hoch = round(breit * h / b, 2)
+    sprache[f"image.{ident}.title"] = Zwei(f"&6{a.titel[0]}&r\\nKlick: Grundriss und Teileliste", f"&6{a.titel[1]}&r\\nClick: floor plan and parts list")
+    return [{"id": ident, "x": (min(xs) + max(xs)) / 2, "y": max(ys) + 1.5 + hoch / 2, "width": breit, "height": hoch, "rotation": 0.0,
+             "image": f"stahlhimmelpack:textures/aufbau/{name}_frei.png", "click_action": f"open_quest:{kennung('quest', quest)}"}]
+
+
 def main():
     pruefe(set(json.loads(Path(sys.argv[1]).read_text())["items"]) if len(sys.argv) > 1 else set())
     shutil.rmtree(ZIEL, ignore_errors=True)
@@ -210,11 +244,13 @@ def main():
             qid = kennung("quest", q["name"])
             sprache[f"quest.{qid}.title"] = Zwei(q["titel"], EN[q["name"]][0])
             de, en = hinweise(kap, q, orte)
-            sprache[f"quest.{qid}.quest_desc"] = (absaetze(q["text"]) + de, absaetze(EN[q["name"]][1]) + en)
+            sprache[f"quest.{qid}.quest_desc"] = (absaetze(q["text"]) + aufbaubild(q, 0) + de, absaetze(EN[q["name"]][1]) + aufbaubild(q, 1) + en)
             form, groesse = FORMEN[q["art"]]
             daten = {"id": qid, "shape": form, "size": groesse, "x": float(q["x"]), "y": float(q["y"]),
                      "tasks": [aufgabe(q, i, a, sprache) for i, a in enumerate(q["aufgaben"])],
                      "rewards": [belohnung(q, i, b) for i, b in enumerate(q["lohn"])]}
+            if q["name"] in QUESTBILDER:
+                daten["min_width"] = BREITE + 14
             if q["nach"]:
                 daten["dependencies"] = [kennung("quest", n) for n in q["nach"]]
             if q["symbol"]:
@@ -224,7 +260,7 @@ def main():
             quests.append(daten)
         (ZIEL / f"chapters/{kap['name']}.snbt").write_text(snbt({
             "autofocus_id": kennung("quest", kap["quests"][0]["name"]), "default_hide_dependency_lines": False, "default_quest_shape": "",
-            "filename": kap["name"], "group": kennung("gruppe", kap["gruppe"]), "icon": {"id": kap["symbol"]}, "id": kid, "order_index": nr,
+            "filename": kap["name"], "group": kennung("gruppe", kap["gruppe"]), "icon": {"id": kap["symbol"]}, "id": kid, "images": kapitelbild(kap, sprache), "order_index": nr,
             "quest_links": [], "quests": quests}) + "\n")
         print(f"{kap['titel']}: {len(kap['quests'])} Quests")
     def fassung(wert, en):

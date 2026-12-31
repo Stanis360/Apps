@@ -77,7 +77,7 @@ q("z_schluessel", "Kabelschlüssel", S + "wrench", """Rechtsklick auf ein Kabele
 Schleichen und Rechtsklick nimmt das Kabel ab.""", "kabel2", [20, (S + "item_cable_1", 8)], "haupt")
 q("itemkabel", "Die erste Kette", ("haken", "Erz läuft von allein durch drei Maschinen"), """Verbinde Brecher, Waschtrommel und Zentrifuge mit &6Itemkabeln&r.
 &bRechts und unten&r an einer Maschine holt ein Kabel heraus, überall sonst legt es hinein. Mit dem &6Kabelschlüssel&r änderst du das und setzt Filter.
-So bekommst du es hin: Kabel unter alle drei legen, rohes Erz vorne hinein, Kiste ans Ende. Bleibt etwas hängen, sag dem Kabel mit einem Filter, was wohin darf.""", ("zentrifuge", "z_schluessel"), [80, (S + "item_cable_1", 16)], "haupt", S + "item_cable_1")
+So bekommst du es hin: alle Maschinen in eine Reihe, die Vorderseite zu dir, und in jede Lücke ein Kabel. Dann wandert das Erz von links nach rechts, ganz ohne Einstellen.""", ("zentrifuge", "z_schluessel"), [80, (S + "item_cable_1", 16)], "haupt", S + "item_cable_1")
 q("stahl", "Stahl", (S + "steel_ingot", 16), """Eisen und zwei Kohle in den Industrieofen. Er muss dafür auf &6Stufe 2&r sein, bau ihn also zuerst aus.
 &6Tipp:&r Stahl brauchst du bis zum Schluss. Ein eigener Ofen nur dafür lohnt sich sofort.""", ("strom2", "kabel2"), [50, (M + "coal", 32)], "haupt")
 q("gold", "Gold", (M + "gold_ingot", 16), """Gold gibt es ab Stufe 2. Der Bohrturm braucht dafür den &6Bohrkopf aus Bronze&r, Schrottplatz und Solebecken müssen nur ausgebaut sein.""", ("strom2", "kabel2"), [50, (M + "gold_ingot", 4)], "haupt")
@@ -112,7 +112,7 @@ q("diamant", "Diamanten", (M + "diamond", 4), """Die braucht der Technikprozesso
 &6Tipp:&r Brich den Brocken, wasch ihn und gib ihn in die Zentrifuge, dann werden aus einem zwei. Mit Salzsäure werden es später drei.""", "certus", [60, (M + "diamond", 4)], "haupt")
 q("gravierer", "Gravurmaschine", AE + "inscriber", """Sie presst ein Muster auf Metall oder Silizium. Strom kommt übers gelbe Kabel.
 Für den klebrigen Kolben brauchst du Schleim. Den mischst du aus &bTon, Seetang und Knochenmehl&r, alles davon findet der Schrottplatz.
-&6Tipp:&r Bau vier davon. Dann bleibt in jeder ein Druck liegen, und du musst nie umstecken.""", ("fluix", "pressen"), [60, AE + "inscriber"], "haupt")
+&6Tipp:&r Bau fünf davon. In vieren bleibt je ein Druck liegen, die fünfte setzt zusammen. So musst du nie umstecken.""", ("fluix", "pressen"), [60, AE + "inscriber"], "haupt")
 q("prozessoren1", "Deine ersten Prozessoren", [(AE + "logic_processor", 4), (AE + "calculation_processor", 4), (AE + "engineering_processor", 4)],
   """Jeder Prozessor entsteht in zwei Schritten:
 &61.&r Druck nach oben, Stoff in die Mitte. Gold wird zu Logik, Certusquarz zu Rechnen, Diamant zu Technik, Silizium zum Siliziumplättchen.

@@ -78,7 +78,7 @@ e("z_schluessel", "Cable wrench", """Right-click the end of a cable to open its 
 Sneak and right-click removes the cable.""")
 e("itemkabel", "The first chain", """Connect crusher, washing drum and centrifuge with &6item cables&r.
 A cable takes items out at the &bright and bottom&r of a machine and puts them in everywhere else. The &6cable wrench&r changes that and sets filters.
-How to do it: run a cable below all three, put raw ore in at the front and a chest at the end. If something gets stuck, use a filter to tell the cable what may go where.""", "Ore runs through three machines on its own")
+How to do it: put all machines in one row with their front facing you, and one cable into each gap. The ore then travels from left to right without any settings.""", "Ore runs through three machines on its own")
 e("stahl", "Steel", """Iron and two coal go into the industrial furnace. It has to be &6tier 2&r for this, so upgrade it first.
 &6Tip:&r You will need steel until the very end. A furnace just for steel pays off right away.""")
 e("gold", "Gold", """Gold is available from tier 2. The drill rig needs the &6bronze drill head&r for it, the scrapyard and brine basin only have to be upgraded.""")
@@ -110,7 +110,7 @@ e("diamant", "Diamonds", """The engineering processor needs them. Every resource
 &6Tip:&r Crush the chunk, wash it and put it in the centrifuge, then one becomes two. Hydrochloric acid later makes it three.""")
 e("gravierer", "Inscriber", """It presses a pattern onto metal or silicon. The yellow cable powers it.
 The sticky piston needs slime. Mix it from &bclay, kelp and bone meal&r, the scrapyard finds all of them.
-&6Tip:&r Build four. Then each one keeps its own press and you never have to swap.""")
+&6Tip:&r Build five. Four of them keep one press each, the fifth joins the parts. You never have to swap.""")
 e("prozessoren1", "Your first processors", """Every processor takes two steps:
 &61.&r Press on top, material in the middle. Gold becomes logic, certus quartz calculation, diamond engineering, and silicon the silicon print.
 &62.&r Print on top, silicon print at the bottom, redstone in the middle.

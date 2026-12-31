@@ -8,6 +8,18 @@
 		id: "stahlhimmel:acid_plant"
 	}
 	id: "444A9E7FE35E052F"
+	images: [
+		{
+			id: "63252BBA6E3B8201"
+			x: 7.5d
+			y: 9.17d
+			width: 12.0d
+			height: 6.34d
+			rotation: 0.0d
+			image: "stahlhimmelpack:textures/aufbau/saeurewerk_frei.png"
+			click_action: "open_quest:6E1BB72820F1E011"
+		}
+	]
 	order_index: 4
 	quest_links: [ ]
 	quests: [
@@ -124,6 +136,7 @@
 					count: 32
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"6EC2EF18718BC481"
 				"0EB034E2A5B870BD"

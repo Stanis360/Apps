@@ -60,6 +60,10 @@
 	"chapter_group.4CAA4C299922EED3.title": "Paths and plants"
 	"chapter_group.64A6BF3E67DB7879.title": "Applied Energistics 2"
 	"file.0000000000000001.title": "Stahlhimmel"
+	"image.2387AE3C3D21B5F7.title": "&6Your finished tier 1 workshop&r\\nClick: floor plan and parts list"
+	"image.2DECF06244122F19.title": "&6The first chain, all on its own&r\\nClick: floor plan and parts list"
+	"image.63252BBA6E3B8201.title": "&6Your first acid plant&r\\nClick: floor plan and parts list"
+	"image.6AA45A497D238F39.title": "&6Storage that crafts&r\\nClick: floor plan and parts list"
 	"quest.00B5CA9F0AB3BF29.quest_desc": [
 		"Jump back and forth between your islands."
 	]
@@ -236,6 +240,10 @@
 		"Put an &bME interface&r next to a machine. Everything it finishes moves into your storage on its own."
 		"It works the other way too: when you upgrade a machine or place a frame with an interface next to it, the menu also counts what is in your storage and takes it from there."
 		""
+		"&6The best layout:&r Ingots straight into storage"
+		"{image:stahlhimmelpack:textures/aufbau/me_schnittstelle.png width:320 height:136 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/me_schnittstelle_en.png width:320 height:138 align:center}"
+		""
 		"&aNext:&r “Straight home” (The Living Tool)."
 	]
 	"quest.111306A8CC22BC7B.title": "Machines deliver to storage"
@@ -244,6 +252,10 @@
 		"A controller gives each of its six sides 32 channels. A normal cable carries eight of them, a &bdense cable&r all 32."
 		""
 		"&6Tip:&r Smart cables light up by used channels, so you can see right away where it gets tight."
+		""
+		"&6The best layout:&r The network with a controller"
+		"{image:stahlhimmelpack:textures/aufbau/me_controller.png width:320 height:147 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/me_controller_en.png width:320 height:141 align:center}"
 		""
 		"&aNext:&r “Writing recipes down”."
 	]
@@ -306,11 +318,19 @@
 		""
 		"&6Tip:&r You can throw in whole stacks. A hole with one block of water keeps everything from floating away."
 		""
+		"&6The best layout:&r Charger and water hole"
+		"{image:stahlhimmelpack:textures/aufbau/fluix.png width:320 height:102 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/fluix_en.png width:320 height:102 align:center}"
+		""
 		"&aNext:&r “Inscriber”."
 	]
 	"quest.186ADF4F9369D7E5.title": "Fluix crystals"
 	"quest.1917784B3FD5C7D7.quest_desc": [
 		"It rinses crushed ore: &bone&r becomes &btwo&r. Put the well next to it and it always has water."
+		""
+		"&6The best layout:&r Crusher and washing drum"
+		"{image:stahlhimmelpack:textures/aufbau/wasche.png width:320 height:122 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/wasche_en.png width:320 height:127 align:center}"
 		""
 		"&aNext:&r “Bronze”."
 	]
@@ -319,6 +339,10 @@
 		"It makes circuits, motors and casings with &bless material&r than the crafting table. Everything from tier 3 on is made only here."
 		""
 		"&6Tip:&r Click the progress bar in the menu and JEI shows all its recipes."
+		""
+		"&6The best layout:&r The crafting corner"
+		"{image:stahlhimmelpack:textures/aufbau/montage.png width:320 height:129 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/montage_en.png width:320 height:128 align:center}"
 		""
 		"&aNext:&r “Parts for tier 3”, “The four presses” (Digital Storage), “Assembly hall” (High Voltage)."
 	]
@@ -519,7 +543,11 @@
 	"quest.304ED4C40E98ABE1.quest_desc": [
 		"Connect crusher, washing drum and centrifuge with &6item cables&r."
 		"A cable takes items out at the &bright and bottom&r of a machine and puts them in everywhere else. The &6cable wrench&r changes that and sets filters."
-		"How to do it: run a cable below all three, put raw ore in at the front and a chest at the end. If something gets stuck, use a filter to tell the cable what may go where."
+		"How to do it: put all machines in one row with their front facing you, and one cable into each gap. The ore then travels from left to right without any settings."
+		""
+		"&6The best layout:&r The first chain, all on its own"
+		"{image:stahlhimmelpack:textures/aufbau/kette.png width:320 height:102 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/kette_en.png width:320 height:163 align:center}"
 		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bOre runs through three machines on its own&r."
 	]
@@ -597,6 +625,10 @@
 		"&9Brine basin:&r needs gravel and water and skips the first steps."
 		"You can read more in the chapter &eThree Resource Paths&r."
 		""
+		"&6The best layout:&r Three sources, one is enough"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff.png width:320 height:108 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff_en.png width:320 height:160 align:center}"
+		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bA drill rig, scrapyard or brine basin is running&r."
 	]
 	"quest.34F670499ADF9A6F.title": "Resources on their own"
@@ -622,6 +654,10 @@
 		""
 		"&6Tip:&r The &b+&r in JEI places any recipe in that grid for you."
 		""
+		"&6The best layout:&r Your first storage"
+		"{image:stahlhimmelpack:textures/aufbau/me_netz.png width:320 height:122 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/me_netz_en.png width:320 height:128 align:center}"
+		""
 		"&aNext:&r “Machines deliver to storage”, “Controller and channels”."
 	]
 	"quest.3743AEB2D5AB8F57.title": "Your storage is alive"
@@ -645,6 +681,10 @@
 		"Iron and two coal go into the industrial furnace. It has to be &6tier 2&r for this, so upgrade it first."
 		""
 		"&6Tip:&r You will need steel until the very end. A furnace just for steel pays off right away."
+		""
+		"&6The best layout:&r A furnace just for steel"
+		"{image:stahlhimmelpack:textures/aufbau/stahl.png width:320 height:117 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/stahl_en.png width:320 height:118 align:center}"
 		""
 		"&aNext:&r “Silicon”, “Parts for tier 3”, “What is this for?” (Digital Storage)."
 	]
@@ -678,7 +718,11 @@
 		"It presses a pattern onto metal or silicon. The yellow cable powers it."
 		"The sticky piston needs slime. Mix it from &bclay, kelp and bone meal&r, the scrapyard finds all of them."
 		""
-		"&6Tip:&r Build four. Then each one keeps its own press and you never have to swap."
+		"&6Tip:&r Build five. Four of them keep one press each, the fifth joins the parts. You never have to swap."
+		""
+		"&6The best layout:&r Five inscribers"
+		"{image:stahlhimmelpack:textures/aufbau/gravierer.png width:320 height:133 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/gravierer_en.png width:320 height:115 align:center}"
 		""
 		"&aNext:&r “Your first processors”."
 	]
@@ -815,6 +859,10 @@
 		""
 		"&6Tip:&r Turn on &bblocking mode&r in the provider if several recipes share one machine. That way ingredients never mix."
 		""
+		"&6The best layout:&r Ordering from the assembly table"
+		"{image:stahlhimmelpack:textures/aufbau/muster_maschine.png width:320 height:129 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/muster_maschine_en.png width:320 height:118 align:center}"
+		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe assembly table builds on order&r."
 		"&aNext:&r “Always enough in stock”."
 	]
@@ -911,6 +959,10 @@
 		"&6Scrapyard:&r needs only power. What comes out is already crushed. Throw surplus in and it runs twice as fast."
 		"&9Brine basin:&r needs gravel and water. It takes longer, but skips several steps of the chain at once."
 		"All three last until the end. In the menu you choose what they fetch."
+		""
+		"&6The best layout:&r Three sources, one is enough"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff.png width:320 height:108 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff_en.png width:320 height:160 align:center}"
 		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
 		"&6Needed first:&r “Crusher” (Steam)."
@@ -1011,6 +1063,10 @@
 	"quest.5F0BF6BDB119892F.quest_desc": [
 		"It smelts with power and mixes &6alloys&r. The first one is bronze."
 		""
+		"&6The best layout:&r Your finished tier 1 workshop"
+		"{image:stahlhimmelpack:textures/aufbau/werkstatt1.png width:320 height:100 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/werkstatt1_en.png width:320 height:163 align:center}"
+		""
 		"&aNext:&r “Bronze”."
 	]
 	"quest.5F0BF6BDB119892F.title": "Industrial furnace"
@@ -1091,6 +1147,10 @@
 		"The &bcrafting storage&r remembers the job. Place it on its own or build a solid box with others."
 		"The &bpattern provider&r holds the patterns. The &bmolecular assembler&r next to it crafts them."
 		""
+		"&6The best layout:&r Storage that crafts"
+		"{image:stahlhimmelpack:textures/aufbau/cpu.png width:320 height:119 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/cpu_en.png width:320 height:153 align:center}"
+		""
 		"&aNext:&r “It crafts by itself”."
 	]
 	"quest.67B5F101A78187D9.title": "The brain"
@@ -1104,6 +1164,10 @@
 	"quest.685CC81BDCF8A3D7.quest_desc": [
 		"The start of every chain. It breaks raw ore and turns cobblestone into gravel and gravel into sand."
 		"Right-click opens the menu. The top line always tells you &bwhat is missing right now&r."
+		""
+		"&6The best layout:&r Power for the crusher"
+		"{image:stahlhimmelpack:textures/aufbau/brecher.png width:320 height:111 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/brecher_en.png width:320 height:127 align:center}"
 		""
 		"&aNext:&r “Washing drum”, “Resources on their own”, “Industrial furnace”, “Which path suits you?” (Three Resource Paths)."
 	]
@@ -1167,6 +1231,10 @@
 		"Your first large plant. Place it in the middle of an open area. Floating cubes show where the frame goes."
 		"Click &bbuild frame&r in the menu and the blocks place themselves from your inventory."
 		"&6Cables&r may connect to any block of the lower edge. &6Finished goods&r come out of the brass blocks."
+		""
+		"&6The best layout:&r Your first acid plant"
+		"{image:stahlhimmelpack:textures/aufbau/saeurewerk.png width:320 height:169 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/saeurewerk_en.png width:320 height:174 align:center}"
 		""
 		"&aNext:&r “Sulfuric acid”, “Plastic”, “Hydrochloric acid”, “Cables on a plant” (Large Plants)."
 	]
@@ -1325,6 +1393,10 @@
 	"quest.7D4B7D51CB1D53BB.quest_desc": [
 		"The &6steam turbine&r burns anything a furnace burns and also needs water. Put a well next to it."
 		"There are two other ways to make power, see the chapter &eThree Power Paths&r."
+		""
+		"&6The best layout:&r Your first power"
+		"{image:stahlhimmelpack:textures/aufbau/turbine.png width:320 height:110 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/turbine_en.png width:320 height:114 align:center}"
 		""
 		"&aNext:&r “Power cables”."
 	]

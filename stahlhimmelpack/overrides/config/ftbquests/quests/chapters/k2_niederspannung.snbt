@@ -8,6 +8,18 @@
 		id: "stahlhimmel:assembler"
 	}
 	id: "4099AB3804188799"
+	images: [
+		{
+			id: "2DECF06244122F19"
+			x: 3.75d
+			y: 8.415d
+			width: 12.0d
+			height: 3.83d
+			rotation: 0.0d
+			image: "stahlhimmelpack:textures/aufbau/kette_frei.png"
+			click_action: "open_quest:304ED4C40E98ABE1"
+		}
+	]
 	order_index: 1
 	quest_links: [ ]
 	quests: [
@@ -115,6 +127,7 @@
 					count: 8
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"6E1D30B4EBE116B7"
 				"53EA6C0038B752E5"
@@ -294,6 +307,7 @@
 					count: 16
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"440E5D0554E7D139"
 				"46735E5B97E442F3"
@@ -335,6 +349,7 @@
 					count: 32
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"6E1D30B4EBE116B7"
 				"53EA6C0038B752E5"

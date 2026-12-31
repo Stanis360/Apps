@@ -8,6 +8,7 @@
 		id: "waystones:waystone"
 	}
 	id: "5AEA0677E6F4F911"
+	images: [ ]
 	order_index: 13
 	quest_links: [ ]
 	quests: [

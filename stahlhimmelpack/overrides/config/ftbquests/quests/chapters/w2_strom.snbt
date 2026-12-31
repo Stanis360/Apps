@@ -8,6 +8,7 @@
 		id: "stahlhimmel:steam_turbine"
 	}
 	id: "4D66BA4E019976BB"
+	images: [ ]
 	order_index: 9
 	quest_links: [ ]
 	quests: [

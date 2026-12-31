@@ -60,6 +60,10 @@
 	"chapter_group.4CAA4C299922EED3.title": "Wege und Anlagen"
 	"chapter_group.64A6BF3E67DB7879.title": "Applied Energistics 2"
 	"file.0000000000000001.title": "Stahlhimmel"
+	"image.2387AE3C3D21B5F7.title": "&6Deine fertige Werkstatt der Stufe 1&r\\nKlick: Grundriss und Teileliste"
+	"image.2DECF06244122F19.title": "&6Die erste Kette, ganz von allein&r\\nKlick: Grundriss und Teileliste"
+	"image.63252BBA6E3B8201.title": "&6Dein erstes Säurewerk&r\\nKlick: Grundriss und Teileliste"
+	"image.6AA45A497D238F39.title": "&6Das Lager baut selbst&r\\nKlick: Grundriss und Teileliste"
 	"quest.00B5CA9F0AB3BF29.quest_desc": [
 		"Springe zwischen deinen Inseln hin und her."
 	]
@@ -236,6 +240,10 @@
 		"Stell eine &bME-Schnittstelle&r neben eine Maschine. Alles, was fertig ist, wandert von selbst ins Lager."
 		"Auch umgekehrt geht das: Wenn du eine Maschine ausbaust oder einen Rahmen setzt und eine Schnittstelle danebensteht, zählt das Menü mit, was im Lager liegt, und nimmt es von dort."
 		""
+		"&6So steht es am besten:&r Barren direkt ins Lager"
+		"{image:stahlhimmelpack:textures/aufbau/me_schnittstelle.png width:320 height:136 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/me_schnittstelle_de.png width:320 height:118 align:center}"
+		""
 		"&aDanach:&r „Direkt nach Hause“ (Das Lebende Werkzeug)."
 	]
 	"quest.111306A8CC22BC7B.title": "Maschinen liefern ins Lager"
@@ -244,6 +252,10 @@
 		"Ein Controller gibt jeder seiner sechs Seiten 32 Kanäle. Ein normales Kabel trägt acht davon, ein &bdichtes Kabel&r alle 32."
 		""
 		"&6Tipp:&r Das smarte Kabel leuchtet je nach belegten Kanälen, so siehst du sofort, wo es eng wird."
+		""
+		"&6So steht es am besten:&r Das Netz mit Controller"
+		"{image:stahlhimmelpack:textures/aufbau/me_controller.png width:320 height:147 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/me_controller_de.png width:320 height:151 align:center}"
 		""
 		"&aDanach:&r „Rezepte zum Aufschreiben“."
 	]
@@ -306,11 +318,19 @@
 		""
 		"&6Tipp:&r Du kannst ganze Stapel auf einmal hineinwerfen. Ein Loch mit einem Block Wasser verhindert, dass etwas wegschwimmt."
 		""
+		"&6So steht es am besten:&r Ladegerät und Wasserloch"
+		"{image:stahlhimmelpack:textures/aufbau/fluix.png width:320 height:102 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/fluix_de.png width:320 height:92 align:center}"
+		""
 		"&aDanach:&r „Gravurmaschine“."
 	]
 	"quest.186ADF4F9369D7E5.title": "Fluixkristalle"
 	"quest.1917784B3FD5C7D7.quest_desc": [
 		"Sie spült gebrochenes Erz aus: Aus &beinem&r werden &bzwei&r. Stell den Brunnen daneben, dann hat sie immer Wasser."
+		""
+		"&6So steht es am besten:&r Brecher und Waschtrommel"
+		"{image:stahlhimmelpack:textures/aufbau/wasche.png width:320 height:122 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/wasche_de.png width:320 height:127 align:center}"
 		""
 		"&aDanach:&r „Bronze“."
 	]
@@ -319,6 +339,10 @@
 		"Hier entstehen Schaltkreise, Motoren und Gehäuse mit &bweniger Material&r als an der Werkbank. Alles ab Stufe 3 geht nur noch hier."
 		""
 		"&6Tipp:&r Klick im Menü auf den Fortschrittsbalken, dann zeigt JEI alle Rezepte."
+		""
+		"&6So steht es am besten:&r Die Bauecke"
+		"{image:stahlhimmelpack:textures/aufbau/montage.png width:320 height:129 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/montage_de.png width:320 height:128 align:center}"
 		""
 		"&aDanach:&r „Teile für Stufe 3“, „Die vier Gravurdrucke“ (Das digitale Lager), „Montagehalle“ (Hochspannung)."
 	]
@@ -519,7 +543,11 @@
 	"quest.304ED4C40E98ABE1.quest_desc": [
 		"Verbinde Brecher, Waschtrommel und Zentrifuge mit &6Itemkabeln&r."
 		"&bRechts und unten&r an einer Maschine holt ein Kabel heraus, überall sonst legt es hinein. Mit dem &6Kabelschlüssel&r änderst du das und setzt Filter."
-		"So bekommst du es hin: Kabel unter alle drei legen, rohes Erz vorne hinein, Kiste ans Ende. Bleibt etwas hängen, sag dem Kabel mit einem Filter, was wohin darf."
+		"So bekommst du es hin: alle Maschinen in eine Reihe, die Vorderseite zu dir, und in jede Lücke ein Kabel. Dann wandert das Erz von links nach rechts, ganz ohne Einstellen."
+		""
+		"&6So steht es am besten:&r Die erste Kette, ganz von allein"
+		"{image:stahlhimmelpack:textures/aufbau/kette.png width:320 height:102 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/kette_de.png width:320 height:163 align:center}"
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bErz läuft von allein durch drei Maschinen&r."
 	]
@@ -597,6 +625,10 @@
 		"&9Solebecken:&r braucht Kies und Wasser und überspringt die ersten Schritte."
 		"Mehr dazu steht im Kapitel &eDrei Rohstoffwege&r."
 		""
+		"&6So steht es am besten:&r Drei Quellen, eine genügt"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff.png width:320 height:108 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff_de.png width:320 height:160 align:center}"
+		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bBohrturm, Schrottplatz oder Solebecken läuft&r."
 	]
 	"quest.34F670499ADF9A6F.title": "Rohstoffe von allein"
@@ -622,6 +654,10 @@
 		""
 		"&6Tipp:&r Das &b+&r in JEI legt dir jedes Rezept fertig in diese Werkbank."
 		""
+		"&6So steht es am besten:&r Dein erstes Lager"
+		"{image:stahlhimmelpack:textures/aufbau/me_netz.png width:320 height:122 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/me_netz_de.png width:320 height:128 align:center}"
+		""
 		"&aDanach:&r „Maschinen liefern ins Lager“, „Controller und Kanäle“."
 	]
 	"quest.3743AEB2D5AB8F57.title": "Dein Lager lebt"
@@ -645,6 +681,10 @@
 		"Eisen und zwei Kohle in den Industrieofen. Er muss dafür auf &6Stufe 2&r sein, bau ihn also zuerst aus."
 		""
 		"&6Tipp:&r Stahl brauchst du bis zum Schluss. Ein eigener Ofen nur dafür lohnt sich sofort."
+		""
+		"&6So steht es am besten:&r Ein Ofen nur für Stahl"
+		"{image:stahlhimmelpack:textures/aufbau/stahl.png width:320 height:117 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/stahl_de.png width:320 height:118 align:center}"
 		""
 		"&aDanach:&r „Silizium“, „Teile für Stufe 3“, „Wozu das alles?“ (Das digitale Lager)."
 	]
@@ -678,7 +718,11 @@
 		"Sie presst ein Muster auf Metall oder Silizium. Strom kommt übers gelbe Kabel."
 		"Für den klebrigen Kolben brauchst du Schleim. Den mischst du aus &bTon, Seetang und Knochenmehl&r, alles davon findet der Schrottplatz."
 		""
-		"&6Tipp:&r Bau vier davon. Dann bleibt in jeder ein Druck liegen, und du musst nie umstecken."
+		"&6Tipp:&r Bau fünf davon. In vieren bleibt je ein Druck liegen, die fünfte setzt zusammen. So musst du nie umstecken."
+		""
+		"&6So steht es am besten:&r Fünf Gravurmaschinen"
+		"{image:stahlhimmelpack:textures/aufbau/gravierer.png width:320 height:133 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/gravierer_de.png width:320 height:125 align:center}"
 		""
 		"&aDanach:&r „Deine ersten Prozessoren“."
 	]
@@ -815,6 +859,10 @@
 		""
 		"&6Tipp:&r Stell im Provider den &bBlockiermodus&r an, wenn mehrere Rezepte dieselbe Maschine benutzen. Dann mischen sich keine Zutaten."
 		""
+		"&6So steht es am besten:&r Bestellen beim Montagetisch"
+		"{image:stahlhimmelpack:textures/aufbau/muster_maschine.png width:320 height:129 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/muster_maschine_de.png width:320 height:128 align:center}"
+		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Montagetisch baut auf Bestellung&r."
 		"&aDanach:&r „Immer genug da“."
 	]
@@ -911,6 +959,10 @@
 		"&6Schrottplatz:&r braucht nur Strom. Was herauskommt, ist schon gebrochen. Wirf Überschuss hinein, dann läuft er doppelt so schnell."
 		"&9Solebecken:&r braucht Kies und Wasser. Es dauert länger, dafür fallen gleich mehrere Schritte der Kette weg."
 		"Alle drei reichen bis zum Ende. Im Menü suchst du aus, was sie holen."
+		""
+		"&6So steht es am besten:&r Drei Quellen, eine genügt"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff.png width:320 height:108 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff_de.png width:320 height:160 align:center}"
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 		"&6Vorher nötig:&r „Brecher“ (Dampf)."
@@ -1011,6 +1063,10 @@
 	"quest.5F0BF6BDB119892F.quest_desc": [
 		"Er schmilzt mit Strom und mischt &6Legierungen&r. Die erste ist Bronze."
 		""
+		"&6So steht es am besten:&r Deine fertige Werkstatt der Stufe 1"
+		"{image:stahlhimmelpack:textures/aufbau/werkstatt1.png width:320 height:100 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/werkstatt1_de.png width:320 height:163 align:center}"
+		""
 		"&aDanach:&r „Bronze“."
 	]
 	"quest.5F0BF6BDB119892F.title": "Industrieofen"
@@ -1091,6 +1147,10 @@
 		"Der &bFertigungsspeicher&r merkt sich den Auftrag. Setz ihn allein hin oder bau ihn mit anderen zu einem Quader."
 		"Der &bSchablonen-Provider&r hält die Schablonen. Der &bMolekulare Assembler&r daneben baut sie."
 		""
+		"&6So steht es am besten:&r Das Lager baut selbst"
+		"{image:stahlhimmelpack:textures/aufbau/cpu.png width:320 height:119 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/cpu_de.png width:320 height:153 align:center}"
+		""
 		"&aDanach:&r „Es baut sich selbst“."
 	]
 	"quest.67B5F101A78187D9.title": "Das Rechenwerk"
@@ -1104,6 +1164,10 @@
 	"quest.685CC81BDCF8A3D7.quest_desc": [
 		"Der Anfang jeder Kette. Er bricht rohes Erz auf und macht aus Bruchstein Kies und aus Kies Sand."
 		"Ein Rechtsklick öffnet das Menü. Die oberste Zeile sagt immer, &bwas gerade fehlt&r."
+		""
+		"&6So steht es am besten:&r Strom zum Brecher"
+		"{image:stahlhimmelpack:textures/aufbau/brecher.png width:320 height:111 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/brecher_de.png width:320 height:137 align:center}"
 		""
 		"&aDanach:&r „Waschtrommel“, „Rohstoffe von allein“, „Industrieofen“, „Welcher Weg passt zu dir?“ (Drei Rohstoffwege)."
 	]
@@ -1167,6 +1231,10 @@
 		"Deine erste große Anlage. Stell sie in die Mitte einer freien Fläche. Schwebende Würfel zeigen, wo der Rahmen hingehört."
 		"Klick im Menü auf &bRahmen bauen&r, dann setzen sich die Blöcke aus deinem Inventar von selbst."
 		"&6Kabel&r dürfen an jeden Block der unteren Kante. &6Fertiges&r kommt aus den Messingblöcken."
+		""
+		"&6So steht es am besten:&r Dein erstes Säurewerk"
+		"{image:stahlhimmelpack:textures/aufbau/saeurewerk.png width:320 height:169 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/saeurewerk_de.png width:320 height:174 align:center}"
 		""
 		"&aDanach:&r „Schwefelsäure“, „Kunststoff“, „Salzsäure“, „Kabel an der Anlage“ (Große Anlagen)."
 	]
@@ -1325,6 +1393,10 @@
 	"quest.7D4B7D51CB1D53BB.quest_desc": [
 		"Die &6Dampfturbine&r verbrennt alles, was auch im Ofen brennt, und braucht dazu Wasser. Stell einen Brunnen daneben."
 		"Es gibt noch zwei andere Wege zu Strom, sie stehen im Kapitel &eDrei Stromwege&r."
+		""
+		"&6So steht es am besten:&r Dein erster Strom"
+		"{image:stahlhimmelpack:textures/aufbau/turbine.png width:320 height:110 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/turbine_de.png width:320 height:114 align:center}"
 		""
 		"&aDanach:&r „Stromkabel“."
 	]

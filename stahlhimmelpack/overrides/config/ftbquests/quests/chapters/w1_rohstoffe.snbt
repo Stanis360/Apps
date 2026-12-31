@@ -8,6 +8,7 @@
 		id: "stahlhimmel:drill"
 	}
 	id: "5A40351BA3F8B8E5"
+	images: [ ]
 	order_index: 8
 	quest_links: [ ]
 	quests: [
@@ -39,6 +40,7 @@
 					count: 64
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"685CC81BDCF8A3D7"
 			]

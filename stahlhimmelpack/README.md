@@ -33,6 +33,7 @@ Geplant sind 120 bis 150 Stunden. Das ist gerechnet und nicht gespielt, siehe `.
 - `overrides/`: Einstellungen, KubeJS-Skripte, Inseln, Questbuch
 - `lebendeswerkzeug/`: die Mod mit dem Lebenden Werkzeug. Welche Metalle es im Pack frisst, steht in `overrides/kubejs/data/lebendeswerkzeug`
 - `werkzeuge/kapitel.py` und `kapitel_en.py`: Inhalt der Quests auf Deutsch und Englisch, `questbuch.py` schreibt daraus das Buch
+- `werkzeuge/aufbau.py`: die Aufbau-Bilder in den Quests. `szene` schreibt Befehle zum Nachbauen (dafür `Szene.java` in die Mod kopieren: erst Boden und Blöcke, dann Kabel, dann Enden laden), `fotos` die Kameraplätze (1920 x 1080, Sichtfeld 30, F1), `bilder <Fotos> <assets aus der Minecraft-Jar>` macht daraus die Texturen
 - `werkzeuge/logo.py`: Logo für den Startbildschirm
 - `werkzeuge/insel.py`: Startinseln
 - `werkzeuge/export.js`: auf einem Testserver als `z_export.js` nach `kubejs/server_scripts/` legen, schreibt Items und Rezepte heraus

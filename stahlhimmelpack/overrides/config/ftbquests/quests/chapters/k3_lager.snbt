@@ -8,6 +8,18 @@
 		id: "ae2:controller"
 	}
 	id: "290344216B876987"
+	images: [
+		{
+			id: "6AA45A497D238F39"
+			x: 17.5d
+			y: 7.23d
+			width: 12.0d
+			height: 4.46d
+			rotation: 0.0d
+			image: "stahlhimmelpack:textures/aufbau/cpu_frei.png"
+			click_action: "open_quest:67B5F101A78187D9"
+		}
+	]
 	order_index: 2
 	quest_links: [ ]
 	quests: [
@@ -197,6 +209,7 @@
 					count: 16
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"73F95564F7E82033"
 			]
@@ -332,6 +345,7 @@
 					type: "item"
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"186ADF4F9369D7E5"
 				"0FE77A12AE184AF1"
@@ -530,6 +544,7 @@
 					type: "item"
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"747C7404E8706785"
 			]
@@ -566,6 +581,7 @@
 					count: 16
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"3743AEB2D5AB8F57"
 			]
@@ -610,6 +626,7 @@
 					type: "item"
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"3743AEB2D5AB8F57"
 			]
@@ -840,6 +857,7 @@
 					type: "item"
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"531BA92981D1E0FF"
 			]
@@ -916,6 +934,7 @@
 					count: 2
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"64979D3B1DADFEFB"
 			]

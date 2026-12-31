@@ -8,6 +8,18 @@
 		id: "stahlhimmel:crusher"
 	}
 	id: "34580A9BB9E5FA8F"
+	images: [
+		{
+			id: "2387AE3C3D21B5F7"
+			x: 15.0d
+			y: 5.375d
+			width: 12.0d
+			height: 3.75d
+			rotation: 0.0d
+			image: "stahlhimmelpack:textures/aufbau/werkstatt1_frei.png"
+			click_action: "open_quest:5F0BF6BDB119892F"
+		}
+	]
 	order_index: 0
 	quest_links: [ ]
 	quests: [
@@ -406,6 +418,7 @@
 					count: 32
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"50623E9109F2A0FB"
 				"69C560C91A923423"
@@ -489,6 +502,7 @@
 					count: 64
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"2F5E1BDAE3230143"
 			]
@@ -525,6 +539,7 @@
 					count: 8
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"685CC81BDCF8A3D7"
 				"69C560C91A923423"
@@ -566,6 +581,7 @@
 					type: "item"
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"685CC81BDCF8A3D7"
 			]
@@ -605,6 +621,7 @@
 					count: 8
 				}
 			]
+			min_width: 334
 			dependencies: [
 				"685CC81BDCF8A3D7"
 			]
