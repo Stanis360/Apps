@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "stahlhimmel:factory_floor"
+  },
+  {
+   "item": "minecraft:redstone"
+  },
+  {
+   "tag": "c:glass_blocks"
+  }
+ ],
+ "result": {
+  "id": "stahlhimmel:warning_lamp",
+  "count": 2
+ }
+}

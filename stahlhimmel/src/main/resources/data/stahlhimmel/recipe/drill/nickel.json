@@ -1,0 +1,21 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "drill",
+ "time": 300,
+ "tier": 3,
+ "tool": {
+  "tag": "stahlhimmel:drill_heads/3"
+ },
+ "items": [
+  {
+   "tag": "c:cobblestones/normal",
+   "count": 4
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:raw_nickel",
+   "count": 1
+  }
+ ]
+}

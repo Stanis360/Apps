@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:learned",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.all_talents"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.all_talents.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

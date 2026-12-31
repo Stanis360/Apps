@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "tag": "c:ingots/titanium"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:titanium_block",
+  "count": 1
+ }
+}

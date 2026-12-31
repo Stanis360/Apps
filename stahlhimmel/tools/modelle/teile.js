@@ -1,0 +1,27 @@
+// Bausteine der Planbilder, unverändert übernommen. game.js setzt daraus die Maschinen im Spiel zusammen.
+import {T,Welt,rnd,reseed} from './lib.js';
+const PI=Math.PI;
+const sub=(w,x,y,z,ry,f,sc=1)=>{const q=new Welt('#000');f(q);q.build();const g=new T.Group();[...q.s.children].forEach(c=>g.add(c));g.position.set(x,y,z);g.rotation.y=ry;g.scale.setScalar(sc);w.s.add(g);return g};
+const rauch=(w,x,y,z,n=6,c='#fff',o=.5)=>{for(let i=0;i<n;i++){const s=.7+i*.28,m=new T.Mesh(new T.BoxGeometry(s,s,s),new T.MeshBasicMaterial({color:c,transparent:true,opacity:o*(1-i/n*.7),depthWrite:false}));m.position.set(x+i*.5+rnd()*.4,y+.5+i*1.15,z-i*.2+rnd()*.4);m.rotation.y=rnd();w.s.add(m)}};
+const schlot=(w,x,y,z,h,t='brick',r='hazard',b=1.4)=>{w.box(x,y,z,b,h,b,t);w.box(x-.15,y+h-.6,z-.15,b+.3,.6,b+.3,r);w.glow(x+.25,y+h,z+.25,b-.5,.05,b-.5,'#ffb14e');rauch(w,x+b/2,y+h,z+b/2)};
+const tank=(w,x,y,z,b,h,c,rt='steel')=>{w.box(x-.15,y,z-.15,b+.3,.5,b+.3,rt);w.box(x-.15,y+h,z-.15,b+.3,.4,b+.3,rt);const m=new T.Mesh(new T.BoxGeometry(b-.2,(h-.5)*.72,b-.2),new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.35,roughness:.3}));m.position.set(x+b/2,y+.5+(h-.5)*.36,z+b/2);w.s.add(m);w.glass(x,y+.5,z,b,h-.5,b);for(const[a,d]of[[0,0],[1,0],[0,1],[1,1]])w.box(x-.1+a*(b-.05),y+.5,z-.1+d*(b-.05),.2,h-.5,.2,rt)};
+const band=(w,x0,z0,x1,z1,y=1)=>{const h=.55,X=x0!=x1,L=Math.abs(X?x1-x0:z1-z0),n=Math.round(L);for(let i=0;i<n;i++){const x=X?Math.min(x0,x1)+i:x0,z=X?z0:Math.min(z0,z1)+i;w.box(x,y,z,1,h,1,'belt');if(X){w.box(x,y+h,z-.05,1,.16,.14,'yellow');w.box(x,y+h,z+.91,1,.16,.14,'yellow')}else{w.box(x-.05,y+h,z,.14,.16,1,'yellow');w.box(x+.91,y+h,z,.14,.16,1,'yellow')}}};
+const arm=(w,x,y,z,ry,s=1,t='yellow',a1=-.5,a2=1.75)=>{const g=sub(w,x,y,z,ry,q=>{q.box(-.8,0,-.8,1.6,.5,1.6,'hazard');q.box(-.5,.5,-.5,1,.7,1,'steel')},s);const p=(par,x,y,rz,f)=>{const q=new Welt('#000');f(q);q.build();const h=new T.Group();[...q.s.children].forEach(c=>h.add(c));h.position.set(x,y,0);h.rotation.z=rz;par.add(h);return h};const o=p(g,0,1.1,a1,q=>{q.box(-.3,0,-.3,.6,3,.6,t);q.box(-.42,-.42,-.42,.84,.84,.84,'dark')});const u=p(o,0,3,a1<0?-a2:a2,q=>{q.box(-.24,0,-.24,.48,2.5,.48,t);q.box(-.38,-.38,-.38,.76,.76,.76,'dark')});p(u,0,2.5,0,q=>{q.box(-.4,0,-.3,.8,.3,.6,'steel');q.box(-.4,.3,-.1,.18,.6,.2,'steel');q.box(.22,.3,-.1,.18,.6,.2,'steel');q.glow(-.08,.3,-.08,.16,.2,.16,'#7ff3ff')})};
+const block=(w,x,y,z,s,t,ry=0,rz=0)=>{const g=sub(w,x,y,z,ry,q=>q.box(-s/2,-s/2,-s/2,s,s,s,t));g.rotation.z=rz;return g};
+const barren=(w,x,y,z,t)=>{w.box(x,y,z,.95,.32,.45,'plain',t);w.box(x+.08,y+.32,z+.06,.79,.1,.33,'plain','#fff6d0')};
+const chip=(w,x,y,z,c,s=1)=>{w.box(x-.5*s,y,z-.5*s,s,.14*s,s,'plain','#20343c');w.glow(x-.24*s,y+.14*s,z-.24*s,.48*s,.1*s,.48*s,c);for(let i=0;i<4;i++)for(const q of[-.62,.5])w.box(x+q*s,y+.02,z-.42*s+i*.24*s,.12*s,.08*s,.1*s,'plain','#e0b44c')};
+const mat=(c,e=0)=>new T.MeshStandardMaterial({color:c,roughness:.7,metalness:.1,emissive:e?c:'#000',emissiveIntensity:e});
+const zyl=(w,x,y,z,r,l,c,ax='z',seg=14,e=0)=>{const m=new T.Mesh(new T.CylinderGeometry(r,r,l,seg),mat(c,e));m.position.set(x,y,z);if(ax=='z')m.rotation.x=PI/2;if(ax=='x')m.rotation.z=PI/2;m.castShadow=m.receiveShadow=true;w.s.add(m);return m};
+const kl=(w,x,y,z,b,h,d,c,rz=0,ry=0,e=0)=>{const m=new T.Mesh(new T.BoxGeometry(b,h,d),mat(c,e));m.position.set(x,y,z);m.rotation.set(0,ry,rz);m.castShadow=m.receiveShadow=true;w.s.add(m);return m};
+const walze=(w,x,y,z,r,l,n=10,c='#8a99a2',zc='#e0b44c',k=3)=>{zyl(w,x,y,z,r,l,c);zyl(w,x,y,z,r*.35,l+.12,'#3b3560');for(let j=0;j<k;j++)for(let i=0;i<n;i++){const a=(i+(j%2)*.5)/n*2*PI;kl(w,x+Math.cos(a)*r,y+Math.sin(a)*r,z+(j-(k-1)/2)*l/k,r*.42,r*.34,l/k*.8,zc,a)}};
+const brocken=(w,L,s=.42)=>L.forEach(([x,y,z,t],i)=>block(w,x,y,z,s*(1+.25*Math.sin(i*3)),t,i*1.3,i*.7));
+const fluss=(w,x,y,z,b,h,d,c,o=.8)=>{const m=new T.Mesh(new T.BoxGeometry(b,h,d),new T.MeshStandardMaterial({color:c,transparent:true,opacity:o,emissive:c,emissiveIntensity:.35,roughness:.2}));m.position.set(x+b/2,y+h/2,z+d/2);w.s.add(m)};
+const blitz=(w,p,q,c='#d9f4ff',n=7,j=.35,t=.09)=>{let a=p;for(let i=1;i<=n;i++){const k=i/n,b=i==n?q:p.map((v,m)=>v+(q[m]-v)*k+(rnd()-.5)*j);const m=new T.Mesh(new T.BoxGeometry(t,t,Math.hypot(...b.map((v,m)=>v-a[m]))+t),new T.MeshBasicMaterial({color:c}));m.position.set(...a.map((v,m)=>(v+b[m])/2));w.s.add(m);m.lookAt(...b);a=b}};
+const geh=(q,c,{oben=true}={})=>{q.box(-1.6,0,-1.6,3.2,.5,3.2,'haus');q.box(-1.5,.5,-1.5,3,2.1,.25,'dark');
+ for(const[a,b]of[[-1.6,-1.6],[1.15,-1.6],[-1.6,1.15],[1.15,1.15]]){q.box(a+(a>0?.13:0),.5,b+(b>0?.13:0),.32,2.1,.32,'hell');q.box(a-.05,.5,b-.05,.55,.3,.55,'messing')}
+ if(oben)q.box(-1.6,2.6,-1.6,3.2,.4,3.2,'haus');else{q.box(-1.6,2.6,-1.6,3.2,.4,.5,'haus');q.box(-1.6,2.6,1.1,3.2,.4,.5,'haus');q.box(-1.6,2.6,-1.1,.5,.4,2.2,'haus');q.box(1.1,2.6,-1.1,.5,.4,2.2,'haus')}
+ for(const[a,b]of[[-1.7,-1.7],[1.1,-1.7],[-1.7,1.1],[1.1,1.1]])q.box(a,2.55,b,.6,.52,.6,'messing');
+ q.box(-.6,.08,1.6,1.2,.34,.08,'dark');q.glow(-.5,.16,1.66,.7,.18,.05,c);q.glow(.32,.16,1.66,.18,.18,.05,'#fff6d0')};
+const trichter=(q)=>{for(let i=0;i<3;i++){const r=.75+i*.28,y=2.9+i*.3;q.box(-r,y,-r,2*r,.3,.2,'messing');q.box(-r,y,r-.2,2*r,.3,.2,'messing');q.box(-r,y,-r,.2,.3,2*r,'messing');q.box(r-.2,y,-r,.2,.3,2*r,'messing')}};
+const riese=(w,x,y,z,r,l)=>walze(w,x,y,z,r,l,9,'#8a99a2','#e0b44c',5);
+export {T,Welt,rnd,reseed,PI,sub,schlot,tank,band,arm,block,barren,chip,zyl,kl,walze,brocken,fluss,blitz,geh,trichter,riese};

@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "stahlhimmel:factory_floor"
+  },
+  {
+   "item": "stahlhimmel:factory_floor"
+  },
+  {
+   "item": "stahlhimmel:factory_floor"
+  },
+  {
+   "item": "stahlhimmel:factory_floor"
+  },
+  {
+   "item": "stahlhimmel:grating"
+  }
+ ],
+ "result": {
+  "id": "stahlhimmel:vent",
+  "count": 4
+ }
+}

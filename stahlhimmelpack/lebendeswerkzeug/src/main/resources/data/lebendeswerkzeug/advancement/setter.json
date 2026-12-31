@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:offshoot",
+  "display": {
+    "icon": {
+      "id": "lebendeswerkzeug:setter"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.setter"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.setter.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

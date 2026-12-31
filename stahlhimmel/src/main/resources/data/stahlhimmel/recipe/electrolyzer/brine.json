@@ -1,0 +1,22 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "electrolyzer",
+ "time": 200,
+ "tier": 3,
+ "fluids": [
+  {
+   "fluid": "stahlhimmel:brine",
+   "amount": 1000
+  }
+ ],
+ "fluid_results": [
+  {
+   "id": "stahlhimmel:chlorine",
+   "amount": 500
+  },
+  {
+   "id": "stahlhimmel:gas",
+   "amount": 500
+  }
+ ]
+}

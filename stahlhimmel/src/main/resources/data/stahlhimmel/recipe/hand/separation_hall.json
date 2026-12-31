@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ZBZ",
+  "MCM",
+  "3A3"
+ ],
+ "key": {
+  "Z": {
+   "tag": "c:gears/steel"
+  },
+  "B": {
+   "item": "stahlhimmel:centrifuge"
+  },
+  "A": {
+   "item": "stahlhimmel:magnet"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_3"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_3"
+  },
+  "3": {
+   "item": "stahlhimmel:circuit_3"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:separation_hall",
+  "count": 1
+ }
+}

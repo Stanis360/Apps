@@ -1,0 +1,105 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "s": "stahlhimmel:block/chimney_side",
+  "t": "stahlhimmel:block/chimney_top",
+  "b": "stahlhimmel:block/factory_brick",
+  "particle": "stahlhimmel:block/factory_brick"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    16,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b"
+    },
+    "south": {
+     "texture": "#b"
+    },
+    "east": {
+     "texture": "#b"
+    },
+    "west": {
+     "texture": "#b"
+    },
+    "down": {
+     "texture": "#b"
+    },
+    "up": {
+     "texture": "#t",
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    13,
+    1
+   ],
+   "to": [
+    15,
+    16,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#s",
+     "uv": [
+      1,
+      0,
+      15,
+      3
+     ]
+    },
+    "south": {
+     "texture": "#s",
+     "uv": [
+      1,
+      0,
+      15,
+      3
+     ]
+    },
+    "east": {
+     "texture": "#s",
+     "uv": [
+      1,
+      0,
+      15,
+      3
+     ]
+    },
+    "west": {
+     "texture": "#s",
+     "uv": [
+      1,
+      0,
+      15,
+      3
+     ]
+    },
+    "up": {
+     "texture": "#t"
+    },
+    "down": {
+     "texture": "#b"
+    }
+   }
+  }
+ ]
+}

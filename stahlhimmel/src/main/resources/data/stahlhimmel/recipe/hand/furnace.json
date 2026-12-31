@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "KKK",
+  "OCO",
+  "S1S"
+ ],
+ "key": {
+  "K": {
+   "tag": "c:ingots/copper"
+  },
+  "O": {
+   "item": "minecraft:furnace"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_1"
+  },
+  "S": {
+   "tag": "c:cobblestones/normal"
+  },
+  "1": {
+   "item": "stahlhimmel:circuit_1"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:furnace",
+  "count": 1
+ }
+}

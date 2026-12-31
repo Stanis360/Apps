@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "HBH",
+  "MCM",
+  "4B4"
+ ],
+ "key": {
+  "H": {
+   "tag": "c:storage_blocks/stainless"
+  },
+  "B": {
+   "item": "stahlhimmel:furnace"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_4"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_4"
+  },
+  "4": {
+   "item": "stahlhimmel:circuit_4"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:arc_furnace",
+  "count": 1
+ }
+}

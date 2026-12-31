@@ -1,0 +1,24 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "washer",
+ "time": 120,
+ "tier": 4,
+ "items": [
+  {
+   "item": "stahlhimmel:crushed_titanium",
+   "count": 1
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "minecraft:water",
+   "amount": 250
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:washed_titanium",
+   "count": 2
+  }
+ ]
+}

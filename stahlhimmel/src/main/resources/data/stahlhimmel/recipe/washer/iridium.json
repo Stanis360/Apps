@@ -1,0 +1,24 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "washer",
+ "time": 120,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:crushed_iridium",
+   "count": 1
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "minecraft:water",
+   "amount": 250
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:washed_iridium",
+   "count": 2
+  }
+ ]
+}

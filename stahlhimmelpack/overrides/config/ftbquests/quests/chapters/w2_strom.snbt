@@ -1,0 +1,282 @@
+{
+	autofocus_id: "58A410A689A71F85"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "w2_strom"
+	group: "4CAA4C299922EED3"
+	icon: {
+		id: "stahlhimmel:steam_turbine"
+	}
+	id: "4D66BA4E019976BB"
+	images: [ ]
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			id: "58A410A689A71F85"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "48C7F58DDD579F95"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4852890EAE18564B"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "5F14556A79800B57"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 32
+				}
+			]
+			dependencies: [
+				"2F5E1BDAE3230143"
+			]
+			icon: {
+				id: "minecraft:lightning_rod"
+			}
+		}
+		{
+			id: "470B1068DAD8DBF5"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -3.0d
+			tasks: [
+				{
+					id: "3E67916928E7256D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0464E72E4DD3033B"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "7D130F48B8CE4707"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"58A410A689A71F85"
+			]
+			icon: {
+				id: "minecraft:charcoal"
+			}
+			optional: true
+		}
+		{
+			id: "34C8FAC9D0A6B8A9"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "2CA41AE7387D29EB"
+					item: {
+						count: 1
+						id: "stahlhimmel:gas_engine"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7609EEA8D73A7D7F"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "5517CE52018D29F1"
+					item: {
+						count: 1
+						id: "minecraft:pumpkin_seeds"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "4023834FC1AA6A01"
+					item: {
+						count: 1
+						id: "minecraft:melon_seeds"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"58A410A689A71F85"
+			]
+			optional: true
+		}
+		{
+			id: "109678B0CC3A143D"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "3A32BE7F2FF7EBD1"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0071B75EF0427E37"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "08E95C71F9FA8D11"
+					item: {
+						count: 1
+						id: "stahlhimmel:fluid_cable_2"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"34C8FAC9D0A6B8A9"
+				"0354C5333F20D0AF"
+			]
+			icon: {
+				id: "stahlhimmel:gas_bucket"
+			}
+			optional: true
+		}
+		{
+			id: "120FA39BE00E4EE7"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 1.0d
+			tasks: [
+				{
+					id: "594A80371E97300D"
+					item: {
+						count: 1
+						id: "stahlhimmel:heat_recovery"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5AE2C8904481755F"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "3DB002697BE4C4E5"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"58A410A689A71F85"
+			]
+			optional: true
+		}
+		{
+			id: "4098B56B5269E8C9"
+			shape: "diamond"
+			size: 1.25d
+			x: 5.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "3D49E008FEF8A62B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "00C24E8DA2D14DCF"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "36C746752694300B"
+					item: {
+						count: 1
+						id: "stahlhimmel:motor_4"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"120FA39BE00E4EE7"
+				"6FA2FA8D893B7A2F"
+			]
+			icon: {
+				id: "stahlhimmel:arc_furnace"
+			}
+			optional: true
+		}
+		{
+			id: "30FEC6BB81A098C9"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 3.0d
+			tasks: [
+				{
+					id: "11B02052C5792707"
+					item: {
+						count: 1
+						id: "fluxnetworks:herculean_flux_storage"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3317AF1A15869DD9"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "6C9BDA854FACEF85"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_core"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"58A410A689A71F85"
+				"1969184D0DAB12FF"
+			]
+			optional: true
+		}
+	]
+}

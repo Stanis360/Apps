@@ -1,0 +1,26 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 300,
+ "tier": 3,
+ "items": [
+  {
+   "item": "stahlhimmel:casing_3",
+   "count": 2
+  },
+  {
+   "tag": "c:plates/stainless",
+   "count": 24
+  },
+  {
+   "item": "stahlhimmel:plastic",
+   "count": 8
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:casing_4",
+   "count": 1
+  }
+ ]
+}

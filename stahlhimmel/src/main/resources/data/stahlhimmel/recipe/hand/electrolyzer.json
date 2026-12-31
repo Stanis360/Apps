@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GKG",
+  "3C3",
+  "SMS"
+ ],
+ "key": {
+  "G": {
+   "tag": "c:plates/gold"
+  },
+  "K": {
+   "tag": "c:storage_blocks/copper"
+  },
+  "S": {
+   "tag": "c:plates/steel"
+  },
+  "3": {
+   "item": "stahlhimmel:circuit_3"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_3"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_3"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:electrolyzer",
+  "count": 1
+ }
+}

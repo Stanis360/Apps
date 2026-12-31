@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "magnet",
+ "time": 160,
+ "tier": 3,
+ "items": [
+  {
+   "item": "stahlhimmel:washed_nickel",
+   "count": 2
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:nickel_concentrate",
+   "count": 3
+  }
+ ]
+}

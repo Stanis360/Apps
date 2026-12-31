@@ -1,0 +1,21 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "drill",
+ "time": 200,
+ "tier": 1,
+ "tool": {
+  "tag": "stahlhimmel:drill_heads/1"
+ },
+ "items": [
+  {
+   "tag": "c:cobblestones/normal",
+   "count": 4
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:coal_chunk",
+   "count": 1
+  }
+ ]
+}

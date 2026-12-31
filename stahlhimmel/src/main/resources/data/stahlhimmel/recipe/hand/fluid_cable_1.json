@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "GGG"
+ ],
+ "key": {
+  "C": {
+   "tag": "c:ingots/copper"
+  },
+  "G": {
+   "tag": "c:glass_blocks"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:fluid_cable_1",
+  "count": 8
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/gas_engine"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/gas_engine",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/gas_engine",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/gas_engine",
+   "y": 270
+  }
+ }
+}

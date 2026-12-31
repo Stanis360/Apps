@@ -1,0 +1,1481 @@
+{
+	"chapter.101215B1AA89A871.chapter_subtitle": [
+		"Jede Kette, kurz und lang"
+	]
+	"chapter.101215B1AA89A871.title": "Erz für Erz"
+	"chapter.290344216B876987.chapter_subtitle": [
+		"AE2 von Anfang an, schon ab Stufe 2"
+	]
+	"chapter.290344216B876987.title": "Das digitale Lager"
+	"chapter.2C16406FFDFD445B.chapter_subtitle": [
+		"Stufe 4: Massenware läuft allein"
+	]
+	"chapter.2C16406FFDFD445B.title": "Hochspannung"
+	"chapter.2D48A4BCBB7AC907.chapter_subtitle": [
+		"Stufe 5: Acht Kerne für ein Ziel"
+	]
+	"chapter.2D48A4BCBB7AC907.title": "Höchstspannung"
+	"chapter.34580A9BB9E5FA8F.chapter_subtitle": [
+		"Stufe 1: Vom Meißel zur ersten Maschine"
+	]
+	"chapter.34580A9BB9E5FA8F.title": "Dampf"
+	"chapter.3B1003ACEB57AF7D.chapter_subtitle": [
+		"Weltsplitter, Weltchips und ein eigener Stern"
+	]
+	"chapter.3B1003ACEB57AF7D.title": "Nach der Weltmaschine"
+	"chapter.4099AB3804188799.chapter_subtitle": [
+		"Stufe 2: Aus Handarbeit wird eine Werkstatt"
+	]
+	"chapter.4099AB3804188799.title": "Niederspannung"
+	"chapter.444A9E7FE35E052F.chapter_subtitle": [
+		"Stufe 3: Säure, Gas und die ersten großen Anlagen"
+	]
+	"chapter.444A9E7FE35E052F.title": "Mittelspannung"
+	"chapter.4D66BA4E019976BB.chapter_subtitle": [
+		"Dampf, Gas und Abwärme"
+	]
+	"chapter.4D66BA4E019976BB.title": "Drei Stromwege"
+	"chapter.52D92998BF7B8009.chapter_subtitle": [
+		"Eine Spitzhacke, die frisst, lernt und wächst"
+	]
+	"chapter.52D92998BF7B8009.title": "Das Lebende Werkzeug"
+	"chapter.54319C97CC98B977.chapter_subtitle": [
+		"Elf Maschinen, die in einem Rahmen stehen"
+	]
+	"chapter.54319C97CC98B977.title": "Große Anlagen"
+	"chapter.5A40351BA3F8B8E5.chapter_subtitle": [
+		"Bohrturm, Schrottplatz und Solebecken: nimm einen oder alle"
+	]
+	"chapter.5A40351BA3F8B8E5.title": "Drei Rohstoffwege"
+	"chapter.5AEA0677E6F4F911.chapter_subtitle": [
+		"Alles, was das Leben auf der Insel schöner macht"
+	]
+	"chapter.5AEA0677E6F4F911.title": "Zuhause"
+	"chapter.67864C629C404AE7.chapter_subtitle": [
+		"AE2 mit allen Zusätzen"
+	]
+	"chapter.67864C629C404AE7.title": "Das große Netz"
+	"chapter_group.14BAD64ADAE715D9.title": "Freiwillig"
+	"chapter_group.43144DEA5E84250D.title": "Der Weg zur Weltmaschine"
+	"chapter_group.4CAA4C299922EED3.title": "Wege und Anlagen"
+	"chapter_group.64A6BF3E67DB7879.title": "Applied Energistics 2"
+	"file.0000000000000001.title": "Stahlhimmel"
+	"image.2387AE3C3D21B5F7.title": "&6Deine fertige Werkstatt der Stufe 1&r\\nKlick: Grundriss und Teileliste"
+	"image.2DECF06244122F19.title": "&6Die erste Kette, ganz von allein&r\\nKlick: Grundriss und Teileliste"
+	"image.63252BBA6E3B8201.title": "&6Dein erstes Säurewerk&r\\nKlick: Grundriss und Teileliste"
+	"image.6AA45A497D238F39.title": "&6Das Lager baut selbst&r\\nKlick: Grundriss und Teileliste"
+	"quest.00B5CA9F0AB3BF29.quest_desc": [
+		"Springe zwischen deinen Inseln hin und her."
+	]
+	"quest.00B5CA9F0AB3BF29.title": "Wegsteine"
+	"quest.00B8058DD74AB3A9.quest_desc": [
+		"Der &bME-Requester&r passt auf deinen Vorrat auf. Trag ein Item und eine Menge ein, zum Beispiel 64 Schaltkreise. Liegen weniger im Lager, bestellt er nach."
+		"Damit hast du Motoren, Schaltkreise und Gehäuse immer da, wenn die nächste Stufe ruft."
+	]
+	"quest.00B8058DD74AB3A9.title": "Immer genug da"
+	"quest.00E075B345348D25.quest_desc": [
+		"&bApplied Energistics 2&r ist ein Lager, das alles an einem Ort zeigt und auf Knopfdruck für dich baut. Du brauchst es, sobald die Kisten überlaufen."
+		"So gehst du vor, der Reihe nach:"
+		"&61.&r Certusquarz holen, aufladen und zu Fluix machen."
+		"&62.&r Mit vier Gravurdrucken Prozessoren herstellen."
+		"&63.&r Kabel, Strom, Laufwerk und Konsole zusammenstecken. Ab da hast du ein Lager."
+		"&64.&r Maschinen anschließen und das Lager selbst bauen lassen."
+		""
+		"&6Tipp:&r Halt &bG&r über einem Item aus AE2 gedrückt, dann öffnet sich sein eigenes Handbuch."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Stahl“ (Niederspannung)."
+		"&aDanach:&r „Certusquarz“, „Himmelsstein“."
+	]
+	"quest.00E075B345348D25.title": "Wozu das alles?"
+	"quest.0274564378E21D5D.quest_desc": [
+		"Zwanzig Zellen statt zehn und trotzdem nur ein Kanal."
+	]
+	"quest.0274564378E21D5D.title": "Größeres Laufwerk"
+	"quest.02B1D5D0B60E9ED1.quest_desc": [
+		"8.000 FE pro Tick. Die Kabel dafür dreht der Drahtzieher aus Nickel, Chrom und Kunststoff."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Generator läuft auf Stufe 4&r."
+		"&6Vorher nötig:&r „Teile für Stufe 4“ (Mittelspannung)."
+		"&aDanach:&r „Lichtbogenofen“, „Prozessorfabrik“, „Schaltkreisfabrik“, „Plattenwerk“."
+	]
+	"quest.02B1D5D0B60E9ED1.title": "Strom der Stufe 4"
+	"quest.0354C5333F20D0AF.quest_desc": [
+		"Es löst Metall aus dem Erz und gibt dabei etwas &aGas&r ab. Auch das Säurewerk kann alles, was das Säurebad kann, nur mehr auf einmal."
+		""
+		"&aDanach:&r „Nickel“, „Chrom“."
+	]
+	"quest.0354C5333F20D0AF.title": "Säurebad"
+	"quest.041B333E0A297753.quest_desc": [
+		"Klick mit dem Chip auf &beine Maschine oder einen Generator&r. Maschinen arbeiten danach viermal so schnell, Generatoren machen viermal so viel Strom."
+		"Jede nimmt einen Chip. Baust du sie ab, bleibt er in ihr stecken."
+		""
+		"&6Tipp:&r Fang mit deinen Generatoren an, dann kommen die nächsten Splitter schneller."
+		""
+		"&aDanach:&r „Sternkern“."
+	]
+	"quest.041B333E0A297753.title": "Weltchip"
+	"quest.05F7EE0BB26C07DF.quest_desc": [
+		"Setz den &bZugangspunkt&r an dein Netz und verbinde die Konsole in seinem Menü. Danach hast du Lager, Werkbank und Schablonen in der Hand."
+		""
+		"&6Tipp:&r Verstärker im Zugangspunkt erhöhen die Reichweite. Laden kannst du die Konsole im Ladegerät."
+		""
+		"&aDanach:&r „Überall Empfang“."
+	]
+	"quest.05F7EE0BB26C07DF.title": "Die Konsole für die Hosentasche"
+	"quest.06D5C32478FD2C27.quest_desc": [
+		"Nichts hier ist Pflicht. Such dir aus, was dir gefällt."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Bruchstein“ (Dampf)."
+		"&aDanach:&r „Andere Bäume“, „Tiere rufen“, „Rucksack“, „Bessere Kisten“."
+	]
+	"quest.06D5C32478FD2C27.title": "Mach es dir schön"
+	"quest.071CDCB7FF92F12B.quest_desc": [
+		"Öffnet Titan, Wolfram und antiken Schrott."
+		""
+		"&6Vorher nötig:&r „Edelstahl“ (Mittelspannung)."
+		"&aDanach:&r „Bohrkopf aus Hartmetall“."
+	]
+	"quest.071CDCB7FF92F12B.title": "Bohrkopf aus Edelstahl"
+	"quest.092EF0C5E77CD77D.quest_desc": [
+		"Wie Nickel, nur mit der Zentrifuge statt des Magneten und ohne Elektrolyse."
+		""
+		"&aDanach:&r „Edelstahl“."
+	]
+	"quest.092EF0C5E77CD77D.title": "Chrom"
+	"quest.0932484D6E9944ED.quest_desc": [
+		"Gold gibt es ab Stufe 2. Der Bohrturm braucht dafür den &6Bohrkopf aus Bronze&r, Schrottplatz und Solebecken müssen nur ausgebaut sein."
+		""
+		"&aDanach:&r „Teile für Stufe 3“."
+	]
+	"quest.0932484D6E9944ED.title": "Gold"
+	"quest.0AE993F01C825559.quest_desc": [
+		"Ein Gehäuse der Stufe 5, umhüllt mit Titan, Edelstahl und Hartmetall in Blöcken und mit Iridiumplatten. Für alle acht Kerne brauchst du 128 davon."
+		""
+		"&6Tipp:&r Hartmetall ist der Engpass. Stell dafür einen eigenen Lichtbogenofen ab."
+		""
+		"&aDanach:&r „Glutkern“, „Leiterkern“, „Stromkern“, „Säurekern“."
+	]
+	"quest.0AE993F01C825559.title": "Panzersegment"
+	"quest.0BFFD78F33932DA9.quest_desc": [
+		"Salze und Sole in großen Mengen. Chlor und Gas landen in zwei getrennten Tanks."
+		""
+		"&6Vorher nötig:&r „Elektrolyse“ (Mittelspannung)."
+		"&aDanach:&r „Eine ganze Linie“."
+	]
+	"quest.0BFFD78F33932DA9.title": "Elektrolysehalle"
+	"quest.0D6A3D6E4AEFA6EF.quest_desc": [
+		"Der Drahtzieher in groß. Drähte und alle Stromkabel, bis zu 128 Rezepte auf einmal."
+	]
+	"quest.0D6A3D6E4AEFA6EF.title": "Drahtwerk"
+	"quest.0E0EB85B0FADC155.quest_desc": [
+		"Schleichen und Rechtsklick auf einen Block legt das Kabel hinein. Mit dem Kabelschlüssel in der Hand siehst du es wieder."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Kabel in einer Wand versteckt&r."
+		"&6Vorher nötig:&r „Kabelschlüssel“ (Niederspannung)."
+	]
+	"quest.0E0EB85B0FADC155.title": "Aufgeräumt"
+	"quest.0EB034E2A5B870BD.quest_desc": [
+		"Große Anlagen stehen in einem &6Rahmen&r. Der kleinste ist 5 x 5 Blöcke groß und hat vier Säulen, zusammen 28 Blöcke."
+		"Jede Sorte passt: dunkel, hell, Messing und Lampe, auch gemischt."
+		""
+		"&6Vorher nötig:&r „Teile für Stufe 3“ (Niederspannung)."
+		"&aDanach:&r „Säurewerk“, „So wächst eine Anlage“ (Große Anlagen)."
+	]
+	"quest.0EB034E2A5B870BD.title": "Rahmenblöcke"
+	"quest.0FA21C96449BBEC5.quest_desc": [
+		"In der Notkiste liegt ein Meißel. Eine Spitzhacke aus Holz baust du dir selbst."
+		"Bau den Bruchstein &bzwischen Wasser und Lava&r ab. Er wächst sofort nach, so oft du willst."
+		""
+		"&aDanach:&r „Klopf die Erze heraus“."
+	]
+	"quest.0FA21C96449BBEC5.title": "Bruchstein"
+	"quest.0FE77A12AE184AF1.quest_desc": [
+		"Jeder Druck ist eine Form, die nie kaputtgeht. Dein &bMontagetisch&r baut sie aus einem Eisenblock, einem Himmelsstein und vier Stück des passenden Stoffs:"
+		"Logik: Redstone. Rechnen: Certusquarz. Technik: Gold. Silizium: Silizium."
+		""
+		"&6Vorher nötig:&r „Montagetisch“ (Niederspannung), „Silizium“ (Niederspannung)."
+		"&aDanach:&r „Gravurmaschine“."
+	]
+	"quest.0FE77A12AE184AF1.title": "Die vier Gravurdrucke"
+	"quest.100D39FD2FE57425.quest_desc": [
+		"Certusquarz ist der Grundstoff von AE2. Stell deinen Bohrturm, Schrottplatz oder dein Solebecken auf &bCertusquarz&r, das geht ab &6Stufe 2&r."
+		"Kommt ein Brocken heraus, muss er noch in den Brecher."
+		""
+		"&6Tipp:&r Stell gleich eine zweite Rohstoffquelle auf. Du wirst am Anfang etwa 100 Stück brauchen."
+		""
+		"&aDanach:&r „Ladegerät“, „Die vier Gravurdrucke“, „Diamanten“."
+	]
+	"quest.100D39FD2FE57425.title": "Certusquarz"
+	"quest.1042D8EDEC709A65.quest_desc": [
+		"Ab Stufe 2 wächst am Griff ein &bAbleger&r. Im Menü pflückst du ihn und entscheidest, was er wird:"
+		"&6Knabber-Ableger:&r baut ab, was vor ihm liegt. &6Setz-Ableger:&r setzt Blöcke. &6Tipp-Ableger:&r klickt mit jedem Gegenstand."
+		"Sie brauchen weder Strom noch Futter."
+		""
+		"&aDanach:&r „Bruchstein von allein“, „Der dritte Finger“."
+	]
+	"quest.1042D8EDEC709A65.title": "Nachwuchs"
+	"quest.107DCC16B52A8CBF.quest_desc": [
+		"Das &bGlasfaserkabel&r verbindet alles in deinem Netz, der &bEnergieakzeptor&r füttert es mit Strom. Setz ihn an dein gelbes Kabel und das Glasfaserkabel daneben."
+		"ME-Kabel und deine drei eigenen Kabel stören sich nicht."
+		""
+		"&aDanach:&r „Laufwerk und Speicherzelle“."
+	]
+	"quest.107DCC16B52A8CBF.title": "Kabel und Strom"
+	"quest.109678B0CC3A143D.quest_desc": [
+		"Verbinde ein Säurebad mit einem blauen Kabel mit dem Motor. Was sonst übrig bleibt, wird Strom."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Motor läuft mit Gas aus einer Maschine&r."
+		"&6Vorher nötig:&r „Säurebad“ (Mittelspannung)."
+	]
+	"quest.109678B0CC3A143D.title": "Gas aus der Fabrik"
+	"quest.10C95BFFB485D7F1.quest_desc": [
+		"Auch ein Stern nimmt einen Chip. Vier Millionen FE pro Tick aus einem einzigen Block."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Sternkern läuft mit Weltchip&r."
+	]
+	"quest.10C95BFFB485D7F1.title": "Der hellste Stern"
+	"quest.111306A8CC22BC7B.quest_desc": [
+		"Stell eine &bME-Schnittstelle&r neben eine Maschine. Alles, was fertig ist, wandert von selbst ins Lager."
+		"Auch umgekehrt geht das: Wenn du eine Maschine ausbaust oder einen Rahmen setzt und eine Schnittstelle danebensteht, zählt das Menü mit, was im Lager liegt, und nimmt es von dort."
+		""
+		"&6So steht es am besten:&r Barren direkt ins Lager"
+		"{image:stahlhimmelpack:textures/aufbau/me_schnittstelle.png width:320 height:136 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/me_schnittstelle_de.png width:320 height:118 align:center}"
+		""
+		"&aDanach:&r „Direkt nach Hause“ (Das Lebende Werkzeug)."
+	]
+	"quest.111306A8CC22BC7B.title": "Maschinen liefern ins Lager"
+	"quest.112EEE1A45DB5715.quest_desc": [
+		"Ohne Controller gehen nur &bacht Geräte&r. Danach steht im Spiel „Gerät ohne Kanal“."
+		"Ein Controller gibt jeder seiner sechs Seiten 32 Kanäle. Ein normales Kabel trägt acht davon, ein &bdichtes Kabel&r alle 32."
+		""
+		"&6Tipp:&r Das smarte Kabel leuchtet je nach belegten Kanälen, so siehst du sofort, wo es eng wird."
+		""
+		"&6So steht es am besten:&r Das Netz mit Controller"
+		"{image:stahlhimmelpack:textures/aufbau/me_controller.png width:320 height:147 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/me_controller_de.png width:320 height:151 align:center}"
+		""
+		"&aDanach:&r „Rezepte zum Aufschreiben“."
+	]
+	"quest.112EEE1A45DB5715.title": "Controller und Kanäle"
+	"quest.120FA39BE00E4EE7.quest_desc": [
+		"Je mehr Öfen um sie herum arbeiten, desto mehr Strom. Sie gibt mehr zurück, als die Industrieöfen verbrauchen. Ohne Arbeit für die Öfen steht sie aber."
+		""
+		"&aDanach:&r „Heiß wie ein Lichtbogen“."
+	]
+	"quest.120FA39BE00E4EE7.title": "Abwärmeanlage"
+	"quest.124AD1FDEC3D1E25.quest_desc": [
+		"Der Hammer klopft an der Werkbank aus &bzwei Barren eine Platte&r. Er nutzt sich nicht ab."
+		"Später macht das Walzwerk aus jedem Barren eine ganze Platte."
+		""
+		"&aDanach:&r „Gehäuse, Motor, Schaltkreis“."
+	]
+	"quest.124AD1FDEC3D1E25.title": "Hammer und Platten"
+	"quest.1301FFCF67CB98F5.quest_desc": [
+		"&7Kurz, 3 Schritte:&r brechen, Säurebad, Ofen. Aus 1 wird 1."
+		"&6Bester Weg, 6 Schritte:&r brechen, waschen, Magnet, Säurebad, Elektrolyse, Ofen. Aus 1 wird 4."
+		"Ins Säurebad gehört &bSchwefelsäure&r."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer beste Weg läuft, 6 Schritte&r."
+		"&6Vorher nötig:&r „Nickel“ (Mittelspannung)."
+	]
+	"quest.1301FFCF67CB98F5.title": "Nickel"
+	"quest.135E8E8E46D886ED.quest_desc": [
+		"Vier Ringe. Bei 9 x 9 Blöcken wird sonst das Kabel zum Flaschenhals."
+		""
+		"&6Vorher nötig:&r „Edelstahl“ (Mittelspannung)."
+	]
+	"quest.135E8E8E46D886ED.title": "Dicke Leitungen"
+	"quest.1386C11878190E8D.quest_desc": [
+		"Ein &bSchablonen-Provider&r an der unteren Kante schickt die Zutaten hinein, steht er an einem &6Messingblock&r, nimmt er das Fertige auch gleich zurück."
+		"So bestellst du 1.000 Prozessoren und gehst schlafen."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bAE2 bestellt bei einer Anlage&r."
+		"&6Vorher nötig:&r „Prozessorfabrik“ (Hochspannung)."
+	]
+	"quest.1386C11878190E8D.title": "Bestellen statt bauen"
+	"quest.15A306A7AC1F9F8D.quest_desc": [
+		"Sieben Schritte auf dem besten Weg, vier auf dem kurzen. Fertig wird es im Lichtbogenofen."
+		""
+		"&aDanach:&r „Teile für Stufe 5“."
+	]
+	"quest.15A306A7AC1F9F8D.title": "Titan"
+	"quest.16997082402FB579.quest_desc": [
+		"Quarz und Kohle in den Industrieofen, und im Menü &6Silizium&r anklicken. Quarz holt deine Rohstoffquelle ab Stufe 2."
+		"Ohne Silizium gibt es keinen besseren Schaltkreis und kein AE2."
+		""
+		"&aDanach:&r „Teile für Stufe 3“, „Die vier Gravurdrucke“ (Das digitale Lager)."
+	]
+	"quest.16997082402FB579.title": "Silizium"
+	"quest.16E715DA92752793.quest_desc": [
+		"Gut für Dinge, von denen du sehr viel hast. AE2 kann den Controller direkt lesen."
+	]
+	"quest.16E715DA92752793.title": "Schubladen"
+	"quest.186ADF4F9369D7E5.quest_desc": [
+		"Wirf &bgeladenen Certusquarz, Redstone und Netherquarz&r zusammen in einen Wasserblock, je eins davon. Nach kurzer Zeit liegen dort zwei Fluixkristalle."
+		""
+		"&6Tipp:&r Du kannst ganze Stapel auf einmal hineinwerfen. Ein Loch mit einem Block Wasser verhindert, dass etwas wegschwimmt."
+		""
+		"&6So steht es am besten:&r Ladegerät und Wasserloch"
+		"{image:stahlhimmelpack:textures/aufbau/fluix.png width:320 height:102 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/fluix_de.png width:320 height:92 align:center}"
+		""
+		"&aDanach:&r „Gravurmaschine“."
+	]
+	"quest.186ADF4F9369D7E5.title": "Fluixkristalle"
+	"quest.1917784B3FD5C7D7.quest_desc": [
+		"Sie spült gebrochenes Erz aus: Aus &beinem&r werden &bzwei&r. Stell den Brunnen daneben, dann hat sie immer Wasser."
+		""
+		"&6So steht es am besten:&r Brecher und Waschtrommel"
+		"{image:stahlhimmelpack:textures/aufbau/wasche.png width:320 height:122 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/wasche_de.png width:320 height:127 align:center}"
+		""
+		"&aDanach:&r „Bronze“."
+	]
+	"quest.1917784B3FD5C7D7.title": "Waschtrommel"
+	"quest.191BF6E0B123E6FD.quest_desc": [
+		"Hier entstehen Schaltkreise, Motoren und Gehäuse mit &bweniger Material&r als an der Werkbank. Alles ab Stufe 3 geht nur noch hier."
+		""
+		"&6Tipp:&r Klick im Menü auf den Fortschrittsbalken, dann zeigt JEI alle Rezepte."
+		""
+		"&6So steht es am besten:&r Die Bauecke"
+		"{image:stahlhimmelpack:textures/aufbau/montage.png width:320 height:129 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/montage_de.png width:320 height:128 align:center}"
+		""
+		"&aDanach:&r „Teile für Stufe 3“, „Die vier Gravurdrucke“ (Das digitale Lager), „Montagehalle“ (Hochspannung)."
+	]
+	"quest.191BF6E0B123E6FD.title": "Montagetisch"
+	"quest.192E1AED847C9113.quest_desc": [
+		"Der &bImportbus&r zieht alles aus einem Block ins Lager. Der &bExportbus&r legt hinein, was du im Menü einstellst."
+		"Ein Exportbus mit Kohle an der Dampfturbine, und dein Strom geht nie wieder aus."
+	]
+	"quest.192E1AED847C9113.title": "Holen und bringen"
+	"quest.1969184D0DAB12FF.quest_desc": [
+		"Flux-Staub macht der Montagetisch ab Stufe 3 aus Redstone, Obsidian und einem Schaltkreis."
+		"Ein Stecker an den Generator, ein Punkt an jede Maschine. Flux überträgt &bjede Stromstufe&r."
+		""
+		"&aDanach:&r „Strom im Lager“ (Das große Netz), „Großer Speicher“ (Drei Stromwege)."
+	]
+	"quest.1969184D0DAB12FF.title": "Strom ohne Kabel"
+	"quest.19A38204DC677A71.quest_desc": [
+		"Acht Erze auf einmal, mit größerem Rahmen 32 und 128. Dein alter Brecher steckt als Zutat darin."
+		"Verbinde ihn mit Waschanlage und Trennhalle, dann hast du die erste große Linie."
+		""
+		"&aDanach:&r „Waschanlage“, „Trennhalle“, „Eine ganze Linie“ (Große Anlagen)."
+	]
+	"quest.19A38204DC677A71.title": "Großbrecher"
+	"quest.1A03497FCE586D85.quest_desc": [
+		"Ein Barren, eine Platte. Der Hammer darf in die Kiste."
+		"Ab Stufe 3 gibt es Platten nur noch hier, Stahl ist zu hart für den Hammer."
+		""
+		"&aDanach:&r „Drahtzieher“."
+	]
+	"quest.1A03497FCE586D85.title": "Walzwerk"
+	"quest.1BD37F319507D689.quest_desc": [
+		"Eine Flüssigkeitszelle im Laufwerk lagert &bSäuren, Sole, Chlor und Gas&r neben den Items. Blaue Kabel an einer ME-Schnittstelle füllen und leeren sie."
+		"Schablonen dürfen auch Flüssigkeiten enthalten. So bestellst du Schaltkreise samt Salzsäure."
+		""
+		"&6Vorher nötig:&r „Schwefelsäure“ (Mittelspannung)."
+	]
+	"quest.1BD37F319507D689.title": "Säuren im Lager"
+	"quest.1CD6D3FAE6BFF2A1.quest_desc": [
+		"Mit &bApplied Flux&r liegt auch Strom im Laufwerk. Der Flux-Zugang gibt ihn an die Maschine daneben ab oder nimmt ihn vom Generator an."
+		"Wo ohnehin ein ME-Kabel liegt, sparst du dir das gelbe."
+		""
+		"&6Vorher nötig:&r „Strom ohne Kabel“ (Mittelspannung)."
+	]
+	"quest.1CD6D3FAE6BFF2A1.title": "Strom im Lager"
+	"quest.1D729F77C05EBFC7.quest_desc": [
+		"Vier Motoren der Stufe 5 mit Zahnrädern aus Titan. Stahl und Kupfer gehen hier blockweise hinein. Insgesamt brauchst du 64 davon."
+		""
+		"&aDanach:&r „Glutkern“, „Leiterkern“, „Stromkern“, „Säurekern“."
+	]
+	"quest.1D729F77C05EBFC7.title": "Großantrieb"
+	"quest.1D7D616533EF26E9.quest_desc": [
+		"Auf Stufe 2 hat er noch nichts zu tun. Nickel und Titan kommen ohne ihn aber kaum weiter, also bau ihn früh ein."
+		""
+		"&aDanach:&r „Trennhalle“ (Mittelspannung)."
+	]
+	"quest.1D7D616533EF26E9.title": "Magnetscheider"
+	"quest.1F03D18CADAF312B.quest_desc": [
+		"36 statt 9 Schablonen in einem Block. Rüste ihn mit Karten auf, dann verteilt er schneller."
+		""
+		"&6Tipp:&r Mit dem Aufrüst-Item klickst du einen alten Provider an, und seine Schablonen bleiben drin."
+		""
+		"&aDanach:&r „Fertigungsmatrix“, „Zellen mit Millionen“."
+	]
+	"quest.1F03D18CADAF312B.title": "Größere Provider"
+	"quest.1F2C612A74FD5F9D.quest_desc": [
+		"Zwei Tunnel, mit der &bSpeicherkarte&r verbunden, schicken etwas durch ein einziges ME-Kabel ans andere Ende. Klick mit einem Eimer, einem Kabel oder Redstone darauf, dann ändert sich, was er überträgt."
+	]
+	"quest.1F2C612A74FD5F9D.title": "Tunnel für alles"
+	"quest.2166BB34FBD939CD.quest_desc": [
+		"Dazu je 64 Blöcke Wolfram und Hartmetall, 64 Wolframdrähte und 16 Diamantblöcke."
+		""
+		"&aDanach:&r „Sie läuft“."
+	]
+	"quest.2166BB34FBD939CD.title": "Wolframkern"
+	"quest.219F409BFA1E021F.quest_desc": [
+		"Ein &bSpeicherbus&r an einer Kiste oder einem Schubladen-Controller macht deren Inhalt zum Teil deines Lagers, ohne etwas umzuräumen."
+		""
+		"&6Tipp:&r Gib ihm eine höhere Priorität als dem Laufwerk. Dann landen Bruchstein und Erz zuerst in den Schubladen."
+	]
+	"quest.219F409BFA1E021F.title": "Kisten gehören dazu"
+	"quest.21D50D6C9A21FDCD.quest_desc": [
+		"Lassen sich aufrüsten, ohne sie auszuräumen."
+		""
+		"&aDanach:&r „Schubladen“."
+	]
+	"quest.21D50D6C9A21FDCD.title": "Bessere Kisten"
+	"quest.2201C3FE459883D3.quest_desc": [
+		"Gutes Essen hält länger satt als Brot."
+	]
+	"quest.2201C3FE459883D3.title": "Kochen"
+	"quest.22156365B23EE2F3.quest_desc": [
+		"Drei Schritte: &bSalz und Wasser&r werden im Säurewerk zu Sole. Die Elektrolyse trennt sie in &bChlor und Gas&r. Beides zusammen wird im Säurewerk zu Salzsäure."
+		"Du brauchst sie für Schaltkreise der Stufe 4 und später für Wolfram."
+		""
+		"&aDanach:&r „Teile für Stufe 4“, „Wolfram“ (Hochspannung), „Königswasser“ (Hochspannung)."
+	]
+	"quest.22156365B23EE2F3.title": "Salzsäure"
+	"quest.247896B4CA6FCA99.quest_desc": [
+		"Förderbänder, qualmende Schornsteine, Hallenfenster, Gitterroste, Warnstreifen und Stahlträger. Alles nur zum Ansehen und billig in großen Mengen."
+		""
+		"&6Tipp:&r Schornsteine übereinander gestapelt qualmen nur oben."
+	]
+	"quest.247896B4CA6FCA99.title": "Fabrik mit Stil"
+	"quest.250735434DDA6125.quest_desc": [
+		"Dazu je 64 Blöcke Stahl, Edelstahl, Magma und Kohle. Magma schmilzt der Industrieofen aus Bruchstein und Redstone, wenn du es im Menü anklickst."
+		""
+		"&aDanach:&r „Sie läuft“."
+	]
+	"quest.250735434DDA6125.title": "Glutkern"
+	"quest.26AD2115CF19BB03.quest_desc": [
+		"Diesmal will es &616 Stahl&r. Gute Fähigkeiten für diese Stufe:"
+		"&6Heimweg&r schickt alles, was du abbaust, direkt in eine Kiste oder in dein ME-Netz. &6Großer Satz&r schleudert dich nach vorn und nimmt den Fallschaden."
+		"&7Der Erzblick zeigt Erzadern, davon gibt es auf der Insel keine.&r"
+		""
+		"&6Vorher nötig:&r „Stahl“ (Niederspannung)."
+		"&aDanach:&r „Direkt nach Hause“, „Großmaul“."
+	]
+	"quest.26AD2115CF19BB03.title": "Vielfraß"
+	"quest.28FBA0302D40EF3F.quest_desc": [
+		"Bohrkopf einlegen, Bruchstein dazu, bis zu vier Erze anklicken. Er bohrt sie reihum. Der Kopf nutzt sich nicht ab, und ein besserer holt auch alles, was der alte konnte."
+		""
+		"&aDanach:&r „Bohrkopf aus Bronze“, „Mehrere gleichzeitig“."
+	]
+	"quest.28FBA0302D40EF3F.title": "Bohrturm"
+	"quest.292454104B06D815.quest_desc": [
+		"Dazu 16 Eimer Königswasser, 64 Kunststoff, 64 Schwefel und je 64 Blöcke Chrom und Nickel. Leg ein blaues Kabel an die Montagehalle."
+		""
+		"&aDanach:&r „Sie läuft“."
+	]
+	"quest.292454104B06D815.title": "Säurekern"
+	"quest.2B6CB42B34509BB7.quest_desc": [
+		"&7Kurz, 2 Schritte:&r brechen, Ofen. Aus 1 wird 1."
+		"&6Bester Weg, 4 Schritte:&r brechen, waschen, Zentrifuge, Ofen. Aus 1 wird 3."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer beste Weg läuft, 4 Schritte&r."
+		"&6Vorher nötig:&r „Gold“ (Niederspannung)."
+	]
+	"quest.2B6CB42B34509BB7.title": "Gold"
+	"quest.2C73DF925E39F809.quest_desc": [
+		"Wolfram, Nickel und viel Kohle in den Lichtbogenofen. Der beste Bohrkopf besteht daraus."
+		""
+		"&aDanach:&r „Teile für Stufe 5“."
+	]
+	"quest.2C73DF925E39F809.title": "Hartmetall"
+	"quest.2C805C9980CBECBD.quest_desc": [
+		"Alle drei Kabel dürfen an &bjeden Block der unteren Kante&r. Zutaten gehen überall hinein, Fertiges kommt an den &6Messingblöcken&r heraus."
+		"Ein gemeinsames Itemkabel reicht für alle Zutaten."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEine Anlage wird automatisch versorgt&r."
+		"&6Vorher nötig:&r „Säurewerk“ (Mittelspannung)."
+		"&aDanach:&r „Dicke Leitungen“."
+	]
+	"quest.2C805C9980CBECBD.title": "Kabel an der Anlage"
+	"quest.2D83EF5BBBF993B1.quest_desc": [
+		"&7Kurz, 2 Schritte:&r brechen, Ofen. Aus 1 wird 1."
+		"&6Bester Weg, 4 Schritte:&r brechen, waschen, Zentrifuge, Ofen. Aus 1 wird 3."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer beste Weg läuft, 4 Schritte&r."
+	]
+	"quest.2D83EF5BBBF993B1.title": "Eisen, Kupfer und Zinn"
+	"quest.2EA8B4C8F292A42B.quest_desc": [
+		"Sie baut Schaltkreise direkt aus Platinen und Barren. Drähte und die kleineren Schaltkreise davor fallen weg."
+		""
+		"&aDanach:&r „Zentralrechner“ (Höchstspannung)."
+	]
+	"quest.2EA8B4C8F292A42B.title": "Schaltkreisfabrik"
+	"quest.2EA929CCBD2E5B81.quest_desc": [
+		"40.000 FE pro Tick aus einem einzigen Generator. Trotzdem wirst du mehrere wollen."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Generator läuft auf Stufe 5&r."
+		"&6Vorher nötig:&r „Teile für Stufe 5“ (Hochspannung)."
+		"&aDanach:&r „Iridium“, „Der große Plan“, „Quantenprozessor“ (Das große Netz)."
+	]
+	"quest.2EA929CCBD2E5B81.title": "Strom der Stufe 5"
+	"quest.2F102E1C3DEAB4BF.quest_desc": [
+		"Jedes Metall hat einen &7kurzen Weg&r und einen &6besten Weg&r. Der kurze reicht, um anzufangen. Der beste braucht mehr Maschinen und bringt viel mehr."
+		"Du kannst jederzeit umsteigen, die ersten Maschinen bleiben dieselben."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Brecher“ (Dampf)."
+		"&aDanach:&r „Eisen, Kupfer und Zinn“, „Gold“, „Nickel“, „Chrom“."
+	]
+	"quest.2F102E1C3DEAB4BF.title": "So funktionieren Ketten"
+	"quest.2F3E8E42218066C9.quest_desc": [
+		"Ein kleiner Stern im eigenen Gehäuse. Er macht &6eine Million FE pro Tick&r und braucht dafür nichts, kein Wasser und keinen Brennstoff."
+		"Die Montagehalle baut ihn aus 32 Weltsplittern."
+		""
+		"&aDanach:&r „Der hellste Stern“."
+	]
+	"quest.2F3E8E42218066C9.title": "Sternkern"
+	"quest.2F5E1BDAE3230143.quest_desc": [
+		"&eGelb ist Strom&r, &6orange sind Items&r, &9blau sind Flüssigkeiten&r. Alle drei passen zusammen in einen Block, und jedes verbindet sich nur mit seiner eigenen Farbe."
+		"Schleichen und Rechtsklick versteckt ein Kabel in einer Wand."
+		""
+		"&aDanach:&r „Brecher“, „Woher kommt dein Strom?“ (Drei Stromwege)."
+	]
+	"quest.2F5E1BDAE3230143.title": "Stromkabel"
+	"quest.304ED4C40E98ABE1.quest_desc": [
+		"Verbinde Brecher, Waschtrommel und Zentrifuge mit &6Itemkabeln&r."
+		"&bRechts und unten&r an einer Maschine holt ein Kabel heraus, überall sonst legt es hinein. Mit dem &6Kabelschlüssel&r änderst du das und setzt Filter."
+		"So bekommst du es hin: alle Maschinen in eine Reihe, die Vorderseite zu dir, und in jede Lücke ein Kabel. Dann wandert das Erz von links nach rechts, ganz ohne Einstellen."
+		"&bEine Reihe reicht für vier Erze.&r Klick im Menü deiner Rohstoffquelle bis zu vier an, sie holt sie reihum. Fertiges wie Redstone läuft einfach mit durch."
+		""
+		"&6So steht es am besten:&r Die erste Kette, ganz von allein"
+		"{image:stahlhimmelpack:textures/aufbau/kette.png width:320 height:102 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/kette_de.png width:320 height:163 align:center}"
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bErz läuft von allein durch drei Maschinen&r."
+	]
+	"quest.304ED4C40E98ABE1.title": "Die erste Kette"
+	"quest.30FEC6BB81A098C9.quest_desc": [
+		"Die Weltmaschine will 20 Milliarden FE. Ein großer Speicher fängt früh an zu sammeln."
+		""
+		"&6Vorher nötig:&r „Strom ohne Kabel“ (Mittelspannung)."
+	]
+	"quest.30FEC6BB81A098C9.title": "Großer Speicher"
+	"quest.3191C0F5092FDFA7.quest_desc": [
+		"Stell das Ei &bdirekt neben etwas Heißes&r: ein brennendes Lagerfeuer, Lava oder einen Ofen, der gerade läuft. Nach 90 Sekunden schlüpft dein Werkzeug."
+		"Wackelt es nicht, ist ihm zu kalt."
+		""
+		"&aDanach:&r „Der Futterbeutel“."
+	]
+	"quest.3191C0F5092FDFA7.title": "Es hat mich angesehen"
+	"quest.31B31D822B4ACDFB.quest_desc": [
+		"Der schwerste. Iridium als Block, Platte und Draht, je 64, dazu 16 Smaragdblöcke und 16 Netherit."
+		""
+		"&aDanach:&r „Sie läuft“."
+	]
+	"quest.31B31D822B4ACDFB.title": "Iridiumkern"
+	"quest.31C526B569492A67.quest_desc": [
+		"Deine Weltmaschine macht jeden Rohstoff. Ab jetzt baust du nicht mehr, weil du musst, sondern weil du kannst."
+		"In ihrem Menü steht ganz vorne ein neuer Eintrag: der &dWeltsplitter&r. Er kostet &c100 Millionen FE&r und steckt in allem, was hier folgt."
+		""
+		"&6Tipp:&r Die Weltmaschine speichert zwei Milliarden FE. Lass sie immer am Netz hängen."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Sie läuft“ (Höchstspannung)."
+		"&aDanach:&r „Weltsplitter“."
+	]
+	"quest.31C526B569492A67.title": "Und jetzt?"
+	"quest.334A3D7D5A30FCA1.quest_desc": [
+		"&7Kurz, 3 Schritte:&r brechen, Säurebad, Ofen. Aus 1 wird 1."
+		"&6Bester Weg, 5 Schritte:&r brechen, waschen, Zentrifuge, Säurebad, Ofen. Aus 1 wird 4."
+		"Ins Säurebad gehört &bSchwefelsäure&r."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer beste Weg läuft, 5 Schritte&r."
+		"&6Vorher nötig:&r „Chrom“ (Mittelspannung)."
+	]
+	"quest.334A3D7D5A30FCA1.title": "Chrom"
+	"quest.33C4C896675E0513.quest_desc": [
+		"Der kurze Weg: brechen, Säurebad, Ofen. Der beste Weg: brechen, waschen, &bMagnetscheider&r, Säurebad, Elektrolyse, Ofen. Er bringt viermal so viel."
+		"Im Kapitel &eErz für Erz&r steht jede Kette Schritt für Schritt."
+		""
+		"&aDanach:&r „Edelstahl“."
+	]
+	"quest.33C4C896675E0513.title": "Nickel"
+	"quest.343E5157260419B3.quest_desc": [
+		"Öffnet Gold, Quarz, Lapis, Certusquarz, Leuchtstein, Diamant, Schwefel und Salz."
+		""
+		"&6Vorher nötig:&r „Bronze“ (Dampf)."
+		"&aDanach:&r „Bohrkopf aus Stahl“."
+	]
+	"quest.343E5157260419B3.title": "Bohrkopf aus Bronze"
+	"quest.347D2D5C1E1A9C03.quest_desc": [
+		"Stahl für das Gehäuse, Gold für die Drähte, Silizium für die Schaltkreise. Der Montagetisch baut alles."
+		""
+		"&6Tipp:&r Stufe 3 ist gleich schnell wie Stufe 2, kann aber neue Erze und braucht viermal so viel Strom. Bau also nur aus, was du dafür brauchst."
+		"Danach geht es im Kapitel &eMittelspannung&r weiter. &bDas digitale Lager&r kannst du jetzt schon parallel anfangen, es spart dir ab hier viel Lauferei."
+		""
+		"&aDanach:&r „Strom der Stufe 3“ (Mittelspannung), „Rahmenblöcke“ (Mittelspannung)."
+	]
+	"quest.347D2D5C1E1A9C03.title": "Teile für Stufe 3"
+	"quest.34C8FAC9D0A6B8A9.quest_desc": [
+		"Setzlinge, Weizen, Kürbisse, Seetang: Was in den Komposter darf, darf auch hier hinein."
+		""
+		"&aDanach:&r „Gas aus der Fabrik“."
+	]
+	"quest.34C8FAC9D0A6B8A9.title": "Gasmotor"
+	"quest.34F670499ADF9A6F.quest_desc": [
+		"Jetzt braucht der Meißel Pause. Wähl einen von drei Wegen:"
+		"&bBohrturm:&r bohrt genau das Erz, das du willst, aus Bruchstein."
+		"&6Schrottplatz:&r braucht gar keine Zutaten, ist aber langsamer."
+		"&9Solebecken:&r braucht Kies und Wasser und überspringt die ersten Schritte."
+		"Mehr dazu steht im Kapitel &eDrei Rohstoffwege&r."
+		""
+		"&6So steht es am besten:&r Drei Quellen, eine genügt"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff.png width:320 height:108 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff_de.png width:320 height:160 align:center}"
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bBohrturm, Schrottplatz oder Solebecken läuft&r."
+	]
+	"quest.34F670499ADF9A6F.title": "Rohstoffe von allein"
+	"quest.36AB49D1C1675E25.quest_desc": [
+		"Sie trennt Salze mit Strom. Aus Wasser macht sie Gas, aus Sole Chlor und Gas."
+		""
+		"&aDanach:&r „Nickel“, „Kunststoff“, „Salzsäure“."
+	]
+	"quest.36AB49D1C1675E25.title": "Elektrolyse"
+	"quest.3718804ACCF53C0D.quest_desc": [
+		"&6Klick auf ein Item&r in einer Aufgabe, dann zeigt JEI sein Rezept. Über jedem Item im Inventar zeigt Taste &bR&r das Rezept und Taste &bU&r, wofür es gut ist."
+		"Unter jeder Quest steht, &awas danach kommt&r. &eEckige Felder&r sind der Hauptweg, Sechsecke ein großes Ziel. Kleine runde sind freiwillig."
+		"Sieh eine Maschine an: Oben im Bild steht dann, &bob sie läuft und was ihr fehlt&r."
+		"Links findest du alle Kapitel. Zwei davon gehören dem digitalen Lager &bAE2&r, eins deiner &dlebenden Spitzhacke&r."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&aDanach:&r „Bruchstein“."
+	]
+	"quest.3718804ACCF53C0D.title": "So hilft dir dieses Buch"
+	"quest.3743AEB2D5AB8F57.quest_desc": [
+		"Setz die &bFertigungskonsole&r an ein Kabel und mach sie auf. Oben suchst du, in der Mitte liegt dein Lager, unten ist eine Werkbank, die sich direkt daraus bedient."
+		"Leg jetzt den Inhalt deiner Kisten hinein."
+		""
+		"&6Tipp:&r Das &b+&r in JEI legt dir jedes Rezept fertig in diese Werkbank."
+		""
+		"&6So steht es am besten:&r Dein erstes Lager"
+		"{image:stahlhimmelpack:textures/aufbau/me_netz.png width:320 height:122 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/me_netz_de.png width:320 height:128 align:center}"
+		""
+		"&aDanach:&r „Maschinen liefern ins Lager“, „Controller und Kanäle“."
+	]
+	"quest.3743AEB2D5AB8F57.title": "Dein Lager lebt"
+	"quest.382F9B20A12293C9.quest_desc": [
+		"Dazu je 64 Blöcke, Zahnräder und Drähte aus Titan und 64 Blöcke Edelstahl."
+		""
+		"&aDanach:&r „Sie läuft“."
+	]
+	"quest.382F9B20A12293C9.title": "Titankern"
+	"quest.387AD85A7500C2EF.quest_desc": [
+		"Diese Zelle enthält unendlich viel Bruchstein. Ein Exportbus an den &bBohrtürmen&r, und der Steingenerator darf in den Ruhestand."
+	]
+	"quest.387AD85A7500C2EF.title": "Bruchstein ohne Ende"
+	"quest.387B0C4A1F0B21CB.quest_desc": [
+		"Platten in Massen, aus Barren oder direkt aus Staub. Das spart den Ofen."
+		""
+		"&aDanach:&r „Drahtwerk“."
+	]
+	"quest.387B0C4A1F0B21CB.title": "Plattenwerk"
+	"quest.38B03FFC94829FC3.quest_desc": [
+		"Eisen und zwei Kohle in den Industrieofen, und im Menü &6Stahl&r anklicken. Er muss dafür auf &6Stufe 2&r sein, bau ihn also zuerst aus."
+		""
+		"&6Tipp:&r Stahl brauchst du bis zum Schluss. Ein eigener Ofen nur dafür lohnt sich sofort."
+		""
+		"&6So steht es am besten:&r Ein Ofen nur für Stahl"
+		"{image:stahlhimmelpack:textures/aufbau/stahl.png width:320 height:117 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/stahl_de.png width:320 height:118 align:center}"
+		""
+		"&aDanach:&r „Silizium“, „Teile für Stufe 3“, „Wozu das alles?“ (Das digitale Lager)."
+	]
+	"quest.38B03FFC94829FC3.title": "Stahl"
+	"quest.394DD6DB1AAB49A7.quest_desc": [
+		"Schluss mit Gravieren. Gold, Certusquarz oder Diamant, dazu Silizium und Redstone, und der fertige Prozessor kommt heraus."
+		"Fluixkristalle macht sie auch, dazu die Prozessoren von Extended AE und MEGA Cells."
+		""
+		"&6Vorher nötig:&r „Es baut sich selbst“ (Das digitale Lager)."
+		"&aDanach:&r „Zellen mit Millionen“ (Das große Netz), „Bestellen statt bauen“ (Große Anlagen)."
+	]
+	"quest.394DD6DB1AAB49A7.title": "Prozessorfabrik"
+	"quest.396FFE94F450AFB9.quest_desc": [
+		"Jede große Anlage steht in der Mitte ihres Rahmens. &b5 x 5&r macht 8 auf einmal, &b7 x 7&r macht 32, &b9 x 9&r macht 128. Der Verbrauch wächst mit."
+		"Lass rundherum Platz. Die Säulen werden 3, 5 und 7 Blöcke hoch."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Rahmenblöcke“ (Mittelspannung)."
+		"&aDanach:&r „Kabel an der Anlage“, „Bestellen statt bauen“."
+	]
+	"quest.396FFE94F450AFB9.title": "So wächst eine Anlage"
+	"quest.3A28E0FD0B014BE1.quest_desc": [
+		"Wenn 256k nicht mehr reichen, macht &bMEGA Cells&r weiter, bis 256 Millionen. Der Akkumulationsprozessor dafür kommt aus der &6Prozessorfabrik&r."
+		"Für die Kerne der Weltmaschine wirst du diesen Platz brauchen."
+		""
+		"&6Vorher nötig:&r „Prozessorfabrik“ (Hochspannung)."
+		"&aDanach:&r „Quantenprozessor“."
+	]
+	"quest.3A28E0FD0B014BE1.title": "Zellen mit Millionen"
+	"quest.3ACC42B969A312B5.quest_desc": [
+		"Sie presst ein Muster auf Metall oder Silizium. Strom kommt übers gelbe Kabel."
+		"Für den klebrigen Kolben brauchst du Schleim. Den mischst du aus &bTon, Seetang und Knochenmehl&r, alles davon findet der Schrottplatz."
+		""
+		"&6Tipp:&r Bau fünf davon. In vieren bleibt je ein Druck liegen, die fünfte setzt zusammen. So musst du nie umstecken."
+		""
+		"&6So steht es am besten:&r Fünf Gravurmaschinen"
+		"{image:stahlhimmelpack:textures/aufbau/gravierer.png width:320 height:133 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/gravierer_de.png width:320 height:125 align:center}"
+		""
+		"&aDanach:&r „Deine ersten Prozessoren“."
+	]
+	"quest.3ACC42B969A312B5.title": "Gravurmaschine"
+	"quest.3B47B090C30CE9E7.quest_desc": [
+		"Der Steingenerator füttert den Bohrturm. Mit dem Brecher wird daraus auch Kies für das Solebecken."
+	]
+	"quest.3B47B090C30CE9E7.title": "Bruchstein ohne Ende"
+	"quest.3CD672D8DD8B65E7.quest_desc": [
+		"Schwefel und Wasser ins Säurewerk. Schwefel kommt aus deinem Rohstoffweg, Stufe 2 reicht dafür."
+		"Mit einem leeren Eimer kannst du sie aus einem Tank schöpfen, normal fließt sie durch &9blaue Kabel&r."
+		""
+		"&aDanach:&r „Säurebad“, „Säuren im Lager“ (Das große Netz)."
+	]
+	"quest.3CD672D8DD8B65E7.title": "Schwefelsäure"
+	"quest.3D83657713B2D4CD.quest_desc": [
+		"Die dritte Stufe eines Talents braucht viel Übung und ein Werkzeug ab Stufe 4. Beim Stein sind es 8.000 Blöcke, mit großen Flächen geht das schneller, als es klingt."
+	]
+	"quest.3D83657713B2D4CD.title": "Meister seines Fachs"
+	"quest.3EDCB552508A6ECB.quest_desc": [
+		"Stell eine Kiste mit Überschuss daneben und verbinde sie mit einem Itemkabel. Bruchstein reicht völlig."
+		""
+		"&aDanach:&r „Pflanzen vom Schrott“."
+	]
+	"quest.3EDCB552508A6ECB.title": "Schrottplatz"
+	"quest.3EFC059FFAB6CBB9.quest_desc": [
+		"Setz ihn mit dem Rücken an eine Kiste und mit dem Gesicht an die Stelle, wo &bWasser und Lava&r sich treffen. Er baut ab und legt alles in die Kiste."
+		"Vor einem Feld erntet er reife Pflanzen und sät nach."
+	]
+	"quest.3EFC059FFAB6CBB9.title": "Bruchstein von allein"
+	"quest.3F9433BC123A73BF.quest_desc": [
+		"Bruchstein wird im &6Brecher&r zu Kies, und &bvier Kies&r schmelzen im &6Industrieofen&r zu einem Viertel Eimer Lava. Für einen vollen Eimer brauchst du also 16 Bruchstein."
+		"Klick mit einem leeren Eimer auf den Ofen, sobald genug drin ist. Ein &9blaues Kabel&r rechts am Ofen holt die Lava auch von allein ab."
+		""
+		"&6Tipp:&r Heb dir einen Eimer auf. Damit füllst du den Steingenerator wieder, falls seine Lava einmal zu Obsidian wird."
+	]
+	"quest.3F9433BC123A73BF.title": "Lava aus Bruchstein"
+	"quest.3FB404F3FADC2B2D.quest_desc": [
+		"Elf Anlagen, elf Rahmen, elf Chips. Mehr Fabrik geht nicht. Mach ein Bild davon, das hast du dir verdient."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bJede große Anlage läuft auf Stufe 5 mit 9 x 9 und Chip&r."
+	]
+	"quest.3FB404F3FADC2B2D.title": "Alles auf Anschlag"
+	"quest.3FF8809FCBEF257D.quest_desc": [
+		"&7Kurz, 4 Schritte:&r brechen, Säurebad, Elektrolyse, Lichtbogenofen. Aus 1 wird 1."
+		"&6Bester Weg, 8 Schritte:&r brechen, waschen, Zentrifuge, Magnet, Säurebad, Zentrifuge, Elektrolyse, Lichtbogenofen. Aus 1 wird 6."
+		"Ins Säurebad gehört &bKönigswasser&r."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer beste Weg läuft, 8 Schritte&r."
+		"&6Vorher nötig:&r „Iridium“ (Höchstspannung)."
+	]
+	"quest.3FF8809FCBEF257D.title": "Iridium"
+	"quest.4098B56B5269E8C9.quest_desc": [
+		"Ein Lichtbogenofen in großem Rahmen heizt eine Abwärmeanlage der Stufe 5 voll aus."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEine Abwärmeanlage steht am Lichtbogenofen&r."
+		"&6Vorher nötig:&r „Lichtbogenofen“ (Hochspannung)."
+	]
+	"quest.4098B56B5269E8C9.title": "Heiß wie ein Lichtbogen"
+	"quest.41A2E06B78FE4D3B.quest_desc": [
+		"Zentrifuge und Magnetscheider unter einem Dach. Sie erkennt selbst, was mit deinem Erz zu tun ist. Zinn und Nickel dürfen durch dasselbe Kabel kommen."
+		""
+		"&6Vorher nötig:&r „Zentrifuge“ (Niederspannung), „Magnetscheider“ (Niederspannung)."
+	]
+	"quest.41A2E06B78FE4D3B.title": "Trennhalle"
+	"quest.42736AE8F033AB21.quest_desc": [
+		"Acht Schaltkreise der Stufe 5 und sechzehn der Stufe 4. Ohne &bSchaltkreisfabrik&r dauert das ewig, mit ihr läuft es nebenher. Insgesamt brauchst du 64 davon."
+		""
+		"&6Vorher nötig:&r „Schaltkreisfabrik“ (Hochspannung)."
+		"&aDanach:&r „Glutkern“, „Leiterkern“, „Stromkern“, „Säurekern“."
+	]
+	"quest.42736AE8F033AB21.title": "Zentralrechner"
+	"quest.43A0288C39003FC5.quest_desc": [
+		"Jede Rohstoffquelle holt bis zu vier Sachen reihum. Brauchst du viel von einer, stell ihr eine eigene Maschine hin."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDrei Rohstoffquellen laufen nebeneinander&r."
+		"&6Vorher nötig:&r „Strom der Stufe 2“ (Niederspannung)."
+	]
+	"quest.43A0288C39003FC5.title": "Mehrere gleichzeitig"
+	"quest.43E5B939CAA8941F.quest_desc": [
+		"Mit Brunnen daneben und Kies aus dem Brecher läuft es allein. Eisen, Kupfer und Zinn sind schon gewaschen, wenn sie herauskommen."
+		""
+		"&6Vorher nötig:&r „Brunnen“ (Dampf)."
+	]
+	"quest.43E5B939CAA8941F.title": "Solebecken"
+	"quest.440E5D0554E7D139.quest_desc": [
+		"Der dritte Schritt der Kette. Aus &bzwei&r gewaschenen Erzen werden &bdrei Staub&r. Zusammen mit der Waschtrommel macht ein rohes Erz jetzt drei Barren."
+		""
+		"&aDanach:&r „Die erste Kette“."
+	]
+	"quest.440E5D0554E7D139.title": "Zentrifuge"
+	"quest.4566233ADA7E8247.quest_desc": [
+		"Ein kleiner Würfel mit einem großen Zimmer darin. Fünf Größen, gut für laute Fabriken."
+	]
+	"quest.4566233ADA7E8247.title": "Raum im Raum"
+	"quest.4580203CF67090C9.quest_desc": [
+		"Jeder Prozessor entsteht in zwei Schritten:"
+		"&61.&r Druck nach oben, Stoff in die Mitte. Gold wird zu Logik, Certusquarz zu Rechnen, Diamant zu Technik, Silizium zum Siliziumplättchen."
+		"&62.&r Plättchen nach oben, Silizium nach unten, Redstone in die Mitte."
+		"Ab Stufe 4 nimmt dir die &6Prozessorfabrik&r beides ab, bis zu 128 auf einmal."
+		""
+		"&aDanach:&r „Kabel und Strom“."
+	]
+	"quest.4580203CF67090C9.title": "Deine ersten Prozessoren"
+	"quest.459A9B742DBCFF2F.quest_desc": [
+		"Solange er in deinem Inventar liegt, &bfliegst du&r wie im Kreativmodus. Zweimal springen, und los."
+		"Der Montagetisch baut ihn aus Motoren und Schaltkreisen der Stufe 3 und acht Edelstahlplatten."
+	]
+	"quest.459A9B742DBCFF2F.title": "Fluggurt"
+	"quest.466001B8C6737C55.quest_desc": [
+		"Der Montagetisch in groß, mit neun Fächern. Alles, was der Tisch kann, kann sie auch, nur viel mehr davon auf einmal."
+		""
+		"&cWichtig:&r Die Großbauteile und Kerne der Weltmaschine passen &bnur hier&r hinein. Bau sie, bevor du Stufe 5 erreichst."
+		""
+		"&6Tipp:&r Setz einen Schablonen-Provider an einen Messingblock, dann bestellst du Motoren und Gehäuse direkt im Lager."
+		""
+		"&6Vorher nötig:&r „Montagetisch“ (Niederspannung)."
+		"&aDanach:&r „Der große Plan“ (Höchstspannung)."
+	]
+	"quest.466001B8C6737C55.title": "Montagehalle"
+	"quest.46735E5B97E442F3.quest_desc": [
+		"Rechtsklick auf ein Kabelende öffnet seine Einstellungen. In der Hand leuchten versteckte Kabel durch die Wand."
+		"Schleichen und Rechtsklick nimmt das Kabel ab."
+		""
+		"&aDanach:&r „Die erste Kette“."
+	]
+	"quest.46735E5B97E442F3.title": "Kabelschlüssel"
+	"quest.470B1068DAD8DBF5.quest_desc": [
+		"Duck dich neben Setzlingen, dann wachsen sie viel schneller."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDie Turbine läuft mit Holz oder Holzkohle&r."
+	]
+	"quest.470B1068DAD8DBF5.title": "Turbine mit Baumfarm"
+	"quest.47326ECCBA28D483.quest_desc": [
+		"Passt auf den Rücken und wächst mit."
+	]
+	"quest.47326ECCBA28D483.title": "Rucksack"
+	"quest.479F8E9DDA9345F9.quest_desc": [
+		"Setz einen &bSchablonen-Provider&r direkt an den Montagetisch. Schreib die Schablone als &bVerarbeitung&r, JEI füllt sie aus."
+		"Der Provider legt die Zutaten hinein, und die Maschine gibt das Fertige an ihn zurück. Du brauchst kein weiteres Kabel."
+		""
+		"&6Tipp:&r Stell im Provider den &bBlockiermodus&r an, wenn mehrere Rezepte dieselbe Maschine benutzen. Dann mischen sich keine Zutaten."
+		""
+		"&6So steht es am besten:&r Bestellen beim Montagetisch"
+		"{image:stahlhimmelpack:textures/aufbau/muster_maschine.png width:320 height:129 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/muster_maschine_de.png width:320 height:128 align:center}"
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Montagetisch baut auf Bestellung&r."
+		"&aDanach:&r „Immer genug da“."
+	]
+	"quest.479F8E9DDA9345F9.title": "Bestell bei deinen Maschinen"
+	"quest.48C8871D8959A9EB.quest_desc": [
+		"Das seltenste Metall. Acht Schritte, Königswasser und der Lichtbogenofen auf Stufe 5."
+		""
+		"&6Vorher nötig:&r „Königswasser“ (Hochspannung)."
+		"&aDanach:&r „Panzersegment“, „Die Weltmaschine“."
+	]
+	"quest.48C8871D8959A9EB.title": "Iridium"
+	"quest.4D35E8251E5E760B.quest_desc": [
+		"Nichts hier ist Pflicht, aber jedes Stück spart dir Wege. Eine gute Reihenfolge:"
+		"&6Zuerst&r die Konsole zum Mitnehmen und die großen Provider."
+		"&6Mit Stufe 3&r die Flüssigkeiten und der Strom im Netz."
+		"&6Mit Stufe 4&r die Zellen mit Millionen Plätzen und die Fertigungsmatrix."
+		"&6Mit Stufe 5&r der Quantencomputer."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Es baut sich selbst“ (Das digitale Lager)."
+		"&aDanach:&r „Die Konsole für die Hosentasche“, „Größere Provider“, „Säuren im Lager“."
+	]
+	"quest.4D35E8251E5E760B.title": "Was passt zu dir?"
+	"quest.4F0FB17F9186331B.quest_desc": [
+		"&7Kurz, 4 Schritte:&r brechen, Säurebad, Elektrolyse, Lichtbogenofen. Aus 1 wird 1."
+		"&6Bester Weg, 8 Schritte:&r brechen, waschen, Zentrifuge, Magnet, Säurebad, Zentrifuge, Elektrolyse, Lichtbogenofen. Aus 1 wird 6."
+		"Ins Säurebad gehört &bSalzsäure&r."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer beste Weg läuft, 8 Schritte&r."
+		"&6Vorher nötig:&r „Wolfram“ (Hochspannung)."
+	]
+	"quest.4F0FB17F9186331B.title": "Wolfram"
+	"quest.4F2737DB3F9F3621.quest_desc": [
+		"Aus einem Barren werden zwei Drähte. Aus Drähten und Ton dreht er auch Stromkabel, acht Stück auf einmal."
+		""
+		"&aDanach:&r „Teile für Stufe 3“."
+	]
+	"quest.4F2737DB3F9F3621.title": "Drahtzieher"
+	"quest.4F6B261E983899FF.quest_desc": [
+		"Drei Teile Salzsäure, ein Teil Schwefelsäure, im Säurewerk der Stufe 4. Löst alles, sogar Iridium."
+		""
+		"&6Vorher nötig:&r „Salzsäure“ (Mittelspannung)."
+		"&aDanach:&r „Teile für Stufe 5“, „Iridium“ (Höchstspannung)."
+	]
+	"quest.4F6B261E983899FF.title": "Königswasser"
+	"quest.50623E9109F2A0FB.quest_desc": [
+		"Aus diesen drei Teilen besteht jede Maschine. Es gibt sie in fünf Stufen, und jede Stufe hat ihre eigene Farbe."
+		"Du brauchst gleich mehrere davon. Redstone kommt vom Meißel."
+		""
+		"&aDanach:&r „Der erste Strom“."
+	]
+	"quest.50623E9109F2A0FB.title": "Gehäuse, Motor, Schaltkreis"
+	"quest.50E741B1CF4F0259.quest_desc": [
+		"Öffne eine Maschine und klick auf den &6goldenen Balken&r. Dieses Gehäuse, zwei Motoren und zwei Schaltkreise machen aus ihr eine Maschine der Stufe 2: doppelt so schnell, und sie kann mehr."
+		""
+		"&cWichtig:&r Stufe 2 braucht Strom der Stufe 2. Bau zuerst deine Turbine aus und nimm dann Kabel mit zwei Ringen. Geräte auf einem Sockel brauchen die doppelte Menge."
+		""
+		"&aDanach:&r „Strom der Stufe 2“ (Niederspannung), „Kabel mit zwei Ringen“ (Niederspannung)."
+	]
+	"quest.50E741B1CF4F0259.title": "Teile für Stufe 2"
+	"quest.516A4FC831844AC5.quest_desc": [
+		"Du hast eine kleine Insel, einen Baum und einen Steingenerator. Mehr brauchst du nicht."
+		"Aus Bruchstein wird hier alles: erst Kupfer und Eisen, viel später Titan und Iridium. Jedes Erz läuft durch mehrere Maschinen, und jeder zusätzliche Schritt bringt mehr heraus."
+		"Dein Ziel ist die &6Weltmaschine&r. Sie macht dir jeden Rohstoff, den du schon einmal hergestellt hast."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&aDanach:&r „So hilft dir dieses Buch“."
+	]
+	"quest.516A4FC831844AC5.title": "Willkommen"
+	"quest.528C90754464F135.quest_desc": [
+		"Diese Zelle fasst nur &beine Sorte&r, davon aber praktisch unendlich viel. Gut für Bruchstein, Eisen und Kupfer."
+	]
+	"quest.528C90754464F135.title": "Eine Sorte, kein Ende"
+	"quest.531BA92981D1E0FF.quest_desc": [
+		"Damit dein Lager selbst bauen kann, musst du ihm Rezepte beibringen. Leg leere Schablonen in die &bSchablonenkonsole&r, klick in JEI auf das &b+&r und dann auf den Pfeil."
+		"Es gibt zwei Arten: &bFertigung&r für die Werkbank und &bVerarbeitung&r für Maschinen. Oben rechts schaltest du um."
+		""
+		"&aDanach:&r „Das Rechenwerk“."
+	]
+	"quest.531BA92981D1E0FF.title": "Rezepte zum Aufschreiben"
+	"quest.5329D41FDFD5D757.quest_desc": [
+		"Er klickt links oder rechts mit dem, was in der Kiste hinter ihm liegt. Mit dem &bMeißel&r vor einem Setz-Ableger voller Bruchstein klopft er dir Erzkrümel, ganz ohne Strom."
+	]
+	"quest.5329D41FDFD5D757.title": "Der dritte Finger"
+	"quest.53EA6C0038B752E5.quest_desc": [
+		"Klick mit dem besseren Kabel auf ein altes, dann wird die Leitung ausgebaut. Das alte Stück bekommst du zurück."
+		""
+		"&6Vorher nötig:&r „Teile für Stufe 2“ (Dampf)."
+		"&aDanach:&r „Montagetisch“, „Walzwerk“, „Zentrifuge“, „Kabelschlüssel“."
+	]
+	"quest.53EA6C0038B752E5.title": "Kabel mit zwei Ringen"
+	"quest.555BFE8DDE2BA66F.quest_desc": [
+		"&bBohrturm:&r am schnellsten und genau, was du willst. Braucht Bruchstein und je Stufe einen Bohrkopf."
+		"&6Schrottplatz:&r braucht nur Strom. Was herauskommt, ist schon gebrochen. Wirf Überschuss hinein, dann läuft er doppelt so schnell."
+		"&9Solebecken:&r braucht Kies und Wasser. Es dauert länger, dafür fallen gleich mehrere Schritte der Kette weg."
+		"Alle drei reichen bis zum Ende. Im Menü suchst du aus, was sie holen, &bbis zu vier Sachen auf einmal&r."
+		""
+		"&6So steht es am besten:&r Drei Quellen, eine genügt"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff.png width:320 height:108 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff_de.png width:320 height:160 align:center}"
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Brecher“ (Dampf)."
+		"&aDanach:&r „Bohrturm“, „Bruchstein ohne Ende“, „Schrottplatz“, „Solebecken“."
+	]
+	"quest.555BFE8DDE2BA66F.title": "Welcher Weg passt zu dir?"
+	"quest.5590B6D707F876A7.quest_desc": [
+		"Die &6Weltmaschine&r besteht aus der Maschine selbst und &dacht Kernen&r. Jeder Kern prüft einen anderen Teil deiner Fabrik."
+		"Alle entstehen in der &bMontagehalle auf Stufe 5&r. In jedem stecken dieselben drei &6Großbauteile&r: 16 Panzersegmente, 8 Großantriebe und 8 Zentralrechner. Dazu kommen ganze Stapel von dem Stoff, für den der Kern steht."
+		""
+		"&6So packst du es an:&r Erst die Großbauteile auf Vorrat bauen lassen, am besten mit einem ME-Requester. Dann mit dem Kern anfangen, dessen Stoff schon im Lager liegt."
+		"Der &bLeitstand&r zählt für dich mit, was noch fehlt."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Montagehalle“ (Hochspannung)."
+		"&aDanach:&r „Panzersegment“, „Großantrieb“, „Zentralrechner“, „Die Weltmaschine“."
+	]
+	"quest.5590B6D707F876A7.title": "Der große Plan"
+	"quest.55B474B56E7B3F89.quest_desc": [
+		"&bVier Pflanzen&r werden an der Werkbank zu einem Block Wolle. Setzlinge, Samen, Blumen, Weizen und Zuckerrohr gehen alle, auch gemischt. Drei Wolle und drei Bretter sind ein Bett."
+		"Phantome kommen nur, wenn du &cdrei Tage lang nicht schläfst&r. Mit einem Bett bist du sie los."
+		""
+		"&6Tipp:&r Streu Knochenmehl auf Gras. Dann wachsen Blumen und hohes Gras, und beim Abbauen fallen Samen heraus."
+	]
+	"quest.55B474B56E7B3F89.title": "Ein Bett für die Nacht"
+	"quest.55F30B6CC902ECFD.quest_desc": [
+		"Gebrochenes Erz schmilzt in jedem Ofen. &cRohes Erz nicht&r, das muss später erst durch den Brecher."
+		"Zum Heizen reicht Holzkohle aus deinen Bäumen."
+		""
+		"&6Tipp:&r Aus acht Kupfer und einer Kohle wird das Ei für das &dLebende Werkzeug&r, eine Spitzhacke, die nie kaputtgeht. Es hat sein eigenes Kapitel."
+		""
+		"&aDanach:&r „Hammer und Platten“, „Brunnen“."
+	]
+	"quest.55F30B6CC902ECFD.title": "Der erste Ofen"
+	"quest.5839BA55B77CC3D3.quest_desc": [
+		"Ein einziger großer Quader ersetzt die Wand voller Assembler. Außen Rahmen und Glas, innen Schablonen-, Fertigungs- und Tempokerne."
+		"Er zählt als ein Gerät, braucht einen Kanal und baut viele Aufträge gleichzeitig."
+		""
+		"&6Vorher nötig:&r „Strom der Stufe 4“ (Hochspannung)."
+	]
+	"quest.5839BA55B77CC3D3.title": "Fertigungsmatrix"
+	"quest.58A410A689A71F85.quest_desc": [
+		"&6Dampfturbine:&r verbrennt Holz, Kohle und alles, was im Ofen brennt. Braucht Wasser. Bessere Turbinen holen mehr aus jedem Stück."
+		"&aGasmotor:&r macht aus Pflanzen Gas. Später nimmt er auch das Gas, das in Säurebad und Elektrolyse nebenbei entsteht."
+		"&cAbwärmeanlage:&r braucht gar nichts, außer laufenden Öfen im Umkreis von zwei Blöcken."
+		"Auf jeder Stufe können alle drei gleich viel. Du kannst sie mischen."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Stromkabel“ (Dampf)."
+		"&aDanach:&r „Turbine mit Baumfarm“, „Gasmotor“, „Abwärmeanlage“, „Großer Speicher“."
+	]
+	"quest.58A410A689A71F85.title": "Woher kommt dein Strom?"
+	"quest.59203666DF69AB01.quest_desc": [
+		"Jede Größe fasst viermal so viel wie die davor. Alte Speicherkomponenten sind nicht verloren, sie stecken als Zutat in der nächsten."
+		""
+		"&6Tipp:&r In der &bZellenwerkbank&r stellst du ein, was in eine Zelle darf. Eine große nur für Bruchstein hält den Rest sauber."
+	]
+	"quest.59203666DF69AB01.title": "Mehr Platz"
+	"quest.59FE70F34D03BA31.quest_desc": [
+		"Dazu je 64 Schaltkreise der Stufen 4 und 5, Silizium und Quarzblöcke. Mit der Schaltkreisfabrik geht das nebenher."
+		""
+		"&aDanach:&r „Sie läuft“."
+	]
+	"quest.59FE70F34D03BA31.title": "Rechenkern"
+	"quest.5A85CA46AFC63059.quest_desc": [
+		"Gas und Kohle ins Säurewerk. Das Gas kommt aus Säurebad und Elektrolyse."
+		""
+		"&aDanach:&r „Teile für Stufe 4“."
+	]
+	"quest.5A85CA46AFC63059.title": "Kunststoff"
+	"quest.5AB52509FF1567BD.quest_desc": [
+		"Alle acht Kerne hinein, Strom anschließen und zusehen."
+		"Danach wählst du im Menü einen Rohstoff, den du schon einmal in einer Maschine hergestellt hast. Sie macht ihn aus Strom, 2.000 FE je Stück und bis zu 64 pro Tick. &6Du hast es geschafft!&r"
+		""
+		"&aDanach:&r „Und jetzt?“ (Nach der Weltmaschine)."
+	]
+	"quest.5AB52509FF1567BD.title": "Sie läuft"
+	"quest.5BB92C94AD2BC217.quest_desc": [
+		"Titan, Wolfram und Hartmetall in einem Gehäuse. Das ist die letzte Stufe."
+		""
+		"&aDanach:&r „Strom der Stufe 5“ (Höchstspannung)."
+	]
+	"quest.5BB92C94AD2BC217.title": "Teile für Stufe 5"
+	"quest.5C320357D386E4B7.quest_desc": [
+		"Damit wird aus einer Kiste rohem Nickel in Minuten eine Kiste Staub."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGroßbrecher, Säurewerk und Elektrolysehalle arbeiten zusammen&r."
+		"&6Vorher nötig:&r „Großbrecher“ (Mittelspannung), „Säurewerk“ (Mittelspannung)."
+	]
+	"quest.5C320357D386E4B7.title": "Eine ganze Linie"
+	"quest.5CA2C09C814EAD2D.quest_desc": [
+		"Dazu je 64 Blöcke Kupfer, Zinn, Gold und Bronze. Alles aus Stufe 1 und 2, nur sehr viel davon. Ein guter erster Kern."
+		""
+		"&aDanach:&r „Sie läuft“."
+	]
+	"quest.5CA2C09C814EAD2D.title": "Leiterkern"
+	"quest.5EA49C117E5F4AAD.quest_desc": [
+		"Ist der Balken voll, klickst du auf &bWachsen&r. Dafür frisst es &632 Bronze&r."
+		"Ab jetzt darf es eine zweite Fähigkeit: &6Glutmagen&r schmilzt gleich beim Abbauen, auch Erzkrümel. &6Sanfter Biss&r holt Blöcke im Ganzen. &6Glücksbiss&r bringt mehr Beute."
+		""
+		"&6Vorher nötig:&r „Bronze“ (Dampf)."
+		"&aDanach:&r „Nachwuchs“, „Vielfraß“."
+	]
+	"quest.5EA49C117E5F4AAD.title": "Knirps"
+	"quest.5F0BF6BDB119892F.quest_desc": [
+		"Er schmilzt mit Strom, bis zu &bvier Erze nebeneinander&r. Solange im Menü &6Nur schmelzen&r gewählt ist, mischt er nichts."
+		"Für eine &6Legierung&r klickst du im Menü auf ihren Knopf. Fahr mit der Maus darüber, dann siehst du die Zutaten."
+		""
+		"&6So steht es am besten:&r Deine fertige Werkstatt der Stufe 1"
+		"{image:stahlhimmelpack:textures/aufbau/werkstatt1.png width:320 height:100 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/werkstatt1_de.png width:320 height:163 align:center}"
+		""
+		"&aDanach:&r „Bronze“."
+	]
+	"quest.5F0BF6BDB119892F.title": "Industrieofen"
+	"quest.60C3CE68BEF19EC5.quest_desc": [
+		"Sie ist über 20 Blöcke breit. Such dir einen freien Platz neben deiner Insel und bau dort zuerst einen Boden."
+		""
+		"&6Tipp:&r Leg gleich die dicksten Stromkabel hin, und häng einen großen Flux-Speicher dazwischen."
+		""
+		"&aDanach:&r „Sie läuft“."
+	]
+	"quest.60C3CE68BEF19EC5.title": "Die Weltmaschine"
+	"quest.60DC5FEC2C535D71.quest_desc": [
+		"Stell Bruchstein auf und klick ihn mit dem &6Meißel&r rechts an. Heraus fallen Krümel von Eisen, Kupfer und Zinn, dazu Kohle, Redstone, Feuerstein und Ton."
+		"Ein neuer Meißel kostet nur einen Bruchstein und einen Stock."
+		""
+		"&aDanach:&r „Der erste Ofen“."
+	]
+	"quest.60DC5FEC2C535D71.title": "Klopf die Erze heraus"
+	"quest.6181BA3BD2FE9757.quest_desc": [
+		"Der Schrottplatz findet auch Erde, Knochenmehl, Zuckerrohr, Seetang und Kaktus."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bZuckerrohr, Seetang oder Kaktus geholt&r."
+	]
+	"quest.6181BA3BD2FE9757.title": "Pflanzen vom Schrott"
+	"quest.61E0DF019DF2144F.quest_desc": [
+		"Der Rahmen bestimmt, &bwie viel auf einmal&r geht, die Stufe bestimmt, &bwie schnell&r."
+		"Ein Klick im Menü setzt die 44 Blöcke. Bis der neue Rahmen steht, arbeitet die Anlage im alten weiter."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEine Anlage läuft mit dem Rahmen 7 x 7&r."
+		"&aDanach:&r „Volle Größe“ (Höchstspannung)."
+	]
+	"quest.61E0DF019DF2144F.title": "Der Rahmen wächst"
+	"quest.624BC3FFA29CBC31.quest_desc": [
+		"Er zeigt dir &balle deine Maschinen&r in einer Liste, die stehenden zuerst, und dazu, was ihnen fehlt. Klick auf eine Zeile, dann leuchtet diese Maschine 20 Sekunden lang mit einem Lichtstrahl über sich."
+		"Unten siehst du, welche Teile dir noch für die Kerne der Weltmaschine fehlen. Strom braucht er nicht."
+		""
+		"&6Tipp:&r Er sieht alles in geladenen Gebieten, egal wo er steht."
+	]
+	"quest.624BC3FFA29CBC31.title": "Leitstand"
+	"quest.641A6F5CCB465DF9.quest_desc": [
+		"Vier Stahl, ein Chrom, ein Nickel. Klick im Industrieofen auf Edelstahl, er braucht dafür Stufe 3."
+		""
+		"&aDanach:&r „Teile für Stufe 4“."
+	]
+	"quest.641A6F5CCB465DF9.title": "Edelstahl"
+	"quest.64979D3B1DADFEFB.quest_desc": [
+		"Steck eine Schablone in den Provider, zum Beispiel für Zahnräder aus Eisen. Such sie in der Konsole und klick mit der &bmittleren Maustaste&r darauf. Anzahl eingeben, starten."
+		"Fehlt etwas, zeigt dir die Liste genau, was. Was es selbst bauen kann, baut es mit."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDein Lager hat dir etwas gebaut&r."
+		"&aDanach:&r „Bestell bei deinen Maschinen“, „Was passt zu dir?“ (Das große Netz), „Prozessorfabrik“ (Hochspannung)."
+	]
+	"quest.64979D3B1DADFEFB.title": "Es baut sich selbst"
+	"quest.64EACE16FC89C50B.quest_desc": [
+		"128 Rezepte gleichzeitig. 60 Rahmenblöcke braucht es dafür, und ein Lager, das mitkommt."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEine Anlage läuft auf Stufe 5 mit dem Rahmen 9 x 9&r."
+		"&6Vorher nötig:&r „Der Rahmen wächst“ (Hochspannung)."
+	]
+	"quest.64EACE16FC89C50B.title": "Volle Größe"
+	"quest.657F58B0DFC67555.quest_desc": [
+		"Das Herz von &bAdvanced AE&r. Die Quantenlegierung entsteht in der Reaktionskammer, JEI zeigt dir den Weg."
+		"In der Prozessorfabrik auf &6Stufe 5&r geht der Prozessor ganz ohne Gravurdruck."
+		""
+		"&6Vorher nötig:&r „Strom der Stufe 5“ (Höchstspannung)."
+		"&aDanach:&r „Quantencomputer“."
+	]
+	"quest.657F58B0DFC67555.title": "Quantenprozessor"
+	"quest.6667728B3D79BFDF.quest_desc": [
+		"Was du oft machst, kann es bald besser. Nach 150 Steinen gräbt es drei mal drei, nach 60 Stämmen fällt es ganze Bäume."
+		"Beim &bSchleichen&r bleibt es immer bei einem Block. Jedes Talent kannst du im Menü ausschalten."
+		""
+		"&aDanach:&r „Feine Nase“, „Knirps“."
+	]
+	"quest.6667728B3D79BFDF.title": "Es schaut dir zu"
+	"quest.67B5F101A78187D9.quest_desc": [
+		"Drei Teile bauen für dich:"
+		"Der &bFertigungsspeicher&r merkt sich den Auftrag. Setz ihn allein hin oder bau ihn mit anderen zu einem Quader."
+		"Der &bSchablonen-Provider&r hält die Schablonen. Der &bMolekulare Assembler&r daneben baut sie."
+		""
+		"&6So steht es am besten:&r Das Lager baut selbst"
+		"{image:stahlhimmelpack:textures/aufbau/cpu.png width:320 height:119 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/cpu_de.png width:320 height:153 align:center}"
+		""
+		"&aDanach:&r „Es baut sich selbst“."
+	]
+	"quest.67B5F101A78187D9.title": "Das Rechenwerk"
+	"quest.684770583EF46EE9.quest_desc": [
+		"Hier brauchst du Salzsäure statt Schwefelsäure. Mit acht Schritten holst du aus einem rohen Erz sechs Barren."
+		""
+		"&6Vorher nötig:&r „Salzsäure“ (Mittelspannung)."
+		"&aDanach:&r „Hartmetall“."
+	]
+	"quest.684770583EF46EE9.title": "Wolfram"
+	"quest.685CC81BDCF8A3D7.quest_desc": [
+		"Der Anfang jeder Kette. Er bricht rohes Erz auf und macht aus Bruchstein Kies und aus Kies Sand."
+		"Ein Rechtsklick öffnet das Menü. Die oberste Zeile sagt immer, &bwas gerade fehlt&r."
+		""
+		"&6So steht es am besten:&r Strom zum Brecher"
+		"{image:stahlhimmelpack:textures/aufbau/brecher.png width:320 height:111 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/brecher_de.png width:320 height:137 align:center}"
+		""
+		"&aDanach:&r „Waschtrommel“, „Rohstoffe von allein“, „Industrieofen“, „Welcher Weg passt zu dir?“ (Drei Rohstoffwege)."
+	]
+	"quest.685CC81BDCF8A3D7.title": "Brecher"
+	"quest.687C75E58740EE69.quest_desc": [
+		"Meteoriten gibt es hier nicht. Der Himmelsstein steht deshalb ganz normal in der Auswahl deiner Rohstoffquelle, ab &6Stufe 2&r."
+		"Du brauchst ihn für die Gravurdrucke und später für den Controller."
+		""
+		"&aDanach:&r „Die vier Gravurdrucke“."
+	]
+	"quest.687C75E58740EE69.title": "Himmelsstein"
+	"quest.689A91C4F7EB14FB.quest_desc": [
+		"Diese Karte kommt in den Zugangspunkt und hebt die Reichweite ganz auf. Du kannst von der entferntesten Insel aus bestellen. Sie ist teuer und kommt erst mit &6Stufe 5&r in Reichweite."
+	]
+	"quest.689A91C4F7EB14FB.title": "Überall Empfang"
+	"quest.68CA499D83E189F9.quest_desc": [
+		"Antiker Schrott steht ab Stufe 4 in der Auswahl deines Rohstoffwegs. Du musst nicht in den Nether."
+	]
+	"quest.68CA499D83E189F9.title": "Netherit"
+	"quest.69C560C91A923423.quest_desc": [
+		"Wasser ohne Ende und ohne Strom. Er füllt jede Maschine, die &bdirekt daneben&r steht."
+		""
+		"&aDanach:&r „Der erste Strom“, „Waschtrommel“."
+	]
+	"quest.69C560C91A923423.title": "Brunnen"
+	"quest.6A31F5833AF283FF.quest_desc": [
+		"Dazu 32 Motoren und 64 Stromkabel der Stufe 5, Redstone und Leuchtstein in Blöcken."
+		""
+		"&aDanach:&r „Sie läuft“."
+	]
+	"quest.6A31F5833AF283FF.title": "Stromkern"
+	"quest.6A7FA422E5A8220F.quest_desc": [
+		"Auf jeder Stufe wählst du im Menü eine von drei Fähigkeiten. Für den Anfang:"
+		"&6Leuchtherz:&r setzt Lichter. &6Lange Zunge:&r Abgebautes landet im Inventar, so fällt nichts von der Insel. &6Zappelig:&r gräbt schneller."
+		"Umlernen geht jederzeit und kostet nur vier Barren."
+		""
+		"&aDanach:&r „Knirps“."
+	]
+	"quest.6A7FA422E5A8220F.title": "Eigener Kopf"
+	"quest.6C49EADE3AAD1E37.quest_desc": [
+		"Baut ganze Wände auf einen Klick."
+	]
+	"quest.6C49EADE3AAD1E37.title": "Schneller bauen"
+	"quest.6D9F736AD8DE461B.quest_desc": [
+		"&616 Edelstahl&r, und Flächen und Tempo werden richtig groß. &6Blinzeln&r bringt dich bis zu 24 Blöcke weit dorthin, wo du hinsiehst. Auf einer Insel im Himmel ist das Gold wert."
+		""
+		"&6Vorher nötig:&r „Edelstahl“ (Mittelspannung)."
+		"&aDanach:&r „Sternenfresser“, „Meister seines Fachs“."
+	]
+	"quest.6D9F736AD8DE461B.title": "Großmaul"
+	"quest.6DEF9B376F7A28B5.quest_desc": [
+		"&7Kurz, 4 Schritte:&r brechen, Säurebad, Elektrolyse, Lichtbogenofen. Aus 1 wird 1."
+		"&6Bester Weg, 7 Schritte:&r brechen, waschen, Magnet, Säurebad, Zentrifuge, Elektrolyse, Lichtbogenofen. Aus 1 wird 4."
+		"Ins Säurebad gehört &bSchwefelsäure&r."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer beste Weg läuft, 7 Schritte&r."
+		"&6Vorher nötig:&r „Titan“ (Hochspannung)."
+	]
+	"quest.6DEF9B376F7A28B5.title": "Titan"
+	"quest.6E1BB72820F1E011.quest_desc": [
+		"Deine erste große Anlage. Stell sie in die Mitte einer freien Fläche. Schwebende Würfel zeigen, wo der Rahmen hingehört."
+		"Klick im Menü auf &bRahmen bauen&r, dann setzen sich die Blöcke aus deinem Inventar von selbst."
+		"&6Kabel&r dürfen an jeden Block der unteren Kante. &6Fertiges&r kommt aus den Messingblöcken."
+		""
+		"&6So steht es am besten:&r Dein erstes Säurewerk"
+		"{image:stahlhimmelpack:textures/aufbau/saeurewerk.png width:320 height:169 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/saeurewerk_de.png width:320 height:174 align:center}"
+		""
+		"&aDanach:&r „Schwefelsäure“, „Kunststoff“, „Salzsäure“, „Kabel an der Anlage“ (Große Anlagen)."
+	]
+	"quest.6E1BB72820F1E011.title": "Säurewerk"
+	"quest.6E1D30B4EBE116B7.quest_desc": [
+		"Eine Turbine auf Stufe 2 macht 320 FE pro Tick, fünfmal so viel wie vorher."
+		"Steht eine Maschine, weil der Strom zu schwach ist, dann sagt ihr Menü das. Meist ist es das Kabel."
+		"So geht das Ausbauen: Teile ins Inventar, Maschine öffnen, auf den &6goldenen Balken&r klicken."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Generator läuft auf Stufe 2&r."
+		"&6Vorher nötig:&r „Teile für Stufe 2“ (Dampf)."
+		"&aDanach:&r „Montagetisch“, „Walzwerk“, „Zentrifuge“, „Stahl“."
+	]
+	"quest.6E1D30B4EBE116B7.title": "Strom der Stufe 2"
+	"quest.6EC24698EC9541D9.quest_desc": [
+		"Edelstahl, Kunststoff, Nickeldraht und Diamant. Der Montagetisch braucht für die Schaltkreise Salzsäure im Tank."
+		""
+		"&6Vorher nötig:&r „Diamanten“ (Das digitale Lager)."
+		"&aDanach:&r „Strom der Stufe 4“ (Hochspannung)."
+	]
+	"quest.6EC24698EC9541D9.title": "Teile für Stufe 4"
+	"quest.6EC2EF18718BC481.quest_desc": [
+		"1.600 FE pro Tick. Bau zuerst den Generator aus, dann die Kabel, dann den Montagetisch."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Generator läuft auf Stufe 3&r."
+		"&6Vorher nötig:&r „Teile für Stufe 3“ (Niederspannung)."
+		"&aDanach:&r „Säurewerk“, „Elektrolyse“."
+	]
+	"quest.6EC2EF18718BC481.title": "Strom der Stufe 3"
+	"quest.6EC788330BD1977D.quest_desc": [
+		"Wähl ihn im Menü der Weltmaschine aus. Ein Itemkabel am Ausgang bringt ihn ins Lager."
+		""
+		"&aDanach:&r „Weltchip“."
+	]
+	"quest.6EC788330BD1977D.title": "Weltsplitter"
+	"quest.6F99402F7E9CBA7B.quest_desc": [
+		"&616 Hartmetall&r für die letzte Stufe. Mit dem &6Sternenherz&r wird es nie wieder hungrig. &6Doppelter Appetit&r verdoppelt auch die Krümel aus Bruchstein."
+		""
+		"&6Vorher nötig:&r „Hartmetall“ (Hochspannung)."
+	]
+	"quest.6F99402F7E9CBA7B.title": "Sternenfresser"
+	"quest.6FA2FA8D893B7A2F.quest_desc": [
+		"Titan und Wolfram schmelzen in keinem normalen Ofen. Nebenbei kann er alles, was der Industrieofen kann, viele auf einmal."
+		""
+		"&aDanach:&r „Titan“, „Wolfram“, „Der Rahmen wächst“."
+	]
+	"quest.6FA2FA8D893B7A2F.title": "Lichtbogenofen"
+	"quest.7211DF035B7CEB2B.quest_desc": [
+		"Die Waschtrommel in groß. Sie braucht viel Wasser, stell &bmehrere Brunnen&r mit einem blauen Kabel an die untere Kante."
+		""
+		"&6Vorher nötig:&r „Waschtrommel“ (Dampf)."
+	]
+	"quest.7211DF035B7CEB2B.title": "Waschanlage"
+	"quest.7262185C6E6EF16B.quest_desc": [
+		"Öffnet Nickel, Chrom, Smaragd und Obsidian."
+		""
+		"&6Vorher nötig:&r „Montagetisch“ (Niederspannung)."
+		"&aDanach:&r „Bohrkopf aus Edelstahl“."
+	]
+	"quest.7262185C6E6EF16B.title": "Bohrkopf aus Stahl"
+	"quest.73F95564F7E82033.quest_desc": [
+		"Klick mit einem Certusquarz auf das Ladegerät und warte, bis er funkelt. Strom bekommt es über dein &egelbes Kabel&r."
+		""
+		"&6Tipp:&r Ein Itemkabel kann es füllen und leeren, dann lädt es ganze Stapel ohne dich."
+		""
+		"&aDanach:&r „Fluixkristalle“."
+	]
+	"quest.73F95564F7E82033.title": "Ladegerät"
+	"quest.747C7404E8706785.quest_desc": [
+		"Die Zelle ist die Festplatte, das Laufwerk hält bis zu zehn davon. Laufwerk ans Kabel setzen, Rechtsklick, Zelle hinein."
+		""
+		"&6Gut zu wissen:&r Eine Zelle fasst höchstens &b63 verschiedene&r Sorten. Viele Sorten brauchen also mehrere kleine Zellen, viele Stück eine große."
+		""
+		"&aDanach:&r „Dein Lager lebt“."
+	]
+	"quest.747C7404E8706785.title": "Laufwerk und Speicherzelle"
+	"quest.74E5960B5CA91B29.quest_desc": [
+		"Ein Zahnrad aus Bronze in der Mitte, achtmal Futter außen herum: Weizen ruft eine Kuh, Samen ein Huhn, eine Karotte ein Schwein. JEI zeigt alle zehn."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Tier gerufen&r."
+		"&6Vorher nötig:&r „Bronze“ (Dampf)."
+	]
+	"quest.74E5960B5CA91B29.title": "Tiere rufen"
+	"quest.75B216C9698B087D.quest_desc": [
+		"Wähl die Fähigkeit &6Heimweg&r. Dann schleichst du und klickst mit rechts auf eine &bKiste oder ME-Schnittstelle&r. Alles, was du abbaust, liegt sofort dort."
+		""
+		"&6Vorher nötig:&r „Maschinen liefern ins Lager“ (Das digitale Lager)."
+	]
+	"quest.75B216C9698B087D.title": "Direkt nach Hause"
+	"quest.76259652C5910E69.quest_desc": [
+		"Jeder Block kostet ein Futter. &bSchleichen und Rechtsklick in die Luft&r öffnet sein Menü. Klick unten auf ein Metall, dann wandert es in den &6Futterbeutel&r. Daraus frisst es von selbst, das billigste zuerst."
+		"Hungrig arbeitet es nur langsam, kaputt geht es nie."
+		""
+		"&6Tipp:&r Kupfer und Zinn reichen am Anfang völlig. Je besser das Metall, desto länger hält es satt."
+		""
+		"&aDanach:&r „Eigener Kopf“, „Es schaut dir zu“."
+	]
+	"quest.76259652C5910E69.title": "Der Futterbeutel"
+	"quest.7756C1D99CC89649.quest_desc": [
+		"Der Kupfermeißel macht aus jedem Stein viele Muster. Erz klopft nur der andere Meißel heraus."
+	]
+	"quest.7756C1D99CC89649.title": "Muster meißeln"
+	"quest.7856F0599B371E23.quest_desc": [
+		"Sie sammelt Zeit, solange du sie trägst. Klick eine Maschine an, und sie läuft schneller."
+		""
+		"&6Vorher nötig:&r „Teile für Stufe 4“ (Mittelspannung)."
+	]
+	"quest.7856F0599B371E23.title": "Zeit in der Flasche"
+	"quest.78E8712DC232C6D9.quest_desc": [
+		"Der letzte. Er reicht bis zum Iridium."
+		""
+		"&6Vorher nötig:&r „Hartmetall“ (Hochspannung)."
+	]
+	"quest.78E8712DC232C6D9.title": "Bohrkopf aus Hartmetall"
+	"quest.79D0AD201B8BE935.quest_desc": [
+		"Öffne den Industrieofen und klick auf den Knopf mit dem &6Bronzebarren&r. Drei Kupfer und ein Zinn hinein, heraus kommen vier Bronze."
+		""
+		"&6Tipp:&r Stell danach wieder auf &bNur schmelzen&r, oder bau einen zweiten Ofen nur für Bronze."
+		"Damit fängt die zweite Stufe an."
+		""
+		"&aDanach:&r „Teile für Stufe 2“."
+	]
+	"quest.79D0AD201B8BE935.title": "Bronze"
+	"quest.79D9B1DF4FA616B3.quest_desc": [
+		"Ein Fertigungsspeicher, der beliebig viele Aufträge &bgleichzeitig&r annimmt. Bau ihn als Quader mit dem Kern in der Mitte."
+		"Bestell damit Panzersegmente, Großantriebe und Zentralrechner in einem Zug."
+	]
+	"quest.79D9B1DF4FA616B3.title": "Quantencomputer"
+	"quest.7A4FECD2BA4A058F.quest_desc": [
+		"Aus einem Eichensetzling und einer Zutat wird eine andere Sorte: Knochenmehl ergibt Birke, Kohle Fichte, Sand Akazie, Redstone Kirsche."
+		"Mit Samen geht das auch: Apfel ergibt Karotten, Erde Kartoffeln. JEI zeigt alle."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEinen neuen Setzling gezüchtet&r."
+	]
+	"quest.7A4FECD2BA4A058F.title": "Andere Bäume"
+	"quest.7B200E5B5002E641.quest_desc": [
+		"Dieses Ei brütet das einzige Werkzeug aus, das du je brauchst: Spitzhacke, Axt, Schaufel, Hacke und Schwert in einem. Es geht nie kaputt."
+		"Leg &bacht Kupferbarren&r rund um ein Stück Kohle oder Holzkohle."
+		""
+		"&6Tipp:&r Das lohnt sich ganz am Anfang, gleich nach dem ersten Ofen."
+		""
+		"&6Vorher nötig:&r „Der erste Ofen“ (Dampf)."
+		"&aDanach:&r „Es hat mich angesehen“."
+	]
+	"quest.7B200E5B5002E641.title": "Ein Ei aus Kupfer"
+	"quest.7BAA88D576E93C5D.quest_desc": [
+		"Die braucht der Technikprozessor. Jeder Rohstoffweg holt sie ab &6Stufe 2&r, aber langsam."
+		""
+		"&6Tipp:&r Brich den Brocken, wasch ihn und gib ihn in die Zentrifuge, dann werden aus einem zwei. Mit Salzsäure werden es später drei."
+		""
+		"&aDanach:&r „Deine ersten Prozessoren“, „Teile für Stufe 4“ (Mittelspannung)."
+	]
+	"quest.7BAA88D576E93C5D.title": "Diamanten"
+	"quest.7C7D1E171B10E601.quest_desc": [
+		"Auf einer Himmelsinsel gibt es kein Erz, aber dein Werkzeug riecht es im &bBruchstein&r. Beim Abbauen fallen manchmal Krümel heraus, wie mit dem Meißel."
+		"Jeder Fund übt das Talent. Am Anfang findet es in 8 von 100 Steinen etwas, ausgelernt in 35 von 100."
+	]
+	"quest.7C7D1E171B10E601.title": "Feine Nase"
+	"quest.7D4B7D51CB1D53BB.quest_desc": [
+		"Die &6Dampfturbine&r verbrennt alles, was auch im Ofen brennt, und braucht dazu Wasser. Stell einen Brunnen daneben."
+		"Es gibt noch zwei andere Wege zu Strom, sie stehen im Kapitel &eDrei Stromwege&r."
+		""
+		"&6So steht es am besten:&r Dein erster Strom"
+		"{image:stahlhimmelpack:textures/aufbau/turbine.png width:320 height:110 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/turbine_de.png width:320 height:114 align:center}"
+		""
+		"&aDanach:&r „Stromkabel“."
+	]
+	"quest.7D4B7D51CB1D53BB.title": "Der erste Strom"
+	"task.028C9BB9FB5A6325.title": "Lerne ein Talent ganz aus"
+	"task.039E3034FF8F0B87.title": "AE2 bestellt bei einer Anlage"
+	"task.06984C921E60E6E5.title": "Einen neuen Setzling gezüchtet"
+	"task.06C812E6048A43B3.title": "Verstanden"
+	"task.07F8FF81E569275D.title": "Der beste Weg läuft, 4 Schritte"
+	"task.09A7CCE53470E9BD.title": "Lass die Weltmaschine anlaufen"
+	"task.0D36CD4036674C91.title": "Ein Tier gerufen"
+	"task.0F3C0939C19FC2B9.title": "Brüte das Ei aus"
+	"task.10344D146EDE9C9B.title": "Verstanden"
+	"task.11C4769A2BAE4AB9.title": "Ein Generator läuft auf Stufe 4"
+	"task.13229F6DA064641D.title": "Der Montagetisch baut auf Bestellung"
+	"task.1782903054C4783B.title": "Dein Lager hat dir etwas gebaut"
+	"task.17FF44E157DB90FF.title": "Verstanden"
+	"task.19B2E055F047BCCF.title": "Bohrturm, Schrottplatz oder Solebecken läuft"
+	"task.1A1D29EA66B51DD9.title": "Der beste Weg läuft, 8 Schritte"
+	"task.1B3DFFD716FA7A45.title": "Lass es auf Stufe 3 wachsen"
+	"task.1CA623C2F2D18F6B.title": "Verstanden"
+	"task.1D7A858D3F72E045.title": "Verstanden"
+	"task.20CB27A084FE1439.title": "Ein Generator läuft auf Stufe 5"
+	"task.27A2C3024B98F13B.title": "Stell einen Knabber-Ableger auf"
+	"task.2B54FC465E6B130B.title": "Schick Abgebautes in dein Lager"
+	"task.2B9CA5D1AB36E4DD.title": "Pflück einen Ableger"
+	"task.2C3DF68325B9AF6F.title": "Der beste Weg läuft, 5 Schritte"
+	"task.2EE267DD0FDCC933.title": "Verstanden"
+	"task.306CF0A840B86413.title": "Es hat etwas gelernt"
+	"task.337D1D04AEDEA7CD.title": "Großbrecher, Säurewerk und Elektrolysehalle arbeiten zusammen"
+	"task.33ABD409D4C04CFB.title": "Füttere dein Werkzeug"
+	"task.3A32BE7F2FF7EBD1.title": "Der Motor läuft mit Gas aus einer Maschine"
+	"task.3D49E008FEF8A62B.title": "Eine Abwärmeanlage steht am Lichtbogenofen"
+	"task.3E67916928E7256D.title": "Die Turbine läuft mit Holz oder Holzkohle"
+	"task.3F66B145E06E4C21.title": "Erz läuft von allein durch drei Maschinen"
+	"task.3F70097923F25499.title": "Zuckerrohr, Seetang oder Kaktus geholt"
+	"task.400192E8329B7A1B.title": "Eine Anlage läuft auf Stufe 5 mit dem Rahmen 9 x 9"
+	"task.426CC205F64939F1.title": "Lass es auf Stufe 4 wachsen"
+	"task.46000A1BA0E52B8D.title": "Verstanden"
+	"task.47837519EB260BBB.title": "Lass es auf Stufe 2 wachsen"
+	"task.47EC1CBCF0439E91.title": "Eine Anlage läuft mit dem Rahmen 7 x 7"
+	"task.48C7F58DDD579F95.title": "Verstanden"
+	"task.4AD264A2018805A7.title": "Drei Rohstoffquellen laufen nebeneinander"
+	"task.4E9356FD974DA5E5.title": "Verstanden"
+	"task.4F17DFB775F2DF21.title": "Verstanden"
+	"task.4F52150C6E383611.title": "Stell einen Tipp-Ableger auf"
+	"task.51C21C231DCB7C1F.title": "Jede große Anlage läuft auf Stufe 5 mit 9 x 9 und Chip"
+	"task.55C09FCC63EBE6ED.title": "Eine Anlage wird automatisch versorgt"
+	"task.579B3A1185B7528D.title": "Ein Sternkern läuft mit Weltchip"
+	"task.5D7949C2D5527515.title": "Ein Kabel in einer Wand versteckt"
+	"task.6415B8A4FA9DD897.title": "Verstanden"
+	"task.69DCB5BD6D310CCB.title": "Lerne das Erz-Talent"
+	"task.6B6FFA897C62E229.title": "Der beste Weg läuft, 6 Schritte"
+	"task.6C181912AAC26451.title": "Such die erste Fähigkeit aus"
+	"task.6C3C7AAE752A9C91.title": "Lass es ganz auswachsen"
+	"task.6D9F80CA828DD3F5.title": "Ein Generator läuft auf Stufe 2"
+	"task.6DB8325697AA0BFB.title": "Der beste Weg läuft, 7 Schritte"
+	"task.6FB14E967F3754A1.title": "Der beste Weg läuft, 8 Schritte"
+	"task.73F62E9608EEDBDF.title": "Ein Generator läuft auf Stufe 3"
+	"task.7986C8E370AE8F05.title": "Der beste Weg läuft, 4 Schritte"
+}

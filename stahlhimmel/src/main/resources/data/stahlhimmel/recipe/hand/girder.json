@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  " I ",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "I": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:girder",
+  "count": 24
+ }
+}

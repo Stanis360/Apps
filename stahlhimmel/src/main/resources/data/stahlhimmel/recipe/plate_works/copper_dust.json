@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "plate_works",
+ "time": 160,
+ "tier": 4,
+ "items": [
+  {
+   "tag": "c:dusts/copper",
+   "count": 1
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:copper_plate",
+   "count": 1
+  }
+ ]
+}

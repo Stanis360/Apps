@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "C",
+  "S"
+ ],
+ "key": {
+  "C": {
+   "tag": "c:cobblestones/normal"
+  },
+  "S": {
+   "tag": "c:rods/wooden"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:chisel",
+  "count": 1
+ }
+}

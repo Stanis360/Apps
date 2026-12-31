@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "lebendeswerkzeug:metal_egg"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.root"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.root.text"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/copper_block.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lebendeswerkzeug:metal_egg"
+          }
+        ]
+      }
+    }
+  }
+}

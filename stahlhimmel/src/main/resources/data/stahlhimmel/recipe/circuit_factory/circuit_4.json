@@ -1,0 +1,44 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "circuit_factory",
+ "time": 240,
+ "tier": 4,
+ "items": [
+  {
+   "item": "stahlhimmel:board",
+   "count": 2
+  },
+  {
+   "tag": "c:ingots/nickel",
+   "count": 6
+  },
+  {
+   "tag": "c:ingots/gold",
+   "count": 4
+  },
+  {
+   "item": "stahlhimmel:silicon",
+   "count": 16
+  },
+  {
+   "item": "stahlhimmel:plastic",
+   "count": 6
+  },
+  {
+   "item": "minecraft:diamond",
+   "count": 1
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "stahlhimmel:hydrochloric_acid",
+   "amount": 250
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:circuit_4",
+   "count": 1
+  }
+ ]
+}

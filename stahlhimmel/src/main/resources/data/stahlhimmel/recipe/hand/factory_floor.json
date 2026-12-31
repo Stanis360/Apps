@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SPS",
+  "P P",
+  "SPS"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "S": {
+   "tag": "c:stones"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:factory_floor",
+  "count": 32
+ }
+}

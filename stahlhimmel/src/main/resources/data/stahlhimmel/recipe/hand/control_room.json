@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "2C2",
+  "RPR"
+ ],
+ "key": {
+  "G": {
+   "tag": "c:glass_blocks"
+  },
+  "2": {
+   "item": "stahlhimmel:circuit_2"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_2"
+  },
+  "R": {
+   "tag": "c:dusts/redstone"
+  },
+  "P": {
+   "tag": "c:plates/copper"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:control_room",
+  "count": 1
+ }
+}

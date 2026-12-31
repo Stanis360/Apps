@@ -1,0 +1,42 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembly_hall",
+ "time": 1200,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:armor_segment",
+   "count": 16
+  },
+  {
+   "item": "stahlhimmel:great_drive",
+   "count": 8
+  },
+  {
+   "item": "stahlhimmel:mainframe",
+   "count": 8
+  },
+  {
+   "tag": "c:storage_blocks/copper",
+   "count": 64
+  },
+  {
+   "tag": "c:storage_blocks/tin",
+   "count": 64
+  },
+  {
+   "tag": "c:storage_blocks/gold",
+   "count": 64
+  },
+  {
+   "tag": "c:storage_blocks/bronze",
+   "count": 64
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:core_copper",
+   "count": 1
+  }
+ ]
+}

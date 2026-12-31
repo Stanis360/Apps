@@ -1,0 +1,7 @@
+{
+ "parent": "minecraft:block/cube_column",
+ "textures": {
+  "end": "stahlhimmel:block/girder_top",
+  "side": "stahlhimmel:block/girder_side"
+ }
+}

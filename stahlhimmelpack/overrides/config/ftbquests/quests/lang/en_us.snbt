@@ -1,0 +1,1481 @@
+{
+	"chapter.101215B1AA89A871.chapter_subtitle": [
+		"Every chain, short and long"
+	]
+	"chapter.101215B1AA89A871.title": "Ore by Ore"
+	"chapter.290344216B876987.chapter_subtitle": [
+		"AE2 from the very beginning, starting at tier 2"
+	]
+	"chapter.290344216B876987.title": "Digital Storage"
+	"chapter.2C16406FFDFD445B.chapter_subtitle": [
+		"Tier 4: bulk goods run on their own"
+	]
+	"chapter.2C16406FFDFD445B.title": "High Voltage"
+	"chapter.2D48A4BCBB7AC907.chapter_subtitle": [
+		"Tier 5: eight cores for one goal"
+	]
+	"chapter.2D48A4BCBB7AC907.title": "Extreme Voltage"
+	"chapter.34580A9BB9E5FA8F.chapter_subtitle": [
+		"Tier 1: from the chisel to your first machine"
+	]
+	"chapter.34580A9BB9E5FA8F.title": "Steam"
+	"chapter.3B1003ACEB57AF7D.chapter_subtitle": [
+		"World shards, world chips and a star of your own"
+	]
+	"chapter.3B1003ACEB57AF7D.title": "Beyond the World Machine"
+	"chapter.4099AB3804188799.chapter_subtitle": [
+		"Tier 2: handwork becomes a workshop"
+	]
+	"chapter.4099AB3804188799.title": "Low Voltage"
+	"chapter.444A9E7FE35E052F.chapter_subtitle": [
+		"Tier 3: acid, gas and the first large plants"
+	]
+	"chapter.444A9E7FE35E052F.title": "Medium Voltage"
+	"chapter.4D66BA4E019976BB.chapter_subtitle": [
+		"Steam, gas and waste heat"
+	]
+	"chapter.4D66BA4E019976BB.title": "Three Power Paths"
+	"chapter.52D92998BF7B8009.chapter_subtitle": [
+		"A pickaxe that eats, learns and grows"
+	]
+	"chapter.52D92998BF7B8009.title": "The Living Tool"
+	"chapter.54319C97CC98B977.chapter_subtitle": [
+		"Eleven machines that stand inside a frame"
+	]
+	"chapter.54319C97CC98B977.title": "Large Plants"
+	"chapter.5A40351BA3F8B8E5.chapter_subtitle": [
+		"Drill rig, scrapyard and brine basin: take one or all"
+	]
+	"chapter.5A40351BA3F8B8E5.title": "Three Resource Paths"
+	"chapter.5AEA0677E6F4F911.chapter_subtitle": [
+		"Everything that makes life on the island nicer"
+	]
+	"chapter.5AEA0677E6F4F911.title": "Home"
+	"chapter.67864C629C404AE7.chapter_subtitle": [
+		"AE2 with all its add-ons"
+	]
+	"chapter.67864C629C404AE7.title": "The Big Network"
+	"chapter_group.14BAD64ADAE715D9.title": "Optional"
+	"chapter_group.43144DEA5E84250D.title": "The road to the World Machine"
+	"chapter_group.4CAA4C299922EED3.title": "Paths and plants"
+	"chapter_group.64A6BF3E67DB7879.title": "Applied Energistics 2"
+	"file.0000000000000001.title": "Stahlhimmel"
+	"image.2387AE3C3D21B5F7.title": "&6Your finished tier 1 workshop&r\\nClick: floor plan and parts list"
+	"image.2DECF06244122F19.title": "&6The first chain, all on its own&r\\nClick: floor plan and parts list"
+	"image.63252BBA6E3B8201.title": "&6Your first acid plant&r\\nClick: floor plan and parts list"
+	"image.6AA45A497D238F39.title": "&6Storage that crafts&r\\nClick: floor plan and parts list"
+	"quest.00B5CA9F0AB3BF29.quest_desc": [
+		"Jump back and forth between your islands."
+	]
+	"quest.00B5CA9F0AB3BF29.title": "Waystones"
+	"quest.00B8058DD74AB3A9.quest_desc": [
+		"The &bME requester&r watches your stock. Enter an item and an amount, for example 64 circuits. If your storage has fewer, it orders more."
+		"Then motors, circuits and casings are always ready when the next tier calls."
+	]
+	"quest.00B8058DD74AB3A9.title": "Always enough in stock"
+	"quest.00E075B345348D25.quest_desc": [
+		"&bApplied Energistics 2&r is a storage system that shows everything in one place and crafts for you at the push of a button. You need it as soon as your chests overflow."
+		"Do it in this order:"
+		"&61.&r Get certus quartz, charge it and turn it into fluix."
+		"&62.&r Make processors with four inscriber presses."
+		"&63.&r Put cable, power, drive and terminal together. That is your storage."
+		"&64.&r Connect machines and let the storage craft on its own."
+		""
+		"&6Tip:&r Hold &bG&r over any AE2 item to open its own guide."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “Steel” (Low Voltage)."
+		"&aNext:&r “Certus quartz”, “Sky stone”."
+	]
+	"quest.00E075B345348D25.title": "What is this for?"
+	"quest.0274564378E21D5D.quest_desc": [
+		"Twenty cells instead of ten, and still only one channel."
+	]
+	"quest.0274564378E21D5D.title": "Larger drive"
+	"quest.02B1D5D0B60E9ED1.quest_desc": [
+		"8,000 FE per tick. The wire drawer twists the cables for it from nickel, chromium and plastic."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bA generator runs on tier 4&r."
+		"&6Needed first:&r “Parts for tier 4” (Medium Voltage)."
+		"&aNext:&r “Arc furnace”, “Processor factory”, “Circuit factory”, “Plate works”."
+	]
+	"quest.02B1D5D0B60E9ED1.title": "Tier 4 power"
+	"quest.0354C5333F20D0AF.quest_desc": [
+		"It dissolves metal out of the ore and gives off a little &agas&r. The acid plant can do everything the acid bath does, just more at once."
+		""
+		"&aNext:&r “Nickel”, “Chromium”."
+	]
+	"quest.0354C5333F20D0AF.title": "Acid bath"
+	"quest.041B333E0A297753.quest_desc": [
+		"Click &ba machine or generator&r with the chip. Machines then work four times as fast, generators make four times as much power."
+		"Each takes one chip. If you pick the machine up, the chip stays inside."
+		""
+		"&6Tip:&r Start with your generators, then the next shards come sooner."
+		""
+		"&aNext:&r “Star core”."
+	]
+	"quest.041B333E0A297753.title": "World chip"
+	"quest.05F7EE0BB26C07DF.quest_desc": [
+		"Place the &baccess point&r on your network and link the terminal in its menu. After that you hold storage, crafting and patterns in your hand."
+		""
+		"&6Tip:&r Boosters in the access point raise the range. You can charge the terminal in the charger."
+		""
+		"&aNext:&r “Signal everywhere”."
+	]
+	"quest.05F7EE0BB26C07DF.title": "A terminal for your pocket"
+	"quest.06D5C32478FD2C27.quest_desc": [
+		"Nothing here is required. Pick what you like."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “Cobblestone” (Steam)."
+		"&aNext:&r “Other trees”, “Calling animals”, “Backpack”, “Better chests”."
+	]
+	"quest.06D5C32478FD2C27.title": "Make it cosy"
+	"quest.071CDCB7FF92F12B.quest_desc": [
+		"Unlocks titanium, tungsten and ancient debris."
+		""
+		"&6Needed first:&r “Stainless steel” (Medium Voltage)."
+		"&aNext:&r “Hardmetal drill head”."
+	]
+	"quest.071CDCB7FF92F12B.title": "Stainless drill head"
+	"quest.092EF0C5E77CD77D.quest_desc": [
+		"Like nickel, but with the centrifuge instead of the magnet and without the electrolyzer."
+		""
+		"&aNext:&r “Stainless steel”."
+	]
+	"quest.092EF0C5E77CD77D.title": "Chromium"
+	"quest.0932484D6E9944ED.quest_desc": [
+		"Gold is available from tier 2. The drill rig needs the &6bronze drill head&r for it, the scrapyard and brine basin only have to be upgraded."
+		""
+		"&aNext:&r “Parts for tier 3”."
+	]
+	"quest.0932484D6E9944ED.title": "Gold"
+	"quest.0AE993F01C825559.quest_desc": [
+		"A tier 5 casing wrapped in blocks of titanium, stainless steel and hardmetal, plus iridium plates. You need 128 of them for all eight cores."
+		""
+		"&6Tip:&r Hardmetal is the bottleneck. Give it an arc furnace of its own."
+		""
+		"&aNext:&r “Ember core”, “Conductor core”, “Power core”, “Acid core”."
+	]
+	"quest.0AE993F01C825559.title": "Armor segment"
+	"quest.0BFFD78F33932DA9.quest_desc": [
+		"Salts and brine in large amounts. Chlorine and gas end up in two separate tanks."
+		""
+		"&6Needed first:&r “Electrolyzer” (Medium Voltage)."
+		"&aNext:&r “A whole line”."
+	]
+	"quest.0BFFD78F33932DA9.title": "Electrolysis hall"
+	"quest.0D6A3D6E4AEFA6EF.quest_desc": [
+		"The wire drawer, but big. Wires and all power cables, up to 128 recipes at once."
+	]
+	"quest.0D6A3D6E4AEFA6EF.title": "Wire works"
+	"quest.0E0EB85B0FADC155.quest_desc": [
+		"Sneak and right-click a block to put the cable inside it. With the cable wrench in hand you see it again."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bHid a cable in a wall&r."
+		"&6Needed first:&r “Cable wrench” (Low Voltage)."
+	]
+	"quest.0E0EB85B0FADC155.title": "Tidied up"
+	"quest.0EB034E2A5B870BD.quest_desc": [
+		"Large plants stand inside a &6frame&r. The smallest is 5 x 5 blocks with four pillars, 28 blocks in total."
+		"Every kind works: dark, light, brass and lamp, mixed as you like."
+		""
+		"&6Needed first:&r “Parts for tier 3” (Low Voltage)."
+		"&aNext:&r “Acid plant”, “How a plant grows” (Large Plants)."
+	]
+	"quest.0EB034E2A5B870BD.title": "Frame blocks"
+	"quest.0FA21C96449BBEC5.quest_desc": [
+		"There is a chisel in the emergency chest. You make a wooden pickaxe yourself."
+		"Mine the cobblestone &bbetween the water and the lava&r. It grows back at once, as often as you like."
+		""
+		"&aNext:&r “Knock the ore out”."
+	]
+	"quest.0FA21C96449BBEC5.title": "Cobblestone"
+	"quest.0FE77A12AE184AF1.quest_desc": [
+		"Each press is a mould that never breaks. Your &bassembly table&r makes them from an iron block, a sky stone and four of the matching material:"
+		"Logic: redstone. Calculation: certus quartz. Engineering: gold. Silicon: silicon."
+		""
+		"&6Needed first:&r “Assembly table” (Low Voltage), “Silicon” (Low Voltage)."
+		"&aNext:&r “Inscriber”."
+	]
+	"quest.0FE77A12AE184AF1.title": "The four presses"
+	"quest.100D39FD2FE57425.quest_desc": [
+		"Certus quartz is the base material of AE2. Set your drill rig, scrapyard or brine basin to &bcertus quartz&r, from &6tier 2&r on."
+		"If you get a chunk, it still has to go through the crusher."
+		""
+		"&6Tip:&r Put up a second resource machine now. You will need about 100 to begin with."
+		""
+		"&aNext:&r “Charger”, “The four presses”, “Diamonds”."
+	]
+	"quest.100D39FD2FE57425.title": "Certus quartz"
+	"quest.1042D8EDEC709A65.quest_desc": [
+		"From stage 2 on, an &boffshoot&r grows on the handle. Pick it in the menu and decide what it becomes:"
+		"&6Nibbling Offshoot:&r mines what is in front of it. &6Placing Offshoot:&r places blocks. &6Tapping Offshoot:&r clicks with any item."
+		"They need neither power nor food."
+		""
+		"&aNext:&r “Cobblestone on its own”, “A third finger”."
+	]
+	"quest.1042D8EDEC709A65.title": "Offspring"
+	"quest.107DCC16B52A8CBF.quest_desc": [
+		"The &bglass cable&r connects everything in your network, the &benergy acceptor&r feeds it with power. Put it on your yellow cable, with the glass cable next to it."
+		"ME cables and your own three cables do not get in each other's way."
+		""
+		"&aNext:&r “Drive and storage cell”."
+	]
+	"quest.107DCC16B52A8CBF.title": "Cable and power"
+	"quest.109678B0CC3A143D.quest_desc": [
+		"Connect an acid bath to the engine with a blue cable. What would be left over becomes power."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe engine runs on gas from a machine&r."
+		"&6Needed first:&r “Acid bath” (Medium Voltage)."
+	]
+	"quest.109678B0CC3A143D.title": "Gas from the factory"
+	"quest.10C95BFFB485D7F1.quest_desc": [
+		"A star takes a chip as well. Four million FE per tick from a single block."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bA star core runs with a world chip&r."
+	]
+	"quest.10C95BFFB485D7F1.title": "The brightest star"
+	"quest.111306A8CC22BC7B.quest_desc": [
+		"Put an &bME interface&r next to a machine. Everything it finishes moves into your storage on its own."
+		"It works the other way too: when you upgrade a machine or place a frame with an interface next to it, the menu also counts what is in your storage and takes it from there."
+		""
+		"&6The best layout:&r Ingots straight into storage"
+		"{image:stahlhimmelpack:textures/aufbau/me_schnittstelle.png width:320 height:136 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/me_schnittstelle_en.png width:320 height:138 align:center}"
+		""
+		"&aNext:&r “Straight home” (The Living Tool)."
+	]
+	"quest.111306A8CC22BC7B.title": "Machines deliver to storage"
+	"quest.112EEE1A45DB5715.quest_desc": [
+		"Without a controller only &beight devices&r work. After that the game says \"Device Missing Channel\"."
+		"A controller gives each of its six sides 32 channels. A normal cable carries eight of them, a &bdense cable&r all 32."
+		""
+		"&6Tip:&r Smart cables light up by used channels, so you can see right away where it gets tight."
+		""
+		"&6The best layout:&r The network with a controller"
+		"{image:stahlhimmelpack:textures/aufbau/me_controller.png width:320 height:147 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/me_controller_en.png width:320 height:141 align:center}"
+		""
+		"&aNext:&r “Writing recipes down”."
+	]
+	"quest.112EEE1A45DB5715.title": "Controller and channels"
+	"quest.120FA39BE00E4EE7.quest_desc": [
+		"The more furnaces work around it, the more power it makes. It gives back more than the industrial furnaces use. Without work for the furnaces it stops."
+		""
+		"&aNext:&r “Hot as an arc”."
+	]
+	"quest.120FA39BE00E4EE7.title": "Heat recovery"
+	"quest.124AD1FDEC3D1E25.quest_desc": [
+		"At the crafting table, the hammer turns &btwo ingots into one plate&r. It never wears out."
+		"Later the rolling mill makes a whole plate from every ingot."
+		""
+		"&aNext:&r “Casing, motor, circuit”."
+	]
+	"quest.124AD1FDEC3D1E25.title": "Hammer and plates"
+	"quest.1301FFCF67CB98F5.quest_desc": [
+		"&7Short, 3 steps:&r crush, acid bath, furnace. 1 becomes 1."
+		"&6Best way, 6 steps:&r crush, wash, magnet, acid bath, electrolyzer, furnace. 1 becomes 4."
+		"The acid bath takes &bsulfuric acid&r."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe best way is running, 6 steps&r."
+		"&6Needed first:&r “Nickel” (Medium Voltage)."
+	]
+	"quest.1301FFCF67CB98F5.title": "Nickel"
+	"quest.135E8E8E46D886ED.quest_desc": [
+		"Four rings. At 9 x 9 blocks the cable would otherwise become the bottleneck."
+		""
+		"&6Needed first:&r “Stainless steel” (Medium Voltage)."
+	]
+	"quest.135E8E8E46D886ED.title": "Thick lines"
+	"quest.1386C11878190E8D.quest_desc": [
+		"A &bpattern provider&r on the lower edge sends the ingredients in, and if it stands on a &6brass block&r it takes the finished goods back too."
+		"That is how you order 1,000 processors and go to sleep."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bAE2 places orders with a plant&r."
+		"&6Needed first:&r “Processor factory” (High Voltage)."
+	]
+	"quest.1386C11878190E8D.title": "Order instead of build"
+	"quest.15A306A7AC1F9F8D.quest_desc": [
+		"Seven steps on the best way, four on the short one. The arc furnace finishes it."
+		""
+		"&aNext:&r “Parts for tier 5”."
+	]
+	"quest.15A306A7AC1F9F8D.title": "Titanium"
+	"quest.16997082402FB579.quest_desc": [
+		"Put quartz and coal into the industrial furnace and click &6silicon&r in its menu. Your resource machine fetches quartz from tier 2 on."
+		"Without silicon there are no better circuits and no AE2."
+		""
+		"&aNext:&r “Parts for tier 3”, “The four presses” (Digital Storage)."
+	]
+	"quest.16997082402FB579.title": "Silicon"
+	"quest.16E715DA92752793.quest_desc": [
+		"Good for things you have very many of. AE2 can read the controller directly."
+	]
+	"quest.16E715DA92752793.title": "Drawers"
+	"quest.186ADF4F9369D7E5.quest_desc": [
+		"Throw &bcharged certus quartz, redstone and nether quartz&r into a block of water, one of each. After a moment two fluix crystals lie there."
+		""
+		"&6Tip:&r You can throw in whole stacks. A hole with one block of water keeps everything from floating away."
+		""
+		"&6The best layout:&r Charger and water hole"
+		"{image:stahlhimmelpack:textures/aufbau/fluix.png width:320 height:102 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/fluix_en.png width:320 height:102 align:center}"
+		""
+		"&aNext:&r “Inscriber”."
+	]
+	"quest.186ADF4F9369D7E5.title": "Fluix crystals"
+	"quest.1917784B3FD5C7D7.quest_desc": [
+		"It rinses crushed ore: &bone&r becomes &btwo&r. Put the well next to it and it always has water."
+		""
+		"&6The best layout:&r Crusher and washing drum"
+		"{image:stahlhimmelpack:textures/aufbau/wasche.png width:320 height:122 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/wasche_en.png width:320 height:127 align:center}"
+		""
+		"&aNext:&r “Bronze”."
+	]
+	"quest.1917784B3FD5C7D7.title": "Washing drum"
+	"quest.191BF6E0B123E6FD.quest_desc": [
+		"It makes circuits, motors and casings with &bless material&r than the crafting table. Everything from tier 3 on is made only here."
+		""
+		"&6Tip:&r Click the progress bar in the menu and JEI shows all its recipes."
+		""
+		"&6The best layout:&r The crafting corner"
+		"{image:stahlhimmelpack:textures/aufbau/montage.png width:320 height:129 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/montage_en.png width:320 height:128 align:center}"
+		""
+		"&aNext:&r “Parts for tier 3”, “The four presses” (Digital Storage), “Assembly hall” (High Voltage)."
+	]
+	"quest.191BF6E0B123E6FD.title": "Assembly table"
+	"quest.192E1AED847C9113.quest_desc": [
+		"The &bimport bus&r pulls everything from a block into storage. The &bexport bus&r puts in whatever you set in its menu."
+		"One export bus with coal on the steam turbine, and your power never runs out again."
+	]
+	"quest.192E1AED847C9113.title": "Fetch and bring"
+	"quest.1969184D0DAB12FF.quest_desc": [
+		"From tier 3 on, the assembly table makes flux dust from redstone, obsidian and a circuit."
+		"One plug on the generator, one point on each machine. Flux carries &bevery power tier&r."
+		""
+		"&aNext:&r “Power in storage” (The Big Network), “Big storage” (Three Power Paths)."
+	]
+	"quest.1969184D0DAB12FF.title": "Power without cables"
+	"quest.19A38204DC677A71.quest_desc": [
+		"Eight ores at once, 32 and 128 with a larger frame. Your old crusher is one of its ingredients."
+		"Connect it with a washing plant and a separation hall and you have your first big line."
+		""
+		"&aNext:&r “Washing plant”, “Separation hall”, “A whole line” (Large Plants)."
+	]
+	"quest.19A38204DC677A71.title": "Grand crusher"
+	"quest.1A03497FCE586D85.quest_desc": [
+		"One ingot, one plate. The hammer can go into the chest."
+		"From tier 3 on, plates are only made here. Steel is too hard for the hammer."
+		""
+		"&aNext:&r “Wire drawer”."
+	]
+	"quest.1A03497FCE586D85.title": "Rolling mill"
+	"quest.1BD37F319507D689.quest_desc": [
+		"A fluid cell in the drive stores &bacids, brine, chlorine and gas&r next to your items. Blue cables on an ME interface fill and empty it."
+		"Patterns can contain fluids as well. That lets you order circuits together with their hydrochloric acid."
+		""
+		"&6Needed first:&r “Sulfuric acid” (Medium Voltage)."
+	]
+	"quest.1BD37F319507D689.title": "Acids in storage"
+	"quest.1CD6D3FAE6BFF2A1.quest_desc": [
+		"With &bApplied Flux&r, power also lives in the drive. The flux accessor gives it to the machine next to it or takes it from a generator."
+		"Wherever an ME cable runs anyway, you can skip the yellow one."
+		""
+		"&6Needed first:&r “Power without cables” (Medium Voltage)."
+	]
+	"quest.1CD6D3FAE6BFF2A1.title": "Power in storage"
+	"quest.1D729F77C05EBFC7.quest_desc": [
+		"Four tier 5 motors with titanium gears. Steel and copper go in by the block. You need 64 of them in total."
+		""
+		"&aNext:&r “Ember core”, “Conductor core”, “Power core”, “Acid core”."
+	]
+	"quest.1D729F77C05EBFC7.title": "Great drive"
+	"quest.1D7D616533EF26E9.quest_desc": [
+		"On tier 2 it has nothing to do yet. But nickel and titanium barely get anywhere without it, so put it in early."
+		""
+		"&aNext:&r “Separation hall” (Medium Voltage)."
+	]
+	"quest.1D7D616533EF26E9.title": "Magnetic separator"
+	"quest.1F03D18CADAF312B.quest_desc": [
+		"36 patterns instead of 9 in one block. Add cards and it hands things out faster."
+		""
+		"&6Tip:&r Click an old provider with the upgrade item and its patterns stay inside."
+		""
+		"&aNext:&r “Assembler matrix”, “Cells with millions”."
+	]
+	"quest.1F03D18CADAF312B.title": "Larger providers"
+	"quest.1F2C612A74FD5F9D.quest_desc": [
+		"Two tunnels, linked with the &bmemory card&r, send something through a single ME cable to the other end. Click one with a bucket, a cable or redstone to change what it carries."
+	]
+	"quest.1F2C612A74FD5F9D.title": "Tunnels for everything"
+	"quest.2166BB34FBD939CD.quest_desc": [
+		"Plus 64 blocks each of tungsten and hardmetal, 64 tungsten wires and 16 diamond blocks."
+		""
+		"&aNext:&r “It is running”."
+	]
+	"quest.2166BB34FBD939CD.title": "Tungsten core"
+	"quest.219F409BFA1E021F.quest_desc": [
+		"A &bstorage bus&r on a chest or drawer controller makes its contents part of your storage without moving anything."
+		""
+		"&6Tip:&r Give it a higher priority than the drive. Then cobblestone and ore go to the drawers first."
+	]
+	"quest.219F409BFA1E021F.title": "Chests belong to it"
+	"quest.21D50D6C9A21FDCD.quest_desc": [
+		"You can upgrade them without emptying them."
+		""
+		"&aNext:&r “Drawers”."
+	]
+	"quest.21D50D6C9A21FDCD.title": "Better chests"
+	"quest.2201C3FE459883D3.quest_desc": [
+		"Good food keeps you full longer than bread."
+	]
+	"quest.2201C3FE459883D3.title": "Cooking"
+	"quest.22156365B23EE2F3.quest_desc": [
+		"Three steps: the acid plant turns &bsalt and water&r into brine. The electrolyzer splits it into &bchlorine and gas&r. The acid plant combines both into hydrochloric acid."
+		"You need it for tier 4 circuits and later for tungsten."
+		""
+		"&aNext:&r “Parts for tier 4”, “Tungsten” (High Voltage), “Aqua regia” (High Voltage)."
+	]
+	"quest.22156365B23EE2F3.title": "Hydrochloric acid"
+	"quest.247896B4CA6FCA99.quest_desc": [
+		"Conveyor belts, smoking chimneys, hall windows, gratings, hazard stripes and steel girders. All of it just for looks and cheap in large amounts."
+		""
+		"&6Tip:&r Stacked chimneys only smoke at the top."
+	]
+	"quest.247896B4CA6FCA99.title": "A factory with style"
+	"quest.250735434DDA6125.quest_desc": [
+		"Plus 64 blocks each of steel, stainless steel, magma and coal. The industrial furnace melts magma from cobblestone and redstone once you pick it in the menu."
+		""
+		"&aNext:&r “It is running”."
+	]
+	"quest.250735434DDA6125.title": "Ember core"
+	"quest.26AD2115CF19BB03.quest_desc": [
+		"This time it wants &616 steel&r. Good abilities for this stage:"
+		"&6Way Home&r sends everything you mine straight to a chest or your ME network. &6Great Leap&r throws you forward and removes fall damage."
+		"&7Ore Sight shows ore veins, and the island has none.&r"
+		""
+		"&6Needed first:&r “Steel” (Low Voltage)."
+		"&aNext:&r “Straight home”, “Bigmouth”."
+	]
+	"quest.26AD2115CF19BB03.title": "Glutton"
+	"quest.28FBA0302D40EF3F.quest_desc": [
+		"Insert the drill head, add cobblestone, click up to four ores. It drills them in turn. The head does not wear out, and a better one also fetches everything the old one could."
+		""
+		"&aNext:&r “Bronze drill head”, “Several at once”."
+	]
+	"quest.28FBA0302D40EF3F.title": "Drill rig"
+	"quest.292454104B06D815.quest_desc": [
+		"Plus 16 buckets of aqua regia, 64 plastic, 64 sulfur and 64 blocks each of chromium and nickel. Run a blue cable to the assembly hall."
+		""
+		"&aNext:&r “It is running”."
+	]
+	"quest.292454104B06D815.title": "Acid core"
+	"quest.2B6CB42B34509BB7.quest_desc": [
+		"&7Short, 2 steps:&r crush, furnace. 1 becomes 1."
+		"&6Best way, 4 steps:&r crush, wash, centrifuge, furnace. 1 becomes 3."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe best way is running, 4 steps&r."
+		"&6Needed first:&r “Gold” (Low Voltage)."
+	]
+	"quest.2B6CB42B34509BB7.title": "Gold"
+	"quest.2C73DF925E39F809.quest_desc": [
+		"Tungsten, nickel and lots of coal go into the arc furnace. The best drill head is made of it."
+		""
+		"&aNext:&r “Parts for tier 5”."
+	]
+	"quest.2C73DF925E39F809.title": "Hardmetal"
+	"quest.2C805C9980CBECBD.quest_desc": [
+		"All three cables may connect to &bany block of the lower edge&r. Ingredients go in anywhere, finished goods come out at the &6brass blocks&r."
+		"One shared item cable is enough for all ingredients."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bA plant is supplied automatically&r."
+		"&6Needed first:&r “Acid plant” (Medium Voltage)."
+		"&aNext:&r “Thick lines”."
+	]
+	"quest.2C805C9980CBECBD.title": "Cables on a plant"
+	"quest.2D83EF5BBBF993B1.quest_desc": [
+		"&7Short, 2 steps:&r crush, furnace. 1 becomes 1."
+		"&6Best way, 4 steps:&r crush, wash, centrifuge, furnace. 1 becomes 3."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe best way is running, 4 steps&r."
+	]
+	"quest.2D83EF5BBBF993B1.title": "Iron, copper and tin"
+	"quest.2EA8B4C8F292A42B.quest_desc": [
+		"It builds circuits straight from boards and ingots. Wires and the smaller circuits before them are no longer needed."
+		""
+		"&aNext:&r “Mainframe” (Extreme Voltage)."
+	]
+	"quest.2EA8B4C8F292A42B.title": "Circuit factory"
+	"quest.2EA929CCBD2E5B81.quest_desc": [
+		"40,000 FE per tick from a single generator. You will still want several."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bA generator runs on tier 5&r."
+		"&6Needed first:&r “Parts for tier 5” (High Voltage)."
+		"&aNext:&r “Iridium”, “The big plan”, “Quantum processor” (The Big Network)."
+	]
+	"quest.2EA929CCBD2E5B81.title": "Tier 5 power"
+	"quest.2F102E1C3DEAB4BF.quest_desc": [
+		"Every metal has a &7short way&r and a &6best way&r. The short one is enough to get started. The best one needs more machines and gives much more."
+		"You can switch at any time, the first machines stay the same."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “Crusher” (Steam)."
+		"&aNext:&r “Iron, copper and tin”, “Gold”, “Nickel”, “Chromium”."
+	]
+	"quest.2F102E1C3DEAB4BF.title": "How chains work"
+	"quest.2F3E8E42218066C9.quest_desc": [
+		"A small star in its own case. It makes &6one million FE per tick&r and needs nothing for it, no water and no fuel."
+		"The assembly hall builds it from 32 world shards."
+		""
+		"&aNext:&r “The brightest star”."
+	]
+	"quest.2F3E8E42218066C9.title": "Star core"
+	"quest.2F5E1BDAE3230143.quest_desc": [
+		"&eYellow is power&r, &6orange is items&r, &9blue is fluids&r. All three fit into one block together, and each only connects to its own colour."
+		"Sneak and right-click hides a cable inside a wall."
+		""
+		"&aNext:&r “Crusher”, “Where does your power come from?” (Three Power Paths)."
+	]
+	"quest.2F5E1BDAE3230143.title": "Power cables"
+	"quest.304ED4C40E98ABE1.quest_desc": [
+		"Connect crusher, washing drum and centrifuge with &6item cables&r."
+		"A cable takes items out at the &bright and bottom&r of a machine and puts them in everywhere else. The &6cable wrench&r changes that and sets filters."
+		"How to do it: put all machines in one row with their front facing you, and one cable into each gap. The ore then travels from left to right without any settings."
+		"&bOne row is enough for four ores.&r Click up to four in the menu of your resource machine and it fetches them in turn. Finished goods like redstone simply pass through."
+		""
+		"&6The best layout:&r The first chain, all on its own"
+		"{image:stahlhimmelpack:textures/aufbau/kette.png width:320 height:102 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/kette_en.png width:320 height:163 align:center}"
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bOre runs through three machines on its own&r."
+	]
+	"quest.304ED4C40E98ABE1.title": "The first chain"
+	"quest.30FEC6BB81A098C9.quest_desc": [
+		"The World Machine wants 20 billion FE. A large storage starts collecting early."
+		""
+		"&6Needed first:&r “Power without cables” (Medium Voltage)."
+	]
+	"quest.30FEC6BB81A098C9.title": "Big storage"
+	"quest.3191C0F5092FDFA7.quest_desc": [
+		"Place the egg &bright next to something hot&r: a burning campfire, lava or a furnace that is running. After 90 seconds your tool hatches."
+		"If it does not wobble, it is too cold."
+		""
+		"&aNext:&r “The food pouch”."
+	]
+	"quest.3191C0F5092FDFA7.title": "It looked at me"
+	"quest.31B31D822B4ACDFB.quest_desc": [
+		"The hardest one. Iridium as blocks, plates and wires, 64 each, plus 16 emerald blocks and 16 netherite."
+		""
+		"&aNext:&r “It is running”."
+	]
+	"quest.31B31D822B4ACDFB.title": "Iridium core"
+	"quest.31C526B569492A67.quest_desc": [
+		"Your World Machine makes any material. From now on you do not build because you have to, but because you can."
+		"Its menu has a new entry right at the front: the &dworld shard&r. It costs &c100 million FE&r and goes into everything that follows here."
+		""
+		"&6Tip:&r The World Machine stores two billion FE. Always keep it connected."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “It is running” (Extreme Voltage)."
+		"&aNext:&r “World shards”."
+	]
+	"quest.31C526B569492A67.title": "What now?"
+	"quest.334A3D7D5A30FCA1.quest_desc": [
+		"&7Short, 3 steps:&r crush, acid bath, furnace. 1 becomes 1."
+		"&6Best way, 5 steps:&r crush, wash, centrifuge, acid bath, furnace. 1 becomes 4."
+		"The acid bath takes &bsulfuric acid&r."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe best way is running, 5 steps&r."
+		"&6Needed first:&r “Chromium” (Medium Voltage)."
+	]
+	"quest.334A3D7D5A30FCA1.title": "Chromium"
+	"quest.33C4C896675E0513.quest_desc": [
+		"The short way: crush, acid bath, furnace. The best way: crush, wash, &bmagnetic separator&r, acid bath, electrolyzer, furnace. It gives four times as much."
+		"The chapter &eOre by Ore&r lists every chain step by step."
+		""
+		"&aNext:&r “Stainless steel”."
+	]
+	"quest.33C4C896675E0513.title": "Nickel"
+	"quest.343E5157260419B3.quest_desc": [
+		"Unlocks gold, quartz, lapis, certus quartz, glowstone, diamond, sulfur and salt."
+		""
+		"&6Needed first:&r “Bronze” (Steam)."
+		"&aNext:&r “Steel drill head”."
+	]
+	"quest.343E5157260419B3.title": "Bronze drill head"
+	"quest.347D2D5C1E1A9C03.quest_desc": [
+		"Steel for the casing, gold for the wires, silicon for the circuits. The assembly table builds it all."
+		""
+		"&6Tip:&r Tier 3 is as fast as tier 2, but it can handle new ores and needs four times the power. So only upgrade what you need for them."
+		"Next up is the chapter &eMedium Voltage&r. You can start &bDigital Storage&r alongside it right now, it saves you a lot of walking from here on."
+		""
+		"&aNext:&r “Tier 3 power” (Medium Voltage), “Frame blocks” (Medium Voltage)."
+	]
+	"quest.347D2D5C1E1A9C03.title": "Parts for tier 3"
+	"quest.34C8FAC9D0A6B8A9.quest_desc": [
+		"Saplings, wheat, pumpkins, kelp: whatever goes into a composter goes in here."
+		""
+		"&aNext:&r “Gas from the factory”."
+	]
+	"quest.34C8FAC9D0A6B8A9.title": "Gas engine"
+	"quest.34F670499ADF9A6F.quest_desc": [
+		"Time to give the chisel a rest. Choose one of three paths:"
+		"&bDrill rig:&r drills exactly the ore you want out of cobblestone."
+		"&6Scrapyard:&r needs no ingredients at all, but is slower."
+		"&9Brine basin:&r needs gravel and water and skips the first steps."
+		"You can read more in the chapter &eThree Resource Paths&r."
+		""
+		"&6The best layout:&r Three sources, one is enough"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff.png width:320 height:108 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff_en.png width:320 height:160 align:center}"
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bA drill rig, scrapyard or brine basin is running&r."
+	]
+	"quest.34F670499ADF9A6F.title": "Resources on their own"
+	"quest.36AB49D1C1675E25.quest_desc": [
+		"It splits salts with power. Water becomes gas, brine becomes chlorine and gas."
+		""
+		"&aNext:&r “Nickel”, “Plastic”, “Hydrochloric acid”."
+	]
+	"quest.36AB49D1C1675E25.title": "Electrolyzer"
+	"quest.3718804ACCF53C0D.quest_desc": [
+		"&6Click an item&r in a task and JEI shows its recipe. Over any item in your inventory, press &bR&r for the recipe and &bU&r for what it is used in."
+		"Below every quest you see &awhat comes next&r. &eSquares&r are the main path, hexagons a big goal. Small round ones are optional."
+		"Look at a machine: the top of your screen then says &bwhether it runs and what it is missing&r."
+		"All chapters are on the left. Two of them are about the digital storage &bAE2&r, one about your &dliving pickaxe&r."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&aNext:&r “Cobblestone”."
+	]
+	"quest.3718804ACCF53C0D.title": "How this book helps you"
+	"quest.3743AEB2D5AB8F57.quest_desc": [
+		"Put the &bcrafting terminal&r on a cable and open it. Search at the top, your storage in the middle, and below it a crafting grid that takes straight from it."
+		"Now move everything from your chests in."
+		""
+		"&6Tip:&r The &b+&r in JEI places any recipe in that grid for you."
+		""
+		"&6The best layout:&r Your first storage"
+		"{image:stahlhimmelpack:textures/aufbau/me_netz.png width:320 height:122 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/me_netz_en.png width:320 height:128 align:center}"
+		""
+		"&aNext:&r “Machines deliver to storage”, “Controller and channels”."
+	]
+	"quest.3743AEB2D5AB8F57.title": "Your storage is alive"
+	"quest.382F9B20A12293C9.quest_desc": [
+		"Plus 64 titanium blocks, gears and wires each, and 64 blocks of stainless steel."
+		""
+		"&aNext:&r “It is running”."
+	]
+	"quest.382F9B20A12293C9.title": "Titanium core"
+	"quest.387AD85A7500C2EF.quest_desc": [
+		"This cell contains endless cobblestone. Put an export bus on your &bdrill rigs&r and the stone generator can retire."
+	]
+	"quest.387AD85A7500C2EF.title": "Cobblestone forever"
+	"quest.387B0C4A1F0B21CB.quest_desc": [
+		"Plates in bulk, from ingots or straight from dust. That saves you the furnace."
+		""
+		"&aNext:&r “Wire works”."
+	]
+	"quest.387B0C4A1F0B21CB.title": "Plate works"
+	"quest.38B03FFC94829FC3.quest_desc": [
+		"Put iron and two coal into the industrial furnace and click &6steel&r in its menu. It has to be &6tier 2&r for this, so upgrade it first."
+		""
+		"&6Tip:&r You will need steel until the very end. A furnace just for steel pays off right away."
+		""
+		"&6The best layout:&r A furnace just for steel"
+		"{image:stahlhimmelpack:textures/aufbau/stahl.png width:320 height:117 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/stahl_en.png width:320 height:118 align:center}"
+		""
+		"&aNext:&r “Silicon”, “Parts for tier 3”, “What is this for?” (Digital Storage)."
+	]
+	"quest.38B03FFC94829FC3.title": "Steel"
+	"quest.394DD6DB1AAB49A7.quest_desc": [
+		"No more inscribing. Gold, certus quartz or diamond plus silicon and redstone go in, the finished processor comes out."
+		"It also makes fluix crystals and the processors of Extended AE and MEGA Cells."
+		""
+		"&6Needed first:&r “It crafts by itself” (Digital Storage)."
+		"&aNext:&r “Cells with millions” (The Big Network), “Order instead of build” (Large Plants)."
+	]
+	"quest.394DD6DB1AAB49A7.title": "Processor factory"
+	"quest.396FFE94F450AFB9.quest_desc": [
+		"Every large plant stands in the middle of its frame. &b5 x 5&r does 8 at once, &b7 x 7&r does 32, &b9 x 9&r does 128. Power use grows with it."
+		"Leave space all around. The pillars get 3, 5 and 7 blocks high."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “Frame blocks” (Medium Voltage)."
+		"&aNext:&r “Cables on a plant”, “Order instead of build”."
+	]
+	"quest.396FFE94F450AFB9.title": "How a plant grows"
+	"quest.3A28E0FD0B014BE1.quest_desc": [
+		"When 256k is no longer enough, &bMEGA Cells&r carries on, up to 256 million. Its accumulation processor comes from the &6processor factory&r."
+		"You will need this space for the cores of the World Machine."
+		""
+		"&6Needed first:&r “Processor factory” (High Voltage)."
+		"&aNext:&r “Quantum processor”."
+	]
+	"quest.3A28E0FD0B014BE1.title": "Cells with millions"
+	"quest.3ACC42B969A312B5.quest_desc": [
+		"It presses a pattern onto metal or silicon. The yellow cable powers it."
+		"The sticky piston needs slime. Mix it from &bclay, kelp and bone meal&r, the scrapyard finds all of them."
+		""
+		"&6Tip:&r Build five. Four of them keep one press each, the fifth joins the parts. You never have to swap."
+		""
+		"&6The best layout:&r Five inscribers"
+		"{image:stahlhimmelpack:textures/aufbau/gravierer.png width:320 height:133 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/gravierer_en.png width:320 height:115 align:center}"
+		""
+		"&aNext:&r “Your first processors”."
+	]
+	"quest.3ACC42B969A312B5.title": "Inscriber"
+	"quest.3B47B090C30CE9E7.quest_desc": [
+		"The stone generator feeds the drill rig. The crusher also turns it into gravel for the brine basin."
+	]
+	"quest.3B47B090C30CE9E7.title": "Endless cobblestone"
+	"quest.3CD672D8DD8B65E7.quest_desc": [
+		"Sulfur and water go into the acid plant. Your resource machine fetches sulfur, tier 2 is enough."
+		"You can scoop it from a tank with an empty bucket, normally it flows through &9blue cables&r."
+		""
+		"&aNext:&r “Acid bath”, “Acids in storage” (The Big Network)."
+	]
+	"quest.3CD672D8DD8B65E7.title": "Sulfuric acid"
+	"quest.3D83657713B2D4CD.quest_desc": [
+		"The third level of a talent takes a lot of practice and a tool of stage 4 or higher. For stone it is 8,000 blocks, with large areas that goes faster than it sounds."
+	]
+	"quest.3D83657713B2D4CD.title": "Master of its trade"
+	"quest.3EDCB552508A6ECB.quest_desc": [
+		"Put a chest with surplus next to it and connect it with an item cable. Cobblestone is all it takes."
+		""
+		"&aNext:&r “Plants from scrap”."
+	]
+	"quest.3EDCB552508A6ECB.title": "Scrapyard"
+	"quest.3EFC059FFAB6CBB9.quest_desc": [
+		"Place it with its back to a chest and its face to the spot where &bwater and lava&r meet. It mines and puts everything into the chest."
+		"In front of a field it harvests ripe plants and replants them."
+	]
+	"quest.3EFC059FFAB6CBB9.title": "Cobblestone on its own"
+	"quest.3F9433BC123A73BF.quest_desc": [
+		"The &6crusher&r turns cobblestone into gravel, and &bfour gravel&r melt into a quarter bucket of lava in the &6industrial furnace&r. A full bucket takes 16 cobblestone."
+		"Click the furnace with an empty bucket once there is enough inside. A &9blue cable&r on the right of the furnace also collects the lava on its own."
+		""
+		"&6Tip:&r Keep one bucket in reserve. It refills your stone generator in case its lava ever turns to obsidian."
+	]
+	"quest.3F9433BC123A73BF.title": "Lava from cobblestone"
+	"quest.3FB404F3FADC2B2D.quest_desc": [
+		"Eleven plants, eleven frames, eleven chips. It does not get more factory than this. Take a picture, you have earned it."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bEvery large plant runs on tier 5 with 9 x 9 and a chip&r."
+	]
+	"quest.3FB404F3FADC2B2D.title": "Everything at full throttle"
+	"quest.3FF8809FCBEF257D.quest_desc": [
+		"&7Short, 4 steps:&r crush, acid bath, electrolyzer, arc furnace. 1 becomes 1."
+		"&6Best way, 8 steps:&r crush, wash, centrifuge, magnet, acid bath, centrifuge, electrolyzer, arc furnace. 1 becomes 6."
+		"The acid bath takes &baqua regia&r."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe best way is running, 8 steps&r."
+		"&6Needed first:&r “Iridium” (Extreme Voltage)."
+	]
+	"quest.3FF8809FCBEF257D.title": "Iridium"
+	"quest.4098B56B5269E8C9.quest_desc": [
+		"An arc furnace in a large frame fully heats a tier 5 heat recovery unit."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bA heat recovery unit stands next to an arc furnace&r."
+		"&6Needed first:&r “Arc furnace” (High Voltage)."
+	]
+	"quest.4098B56B5269E8C9.title": "Hot as an arc"
+	"quest.41A2E06B78FE4D3B.quest_desc": [
+		"Centrifuge and magnetic separator under one roof. It knows on its own what your ore needs. Tin and nickel may arrive through the same cable."
+		""
+		"&6Needed first:&r “Centrifuge” (Low Voltage), “Magnetic separator” (Low Voltage)."
+	]
+	"quest.41A2E06B78FE4D3B.title": "Separation hall"
+	"quest.42736AE8F033AB21.quest_desc": [
+		"Eight tier 5 circuits and sixteen of tier 4. Without a &bcircuit factory&r this takes forever, with one it runs on the side. You need 64 of them in total."
+		""
+		"&6Needed first:&r “Circuit factory” (High Voltage)."
+		"&aNext:&r “Ember core”, “Conductor core”, “Power core”, “Acid core”."
+	]
+	"quest.42736AE8F033AB21.title": "Mainframe"
+	"quest.43A0288C39003FC5.quest_desc": [
+		"Each resource machine fetches up to four things in turn. If you need a lot of one, give it a machine of its own."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThree resource machines run side by side&r."
+		"&6Needed first:&r “Tier 2 power” (Low Voltage)."
+	]
+	"quest.43A0288C39003FC5.title": "Several at once"
+	"quest.43E5B939CAA8941F.quest_desc": [
+		"With a well next to it and gravel from the crusher it runs on its own. Iron, copper and tin are already washed when they come out."
+		""
+		"&6Needed first:&r “Well” (Steam)."
+	]
+	"quest.43E5B939CAA8941F.title": "Brine basin"
+	"quest.440E5D0554E7D139.quest_desc": [
+		"The third step of the chain. &bTwo&r washed ores become &bthree dust&r. Together with the washing drum, one raw ore now gives three ingots."
+		""
+		"&aNext:&r “The first chain”."
+	]
+	"quest.440E5D0554E7D139.title": "Centrifuge"
+	"quest.4566233ADA7E8247.quest_desc": [
+		"A small cube with a big room inside. Five sizes, great for noisy factories."
+	]
+	"quest.4566233ADA7E8247.title": "Room in a room"
+	"quest.4580203CF67090C9.quest_desc": [
+		"Every processor takes two steps:"
+		"&61.&r Press on top, material in the middle. Gold becomes logic, certus quartz calculation, diamond engineering, and silicon the silicon print."
+		"&62.&r Print on top, silicon print at the bottom, redstone in the middle."
+		"From tier 4 on the &6processor factory&r does both for you, up to 128 at once."
+		""
+		"&aNext:&r “Cable and power”."
+	]
+	"quest.4580203CF67090C9.title": "Your first processors"
+	"quest.459A9B742DBCFF2F.quest_desc": [
+		"As long as it is in your inventory, &byou can fly&r like in creative mode. Double jump and off you go."
+		"The assembly table makes it from tier 3 motors and circuits and eight stainless plates."
+	]
+	"quest.459A9B742DBCFF2F.title": "Flight belt"
+	"quest.466001B8C6737C55.quest_desc": [
+		"The assembly table, but big and with nine slots. It does everything the table does, just far more at once."
+		""
+		"&cImportant:&r The large parts and cores of the World Machine &bonly fit in here&r. Build it before you reach tier 5."
+		""
+		"&6Tip:&r Put a pattern provider on a brass block and you can order motors and casings straight from your storage."
+		""
+		"&6Needed first:&r “Assembly table” (Low Voltage)."
+		"&aNext:&r “The big plan” (Extreme Voltage)."
+	]
+	"quest.466001B8C6737C55.title": "Assembly hall"
+	"quest.46735E5B97E442F3.quest_desc": [
+		"Right-click the end of a cable to open its settings. While you hold the wrench, hidden cables glow through the wall."
+		"Sneak and right-click removes the cable."
+		""
+		"&aNext:&r “The first chain”."
+	]
+	"quest.46735E5B97E442F3.title": "Cable wrench"
+	"quest.470B1068DAD8DBF5.quest_desc": [
+		"Crouch next to saplings and they grow much faster."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe turbine runs on wood or charcoal&r."
+	]
+	"quest.470B1068DAD8DBF5.title": "Turbine with a tree farm"
+	"quest.47326ECCBA28D483.quest_desc": [
+		"Fits on your back and grows with you."
+	]
+	"quest.47326ECCBA28D483.title": "Backpack"
+	"quest.479F8E9DDA9345F9.quest_desc": [
+		"Place a &bpattern provider&r directly against the assembly table. Write the pattern as &bprocessing&r, JEI fills it in."
+		"The provider puts the ingredients in, and the machine hands the result back to it. You need no other cable."
+		""
+		"&6Tip:&r Turn on &bblocking mode&r in the provider if several recipes share one machine. That way ingredients never mix."
+		""
+		"&6The best layout:&r Ordering from the assembly table"
+		"{image:stahlhimmelpack:textures/aufbau/muster_maschine.png width:320 height:129 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/muster_maschine_en.png width:320 height:118 align:center}"
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe assembly table builds on order&r."
+		"&aNext:&r “Always enough in stock”."
+	]
+	"quest.479F8E9DDA9345F9.title": "Order from your machines"
+	"quest.48C8871D8959A9EB.quest_desc": [
+		"The rarest metal. Eight steps, aqua regia and a tier 5 arc furnace."
+		""
+		"&6Needed first:&r “Aqua regia” (High Voltage)."
+		"&aNext:&r “Armor segment”, “The World Machine”."
+	]
+	"quest.48C8871D8959A9EB.title": "Iridium"
+	"quest.4D35E8251E5E760B.quest_desc": [
+		"Nothing here is required, but every piece saves you walking. A good order:"
+		"&6First&r the portable terminal and the large providers."
+		"&6With tier 3&r fluids and power in the network."
+		"&6With tier 4&r cells with millions of slots and the assembler matrix."
+		"&6With tier 5&r the quantum computer."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “It crafts by itself” (Digital Storage)."
+		"&aNext:&r “A terminal for your pocket”, “Larger providers”, “Acids in storage”."
+	]
+	"quest.4D35E8251E5E760B.title": "What suits you?"
+	"quest.4F0FB17F9186331B.quest_desc": [
+		"&7Short, 4 steps:&r crush, acid bath, electrolyzer, arc furnace. 1 becomes 1."
+		"&6Best way, 8 steps:&r crush, wash, centrifuge, magnet, acid bath, centrifuge, electrolyzer, arc furnace. 1 becomes 6."
+		"The acid bath takes &bhydrochloric acid&r."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe best way is running, 8 steps&r."
+		"&6Needed first:&r “Tungsten” (High Voltage)."
+	]
+	"quest.4F0FB17F9186331B.title": "Tungsten"
+	"quest.4F2737DB3F9F3621.quest_desc": [
+		"One ingot becomes two wires. From wires and clay it also twists power cables, eight at a time."
+		""
+		"&aNext:&r “Parts for tier 3”."
+	]
+	"quest.4F2737DB3F9F3621.title": "Wire drawer"
+	"quest.4F6B261E983899FF.quest_desc": [
+		"Three parts hydrochloric acid, one part sulfuric acid, in a tier 4 acid plant. It dissolves everything, even iridium."
+		""
+		"&6Needed first:&r “Hydrochloric acid” (Medium Voltage)."
+		"&aNext:&r “Parts for tier 5”, “Iridium” (Extreme Voltage)."
+	]
+	"quest.4F6B261E983899FF.title": "Aqua regia"
+	"quest.50623E9109F2A0FB.quest_desc": [
+		"Every machine is built from these three parts. They come in five tiers, and each tier has its own colour."
+		"You will need several of them right away. Redstone comes from the chisel."
+		""
+		"&aNext:&r “First power”."
+	]
+	"quest.50623E9109F2A0FB.title": "Casing, motor, circuit"
+	"quest.50E741B1CF4F0259.quest_desc": [
+		"Open a machine and click the &6golden bar&r. This casing, two motors and two circuits turn it into a tier 2 machine: twice as fast, and able to do more."
+		""
+		"&cImportant:&r Tier 2 needs tier 2 power. Upgrade your turbine first, then use cables with two rings. Machines on a pedestal need twice as many parts."
+		""
+		"&aNext:&r “Tier 2 power” (Low Voltage), “Cables with two rings” (Low Voltage)."
+	]
+	"quest.50E741B1CF4F0259.title": "Parts for tier 2"
+	"quest.516A4FC831844AC5.quest_desc": [
+		"You have a small island, a tree and a stone generator. That is all you need."
+		"Everything here comes from cobblestone: first copper and iron, much later titanium and iridium. Every ore runs through several machines, and every extra step gives you more."
+		"Your goal is the &6World Machine&r. It makes any material you have produced before."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&aNext:&r “How this book helps you”."
+	]
+	"quest.516A4FC831844AC5.title": "Welcome"
+	"quest.528C90754464F135.quest_desc": [
+		"This cell holds just &bone kind&r, but practically endless amounts of it. Great for cobblestone, iron and copper."
+	]
+	"quest.528C90754464F135.title": "One kind, no end"
+	"quest.531BA92981D1E0FF.quest_desc": [
+		"For your storage to craft on its own, you have to teach it recipes. Put blank patterns into the &bpattern encoding terminal&r, click the &b+&r in JEI and then the arrow."
+		"There are two kinds: &bcrafting&r for the crafting table and &bprocessing&r for machines. You switch between them at the top right."
+		""
+		"&aNext:&r “The brain”."
+	]
+	"quest.531BA92981D1E0FF.title": "Writing recipes down"
+	"quest.5329D41FDFD5D757.quest_desc": [
+		"It left- or right-clicks with whatever is in the chest behind it. With the &bchisel&r, facing a Placing Offshoot full of cobblestone, it knocks out ore crumbs for you without any power."
+	]
+	"quest.5329D41FDFD5D757.title": "A third finger"
+	"quest.53EA6C0038B752E5.quest_desc": [
+		"Click an old cable with a better one and that piece is upgraded. You get the old one back."
+		""
+		"&6Needed first:&r “Parts for tier 2” (Steam)."
+		"&aNext:&r “Assembly table”, “Rolling mill”, “Centrifuge”, “Cable wrench”."
+	]
+	"quest.53EA6C0038B752E5.title": "Cables with two rings"
+	"quest.555BFE8DDE2BA66F.quest_desc": [
+		"&bDrill rig:&r the fastest, and exactly what you want. Needs cobblestone and a drill head per tier."
+		"&6Scrapyard:&r needs only power. What comes out is already crushed. Throw surplus in and it runs twice as fast."
+		"&9Brine basin:&r needs gravel and water. It takes longer, but skips several steps of the chain at once."
+		"All three last until the end. In the menu you choose what they fetch, &bup to four things at once&r."
+		""
+		"&6The best layout:&r Three sources, one is enough"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff.png width:320 height:108 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/rohstoff_en.png width:320 height:160 align:center}"
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “Crusher” (Steam)."
+		"&aNext:&r “Drill rig”, “Endless cobblestone”, “Scrapyard”, “Brine basin”."
+	]
+	"quest.555BFE8DDE2BA66F.title": "Which path suits you?"
+	"quest.5590B6D707F876A7.quest_desc": [
+		"The &6World Machine&r consists of the machine itself and &deight cores&r. Each core tests a different part of your factory."
+		"All of them are made in the &bassembly hall at tier 5&r. Each contains the same three &6large parts&r: 16 armor segments, 8 great drives and 8 mainframes. On top come whole stacks of the material the core stands for."
+		""
+		"&6How to tackle it:&r Have the large parts made in advance, ideally with an ME requester. Then start with the core whose material you already have in storage."
+		"The &bcontrol room&r keeps count of what is still missing."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “Assembly hall” (High Voltage)."
+		"&aNext:&r “Armor segment”, “Great drive”, “Mainframe”, “The World Machine”."
+	]
+	"quest.5590B6D707F876A7.title": "The big plan"
+	"quest.55B474B56E7B3F89.quest_desc": [
+		"At the crafting table, &bfour plants&r turn into one block of wool. Saplings, seeds, flowers, wheat and sugar cane all work, even mixed. Three wool and three planks make a bed."
+		"Phantoms only come if you &cdo not sleep for three days&r. With a bed you are rid of them."
+		""
+		"&6Tip:&r Use bone meal on grass. Flowers and tall grass grow, and breaking them drops seeds."
+	]
+	"quest.55B474B56E7B3F89.title": "A bed for the night"
+	"quest.55F30B6CC902ECFD.quest_desc": [
+		"Crushed ore smelts in any furnace. &cRaw ore does not&r, later on it has to go through the crusher first."
+		"Charcoal from your trees is enough for heating."
+		""
+		"&6Tip:&r Eight copper and one coal make the egg for the &dLiving Tool&r, a pickaxe that never breaks. It has its own chapter."
+		""
+		"&aNext:&r “Hammer and plates”, “Well”."
+	]
+	"quest.55F30B6CC902ECFD.title": "The first furnace"
+	"quest.5839BA55B77CC3D3.quest_desc": [
+		"One large box replaces a whole wall of assemblers. Frame and glass on the outside, pattern, crafter and speed cores on the inside."
+		"It counts as one device, needs one channel and works on many jobs at once."
+		""
+		"&6Needed first:&r “Tier 4 power” (High Voltage)."
+	]
+	"quest.5839BA55B77CC3D3.title": "Assembler matrix"
+	"quest.58A410A689A71F85.quest_desc": [
+		"&6Steam turbine:&r burns wood, coal and anything that burns in a furnace. Needs water. Better turbines get more out of every piece."
+		"&aGas engine:&r makes gas from plants. Later it also takes the gas that the acid bath and electrolyzer give off."
+		"&cHeat recovery:&r needs nothing at all except running furnaces within two blocks."
+		"On every tier all three make the same amount. You can mix them."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “Power cables” (Steam)."
+		"&aNext:&r “Turbine with a tree farm”, “Gas engine”, “Heat recovery”, “Big storage”."
+	]
+	"quest.58A410A689A71F85.title": "Where does your power come from?"
+	"quest.59203666DF69AB01.quest_desc": [
+		"Each size holds four times as much as the one before. Old storage components are not lost, they are an ingredient of the next one."
+		""
+		"&6Tip:&r In the &bcell workbench&r you choose what a cell accepts. One big cell just for cobblestone keeps the rest tidy."
+	]
+	"quest.59203666DF69AB01.title": "More space"
+	"quest.59FE70F34D03BA31.quest_desc": [
+		"Plus 64 circuits each of tiers 4 and 5, silicon and quartz blocks. With the circuit factory this happens on the side."
+		""
+		"&aNext:&r “It is running”."
+	]
+	"quest.59FE70F34D03BA31.title": "Logic core"
+	"quest.5A85CA46AFC63059.quest_desc": [
+		"Gas and coal go into the acid plant. The gas comes from the acid bath and the electrolyzer."
+		""
+		"&aNext:&r “Parts for tier 4”."
+	]
+	"quest.5A85CA46AFC63059.title": "Plastic"
+	"quest.5AB52509FF1567BD.quest_desc": [
+		"Put in all eight cores, connect power and watch."
+		"Then choose a material in the menu that you have made in a machine before. It creates it from power, 2,000 FE each and up to 64 per tick. &6You did it!&r"
+		""
+		"&aNext:&r “What now?” (Beyond the World Machine)."
+	]
+	"quest.5AB52509FF1567BD.title": "It is running"
+	"quest.5BB92C94AD2BC217.quest_desc": [
+		"Titanium, tungsten and hardmetal in one casing. This is the last tier."
+		""
+		"&aNext:&r “Tier 5 power” (Extreme Voltage)."
+	]
+	"quest.5BB92C94AD2BC217.title": "Parts for tier 5"
+	"quest.5C320357D386E4B7.quest_desc": [
+		"It turns a chest of raw nickel into a chest of dust within minutes."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bGrand crusher, acid plant and electrolysis hall work together&r."
+		"&6Needed first:&r “Grand crusher” (Medium Voltage), “Acid plant” (Medium Voltage)."
+	]
+	"quest.5C320357D386E4B7.title": "A whole line"
+	"quest.5CA2C09C814EAD2D.quest_desc": [
+		"Plus 64 blocks each of copper, tin, gold and bronze. All of it from tiers 1 and 2, just a lot of it. A good first core."
+		""
+		"&aNext:&r “It is running”."
+	]
+	"quest.5CA2C09C814EAD2D.title": "Conductor core"
+	"quest.5EA49C117E5F4AAD.quest_desc": [
+		"When the bar is full, click &bGrow&r. It eats &632 bronze&r for that."
+		"Now it may have a second ability: &6Ember Belly&r smelts while mining, ore crumbs too. &6Gentle Bite&r takes blocks out whole. &6Lucky Bite&r brings more loot."
+		""
+		"&6Needed first:&r “Bronze” (Steam)."
+		"&aNext:&r “Offspring”, “Glutton”."
+	]
+	"quest.5EA49C117E5F4AAD.title": "Youngling"
+	"quest.5F0BF6BDB119892F.quest_desc": [
+		"It smelts with power, up to &bfour ores side by side&r. As long as its menu is set to &6Smelt only&r, it mixes nothing."
+		"For an &6alloy&r, click its button in the menu. Hover over a button to see the ingredients."
+		""
+		"&6The best layout:&r Your finished tier 1 workshop"
+		"{image:stahlhimmelpack:textures/aufbau/werkstatt1.png width:320 height:100 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/werkstatt1_en.png width:320 height:163 align:center}"
+		""
+		"&aNext:&r “Bronze”."
+	]
+	"quest.5F0BF6BDB119892F.title": "Industrial furnace"
+	"quest.60C3CE68BEF19EC5.quest_desc": [
+		"It is more than 20 blocks wide. Find a free spot next to your island and build a floor there first."
+		""
+		"&6Tip:&r Lay the thickest power cables right away and put a large flux storage in between."
+		""
+		"&aNext:&r “It is running”."
+	]
+	"quest.60C3CE68BEF19EC5.title": "The World Machine"
+	"quest.60DC5FEC2C535D71.quest_desc": [
+		"Place cobblestone and right-click it with the &6chisel&r. Crumbs of iron, copper and tin fall out, along with coal, redstone, flint and clay."
+		"A new chisel costs just one cobblestone and a stick."
+		""
+		"&aNext:&r “The first furnace”."
+	]
+	"quest.60DC5FEC2C535D71.title": "Knock the ore out"
+	"quest.6181BA3BD2FE9757.quest_desc": [
+		"The scrapyard also finds dirt, bone meal, sugar cane, kelp and cactus."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bFetched sugar cane, kelp or cactus&r."
+	]
+	"quest.6181BA3BD2FE9757.title": "Plants from scrap"
+	"quest.61E0DF019DF2144F.quest_desc": [
+		"The frame decides &bhow much at once&r, the tier decides &bhow fast&r."
+		"One click in the menu places the 44 blocks. Until the new frame is complete, the plant keeps working in the old one."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bA plant runs with the 7 x 7 frame&r."
+		"&aNext:&r “Full size” (Extreme Voltage)."
+	]
+	"quest.61E0DF019DF2144F.title": "The frame grows"
+	"quest.624BC3FFA29CBC31.quest_desc": [
+		"It lists &ball your machines&r, the stopped ones first, and says what each one is missing. Click a row and that machine glows for 20 seconds with a beam of light above it."
+		"At the bottom you see which parts you still need for the cores of the World Machine. It needs no power."
+		""
+		"&6Tip:&r It sees everything in loaded areas, no matter where it stands."
+	]
+	"quest.624BC3FFA29CBC31.title": "Control room"
+	"quest.641A6F5CCB465DF9.quest_desc": [
+		"Four steel, one chromium, one nickel. Click stainless steel in the industrial furnace, it has to be tier 3 for this."
+		""
+		"&aNext:&r “Parts for tier 4”."
+	]
+	"quest.641A6F5CCB465DF9.title": "Stainless steel"
+	"quest.64979D3B1DADFEFB.quest_desc": [
+		"Put a pattern into the provider, for example for iron gears. Find them in the terminal and click them with the &bmiddle mouse button&r. Enter an amount and start."
+		"If something is missing, the list shows you exactly what. Anything it can craft itself, it crafts along the way."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bYour storage crafted something for you&r."
+		"&aNext:&r “Order from your machines”, “What suits you?” (The Big Network), “Processor factory” (High Voltage)."
+	]
+	"quest.64979D3B1DADFEFB.title": "It crafts by itself"
+	"quest.64EACE16FC89C50B.quest_desc": [
+		"128 recipes at once. It takes 60 frame blocks and a storage that can keep up."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bA plant runs on tier 5 with the 9 x 9 frame&r."
+		"&6Needed first:&r “The frame grows” (High Voltage)."
+	]
+	"quest.64EACE16FC89C50B.title": "Full size"
+	"quest.657F58B0DFC67555.quest_desc": [
+		"The heart of &bAdvanced AE&r. The quantum alloy is made in the reaction chamber, JEI shows you how."
+		"In the processor factory at &6tier 5&r the processor needs no press at all."
+		""
+		"&6Needed first:&r “Tier 5 power” (Extreme Voltage)."
+		"&aNext:&r “Quantum computer”."
+	]
+	"quest.657F58B0DFC67555.title": "Quantum processor"
+	"quest.6667728B3D79BFDF.quest_desc": [
+		"What you do often, it soon does better. After 150 stones it digs three by three, after 60 logs it fells whole trees."
+		"While you &bsneak&r it always takes just one block. You can turn off every talent in the menu."
+		""
+		"&aNext:&r “Good nose”, “Youngling”."
+	]
+	"quest.6667728B3D79BFDF.title": "It watches you"
+	"quest.67B5F101A78187D9.quest_desc": [
+		"Three parts craft for you:"
+		"The &bcrafting storage&r remembers the job. Place it on its own or build a solid box with others."
+		"The &bpattern provider&r holds the patterns. The &bmolecular assembler&r next to it crafts them."
+		""
+		"&6The best layout:&r Storage that crafts"
+		"{image:stahlhimmelpack:textures/aufbau/cpu.png width:320 height:119 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/cpu_en.png width:320 height:153 align:center}"
+		""
+		"&aNext:&r “It crafts by itself”."
+	]
+	"quest.67B5F101A78187D9.title": "The brain"
+	"quest.684770583EF46EE9.quest_desc": [
+		"This one takes hydrochloric instead of sulfuric acid. With eight steps you get six ingots out of one raw ore."
+		""
+		"&6Needed first:&r “Hydrochloric acid” (Medium Voltage)."
+		"&aNext:&r “Hardmetal”."
+	]
+	"quest.684770583EF46EE9.title": "Tungsten"
+	"quest.685CC81BDCF8A3D7.quest_desc": [
+		"The start of every chain. It breaks raw ore and turns cobblestone into gravel and gravel into sand."
+		"Right-click opens the menu. The top line always tells you &bwhat is missing right now&r."
+		""
+		"&6The best layout:&r Power for the crusher"
+		"{image:stahlhimmelpack:textures/aufbau/brecher.png width:320 height:111 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/brecher_en.png width:320 height:127 align:center}"
+		""
+		"&aNext:&r “Washing drum”, “Resources on their own”, “Industrial furnace”, “Which path suits you?” (Three Resource Paths)."
+	]
+	"quest.685CC81BDCF8A3D7.title": "Crusher"
+	"quest.687C75E58740EE69.quest_desc": [
+		"There are no meteorites here. Sky stone is simply part of your resource machine's list, from &6tier 2&r on."
+		"You need it for the presses and later for the controller."
+		""
+		"&aNext:&r “The four presses”."
+	]
+	"quest.687C75E58740EE69.title": "Sky stone"
+	"quest.689A91C4F7EB14FB.quest_desc": [
+		"This card goes into the access point and removes the range limit completely. You can place orders from the most distant island. It is expensive and only within reach at &6tier 5&r."
+	]
+	"quest.689A91C4F7EB14FB.title": "Signal everywhere"
+	"quest.68CA499D83E189F9.quest_desc": [
+		"From tier 4 on, ancient debris is on the list of your resource machine. You do not have to go to the Nether."
+	]
+	"quest.68CA499D83E189F9.title": "Netherite"
+	"quest.69C560C91A923423.quest_desc": [
+		"Endless water without power. It fills every machine that stands &bright next to it&r."
+		""
+		"&aNext:&r “First power”, “Washing drum”."
+	]
+	"quest.69C560C91A923423.title": "Well"
+	"quest.6A31F5833AF283FF.quest_desc": [
+		"Plus 32 motors and 64 power cables of tier 5, and blocks of redstone and glowstone."
+		""
+		"&aNext:&r “It is running”."
+	]
+	"quest.6A31F5833AF283FF.title": "Power core"
+	"quest.6A7FA422E5A8220F.quest_desc": [
+		"On every stage you choose one of three abilities in the menu. To begin with:"
+		"&6Glowing Heart&r places lights. &6Long Tongue&r puts what you mine into your inventory, so nothing falls off the island. &6Fidgety&r digs faster."
+		"You can relearn at any time for just four ingots."
+		""
+		"&aNext:&r “Youngling”."
+	]
+	"quest.6A7FA422E5A8220F.title": "A mind of its own"
+	"quest.6C49EADE3AAD1E37.quest_desc": [
+		"Builds whole walls with one click."
+	]
+	"quest.6C49EADE3AAD1E37.title": "Build faster"
+	"quest.6D9F736AD8DE461B.quest_desc": [
+		"&616 stainless steel&r, and its areas and speed get really big. &6Blink&r takes you up to 24 blocks to where you are looking. On an island in the sky that is worth gold."
+		""
+		"&6Needed first:&r “Stainless steel” (Medium Voltage)."
+		"&aNext:&r “Star Eater”, “Master of its trade”."
+	]
+	"quest.6D9F736AD8DE461B.title": "Bigmouth"
+	"quest.6DEF9B376F7A28B5.quest_desc": [
+		"&7Short, 4 steps:&r crush, acid bath, electrolyzer, arc furnace. 1 becomes 1."
+		"&6Best way, 7 steps:&r crush, wash, magnet, acid bath, centrifuge, electrolyzer, arc furnace. 1 becomes 4."
+		"The acid bath takes &bsulfuric acid&r."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe best way is running, 7 steps&r."
+		"&6Needed first:&r “Titanium” (High Voltage)."
+	]
+	"quest.6DEF9B376F7A28B5.title": "Titanium"
+	"quest.6E1BB72820F1E011.quest_desc": [
+		"Your first large plant. Place it in the middle of an open area. Floating cubes show where the frame goes."
+		"Click &bbuild frame&r in the menu and the blocks place themselves from your inventory."
+		"&6Cables&r may connect to any block of the lower edge. &6Finished goods&r come out of the brass blocks."
+		""
+		"&6The best layout:&r Your first acid plant"
+		"{image:stahlhimmelpack:textures/aufbau/saeurewerk.png width:320 height:169 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/saeurewerk_en.png width:320 height:174 align:center}"
+		""
+		"&aNext:&r “Sulfuric acid”, “Plastic”, “Hydrochloric acid”, “Cables on a plant” (Large Plants)."
+	]
+	"quest.6E1BB72820F1E011.title": "Acid plant"
+	"quest.6E1D30B4EBE116B7.quest_desc": [
+		"A tier 2 turbine makes 320 FE per tick, five times as much as before."
+		"If a machine stops because the power is too weak, its menu says so. Usually it is the cable."
+		"How to upgrade: parts in your inventory, open the machine, click the &6golden bar&r."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bA generator runs on tier 2&r."
+		"&6Needed first:&r “Parts for tier 2” (Steam)."
+		"&aNext:&r “Assembly table”, “Rolling mill”, “Centrifuge”, “Steel”."
+	]
+	"quest.6E1D30B4EBE116B7.title": "Tier 2 power"
+	"quest.6EC24698EC9541D9.quest_desc": [
+		"Stainless steel, plastic, nickel wire and diamond. For the circuits, the assembly table needs hydrochloric acid in its tank."
+		""
+		"&6Needed first:&r “Diamonds” (Digital Storage)."
+		"&aNext:&r “Tier 4 power” (High Voltage)."
+	]
+	"quest.6EC24698EC9541D9.title": "Parts for tier 4"
+	"quest.6EC2EF18718BC481.quest_desc": [
+		"1,600 FE per tick. Upgrade the generator first, then the cables, then the assembly table."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bA generator runs on tier 3&r."
+		"&6Needed first:&r “Parts for tier 3” (Low Voltage)."
+		"&aNext:&r “Acid plant”, “Electrolyzer”."
+	]
+	"quest.6EC2EF18718BC481.title": "Tier 3 power"
+	"quest.6EC788330BD1977D.quest_desc": [
+		"Choose it in the menu of the World Machine. An item cable at the output brings it into your storage."
+		""
+		"&aNext:&r “World chip”."
+	]
+	"quest.6EC788330BD1977D.title": "World shards"
+	"quest.6F99402F7E9CBA7B.quest_desc": [
+		"&616 hardmetal&r for the last stage. With the &6Star Heart&r it never gets hungry again. &6Double Helping&r also doubles the crumbs from cobblestone."
+		""
+		"&6Needed first:&r “Hardmetal” (High Voltage)."
+	]
+	"quest.6F99402F7E9CBA7B.title": "Star Eater"
+	"quest.6FA2FA8D893B7A2F.quest_desc": [
+		"Titanium and tungsten do not melt in a normal furnace. On the side it does everything the industrial furnace does, many at once."
+		""
+		"&aNext:&r “Titanium”, “Tungsten”, “The frame grows”."
+	]
+	"quest.6FA2FA8D893B7A2F.title": "Arc furnace"
+	"quest.7211DF035B7CEB2B.quest_desc": [
+		"The washing drum, but big. It needs a lot of water, so connect &bseveral wells&r to the lower edge with a blue cable."
+		""
+		"&6Needed first:&r “Washing drum” (Steam)."
+	]
+	"quest.7211DF035B7CEB2B.title": "Washing plant"
+	"quest.7262185C6E6EF16B.quest_desc": [
+		"Unlocks nickel, chromium, emerald and obsidian."
+		""
+		"&6Needed first:&r “Assembly table” (Low Voltage)."
+		"&aNext:&r “Stainless drill head”."
+	]
+	"quest.7262185C6E6EF16B.title": "Steel drill head"
+	"quest.73F95564F7E82033.quest_desc": [
+		"Right-click the charger with a certus quartz and wait until it sparkles. It gets its power from your &eyellow cable&r."
+		""
+		"&6Tip:&r An item cable can fill and empty it, then it charges whole stacks without you."
+		""
+		"&aNext:&r “Fluix crystals”."
+	]
+	"quest.73F95564F7E82033.title": "Charger"
+	"quest.747C7404E8706785.quest_desc": [
+		"The cell is the hard disk, and the drive holds up to ten of them. Place the drive on the cable, right-click it, put the cell in."
+		""
+		"&6Good to know:&r A cell holds at most &b63 different&r kinds. Many kinds need several small cells, large amounts need one big cell."
+		""
+		"&aNext:&r “Your storage is alive”."
+	]
+	"quest.747C7404E8706785.title": "Drive and storage cell"
+	"quest.74E5960B5CA91B29.quest_desc": [
+		"A bronze gear in the middle, eight pieces of food around it: wheat calls a cow, seeds a chicken, a carrot a pig. JEI shows all ten."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bCalled an animal&r."
+		"&6Needed first:&r “Bronze” (Steam)."
+	]
+	"quest.74E5960B5CA91B29.title": "Calling animals"
+	"quest.75B216C9698B087D.quest_desc": [
+		"Choose the ability &6Way Home&r. Then sneak and right-click a &bchest or ME interface&r. Everything you mine lands there at once."
+		""
+		"&6Needed first:&r “Machines deliver to storage” (Digital Storage)."
+	]
+	"quest.75B216C9698B087D.title": "Straight home"
+	"quest.76259652C5910E69.quest_desc": [
+		"Every block costs one food. &bSneak and right-click the air&r to open its menu. Click a metal at the bottom and it moves into the &6food pouch&r. The tool eats from it on its own, the cheapest first."
+		"When hungry it only works slowly, but it never breaks."
+		""
+		"&6Tip:&r Copper and tin are plenty to begin with. The better the metal, the longer it lasts."
+		""
+		"&aNext:&r “A mind of its own”, “It watches you”."
+	]
+	"quest.76259652C5910E69.title": "The food pouch"
+	"quest.7756C1D99CC89649.quest_desc": [
+		"The copper chisel turns any stone into many patterns. Only the other chisel knocks out ore."
+	]
+	"quest.7756C1D99CC89649.title": "Carving patterns"
+	"quest.7856F0599B371E23.quest_desc": [
+		"It collects time while you carry it. Click a machine and it runs faster."
+		""
+		"&6Needed first:&r “Parts for tier 4” (Medium Voltage)."
+	]
+	"quest.7856F0599B371E23.title": "Time in a bottle"
+	"quest.78E8712DC232C6D9.quest_desc": [
+		"The last one. It reaches all the way to iridium."
+		""
+		"&6Needed first:&r “Hardmetal” (High Voltage)."
+	]
+	"quest.78E8712DC232C6D9.title": "Hardmetal drill head"
+	"quest.79D0AD201B8BE935.quest_desc": [
+		"Open the industrial furnace and click the button with the &6bronze ingot&r. Put in three copper and one tin, four bronze come out."
+		""
+		"&6Tip:&r Switch back to &bSmelt only&r afterwards, or build a second furnace just for bronze."
+		"This is where tier 2 begins."
+		""
+		"&aNext:&r “Parts for tier 2”."
+	]
+	"quest.79D0AD201B8BE935.title": "Bronze"
+	"quest.79D9B1DF4FA616B3.quest_desc": [
+		"A crafting storage that takes any number of jobs &bat the same time&r. Build it as a solid box with the core inside."
+		"Use it to order armor segments, great drives and mainframes in one go."
+	]
+	"quest.79D9B1DF4FA616B3.title": "Quantum computer"
+	"quest.7A4FECD2BA4A058F.quest_desc": [
+		"An oak sapling and one ingredient make another kind: bone meal gives birch, coal spruce, sand acacia, redstone cherry."
+		"It works with seeds too: an apple gives carrots, dirt gives potatoes. JEI shows them all."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bBred a new sapling&r."
+	]
+	"quest.7A4FECD2BA4A058F.title": "Other trees"
+	"quest.7B200E5B5002E641.quest_desc": [
+		"This egg hatches the only tool you will ever need: pickaxe, axe, shovel, hoe and sword in one. It never breaks."
+		"Put &beight copper ingots&r around a piece of coal or charcoal."
+		""
+		"&6Tip:&r It pays off at the very start, right after your first furnace."
+		""
+		"&6Needed first:&r “The first furnace” (Steam)."
+		"&aNext:&r “It looked at me”."
+	]
+	"quest.7B200E5B5002E641.title": "A copper egg"
+	"quest.7BAA88D576E93C5D.quest_desc": [
+		"The engineering processor needs them. Every resource path fetches them from &6tier 2&r on, but slowly."
+		""
+		"&6Tip:&r Crush the chunk, wash it and put it in the centrifuge, then one becomes two. Hydrochloric acid later makes it three."
+		""
+		"&aNext:&r “Your first processors”, “Parts for tier 4” (Medium Voltage)."
+	]
+	"quest.7BAA88D576E93C5D.title": "Diamonds"
+	"quest.7C7D1E171B10E601.quest_desc": [
+		"There is no ore on a sky island, but your tool smells it in &bcobblestone&r. While mining, crumbs sometimes fall out, just like with the chisel."
+		"Every find trains the talent. At first it finds something in 8 of 100 stones, fully trained in 35 of 100."
+	]
+	"quest.7C7D1E171B10E601.title": "Good nose"
+	"quest.7D4B7D51CB1D53BB.quest_desc": [
+		"The &6steam turbine&r burns anything a furnace burns and also needs water. Put a well next to it."
+		"There are two other ways to make power, see the chapter &eThree Power Paths&r."
+		""
+		"&6The best layout:&r Your first power"
+		"{image:stahlhimmelpack:textures/aufbau/turbine.png width:320 height:110 align:center}"
+		"{image:stahlhimmelpack:textures/aufbau/turbine_en.png width:320 height:114 align:center}"
+		""
+		"&aNext:&r “Power cables”."
+	]
+	"quest.7D4B7D51CB1D53BB.title": "First power"
+	"task.028C9BB9FB5A6325.title": "Fully learn one talent"
+	"task.039E3034FF8F0B87.title": "AE2 places orders with a plant"
+	"task.06984C921E60E6E5.title": "Bred a new sapling"
+	"task.06C812E6048A43B3.title": "Got it"
+	"task.07F8FF81E569275D.title": "The best way is running, 4 steps"
+	"task.09A7CCE53470E9BD.title": "Start the World Machine"
+	"task.0D36CD4036674C91.title": "Called an animal"
+	"task.0F3C0939C19FC2B9.title": "Hatch the egg"
+	"task.10344D146EDE9C9B.title": "Got it"
+	"task.11C4769A2BAE4AB9.title": "A generator runs on tier 4"
+	"task.13229F6DA064641D.title": "The assembly table builds on order"
+	"task.1782903054C4783B.title": "Your storage crafted something for you"
+	"task.17FF44E157DB90FF.title": "Got it"
+	"task.19B2E055F047BCCF.title": "A drill rig, scrapyard or brine basin is running"
+	"task.1A1D29EA66B51DD9.title": "The best way is running, 8 steps"
+	"task.1B3DFFD716FA7A45.title": "Let it grow to stage 3"
+	"task.1CA623C2F2D18F6B.title": "Got it"
+	"task.1D7A858D3F72E045.title": "Got it"
+	"task.20CB27A084FE1439.title": "A generator runs on tier 5"
+	"task.27A2C3024B98F13B.title": "Set up a Nibbling Offshoot"
+	"task.2B54FC465E6B130B.title": "Send what you mine to your storage"
+	"task.2B9CA5D1AB36E4DD.title": "Pick an offshoot"
+	"task.2C3DF68325B9AF6F.title": "The best way is running, 5 steps"
+	"task.2EE267DD0FDCC933.title": "Got it"
+	"task.306CF0A840B86413.title": "It has learned something"
+	"task.337D1D04AEDEA7CD.title": "Grand crusher, acid plant and electrolysis hall work together"
+	"task.33ABD409D4C04CFB.title": "Feed your tool"
+	"task.3A32BE7F2FF7EBD1.title": "The engine runs on gas from a machine"
+	"task.3D49E008FEF8A62B.title": "A heat recovery unit stands next to an arc furnace"
+	"task.3E67916928E7256D.title": "The turbine runs on wood or charcoal"
+	"task.3F66B145E06E4C21.title": "Ore runs through three machines on its own"
+	"task.3F70097923F25499.title": "Fetched sugar cane, kelp or cactus"
+	"task.400192E8329B7A1B.title": "A plant runs on tier 5 with the 9 x 9 frame"
+	"task.426CC205F64939F1.title": "Let it grow to stage 4"
+	"task.46000A1BA0E52B8D.title": "Got it"
+	"task.47837519EB260BBB.title": "Let it grow to stage 2"
+	"task.47EC1CBCF0439E91.title": "A plant runs with the 7 x 7 frame"
+	"task.48C7F58DDD579F95.title": "Got it"
+	"task.4AD264A2018805A7.title": "Three resource machines run side by side"
+	"task.4E9356FD974DA5E5.title": "Got it"
+	"task.4F17DFB775F2DF21.title": "Got it"
+	"task.4F52150C6E383611.title": "Set up a Tapping Offshoot"
+	"task.51C21C231DCB7C1F.title": "Every large plant runs on tier 5 with 9 x 9 and a chip"
+	"task.55C09FCC63EBE6ED.title": "A plant is supplied automatically"
+	"task.579B3A1185B7528D.title": "A star core runs with a world chip"
+	"task.5D7949C2D5527515.title": "Hid a cable in a wall"
+	"task.6415B8A4FA9DD897.title": "Got it"
+	"task.69DCB5BD6D310CCB.title": "Learn the ore talent"
+	"task.6B6FFA897C62E229.title": "The best way is running, 6 steps"
+	"task.6C181912AAC26451.title": "Choose the first ability"
+	"task.6C3C7AAE752A9C91.title": "Let it grow all the way"
+	"task.6D9F80CA828DD3F5.title": "A generator runs on tier 2"
+	"task.6DB8325697AA0BFB.title": "The best way is running, 7 steps"
+	"task.6FB14E967F3754A1.title": "The best way is running, 8 steps"
+	"task.73F62E9608EEDBDF.title": "A generator runs on tier 3"
+	"task.7986C8E370AE8F05.title": "The best way is running, 4 steps"
+}

@@ -1,0 +1,22 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "furnace",
+ "time": 400,
+ "tier": 2,
+ "items": [
+  {
+   "tag": "c:ingots/iron",
+   "count": 1
+  },
+  {
+   "item": "minecraft:coal",
+   "count": 2
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:steel_ingot",
+   "count": 1
+  }
+ ]
+}

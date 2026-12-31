@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/magnet"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/magnet",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/magnet",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/magnet",
+   "y": 270
+  }
+ }
+}

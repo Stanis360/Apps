@@ -1,0 +1,16 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "scrapyard",
+ "time": 240,
+ "tier": 2,
+ "results": [
+  {
+   "id": "minecraft:netherrack",
+   "count": 2
+  },
+  {
+   "id": "minecraft:soul_sand",
+   "count": 1
+  }
+ ]
+}

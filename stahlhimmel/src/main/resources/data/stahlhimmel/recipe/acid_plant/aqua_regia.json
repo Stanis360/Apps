@@ -1,0 +1,22 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "acid_plant",
+ "time": 300,
+ "tier": 4,
+ "fluids": [
+  {
+   "fluid": "stahlhimmel:hydrochloric_acid",
+   "amount": 750
+  },
+  {
+   "fluid": "stahlhimmel:sulfuric_acid",
+   "amount": 250
+  }
+ ],
+ "fluid_results": [
+  {
+   "id": "stahlhimmel:aqua_regia",
+   "amount": 1000
+  }
+ ]
+}

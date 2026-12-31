@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "RRR",
+  "PIP"
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:clay_ball"
+  },
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "I": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:belt",
+  "count": 16
+ }
+}

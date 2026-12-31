@@ -1,0 +1,30 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "acid_bath",
+ "time": 300,
+ "tier": 4,
+ "items": [
+  {
+   "item": "stahlhimmel:crushed_emerald",
+   "count": 1
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "stahlhimmel:hydrochloric_acid",
+   "amount": 250
+  }
+ ],
+ "results": [
+  {
+   "id": "minecraft:emerald",
+   "count": 3
+  }
+ ],
+ "fluid_results": [
+  {
+   "id": "stahlhimmel:gas",
+   "amount": 50
+  }
+ ]
+}

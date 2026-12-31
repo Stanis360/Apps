@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "centrifuge",
+ "time": 200,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:washed_iridium",
+   "count": 2
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:iridium_concentrate",
+   "count": 3
+  }
+ ]
+}

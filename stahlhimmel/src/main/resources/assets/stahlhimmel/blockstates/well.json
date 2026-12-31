@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/well"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/well",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/well",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/well",
+   "y": 270
+  }
+ }
+}

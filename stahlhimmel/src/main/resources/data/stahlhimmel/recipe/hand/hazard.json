@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "stahlhimmel:factory_floor"
+  },
+  {
+   "item": "stahlhimmel:factory_floor"
+  },
+  {
+   "item": "stahlhimmel:factory_floor"
+  },
+  {
+   "item": "stahlhimmel:factory_floor"
+  },
+  {
+   "tag": "c:ingots/gold"
+  },
+  {
+   "item": "minecraft:coal"
+  }
+ ],
+ "result": {
+  "id": "stahlhimmel:hazard",
+  "count": 4
+ }
+}

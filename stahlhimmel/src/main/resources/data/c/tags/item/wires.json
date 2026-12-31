@@ -1,0 +1,12 @@
+{
+ "values": [
+  "#c:wires/copper",
+  "#c:wires/tin",
+  "#c:wires/gold",
+  "#c:wires/nickel",
+  "#c:wires/chromium",
+  "#c:wires/titanium",
+  "#c:wires/tungsten",
+  "#c:wires/iridium"
+ ]
+}

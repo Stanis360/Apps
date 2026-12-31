@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "furnace",
+ "time": 600,
+ "tier": 1,
+ "items": [
+  {
+   "item": "minecraft:gravel",
+   "count": 4
+  }
+ ],
+ "fluid_results": [
+  {
+   "id": "minecraft:lava",
+   "amount": 250
+  }
+ ]
+}

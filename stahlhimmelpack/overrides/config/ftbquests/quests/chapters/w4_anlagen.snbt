@@ -1,0 +1,247 @@
+{
+	autofocus_id: "396FFE94F450AFB9"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "w4_anlagen"
+	group: "4CAA4C299922EED3"
+	icon: {
+		id: "stahlhimmel:grand_crusher"
+	}
+	id: "54319C97CC98B977"
+	images: [ ]
+	order_index: 11
+	quest_links: [ ]
+	quests: [
+		{
+			id: "396FFE94F450AFB9"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "4E9356FD974DA5E5"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "659B43427A26805B"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "7359D180DF6D8A13"
+					item: {
+						count: 1
+						id: "stahlhimmel:frame_light"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"0EB034E2A5B870BD"
+			]
+			icon: {
+				id: "stahlhimmel:frame_dark"
+			}
+		}
+		{
+			id: "2C805C9980CBECBD"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -2.0d
+			tasks: [
+				{
+					id: "55C09FCC63EBE6ED"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "426B03456C1C79B7"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "0B056A20A6DF2029"
+					item: {
+						count: 1
+						id: "stahlhimmel:item_cable_3"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"396FFE94F450AFB9"
+				"6E1BB72820F1E011"
+			]
+			icon: {
+				id: "stahlhimmel:item_cable_3"
+			}
+		}
+		{
+			id: "0BFFD78F33932DA9"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "051E65EBDE4F3613"
+					item: {
+						count: 1
+						id: "stahlhimmel:electrolysis_hall"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4E046F7366DCC71D"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "74E03258A9DC9705"
+					item: {
+						count: 1
+						id: "stahlhimmel:salt"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"396FFE94F450AFB9"
+				"36AB49D1C1675E25"
+			]
+			optional: true
+		}
+		{
+			id: "5C320357D386E4B7"
+			shape: "diamond"
+			size: 1.25d
+			x: 5.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "337D1D04AEDEA7CD"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2F2EBA56736110FB"
+					type: "xp"
+					xp: 300
+				}
+				{
+					id: "4F8B508491BA77C7"
+					item: {
+						count: 1
+						id: "stahlhimmel:raw_nickel"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"0BFFD78F33932DA9"
+				"19A38204DC677A71"
+				"6E1BB72820F1E011"
+			]
+			icon: {
+				id: "stahlhimmel:nickel_dust"
+			}
+			optional: true
+		}
+		{
+			id: "1386C11878190E8D"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 2.0d
+			tasks: [
+				{
+					id: "039E3034FF8F0B87"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0B718B7DAF7C0571"
+					type: "xp"
+					xp: 300
+				}
+				{
+					id: "0547D856CCAFF75D"
+					item: {
+						count: 1
+						id: "ae2:blank_pattern"
+					}
+					type: "item"
+					count: 32
+				}
+			]
+			dependencies: [
+				"396FFE94F450AFB9"
+				"394DD6DB1AAB49A7"
+			]
+			icon: {
+				id: "ae2:pattern_provider"
+			}
+		}
+		{
+			id: "135E8E8E46D886ED"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "75B257A44D1C2B2D"
+					item: {
+						count: 1
+						id: "stahlhimmel:item_cable_4"
+					}
+					type: "item"
+					count: 8L
+				}
+				{
+					id: "1C7B55F3FEEEF4DF"
+					item: {
+						count: 1
+						id: "stahlhimmel:fluid_cable_4"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "0018A1E740C3F5D7"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "569A791E620A742F"
+					item: {
+						count: 1
+						id: "stahlhimmel:item_cable_4"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"2C805C9980CBECBD"
+				"641A6F5CCB465DF9"
+			]
+			optional: true
+		}
+	]
+}

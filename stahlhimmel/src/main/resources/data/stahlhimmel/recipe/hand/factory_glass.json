@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GPG",
+  "PGP",
+  "GPG"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "G": {
+   "tag": "c:glass_blocks"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:factory_glass",
+  "count": 16
+ }
+}

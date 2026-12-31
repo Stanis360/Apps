@@ -1,0 +1,24 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "washer",
+ "time": 120,
+ "tier": 2,
+ "items": [
+  {
+   "item": "stahlhimmel:crushed_glowstone",
+   "count": 1
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "minecraft:water",
+   "amount": 250
+  }
+ ],
+ "results": [
+  {
+   "id": "minecraft:glowstone_dust",
+   "count": 2
+  }
+ ]
+}

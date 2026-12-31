@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "KBK",
+  "MCM",
+  "4B4"
+ ],
+ "key": {
+  "K": {
+   "tag": "c:storage_blocks/gold"
+  },
+  "B": {
+   "item": "stahlhimmel:wire_drawer"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_4"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_4"
+  },
+  "4": {
+   "item": "stahlhimmel:circuit_4"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:wire_works",
+  "count": 1
+ }
+}

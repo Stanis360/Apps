@@ -1,0 +1,9 @@
+{
+ "loader": "neoforge:obj",
+ "model": "stahlhimmel:models/block/electrolyzer.obj",
+ "flip_v": true,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "stahlhimmel:block/frame_dark"
+ }
+}

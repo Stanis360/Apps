@@ -1,0 +1,42 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembly_hall",
+ "time": 1200,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:armor_segment",
+   "count": 16
+  },
+  {
+   "item": "stahlhimmel:great_drive",
+   "count": 8
+  },
+  {
+   "item": "stahlhimmel:mainframe",
+   "count": 8
+  },
+  {
+   "item": "stahlhimmel:circuit_5",
+   "count": 64
+  },
+  {
+   "item": "stahlhimmel:circuit_4",
+   "count": 64
+  },
+  {
+   "item": "stahlhimmel:silicon",
+   "count": 64
+  },
+  {
+   "item": "minecraft:quartz_block",
+   "count": 64
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:core_circuit",
+   "count": 1
+  }
+ ]
+}

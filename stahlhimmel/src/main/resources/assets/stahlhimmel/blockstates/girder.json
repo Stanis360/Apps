@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=y": {
+   "model": "stahlhimmel:block/girder"
+  },
+  "axis=z": {
+   "model": "stahlhimmel:block/girder",
+   "x": 90
+  },
+  "axis=x": {
+   "model": "stahlhimmel:block/girder",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

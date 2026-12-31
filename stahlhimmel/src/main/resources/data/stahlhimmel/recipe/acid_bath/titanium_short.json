@@ -1,0 +1,30 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "acid_bath",
+ "time": 300,
+ "tier": 4,
+ "items": [
+  {
+   "item": "stahlhimmel:crushed_titanium",
+   "count": 1
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "stahlhimmel:sulfuric_acid",
+   "amount": 500
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:titanium_salt",
+   "count": 1
+  }
+ ],
+ "fluid_results": [
+  {
+   "id": "stahlhimmel:gas",
+   "amount": 50
+  }
+ ]
+}

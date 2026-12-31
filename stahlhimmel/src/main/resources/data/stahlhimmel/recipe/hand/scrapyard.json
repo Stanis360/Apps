@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "MRM",
+  "1C1"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_1"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  },
+  "1": {
+   "item": "stahlhimmel:circuit_1"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_1"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:scrapyard",
+  "count": 1
+ }
+}

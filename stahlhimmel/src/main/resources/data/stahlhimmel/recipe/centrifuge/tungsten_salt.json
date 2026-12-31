@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "centrifuge",
+ "time": 240,
+ "tier": 4,
+ "items": [
+  {
+   "item": "stahlhimmel:tungsten_salt",
+   "count": 5
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:pure_tungsten_salt",
+   "count": 6
+  }
+ ]
+}

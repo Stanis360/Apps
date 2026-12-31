@@ -1,0 +1,30 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "circuit_factory",
+ "time": 120,
+ "tier": 4,
+ "items": [
+  {
+   "item": "stahlhimmel:board",
+   "count": 1
+  },
+  {
+   "tag": "c:ingots/copper",
+   "count": 1
+  },
+  {
+   "tag": "c:ingots/tin",
+   "count": 1
+  },
+  {
+   "tag": "c:dusts/redstone",
+   "count": 2
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:circuit_2",
+   "count": 2
+  }
+ ]
+}

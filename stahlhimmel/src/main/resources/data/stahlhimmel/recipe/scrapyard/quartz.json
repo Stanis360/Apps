@@ -1,0 +1,12 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "scrapyard",
+ "time": 320,
+ "tier": 2,
+ "results": [
+  {
+   "id": "stahlhimmel:crushed_quartz",
+   "count": 1
+  }
+ ]
+}

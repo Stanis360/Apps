@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "tag": "c:ingots/hardmetal"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:hardmetal_block",
+  "count": 1
+ }
+}

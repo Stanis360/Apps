@@ -1,0 +1,26 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 400,
+ "tier": 4,
+ "items": [
+  {
+   "item": "stahlhimmel:motor_4",
+   "count": 3
+  },
+  {
+   "tag": "c:gears/hardmetal",
+   "count": 6
+  },
+  {
+   "tag": "c:wires/titanium",
+   "count": 32
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:motor_5",
+   "count": 1
+  }
+ ]
+}

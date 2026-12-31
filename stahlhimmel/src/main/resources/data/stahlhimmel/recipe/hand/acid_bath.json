@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GSG",
+  "3C3",
+  "SMS"
+ ],
+ "key": {
+  "G": {
+   "tag": "c:glass_blocks"
+  },
+  "S": {
+   "tag": "c:plates/steel"
+  },
+  "3": {
+   "item": "stahlhimmel:circuit_3"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_3"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_3"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:acid_bath",
+  "count": 1
+ }
+}

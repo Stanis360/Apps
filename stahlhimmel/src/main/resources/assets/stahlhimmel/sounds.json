@@ -1,0 +1,34 @@
+{
+  "hum_small": {
+    "sounds": [
+      "stahlhimmel:hum_small"
+    ]
+  },
+  "hum_power": {
+    "sounds": [
+      "stahlhimmel:hum_power"
+    ]
+  },
+  "hum_plant": {
+    "sounds": [
+      "stahlhimmel:hum_plant"
+    ]
+  },
+  "hum_giant": {
+    "sounds": [
+      "stahlhimmel:hum_giant"
+    ]
+  },
+  "upgrade": {
+    "sounds": [
+      "stahlhimmel:upgrade"
+    ],
+    "subtitle": "subtitles.stahlhimmel.upgrade"
+  },
+  "open": {
+    "sounds": [
+      "stahlhimmel:open"
+    ],
+    "subtitle": "subtitles.stahlhimmel.open"
+  }
+}

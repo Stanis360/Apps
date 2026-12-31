@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IRI",
+  "2C2",
+  "BMB"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_block"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  },
+  "B": {
+   "tag": "c:plates/bronze"
+  },
+  "2": {
+   "item": "stahlhimmel:circuit_2"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_2"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_2"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:magnet",
+  "count": 1
+ }
+}

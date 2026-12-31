@@ -1,0 +1,12 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "scrapyard",
+ "time": 2560,
+ "tier": 4,
+ "results": [
+  {
+   "id": "minecraft:ancient_debris",
+   "count": 1
+  }
+ ]
+}

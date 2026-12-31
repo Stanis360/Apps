@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "furnace",
+ "time": 140,
+ "tier": 2,
+ "items": [
+  {
+   "item": "stahlhimmel:crushed_gold",
+   "count": 1
+  }
+ ],
+ "results": [
+  {
+   "id": "minecraft:gold_ingot",
+   "count": 1
+  }
+ ]
+}

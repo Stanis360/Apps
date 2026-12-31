@@ -1,0 +1,27 @@
+{
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "ae2"
+  }
+ ],
+ "type": "stahlhimmel:process",
+ "machine": "drill",
+ "time": 200,
+ "tier": 2,
+ "tool": {
+  "tag": "stahlhimmel:drill_heads/2"
+ },
+ "items": [
+  {
+   "tag": "c:cobblestones/normal",
+   "count": 4
+  }
+ ],
+ "results": [
+  {
+   "id": "ae2:sky_stone_block",
+   "count": 1
+  }
+ ]
+}

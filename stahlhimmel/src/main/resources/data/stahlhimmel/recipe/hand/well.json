@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IWI",
+  "K K",
+  "SSS"
+ ],
+ "key": {
+  "I": {
+   "tag": "c:rods/wooden"
+  },
+  "W": {
+   "item": "minecraft:bucket"
+  },
+  "K": {
+   "tag": "c:ingots/copper"
+  },
+  "S": {
+   "tag": "c:cobblestones/normal"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:well",
+  "count": 1
+ }
+}

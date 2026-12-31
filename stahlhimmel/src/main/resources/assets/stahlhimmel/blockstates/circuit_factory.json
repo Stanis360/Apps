@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/circuit_factory"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/circuit_factory",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/circuit_factory",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/circuit_factory",
+   "y": 270
+  }
+ }
+}

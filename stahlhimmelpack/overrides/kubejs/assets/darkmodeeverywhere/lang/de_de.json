@@ -1,0 +1,8 @@
+{
+  "gui.darkmodeeverywhere.dark_mode": "Dunkel",
+  "gui.darkmodeeverywhere.light_mode": "Helle Menüs",
+  "gui.darkmodeeverywhere.perfect_dark": "Ganz dunkel",
+  "gui.darkmodeeverywhere.less_perfect_dark": "Etwas dunkler",
+  "gui.darkmodeeverywhere.toasted_light": "Leicht getönt",
+  "gui.tooltip.darkmodeeverywhere.shader_switch_tooltip": " * Mit Umschalt gleich zurück zu hell"
+}

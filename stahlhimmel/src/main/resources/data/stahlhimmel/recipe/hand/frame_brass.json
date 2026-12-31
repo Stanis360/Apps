@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "stahlhimmel:frame_dark"
+  },
+  {
+   "item": "stahlhimmel:frame_dark"
+  },
+  {
+   "item": "stahlhimmel:frame_dark"
+  },
+  {
+   "item": "stahlhimmel:frame_dark"
+  },
+  {
+   "tag": "c:plates/bronze"
+  }
+ ],
+ "result": {
+  "id": "stahlhimmel:frame_brass",
+  "count": 4
+ }
+}

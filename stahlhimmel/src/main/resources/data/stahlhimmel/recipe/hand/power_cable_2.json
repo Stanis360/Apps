@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CTC"
+ ],
+ "key": {
+  "C": {
+   "tag": "c:ingots/copper"
+  },
+  "T": {
+   "tag": "c:ingots/tin"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:power_cable_2",
+  "count": 4
+ }
+}

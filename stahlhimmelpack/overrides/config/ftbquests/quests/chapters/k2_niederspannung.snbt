@@ -1,0 +1,537 @@
+{
+	autofocus_id: "6E1D30B4EBE116B7"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "k2_niederspannung"
+	group: "43144DEA5E84250D"
+	icon: {
+		id: "stahlhimmel:assembler"
+	}
+	id: "4099AB3804188799"
+	images: [
+		{
+			id: "2DECF06244122F19"
+			x: 3.75d
+			y: 8.415d
+			width: 12.0d
+			height: 3.83d
+			rotation: 0.0d
+			image: "stahlhimmelpack:textures/aufbau/kette_frei.png"
+			click_action: "open_quest:304ED4C40E98ABE1"
+		}
+	]
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			id: "6E1D30B4EBE116B7"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "6D9F80CA828DD3F5"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4BCAAE7A17CB6AC5"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "2EBEE9E16D4E4901"
+					item: {
+						count: 1
+						id: "stahlhimmel:power_cable_2"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"50E741B1CF4F0259"
+			]
+			icon: {
+				id: "stahlhimmel:steam_turbine"
+			}
+		}
+		{
+			id: "53EA6C0038B752E5"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "5E15522345BF64C9"
+					item: {
+						count: 1
+						id: "stahlhimmel:power_cable_2"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "5432C4F7A85227FB"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "4B54C1AE3F709B33"
+					item: {
+						count: 1
+						id: "stahlhimmel:power_cable_2"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"50E741B1CF4F0259"
+			]
+		}
+		{
+			id: "191BF6E0B123E6FD"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -5.0d
+			tasks: [
+				{
+					id: "0A4C5FD28B125F11"
+					item: {
+						count: 1
+						id: "stahlhimmel:assembler"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7AD4E018AD32ADA9"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "117F57BBFCFFEC23"
+					item: {
+						count: 1
+						id: "stahlhimmel:board"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			min_width: 334
+			dependencies: [
+				"6E1D30B4EBE116B7"
+				"53EA6C0038B752E5"
+			]
+		}
+		{
+			id: "1A03497FCE586D85"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -3.0d
+			tasks: [
+				{
+					id: "249BA216B504845B"
+					item: {
+						count: 1
+						id: "stahlhimmel:roller"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "19F9D28FD6458217"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "77E6A613E40581EF"
+					item: {
+						count: 1
+						id: "stahlhimmel:iron_plate"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"6E1D30B4EBE116B7"
+				"53EA6C0038B752E5"
+			]
+		}
+		{
+			id: "4F2737DB3F9F3621"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: -3.5d
+			tasks: [
+				{
+					id: "35ED6EA7C5AB3DAF"
+					item: {
+						count: 1
+						id: "stahlhimmel:wire_drawer"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2B5F027A916963B7"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "7ED0A2C08BD74D33"
+					item: {
+						count: 1
+						id: "stahlhimmel:copper_wire"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"1A03497FCE586D85"
+			]
+		}
+		{
+			id: "440E5D0554E7D139"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "21E4562CF80ED2C5"
+					item: {
+						count: 1
+						id: "stahlhimmel:centrifuge"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "430A4EF2EDF99D37"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "49DABC0C39D62791"
+					item: {
+						count: 1
+						id: "stahlhimmel:iron_dust"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"6E1D30B4EBE116B7"
+				"53EA6C0038B752E5"
+			]
+		}
+		{
+			id: "46735E5B97E442F3"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 5.0d
+			tasks: [
+				{
+					id: "6618CD9C53972309"
+					item: {
+						count: 1
+						id: "stahlhimmel:wrench"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4A394C3A7A8B6F13"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "4E1A7404F1116D37"
+					item: {
+						count: 1
+						id: "stahlhimmel:item_cable_1"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"53EA6C0038B752E5"
+			]
+		}
+		{
+			id: "304ED4C40E98ABE1"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 2.5d
+			tasks: [
+				{
+					id: "3F66B145E06E4C21"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "691F094B32D52ECF"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "70766926D9D3A751"
+					item: {
+						count: 1
+						id: "stahlhimmel:item_cable_1"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			min_width: 334
+			dependencies: [
+				"440E5D0554E7D139"
+				"46735E5B97E442F3"
+			]
+			icon: {
+				id: "stahlhimmel:item_cable_1"
+			}
+		}
+		{
+			id: "38B03FFC94829FC3"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 1.0d
+			tasks: [
+				{
+					id: "372E7D3BF7BD4FAF"
+					item: {
+						count: 1
+						id: "stahlhimmel:steel_ingot"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "61D712CAA2F64FF1"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "2059F86E4BD027DB"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 32
+				}
+			]
+			min_width: 334
+			dependencies: [
+				"6E1D30B4EBE116B7"
+				"53EA6C0038B752E5"
+			]
+		}
+		{
+			id: "0932484D6E9944ED"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 3.0d
+			tasks: [
+				{
+					id: "344FFE7398C32A7B"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "452B968A919727AB"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "5A75C68A99D5BF3D"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"6E1D30B4EBE116B7"
+				"53EA6C0038B752E5"
+			]
+		}
+		{
+			id: "16997082402FB579"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 0.5d
+			tasks: [
+				{
+					id: "003BE9C9689A2713"
+					item: {
+						count: 1
+						id: "stahlhimmel:silicon"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "72ECA0A166C3CDEF"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "0AF0E9FD8EDF285F"
+					item: {
+						count: 1
+						id: "minecraft:quartz"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"38B03FFC94829FC3"
+			]
+		}
+		{
+			id: "1D7D616533EF26E9"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: 4.5d
+			tasks: [
+				{
+					id: "02BF5B9722B2CCFB"
+					item: {
+						count: 1
+						id: "stahlhimmel:magnet"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0C434EDF9C2B594F"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "6649FBD7CB4CDB21"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 32
+				}
+			]
+			dependencies: [
+				"0932484D6E9944ED"
+			]
+			optional: true
+		}
+		{
+			id: "347D2D5C1E1A9C03"
+			shape: "hexagon"
+			size: 2.0d
+			x: 7.5d
+			y: -0.5d
+			tasks: [
+				{
+					id: "442451FFC265E601"
+					item: {
+						count: 1
+						id: "stahlhimmel:casing_3"
+					}
+					type: "item"
+				}
+				{
+					id: "447A5E87896A67D7"
+					item: {
+						count: 1
+						id: "stahlhimmel:motor_3"
+					}
+					type: "item"
+					count: 2L
+				}
+				{
+					id: "7DCA6FEB6081BF4D"
+					item: {
+						count: 1
+						id: "stahlhimmel:circuit_3"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "1D3C0A4D4953338B"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "6317D20EF2D05667"
+					item: {
+						count: 1
+						id: "stahlhimmel:casing_3"
+					}
+					type: "item"
+				}
+				{
+					id: "5C85143B83A0F06B"
+					item: {
+						count: 1
+						id: "stahlhimmel:circuit_3"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"191BF6E0B123E6FD"
+				"4F2737DB3F9F3621"
+				"38B03FFC94829FC3"
+				"0932484D6E9944ED"
+				"16997082402FB579"
+			]
+		}
+	]
+}

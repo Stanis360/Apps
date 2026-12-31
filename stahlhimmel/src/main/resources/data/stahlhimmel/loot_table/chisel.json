@@ -1,0 +1,49 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 2,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "stahlhimmel:crushed_iron",
+     "weight": 34
+    },
+    {
+     "type": "minecraft:item",
+     "name": "stahlhimmel:crushed_copper",
+     "weight": 28
+    },
+    {
+     "type": "minecraft:item",
+     "name": "stahlhimmel:crushed_tin",
+     "weight": 10
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:coal",
+     "weight": 8
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:redstone",
+     "weight": 8
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:flint",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:clay_ball",
+     "weight": 4
+    },
+    {
+     "type": "minecraft:empty",
+     "weight": 14
+    }
+   ]
+  }
+ ]
+}

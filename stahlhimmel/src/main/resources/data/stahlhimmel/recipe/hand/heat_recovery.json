@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "KKK",
+  "KCK",
+  "1M1"
+ ],
+ "key": {
+  "K": {
+   "tag": "c:ingots/copper"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_1"
+  },
+  "1": {
+   "item": "stahlhimmel:circuit_1"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_1"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:heat_recovery",
+  "count": 1
+ }
+}

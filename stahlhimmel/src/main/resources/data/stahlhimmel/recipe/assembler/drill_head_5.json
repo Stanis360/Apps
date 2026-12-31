@@ -1,0 +1,26 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 600,
+ "tier": 4,
+ "items": [
+  {
+   "item": "stahlhimmel:drill_head_4",
+   "count": 1
+  },
+  {
+   "tag": "c:plates/hardmetal",
+   "count": 6
+  },
+  {
+   "item": "minecraft:emerald",
+   "count": 4
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:drill_head_5",
+   "count": 1
+  }
+ ]
+}

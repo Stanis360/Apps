@@ -1,0 +1,26 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 100,
+ "tier": 3,
+ "items": [
+  {
+   "tag": "c:plates/stainless",
+   "count": 2
+  },
+  {
+   "item": "minecraft:redstone",
+   "count": 2
+  },
+  {
+   "tag": "c:ingots/copper",
+   "count": 1
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:item_cable_4",
+   "count": 8
+  }
+ ]
+}

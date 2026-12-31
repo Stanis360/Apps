@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "BCB",
+  "BBB"
+ ],
+ "key": {
+  "B": {
+   "tag": "c:plates/bronze"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_1"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:casing_2",
+  "count": 1
+ }
+}

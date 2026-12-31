@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GBG",
+  "MCM",
+  "3B3"
+ ],
+ "key": {
+  "G": {
+   "tag": "c:glass_blocks"
+  },
+  "B": {
+   "item": "stahlhimmel:washer"
+  },
+  "M": {
+   "item": "stahlhimmel:motor_3"
+  },
+  "C": {
+   "item": "stahlhimmel:casing_3"
+  },
+  "3": {
+   "item": "stahlhimmel:circuit_3"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:washing_plant",
+  "count": 1
+ }
+}

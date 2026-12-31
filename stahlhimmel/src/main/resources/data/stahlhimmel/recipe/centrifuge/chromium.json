@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "centrifuge",
+ "time": 160,
+ "tier": 3,
+ "items": [
+  {
+   "item": "stahlhimmel:washed_chromium",
+   "count": 2
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:chromium_concentrate",
+   "count": 3
+  }
+ ]
+}

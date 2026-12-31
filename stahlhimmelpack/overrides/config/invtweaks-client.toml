@@ -1,0 +1,5 @@
+[sorting]
+	# In unseren Maschinen soll das Sortieren keine Upgrades und Vorräte umräumen.
+	[[sorting.containerOverrides]]
+		containerClass = "io.github.stanis360.*"
+		sortRange = ""

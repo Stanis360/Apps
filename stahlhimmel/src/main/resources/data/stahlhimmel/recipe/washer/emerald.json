@@ -1,0 +1,24 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "washer",
+ "time": 160,
+ "tier": 3,
+ "items": [
+  {
+   "item": "stahlhimmel:crushed_emerald",
+   "count": 1
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "minecraft:water",
+   "amount": 500
+  }
+ ],
+ "results": [
+  {
+   "id": "minecraft:emerald",
+   "count": 1
+  }
+ ]
+}

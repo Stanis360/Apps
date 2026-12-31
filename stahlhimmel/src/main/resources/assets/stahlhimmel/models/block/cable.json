@@ -1,0 +1,8 @@
+{
+ "parent": "block/block",
+ "textures": {
+  "particle": "stahlhimmel:block/cable_flange",
+  "all": "stahlhimmel:block/cable_item"
+ },
+ "elements": []
+}

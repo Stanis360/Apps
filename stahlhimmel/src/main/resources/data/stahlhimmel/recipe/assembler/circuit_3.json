@@ -1,0 +1,30 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 200,
+ "tier": 2,
+ "items": [
+  {
+   "item": "stahlhimmel:circuit_2",
+   "count": 3
+  },
+  {
+   "tag": "c:wires/gold",
+   "count": 8
+  },
+  {
+   "item": "stahlhimmel:silicon",
+   "count": 4
+  },
+  {
+   "item": "minecraft:quartz",
+   "count": 2
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:circuit_3",
+   "count": 1
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 600,
+ "tier": 3,
+ "items": [
+  {
+   "item": "stahlhimmel:motor_3",
+   "count": 4
+  },
+  {
+   "item": "stahlhimmel:circuit_3",
+   "count": 4
+  },
+  {
+   "tag": "c:plates/stainless",
+   "count": 8
+  },
+  {
+   "item": "minecraft:string",
+   "count": 16
+  },
+  {
+   "tag": "c:plates/gold",
+   "count": 4
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:flight_belt",
+   "count": 1
+  }
+ ]
+}

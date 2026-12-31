@@ -1,0 +1,14 @@
+{
+ "values": [
+  "stahlhimmel:tin_block",
+  "stahlhimmel:nickel_block",
+  "stahlhimmel:chromium_block",
+  "stahlhimmel:titanium_block",
+  "stahlhimmel:tungsten_block",
+  "stahlhimmel:iridium_block",
+  "stahlhimmel:bronze_block",
+  "stahlhimmel:steel_block",
+  "stahlhimmel:stainless_block",
+  "stahlhimmel:hardmetal_block"
+ ]
+}

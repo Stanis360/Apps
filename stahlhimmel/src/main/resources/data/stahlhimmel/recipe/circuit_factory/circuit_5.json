@@ -1,0 +1,48 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "circuit_factory",
+ "time": 320,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:board",
+   "count": 4
+  },
+  {
+   "tag": "c:ingots/titanium",
+   "count": 10
+  },
+  {
+   "tag": "c:ingots/tungsten",
+   "count": 10
+  },
+  {
+   "tag": "c:ingots/nickel",
+   "count": 8
+  },
+  {
+   "item": "stahlhimmel:silicon",
+   "count": 32
+  },
+  {
+   "item": "stahlhimmel:plastic",
+   "count": 16
+  },
+  {
+   "item": "minecraft:emerald",
+   "count": 2
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "stahlhimmel:aqua_regia",
+   "amount": 250
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:circuit_5",
+   "count": 1
+  }
+ ]
+}

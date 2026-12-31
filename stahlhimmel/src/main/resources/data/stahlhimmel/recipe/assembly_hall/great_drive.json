@@ -1,0 +1,30 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembly_hall",
+ "time": 600,
+ "tier": 5,
+ "items": [
+  {
+   "item": "stahlhimmel:motor_5",
+   "count": 4
+  },
+  {
+   "tag": "c:gears/titanium",
+   "count": 16
+  },
+  {
+   "tag": "c:storage_blocks/steel",
+   "count": 32
+  },
+  {
+   "tag": "c:storage_blocks/copper",
+   "count": 16
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:great_drive",
+   "count": 1
+  }
+ ]
+}

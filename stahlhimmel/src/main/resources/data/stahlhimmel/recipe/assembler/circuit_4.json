@@ -1,0 +1,40 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "assembler",
+ "time": 300,
+ "tier": 3,
+ "items": [
+  {
+   "item": "stahlhimmel:circuit_3",
+   "count": 3
+  },
+  {
+   "tag": "c:wires/nickel",
+   "count": 16
+  },
+  {
+   "item": "stahlhimmel:silicon",
+   "count": 16
+  },
+  {
+   "item": "stahlhimmel:plastic",
+   "count": 8
+  },
+  {
+   "item": "minecraft:diamond",
+   "count": 2
+  }
+ ],
+ "fluids": [
+  {
+   "fluid": "stahlhimmel:hydrochloric_acid",
+   "amount": 250
+  }
+ ],
+ "results": [
+  {
+   "id": "stahlhimmel:circuit_4",
+   "count": 1
+  }
+ ]
+}

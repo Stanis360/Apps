@@ -1,0 +1,239 @@
+{
+	autofocus_id: "31C526B569492A67"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "k7_danach"
+	group: "43144DEA5E84250D"
+	icon: {
+		id: "stahlhimmel:star_core"
+	}
+	id: "3B1003ACEB57AF7D"
+	images: [ ]
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			id: "31C526B569492A67"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "6415B8A4FA9DD897"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "268833607AA3318B"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "5DD29062AFB0012D"
+					item: {
+						count: 1
+						id: "stahlhimmel:frame_lamp"
+					}
+					type: "item"
+					count: 32
+				}
+			]
+			dependencies: [
+				"5AB52509FF1567BD"
+			]
+			icon: {
+				id: "minecraft:spyglass"
+			}
+		}
+		{
+			id: "6EC788330BD1977D"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "0016D39AA778AC01"
+					item: {
+						count: 1
+						id: "stahlhimmel:world_shard"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "0B893C5BEA6AD4CB"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "5F3C489E5D0AE121"
+					item: {
+						count: 1
+						id: "stahlhimmel:circuit_5"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"31C526B569492A67"
+			]
+		}
+		{
+			id: "041B333E0A297753"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "12F4330873C89C81"
+					item: {
+						count: 1
+						id: "stahlhimmel:world_chip"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "08EC6BF7F65EE0E3"
+					type: "xp"
+					xp: 800
+				}
+				{
+					id: "4D5D765C642516E3"
+					item: {
+						count: 1
+						id: "stahlhimmel:world_chip"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"6EC788330BD1977D"
+			]
+		}
+		{
+			id: "2F3E8E42218066C9"
+			shape: "hexagon"
+			size: 2.0d
+			x: 7.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "14B23EAEB999795F"
+					item: {
+						count: 1
+						id: "stahlhimmel:star_core"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1F0EFB6629780A0B"
+					type: "xp"
+					xp: 2000
+				}
+				{
+					id: "104ECAE695DE3BFB"
+					item: {
+						count: 1
+						id: "stahlhimmel:world_shard"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"041B333E0A297753"
+			]
+		}
+		{
+			id: "10C95BFFB485D7F1"
+			shape: "diamond"
+			size: 1.25d
+			x: 10.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "579B3A1185B7528D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "72B8022EE740C94F"
+					type: "xp"
+					xp: 3000
+				}
+				{
+					id: "401874E2B50FEADF"
+					item: {
+						count: 1
+						id: "minecraft:beacon"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"2F3E8E42218066C9"
+			]
+			icon: {
+				id: "stahlhimmel:world_chip"
+			}
+			optional: true
+		}
+		{
+			id: "3FB404F3FADC2B2D"
+			shape: "diamond"
+			size: 1.25d
+			x: 7.5d
+			y: 1.0d
+			tasks: [
+				{
+					id: "51C21C231DCB7C1F"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "21AA6464C6C9D937"
+					type: "xp"
+					xp: 5000
+				}
+				{
+					id: "77A8A16231BE1DE3"
+					item: {
+						count: 1
+						id: "stahlhimmel:frame_brass"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "56ECE985C5C89A7F"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"041B333E0A297753"
+			]
+			icon: {
+				id: "minecraft:painting"
+			}
+			optional: true
+		}
+	]
+}

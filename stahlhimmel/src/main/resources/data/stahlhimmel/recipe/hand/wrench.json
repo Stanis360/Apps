@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "I I",
+  " O ",
+  " I "
+ ],
+ "key": {
+  "I": {
+   "tag": "c:ingots/iron"
+  },
+  "O": {
+   "tag": "c:ingots/copper"
+  }
+ },
+ "result": {
+  "id": "stahlhimmel:wrench",
+  "count": 1
+ }
+}

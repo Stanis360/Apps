@@ -1,0 +1,12 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "scrapyard",
+ "time": 320,
+ "tier": 3,
+ "results": [
+  {
+   "id": "minecraft:obsidian",
+   "count": 1
+  }
+ ]
+}

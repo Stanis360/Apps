@@ -1,0 +1,18 @@
+{
+ "type": "stahlhimmel:process",
+ "machine": "crusher",
+ "time": 80,
+ "tier": 2,
+ "items": [
+  {
+   "item": "minecraft:blaze_rod",
+   "count": 1
+  }
+ ],
+ "results": [
+  {
+   "id": "minecraft:blaze_powder",
+   "count": 4
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "stahlhimmel:block/heat_recovery"
+  },
+  "facing=east": {
+   "model": "stahlhimmel:block/heat_recovery",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "stahlhimmel:block/heat_recovery",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "stahlhimmel:block/heat_recovery",
+   "y": 270
+  }
+ }
+}
