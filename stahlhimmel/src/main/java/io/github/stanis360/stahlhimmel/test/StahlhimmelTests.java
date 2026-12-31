@@ -648,4 +648,18 @@ public final class StahlhimmelTests {
         helper.assertTrue(!player.mayFly(), "fliegt ohne Gurt weiter");
         helper.succeed();
     }
+
+    /** Kies wird im Industrieofen zu Lava, die blaue Kabel und Eimer abholen. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void lavaFromGravel(GameTestHelper helper) {
+        Machine furnace = place(helper, Kind.FURNACE, AT, 5);
+        put(helper, furnace, Items.GRAVEL, 16);
+        helper.succeedWhen(() -> {
+            fill(furnace);
+            FluidStack there = furnace.fluids().drain(new FluidStack(Fluids.LAVA, 1000), FluidAction.SIMULATE);
+            helper.assertValueEqual(there.getAmount(), 1000, "Lava aus 16 Kies");
+            ItemStack bucket = net.neoforged.neoforge.fluids.FluidUtil.tryFillContainer(new ItemStack(Items.BUCKET), furnace.fluids(), 1000, null, true).getResult();
+            helper.assertTrue(bucket.is(Items.LAVA_BUCKET), "kein Lavaeimer: " + bucket);
+        });
+    }
 }

@@ -9,7 +9,7 @@ public enum Kind implements StringRepresentable {
     // Klein, ein Block
     CRUSHER(1, 2, 0, 0, Power.USES, Form.SMALL, 1),
     WASHER(1, 2, 1, 0, Power.USES, Form.SMALL, 1),
-    FURNACE(3, 1, 0, 0, Power.USES, Form.SMALL, 1),
+    FURNACE(3, 1, 0, 1, Power.USES, Form.SMALL, 1),
     CENTRIFUGE(1, 3, 0, 1, Power.USES, Form.SMALL, 2),
     MAGNET(1, 2, 0, 0, Power.USES, Form.SMALL, 2),
     ROLLER(1, 1, 0, 0, Power.USES, Form.SMALL, 2),
@@ -21,7 +21,7 @@ public enum Kind implements StringRepresentable {
     GRAND_CRUSHER(6, 6, 0, 0, Power.USES, Form.PLANT, 3),
     ACID_PLANT(6, 6, 2, 2, Power.USES, Form.PLANT, 3),
     ELECTROLYSIS_HALL(6, 6, 2, 2, Power.USES, Form.PLANT, 3),
-    ARC_FURNACE(6, 6, 0, 0, Power.USES, Form.PLANT, 4),
+    ARC_FURNACE(6, 6, 0, 1, Power.USES, Form.PLANT, 4),
     PROCESSOR_FACTORY(9, 6, 0, 0, Power.USES, Form.PLANT, 4),
     CIRCUIT_FACTORY(9, 6, 2, 0, Power.USES, Form.PLANT, 4),
     PLATE_WORKS(6, 6, 0, 0, Power.USES, Form.PLANT, 4),

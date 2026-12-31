@@ -31,6 +31,9 @@ Sieh eine Maschine an: Oben im Bild steht dann, &bob sie läuft und was ihr fehl
 Links findest du alle Kapitel. Zwei davon gehören dem digitalen Lager &bAE2&r, eins deiner &dlebenden Spitzhacke&r.""", "willkommen", [10, (M + "apple", 4)], "info", "ftbquests:book")
 q("stein", "Bruchstein", (M + "cobblestone", 16), """In der Notkiste liegt ein Meißel. Eine Spitzhacke aus Holz baust du dir selbst.
 Bau den Bruchstein &bzwischen Wasser und Lava&r ab. Er wächst sofort nach, so oft du willst.""", "buch", [10, (M + "apple", 4)], "haupt")
+q("bett", "Ein Bett für die Nacht", M + "white_bed", """&bVier Pflanzen&r werden an der Werkbank zu einem Block Wolle. Setzlinge, Samen, Blumen, Weizen und Zuckerrohr gehen alle, auch gemischt. Drei Wolle und drei Bretter sind ein Bett.
+Phantome kommen nur, wenn du &cdrei Tage lang nicht schläfst&r. Mit einem Bett bist du sie los.
+&6Tipp:&r Streu Knochenmehl auf Gras. Dann wachsen Blumen und hohes Gras, und beim Abbauen fallen Samen heraus.""", "stein", [10, (M + "bone_meal", 8)])
 q("meissel", "Klopf die Erze heraus", [(S + "crushed_copper", 16), (S + "crushed_iron", 16), (S + "crushed_tin", 4)], """Stell Bruchstein auf und klick ihn mit dem &6Meißel&r rechts an. Heraus fallen Krümel von Eisen, Kupfer und Zinn, dazu Kohle, Redstone, Feuerstein und Ton.
 Ein neuer Meißel kostet nur einen Bruchstein und einen Stock.""", "stein", [20, S + "chisel", (M + "bread", 4)], "haupt", S + "chisel")
 q("ofen", "Der erste Ofen", [M + "furnace", (M + "iron_ingot", 16), (M + "copper_ingot", 16)], """Gebrochenes Erz schmilzt in jedem Ofen. &cRohes Erz nicht&r, das muss später erst durch den Brecher.
@@ -54,6 +57,9 @@ q("rohstoff", "Rohstoffe von allein", ("haken", "Bohrturm, Schrottplatz oder Sol
 &9Solebecken:&r braucht Kies und Wasser und überspringt die ersten Schritte.
 Mehr dazu steht im Kapitel &eDrei Rohstoffwege&r.""", "brecher", [60, (M + "cobblestone", 64), S + "motor_1"], "haupt", S + "drill")
 q("indofen", "Industrieofen", S + "furnace", """Er schmilzt mit Strom und mischt &6Legierungen&r. Die erste ist Bronze.""", "brecher", [40, (M + "copper_ingot", 8)], "haupt")
+q("lava", "Lava aus Bruchstein", M + "lava_bucket", """Bruchstein wird im &6Brecher&r zu Kies, und &bvier Kies&r schmelzen im &6Industrieofen&r zu einem Viertel Eimer Lava. Für einen vollen Eimer brauchst du also 16 Bruchstein.
+Klick mit einem leeren Eimer auf den Ofen, sobald genug drin ist. Ein &9blaues Kabel&r rechts am Ofen holt die Lava auch von allein ab.
+&6Tipp:&r Heb dir einen Eimer auf. Damit füllst du den Steingenerator wieder, falls seine Lava einmal zu Obsidian wird.""", "indofen", [40, M + "bucket"])
 q("bronze", "Bronze", (S + "bronze_ingot", 16), """Drei Kupfer und ein Zinn in den Industrieofen, heraus kommen vier Bronze. Damit fängt die zweite Stufe an.""", ("indofen", "wasche"), [50, (S + "bronze_ingot", 8)], "haupt")
 q("leitstand", "Leitstand", S + "control_room", """Er zeigt dir &balle deine Maschinen&r in einer Liste, die stehenden zuerst, und dazu, was ihnen fehlt. Klick auf eine Zeile, dann leuchtet diese Maschine 20 Sekunden lang mit einem Lichtstrahl über sich.
 Unten siehst du, welche Teile dir noch für die Kerne der Weltmaschine fehlen. Strom braucht er nicht.

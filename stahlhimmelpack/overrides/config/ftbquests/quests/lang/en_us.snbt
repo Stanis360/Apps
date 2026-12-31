@@ -753,6 +753,13 @@
 		"In front of a field it harvests ripe plants and replants them."
 	]
 	"quest.3EFC059FFAB6CBB9.title": "Cobblestone on its own"
+	"quest.3F9433BC123A73BF.quest_desc": [
+		"The &6crusher&r turns cobblestone into gravel, and &bfour gravel&r melt into a quarter bucket of lava in the &6industrial furnace&r. A full bucket takes 16 cobblestone."
+		"Click the furnace with an empty bucket once there is enough inside. A &9blue cable&r on the right of the furnace also collects the lava on its own."
+		""
+		"&6Tip:&r Keep one bucket in reserve. It refills your stone generator in case its lava ever turns to obsidian."
+	]
+	"quest.3F9433BC123A73BF.title": "Lava from cobblestone"
 	"quest.3FB404F3FADC2B2D.quest_desc": [
 		"Eleven plants, eleven frames, eleven chips. It does not get more factory than this. Take a picture, you have earned it."
 		""
@@ -981,6 +988,13 @@
 		"&aNext:&r “Armor segment”, “Great drive”, “Mainframe”, “The World Machine”."
 	]
 	"quest.5590B6D707F876A7.title": "The big plan"
+	"quest.55B474B56E7B3F89.quest_desc": [
+		"At the crafting table, &bfour plants&r turn into one block of wool. Saplings, seeds, flowers, wheat and sugar cane all work, even mixed. Three wool and three planks make a bed."
+		"Phantoms only come if you &cdo not sleep for three days&r. With a bed you are rid of them."
+		""
+		"&6Tip:&r Use bone meal on grass. Flowers and tall grass grow, and breaking them drops seeds."
+	]
+	"quest.55B474B56E7B3F89.title": "A bed for the night"
 	"quest.55F30B6CC902ECFD.quest_desc": [
 		"Crushed ore smelts in any furnace. &cRaw ore does not&r, later on it has to go through the crusher first."
 		"Charcoal from your trees is enough for heating."

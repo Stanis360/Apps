@@ -34,6 +34,9 @@ Look at a machine: the top of your screen then says &bwhether it runs and what i
 All chapters are on the left. Two of them are about the digital storage &bAE2&r, one about your &dliving pickaxe&r.""", "Got it")
 e("stein", "Cobblestone", """There is a chisel in the emergency chest. You make a wooden pickaxe yourself.
 Mine the cobblestone &bbetween the water and the lava&r. It grows back at once, as often as you like.""")
+e("bett", "A bed for the night", """At the crafting table, &bfour plants&r turn into one block of wool. Saplings, seeds, flowers, wheat and sugar cane all work, even mixed. Three wool and three planks make a bed.
+Phantoms only come if you &cdo not sleep for three days&r. With a bed you are rid of them.
+&6Tip:&r Use bone meal on grass. Flowers and tall grass grow, and breaking them drops seeds.""")
 e("meissel", "Knock the ore out", """Place cobblestone and right-click it with the &6chisel&r. Crumbs of iron, copper and tin fall out, along with coal, redstone, flint and clay.
 A new chisel costs just one cobblestone and a stick.""")
 e("ofen", "The first furnace", """Crushed ore smelts in any furnace. &cRaw ore does not&r, later on it has to go through the crusher first.
@@ -57,6 +60,9 @@ e("rohstoff", "Resources on their own", """Time to give the chisel a rest. Choos
 &9Brine basin:&r needs gravel and water and skips the first steps.
 You can read more in the chapter &eThree Resource Paths&r.""", "A drill rig, scrapyard or brine basin is running")
 e("indofen", "Industrial furnace", """It smelts with power and mixes &6alloys&r. The first one is bronze.""")
+e("lava", "Lava from cobblestone", """The &6crusher&r turns cobblestone into gravel, and &bfour gravel&r melt into a quarter bucket of lava in the &6industrial furnace&r. A full bucket takes 16 cobblestone.
+Click the furnace with an empty bucket once there is enough inside. A &9blue cable&r on the right of the furnace also collects the lava on its own.
+&6Tip:&r Keep one bucket in reserve. It refills your stone generator in case its lava ever turns to obsidian.""")
 e("bronze", "Bronze", """Three copper and one tin go into the industrial furnace, four bronze come out. This is where tier 2 begins.""")
 e("leitstand", "Control room", """It lists &ball your machines&r, the stopped ones first, and says what each one is missing. Click a row and that machine glows for 20 seconds with a beam of light above it.
 At the bottom you see which parts you still need for the cores of the World Machine. It needs no power.

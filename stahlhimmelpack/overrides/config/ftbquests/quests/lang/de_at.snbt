@@ -753,6 +753,13 @@
 		"Vor einem Feld erntet er reife Pflanzen und sät nach."
 	]
 	"quest.3EFC059FFAB6CBB9.title": "Bruchstein von allein"
+	"quest.3F9433BC123A73BF.quest_desc": [
+		"Bruchstein wird im &6Brecher&r zu Kies, und &bvier Kies&r schmelzen im &6Industrieofen&r zu einem Viertel Eimer Lava. Für einen vollen Eimer brauchst du also 16 Bruchstein."
+		"Klick mit einem leeren Eimer auf den Ofen, sobald genug drin ist. Ein &9blaues Kabel&r rechts am Ofen holt die Lava auch von allein ab."
+		""
+		"&6Tipp:&r Heb dir einen Eimer auf. Damit füllst du den Steingenerator wieder, falls seine Lava einmal zu Obsidian wird."
+	]
+	"quest.3F9433BC123A73BF.title": "Lava aus Bruchstein"
 	"quest.3FB404F3FADC2B2D.quest_desc": [
 		"Elf Anlagen, elf Rahmen, elf Chips. Mehr Fabrik geht nicht. Mach ein Bild davon, das hast du dir verdient."
 		""
@@ -981,6 +988,13 @@
 		"&aDanach:&r „Panzersegment“, „Großantrieb“, „Zentralrechner“, „Die Weltmaschine“."
 	]
 	"quest.5590B6D707F876A7.title": "Der große Plan"
+	"quest.55B474B56E7B3F89.quest_desc": [
+		"&bVier Pflanzen&r werden an der Werkbank zu einem Block Wolle. Setzlinge, Samen, Blumen, Weizen und Zuckerrohr gehen alle, auch gemischt. Drei Wolle und drei Bretter sind ein Bett."
+		"Phantome kommen nur, wenn du &cdrei Tage lang nicht schläfst&r. Mit einem Bett bist du sie los."
+		""
+		"&6Tipp:&r Streu Knochenmehl auf Gras. Dann wachsen Blumen und hohes Gras, und beim Abbauen fallen Samen heraus."
+	]
+	"quest.55B474B56E7B3F89.title": "Ein Bett für die Nacht"
 	"quest.55F30B6CC902ECFD.quest_desc": [
 		"Gebrochenes Erz schmilzt in jedem Ofen. &cRohes Erz nicht&r, das muss später erst durch den Brecher."
 		"Zum Heizen reicht Holzkohle aus deinen Bäumen."

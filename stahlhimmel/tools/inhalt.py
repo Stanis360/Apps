@@ -238,6 +238,8 @@ mach("crusher", "bone", [("minecraft:bone", 1)], [("minecraft:bone_meal", 5)], 6
 mach("crusher", "blaze", [("minecraft:blaze_rod", 1)], [("minecraft:blaze_powder", 4)], 80, 2)
 mach("crusher", "wool", [("#minecraft:wool", 1)], [("minecraft:string", 4)], 60, 1)
 mach("crusher", "netherrack", [("minecraft:magma_block", 1)], [("minecraft:netherrack", 4)], 80, 2)
+# Ein Eimer Lava dauert so lange wie Kohle für gleich viel Strom, sonst wäre Kies der beste Brennstoff
+mach("furnace", "lava", [("minecraft:gravel", 4)], [], 600, 1, heraus=[("minecraft:lava", 250)])
 mach("furnace", "magma", [("minecraft:cobblestone", 4), ("minecraft:redstone", 1)], [("minecraft:magma_block", 1)], 200, 2)
 
 # Legierungen

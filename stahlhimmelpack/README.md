@@ -23,7 +23,7 @@ Auf einem Server muss `allow-flight=true` und `level-type=skyblockbuilder\:skybl
 | 5 | Höchstspannung | Iridium, Großbauteile, acht Kerne, Weltmaschine |
 | danach | Nach der Weltmaschine | Weltsplitter, Weltchips, Sternkern |
 
-Dazu ein zweites AE2-Kapitel (Das große Netz), drei Rohstoffwege, drei Stromwege, alle Erzketten, die großen Anlagen, das Lebende Werkzeug und Zuhause. Zusammen 181 Quests.
+Dazu ein zweites AE2-Kapitel (Das große Netz), drei Rohstoffwege, drei Stromwege, alle Erzketten, die großen Anlagen, das Lebende Werkzeug und Zuhause. Zusammen 183 Quests.
 
 Geplant sind 120 bis 150 Stunden. Das ist gerechnet und nicht gespielt, siehe `../stahlhimmel/tools/spielzeit.py`.
 
@@ -44,5 +44,5 @@ Geplant sind 120 bis 150 Stunden. Das ist gerechnet und nicht gespielt, siehe `.
 ```
 (cd ../stahlhimmel && ./gradlew build)
 (cd lebendeswerkzeug && ./gradlew build)
-python3 werkzeuge/pack.py ausgabe ../stahlhimmel/build/libs/stahlhimmel-neoforge-1.21.1-0.2.0.jar lebendeswerkzeug/build/libs/lebendeswerkzeug-neoforge-1.21.1-0.2.0.jar --pruefen
+python3 werkzeuge/pack.py ausgabe ../stahlhimmel/build/libs/stahlhimmel-neoforge-1.21.1-0.2.2.jar lebendeswerkzeug/build/libs/lebendeswerkzeug-neoforge-1.21.1-0.2.0.jar --pruefen
 ```
