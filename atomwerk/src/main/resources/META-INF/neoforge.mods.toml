@@ -11,6 +11,9 @@ description = '''
 Ein Spalter zerlegt Gestein in Atome. Ein Ring trägt sie, Fänger holen heraus, was gebraucht wird.
 '''
 
+[[mixins]]
+config = "atomwerk.mixins.json"
+
 [[dependencies.${mod_id}]]
 modId = "neoforge"
 type = "required"

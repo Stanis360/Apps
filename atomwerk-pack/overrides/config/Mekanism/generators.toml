@@ -1,0 +1,5 @@
+# Nur, was vom Standard abweicht. Den Rest ergänzt Mekanism beim ersten Start.
+# Im Standard bringt eine Kohle rund 220 FE, hier rund 27.000.
+[heat_generator]
+	heatGeneration = 1000
+	heatGenerationFluidRate = 1

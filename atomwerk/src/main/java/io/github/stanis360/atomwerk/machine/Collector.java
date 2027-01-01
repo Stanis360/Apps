@@ -22,11 +22,11 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Luftsammler und Solepumpe. Sie geben nur etwas ab, wenn jemand am Ring es braucht, und tauschen es gegen Überschuss. */
 public final class Collector extends BlockEntity implements Ticks, Remote {
-    public static final int USE = 20;
+    public static final int USE = 10;
     private static final int TIME = 20;
     public static final Atoms AIR = Atoms.of(Map.of(Element.N, 240, Element.O, 90, Element.H, 70));
     public static final Atoms BRINE = Atoms.of(Map.of(Element.H, 140, Element.O, 70, Element.NA, 70, Element.CL, 90, Element.LI, 15, Element.F, 15));
-    public final Power power = new Power();
+    public final Power power = new Power(Power.SMALL, this::off);
     private Status status = Status.NO_RING;
     private int progress;
     private boolean off;

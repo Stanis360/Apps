@@ -27,8 +27,8 @@ No power and no furnace needed.""")
 e('metalle', 'First metals', """Set the hand splitter to &6Fe&r for iron, &6Cu&r for copper and &6C&r for coal.
 &6Tip:&r Eight copper and one coal make the egg for the &dLiving Tool&r, a pickaxe that never breaks. It has its own chapter.""")
 e('leicht', 'Aluminium, osmium and sand', """&6Al&r gives aluminium for tubes and catchers, &6Os&r gives osmium for Mekanism, and &6Si&r gives sand. Two stones make one sand, and a furnace turns it into glass.""")
-e('strom', 'First power', """The &6heat generator&r burns anything a furnace burns. It also runs on lava. Make coal for it in the hand splitter, later you will catch it.
-Place it &bright next to&r your next machine and you do not need a cable yet.""")
+e('strom', 'First power', """The &6heat generator&r burns anything a furnace burns. It also runs on lava. Make coal for it in the hand splitter, eight pieces are enough to start.
+Later you put it &bright below a catcher for coal&r. Then it feeds itself, and cables carry the power on.""")
 e('spalter', 'The Atom Splitter', """It takes cobblestone and pushes the atoms out on the side with the &3turquoise ring&r. That is the right side when you stand in front of it. They come back on the side with the &6orange ring&r.
 Your hand splitter becomes its heart. Build a second one if you still need it, it only costs wood and stone.""")
 e('ring', 'The Ring', """Start the tubes &bon the right of the splitter, go around once and back in on the left&r. A simple rectangle is fine.
@@ -80,7 +80,8 @@ Together they become eyes of ender, which you need for &dFlux Networks&r.""")
 
 # Power
 KAPITEL_EN['k3_strom'] = ('Power', 'Flux Networks and your own reactor')
-e('s_plan', 'How much power?', """The splitter uses 60 FE per tick, a fusing chamber 40, more with accelerators. A few &6heat generators&r are enough at first.
+e('s_plan', 'How much power?', """The splitter uses 30 FE per tick, a fusing chamber 20, more with accelerators. Catchers and anything switched off use nothing.
+&aOne heat generator below a catcher for coal&r powers everything at first: one coal gives about 27,000 FE.
 Then come &bwind generators&r, and your goal is the &eExtreme Reactor&r. Mekanism's reactors exist too, but nothing requires them.""", 'Got it')
 e('s_kabel', 'Cables to start with', """Steel, redstone, steel makes eight &6universal cables&r. They carry the power until Flux Networks takes over.""")
 e('s_wind', 'Wind generators', """The higher they stand, the more power they make, and they never need fuel. Ideal on an island in the sky.""")

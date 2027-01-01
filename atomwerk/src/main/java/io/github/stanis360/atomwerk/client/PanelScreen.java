@@ -83,9 +83,9 @@ public final class PanelScreen extends AbstractContainerScreen<PanelMenu> {
 
     private void power(GuiGraphics g, Power power, int use, int x, int y, int h) {
         Look.well(g, x, y, 10, h);
-        int full = Math.round((h - 2) * power.getEnergyStored() / (float) Power.CAPACITY);
+        int full = Math.round((h - 2) * power.getEnergyStored() / (float) power.getMaxEnergyStored());
         g.fill(x + 1, y + h - 1 - full, x + 9, y + h - 1, 0xFFE2554C);
-        spots.add(new Spot(x, y, 10, h, -1, List.of(Component.translatable("gui.atomwerk.power", Look.number(power.getEnergyStored()), Look.number(Power.CAPACITY), use))));
+        spots.add(new Spot(x, y, 10, h, -1, List.of(Component.translatable("gui.atomwerk.power", Look.number(power.getEnergyStored()), Look.number(power.getMaxEnergyStored()), use))));
     }
 
     private void splitter(GuiGraphics g, Splitter splitter) {

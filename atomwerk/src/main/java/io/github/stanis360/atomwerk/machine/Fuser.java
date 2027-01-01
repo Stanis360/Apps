@@ -18,9 +18,9 @@ import org.jetbrains.annotations.Nullable;
 
 /** Nimmt mehrere Elemente direkt aus dem Ring und setzt sie nach Formel zusammen. */
 public final class Fuser extends Output {
-    private static final int USE = 40;
+    private static final int USE = 20;
     private static final int CORE_USE = 400;
-    public final Power power = new Power();
+    public final Power power = new Power(core() ? Power.LARGE : Power.SMALL, this::off);
     @Nullable
     private ResourceLocation choice;
     private int[] held = new int[Element.COUNT];

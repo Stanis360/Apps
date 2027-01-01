@@ -188,7 +188,8 @@
 	]
 	"quest.194CBCFE27D53B8B.title": "Laser IO"
 	"quest.1EF69E583817F355.quest_desc": [
-		"Der Spalter braucht 60 FE pro Tick, eine Fügekammer 40, mit Beschleunigern mehr. Ein paar &6Wärmegeneratoren&r reichen am Anfang."
+		"Der Spalter braucht 30 FE pro Tick, eine Fügekammer 20, mit Beschleunigern mehr. Fänger und Ausgeschaltetes brauchen nichts."
+		"&aEin Wärmegenerator unter einem Fänger für Kohle&r versorgt am Anfang alles: Eine Kohle bringt rund 27.000 FE."
 		"Danach kommen &bWindräder&r, und dein Ziel ist der &eExtreme Reactor&r. Die Reaktoren von Mekanism gibt es auch, aber du brauchst sie für nichts."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
@@ -204,8 +205,8 @@
 	]
 	"quest.2021909877C138AB.title": "Enderperlen und Lohenruten"
 	"quest.214C4851B6B88283.quest_desc": [
-		"Der &6Wärmegenerator&r verbrennt alles, was auch im Ofen brennt. Mit Lava im Bauch läuft er auch. Kohle dafür machst du im Handspalter, später fängst du sie."
-		"Stell ihn &bdirekt neben&r deine nächste Maschine, dann brauchst du noch kein Kabel."
+		"Der &6Wärmegenerator&r verbrennt alles, was auch im Ofen brennt. Mit Lava im Bauch läuft er auch. Kohle dafür machst du im Handspalter, acht Stück reichen für den Anfang."
+		"Später stellst du ihn &bdirekt unter einen Fänger für Kohle&r. Dann heizt er sich selbst, und Kabel tragen den Strom weiter."
 		""
 		"&aDanach:&r „Der Atomspalter“."
 	]

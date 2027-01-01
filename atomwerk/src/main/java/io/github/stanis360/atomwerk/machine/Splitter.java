@@ -32,7 +32,7 @@ import org.jetbrains.annotations.Nullable;
  * Ist der Ring voll, teilt der Spalter diesen Überschuss neu auf, statt neues Gestein zu nehmen.
  */
 public final class Splitter extends BlockEntity implements Panel, Ticks, Remote {
-    private static final int USE = 60;
+    private static final int USE = 30;
     private final ItemStackHandler slots = new ItemStackHandler(2) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
@@ -49,7 +49,7 @@ public final class Splitter extends BlockEntity implements Panel, Ticks, Remote 
             setChanged();
         }
     };
-    public final Power power = new Power();
+    public final Power power = new Power(Power.SMALL, this::off);
     private Status status = Status.NO_RING;
     /** In Hundertsteln eines Ticks, wegen der Boni vom Periodensystem. */
     private int progress;

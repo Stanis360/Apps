@@ -188,7 +188,8 @@
 	]
 	"quest.194CBCFE27D53B8B.title": "Laser IO"
 	"quest.1EF69E583817F355.quest_desc": [
-		"The splitter uses 60 FE per tick, a fusing chamber 40, more with accelerators. A few &6heat generators&r are enough at first."
+		"The splitter uses 30 FE per tick, a fusing chamber 20, more with accelerators. Catchers and anything switched off use nothing."
+		"&aOne heat generator below a catcher for coal&r powers everything at first: one coal gives about 27,000 FE."
 		"Then come &bwind generators&r, and your goal is the &eExtreme Reactor&r. Mekanism's reactors exist too, but nothing requires them."
 		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
@@ -204,8 +205,8 @@
 	]
 	"quest.2021909877C138AB.title": "Ender pearls and blaze rods"
 	"quest.214C4851B6B88283.quest_desc": [
-		"The &6heat generator&r burns anything a furnace burns. It also runs on lava. Make coal for it in the hand splitter, later you will catch it."
-		"Place it &bright next to&r your next machine and you do not need a cable yet."
+		"The &6heat generator&r burns anything a furnace burns. It also runs on lava. Make coal for it in the hand splitter, eight pieces are enough to start."
+		"Later you put it &bright below a catcher for coal&r. Then it feeds itself, and cables carry the power on."
 		""
 		"&aNext:&r “The Atom Splitter”."
 	]

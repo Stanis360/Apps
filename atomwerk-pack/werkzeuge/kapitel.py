@@ -38,8 +38,8 @@ Strom und Ofen brauchst du dafür nicht.""", 'stein', [20, ('minecraft:cobblesto
 q('metalle', 'Die ersten Metalle', [('minecraft:iron_ingot', 16), ('minecraft:copper_ingot', 12), ('minecraft:coal', 8)], """Stell den Handspalter auf &6Fe&r für Eisen, &6Cu&r für Kupfer und &6C&r für Kohle.
 &6Tipp:&r Acht Kupfer und eine Kohle ergeben das Ei für das &dLebende Werkzeug&r, eine Spitzhacke, die nie kaputtgeht. Sie hat ein eigenes Kapitel.""", 'hand', [20, ('minecraft:iron_ingot', 4), ('minecraft:coal', 8)], 'haupt', None)
 q('leicht', 'Aluminium, Osmium und Sand', [('atomwerk:aluminium', 8), ('mekanism:ingot_osmium', 4), ('minecraft:glass', 12)], """&6Al&r gibt Aluminium für Rohre und Fänger, &6Os&r gibt Osmium für Mekanism, und &6Si&r gibt Sand. Zwei Steine sind ein Sand, und im Ofen wird daraus Glas.""", 'metalle', [20, ('minecraft:glass', 8)], 'haupt', 'atomwerk:aluminium')
-q('strom', 'Der erste Strom', 'mekanismgenerators:heat_generator', """Der &6Wärmegenerator&r verbrennt alles, was auch im Ofen brennt. Mit Lava im Bauch läuft er auch. Kohle dafür machst du im Handspalter, später fängst du sie.
-Stell ihn &bdirekt neben&r deine nächste Maschine, dann brauchst du noch kein Kabel.""", 'leicht', [30, ('minecraft:coal', 32)], 'haupt', None)
+q('strom', 'Der erste Strom', 'mekanismgenerators:heat_generator', """Der &6Wärmegenerator&r verbrennt alles, was auch im Ofen brennt. Mit Lava im Bauch läuft er auch. Kohle dafür machst du im Handspalter, acht Stück reichen für den Anfang.
+Später stellst du ihn &bdirekt unter einen Fänger für Kohle&r. Dann heizt er sich selbst, und Kabel tragen den Strom weiter.""", 'leicht', [30, ('minecraft:coal', 32)], 'haupt', None)
 q('spalter', 'Der Atomspalter', 'atomwerk:spalter', """Er nimmt Bruchstein und drückt die Atome auf der Seite mit dem &3türkisen Ring&r hinaus. Das ist rechts, wenn du davorstehst. Auf der Seite mit dem &6orangen Ring&r kommen sie zurück.
 Dein Handspalter steckt als Herz darin. Bau dir einen zweiten, wenn du ihn noch brauchst, er kostet nur Holz und Stein.""", ('strom', 'leicht'), [40, ('minecraft:cobblestone', 64)], 'haupt', None)
 q('ring', 'Der Ring', ('atomwerk:atomrohr', 16), """Bau die Rohre &brechts am Spalter los, einmal im Kreis und links wieder hinein&r. Ein Rechteck reicht völlig.
@@ -91,7 +91,8 @@ Zusammen werden sie zu Enderaugen, und die brauchst du für &dFlux Networks&r.""
 
 # ---------------------------------------------------------------- Strom
 q = kapitel('k3_strom', 'Strom', 'Flux Networks und dein eigener Reaktor', 'fluxnetworks:flux_plug', HAUPT)
-q('s_plan', 'Wie viel Strom?', ('haken', 'Verstanden'), """Der Spalter braucht 60 FE pro Tick, eine Fügekammer 40, mit Beschleunigern mehr. Ein paar &6Wärmegeneratoren&r reichen am Anfang.
+q('s_plan', 'Wie viel Strom?', ('haken', 'Verstanden'), """Der Spalter braucht 30 FE pro Tick, eine Fügekammer 20, mit Beschleunigern mehr. Fänger und Ausgeschaltetes brauchen nichts.
+&aEin Wärmegenerator unter einem Fänger für Kohle&r versorgt am Anfang alles: Eine Kohle bringt rund 27.000 FE.
 Danach kommen &bWindräder&r, und dein Ziel ist der &eExtreme Reactor&r. Die Reaktoren von Mekanism gibt es auch, aber du brauchst sie für nichts.""", 'redstone', [20, ('minecraft:coal', 32)], 'info', 'mekanismgenerators:heat_generator')
 q('s_kabel', 'Kabel für den Anfang', ('mekanism:basic_universal_cable', 8), """Stahl, Redstone, Stahl: das ergibt acht &6Universalkabel&r. Sie verteilen den Strom, bis Flux Networks übernimmt.""", ('s_plan', 'stahl'), [30, ('mekanism:basic_universal_cable', 16)], 'haupt', None)
 q('s_wind', 'Windräder', ('mekanismgenerators:wind_generator', 2), """Je höher sie stehen, desto mehr Strom machen sie, und Brennstoff brauchen sie nie. Auf einer Insel im Himmel ist das ideal.""", ('s_kabel', 'konzentrat'), [60, ('mekanism:energy_tablet', 2)], 'haupt', None)

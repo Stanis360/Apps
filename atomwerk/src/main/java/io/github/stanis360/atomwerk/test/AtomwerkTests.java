@@ -16,6 +16,7 @@ import io.github.stanis360.atomwerk.machine.Fuser;
 import io.github.stanis360.atomwerk.machine.HandSplitter;
 import io.github.stanis360.atomwerk.machine.Kind;
 import io.github.stanis360.atomwerk.machine.MachineBlock;
+import io.github.stanis360.atomwerk.machine.Power;
 import io.github.stanis360.atomwerk.machine.Splitter;
 import io.github.stanis360.atomwerk.machine.Status;
 import io.github.stanis360.atomwerk.recipe.Book;
@@ -195,7 +196,8 @@ public final class AtomwerkTests {
             t.setBlock(pos.below(), Blocks.CHEST);
             machine(t, pos, Kind.FUEGEKAMMER, Direction.NORTH);
             both[i] = t.getBlockEntity(pos);
-            both[i].power.set(1_000_000);
+            Fuser fuser = both[i];
+            t.onEachTick(() -> fuser.power.set(Power.SMALL));
             both[i].choice(Atomwerk.id("fuegen/" + names[i]));
         }
         t.runAtTickTime(850, () -> {
@@ -266,6 +268,12 @@ public final class AtomwerkTests {
         t.assertTrue(in.insertItem(0, new ItemStack(Items.GRAVEL), false).isEmpty(), "Kies passt");
         t.assertTrue(in.extractItem(0, 1, true).isEmpty(), "Nichts kommt heraus");
         t.assertTrue(t.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, t.absolutePos(MACHINE), Direction.UP).canReceive(), "Strom");
+        splitter.off(true);
+        t.assertValueEqual(new Power(Power.SMALL, () -> true).receiveEnergy(100, false), 0, "Ausgeschaltet nimmt nichts");
+        t.assertValueEqual(splitter.power.receiveEnergy(100, true), 0, "Ausgeschalteter Spalter nimmt nichts");
+        splitter.off(false);
+        splitter.power.set(0);
+        t.assertValueEqual(splitter.power.receiveEnergy(9_000, false), Power.SMALL, "Kleiner Speicher");
         t.succeed();
     }
 
