@@ -25,6 +25,7 @@ public final class Ring {
     private final List<Taker> takers = new ArrayList<>();
     private final int[] amounts = new int[Element.COUNT];
     private final boolean[] wanted = new boolean[Element.COUNT];
+    private final boolean[] missing = new boolean[Element.COUNT];
     private final Map<RingNode, int[]> ways = new HashMap<>();
     private int total;
     private boolean anyWanted;
@@ -178,10 +179,13 @@ public final class Ring {
         anyWanted = false;
         for (Element e : Element.ALL) {
             boolean some = false;
+            boolean lack = false;
             for (Taker taker : takers) {
                 some |= taker.wants(e) > 0;
+                lack |= taker.misses(e);
             }
             wanted[e.ordinal()] = some;
+            missing[e.ordinal()] = lack;
             anyWanted |= some;
         }
     }
@@ -214,6 +218,11 @@ public final class Ring {
 
     public boolean wanted(Element e) {
         return wanted[e.ordinal()];
+    }
+
+    /** Fehlt jemandem, auch wenn der Ring gerade nichts davon hat. */
+    public boolean missing(Element e) {
+        return missing[e.ordinal()];
     }
 
     public boolean anyWanted() {

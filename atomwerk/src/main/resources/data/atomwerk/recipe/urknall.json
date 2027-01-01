@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSI",
+    "OKO",
+    "WSL"
+  ],
+  "key": {
+    "P": {
+      "item": "atomwerk:probe_pu"
+    },
+    "I": {
+      "item": "atomwerk:probe_ir"
+    },
+    "W": {
+      "item": "atomwerk:probe_w"
+    },
+    "L": {
+      "item": "atomwerk:probe_pt"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    },
+    "O": {
+      "tag": "c:ingots/refined_obsidian"
+    },
+    "K": {
+      "item": "atomwerk:kernschmiede"
+    }
+  },
+  "result": {
+    "id": "atomwerk:urknall",
+    "count": 1
+  }
+}

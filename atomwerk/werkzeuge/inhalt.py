@@ -9,7 +9,7 @@ import random
 import shutil
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 WURZEL = Path(__file__).parent.parent / "src/main/resources"
 A, D = WURZEL / "assets/atomwerk", WURZEL / "data"
@@ -89,8 +89,22 @@ for platz, (ergebnis, (zahl, atome)) in enumerate(FORMELN.items()):
 
 def form(ergebnis, zahl, muster, **zutaten):
     rezept(ergebnis, {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": muster,
-                      "key": {k: {"tag": v[1:]} if v[0] == "#" else {"item": v} for k, v in zutaten.items()}, "result": {"id": "atomwerk:" + ergebnis, "count": zahl}})
+                      "key": {k: {"tag": v[1:]} if v[0] == "#" else {"item": v} for k, v in zutaten.items()}, "result": {"id": "atomwerk:" + ergebnis, "count": zahl}},
+           *mods_von(*(v for v in zutaten.values() if v[0] != "#")))
 
+
+# Kernschmiede: Kerne verschmelzen. Die Ordnungszahlen der Zutaten ergeben zusammen die des neuen Elements.
+ZAHL = dict(h=1, li=3, c=6, n=7, o=8, f=9, na=11, al=13, si=14, p=15, s=16, cl=17, ca=20, fe=26, cu=29, sn=50, os=76, au=79, pb=82, u=92)
+KERNE = {
+    "he": (2, dict(h=2)), "be": (4, dict(li=1, h=1)), "b": (5, dict(li=1, h=2)), "ne": (10, dict(f=1, h=1)), "mg": (12, dict(c=2)), "ar": (18, dict(cl=1, h=1)),
+    "k": (19, dict(f=2, h=1)), "ti": (22, dict(al=1, f=1)), "cr": (24, dict(o=3)), "mn": (25, dict(o=1, cl=1)), "co": (27, dict(fe=1, h=1)), "ni": (28, dict(si=2)),
+    "zn": (30, dict(p=2)), "mo": (42, dict(cu=1, al=1)), "ag": (47, dict(cu=1, f=2)), "nd": (60, dict(sn=1, f=1, h=1)), "w": (74, dict(sn=1, o=3)),
+    "ir": (77, dict(os=1, h=1)), "pt": (78, dict(os=1, h=2)), "pu": (94, dict(u=1, h=2)),
+}
+ZAHL.update({e: z for e, (z, _) in KERNE.items()})
+for platz, (e, (zahl, teile)) in enumerate(KERNE.items()):
+    assert zahl == sum(ZAHL[z] * n for z, n in teile.items()), e
+    rezept("schmieden/" + e, {"type": "atomwerk:fuegen", "atoms": {z: 500 * n for z, n in teile.items()}, "result": {"id": "atomwerk:probe_" + e}, "time": 400, "order": platz, "core": True})
 
 AL, FE, CU = "#c:ingots/aluminum", "#c:ingots/iron", "#c:ingots/copper"
 GLAS = "#c:glass_blocks/cheap"
@@ -103,6 +117,16 @@ form("luftsammler", 1, ["AIA", "GRG", "AFA"], A=AL, I="minecraft:iron_bars", G=G
 form("solepumpe", 1, ["ARA", "GBG", "CCC"], A=AL, R="#c:dusts/redstone", G=GLAS, B="minecraft:bucket", C=CU)
 form("beschleuniger", 1, ["RQR", "QAQ", "RQR"], R="#c:dusts/redstone", Q="minecraft:quartz", A=AL)
 
+form("periodensystem", 1, ["GGG", "RQR", "AAA"], G=GLAS, R="#c:dusts/redstone", Q="minecraft:quartz", A=AL)
+form("leitstand", 1, ["GGG", "AQA", "ARA"], G=GLAS, Q="minecraft:quartz", A=AL, R="#c:dusts/redstone")
+form("anzeigewand", 1, ["GGG", "RQR", "ARA"], G=GLAS, Q="minecraft:quartz", A=AL, R="#c:dusts/redstone")
+form("kernschmiede", 1, ["DOD", "CFC", "ASA"], D="minecraft:diamond", O="#c:ingots/osmium", C="#c:circuits/advanced", F="atomwerk:fuegekammer", A=AL, S="mekanism:steel_casing")
+form("magnet", 4, ["SOS", "NCN", "SOS"], S="#c:ingots/steel", O="#c:ingots/refined_obsidian", N="atomwerk:probe_nd", C="#c:circuits/elite")
+form("urknall", 1, ["PSI", "OKO", "WSL"], P="atomwerk:probe_pu", I="atomwerk:probe_ir", W="atomwerk:probe_w", L="atomwerk:probe_pt", S="minecraft:nether_star", O="#c:ingots/refined_obsidian",
+     K="atomwerk:kernschmiede")
+for name in ("tafel_erstes", "tafel_zehn", "tafel_ring", "tafel_voll", "urknall"):
+    schreibe(D / f"atomwerk/advancement/{name}.json", {"criteria": {"code": {"trigger": "minecraft:impossible"}}})
+
 MEK = "mekanism"
 rezept("mekanism/konzentrat", {"type": "mekanism:enriching", "input": {"count": 1, "tag": "c:sands"}, "output": {"count": 1, "id": "atomwerk:konzentrat"}}, MEK)
 # Menge je Stück, nicht je Tick: Ein Feuerstein (10) reicht für zwei, ein Salz (2) für eins. So geht es auch ohne Gasleitung.
@@ -113,8 +137,9 @@ for art, gas, menge, rein, raus in (("purifying", "oxygen", 5, "konzentrat", "re
 schreibe(D / "mekanism/recipe/enriching/conversion/sand_to_gravel.json", {"neoforge:conditions": [{"type": "neoforge:false"}], "type": "mekanism:enriching",
          "input": {"count": 1, "tag": "c:sands"}, "output": {"count": 1, "id": "minecraft:gravel"}})
 
-MASCHINEN = ["handspalter", "spalter", "faenger", "fuegekammer", "luftsammler", "solepumpe"]
-BLOECKE = ["atomrohr"] + MASCHINEN
+MASCHINEN = ["handspalter", "spalter", "faenger", "fuegekammer", "luftsammler", "solepumpe", "kernschmiede", "leitstand", "urknall"]
+WAENDE = ["periodensystem", "anzeigewand"]
+BLOECKE = ["atomrohr", "magnet"] + WAENDE + MASCHINEN
 for b in BLOECKE:
     schreibe(D / f"atomwerk/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"atomwerk:{b}"}],
              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
@@ -233,6 +258,68 @@ b, d = bild((176, 190, 200), 12)
 d.rectangle((9, 9, 22, 22), outline=TUERKIS)
 speichere(b, "block/muffe")
 speichere(Image.new("RGBA", (4, 4), (255, 255, 255, 255)), "entity/weiss")
+b, d = bild((26, 34, 43), 13, 2)
+d.rectangle((0, 0, 31, 31), outline=(40, 52, 63))
+d.line((1, 1, 30, 1), fill=(52, 66, 79))
+d.line((1, 30, 30, 30), fill=(17, 23, 30))
+speichere(b, "block/tafel")
+
+
+def dunkle_platte(seed):
+    b, d = bild((58, 68, 80), seed, 3)
+    d.rectangle((0, 0, 31, 31), outline=(34, 42, 52))
+    d.line((1, 1, 30, 1), fill=(88, 100, 114))
+    d.line((1, 1, 1, 30), fill=(88, 100, 114))
+    for x, y in ((3, 3), (27, 3), (3, 27), (27, 27)):
+        d.rectangle((x, y, x + 1, y + 1), fill=(120, 134, 146))
+    return b, d
+
+
+GLUT = (255, 120, 60)
+b, d = dunkle_platte(14)
+ring(d, GLUT)
+speichere(b, "block/schmiede_anschluss")
+b, d = dunkle_platte(15)
+d.rectangle((6, 2, 25, 3), fill=GLUT)
+d.rectangle((6, 28, 25, 29), fill=GLUT)
+speichere(b, "block/schmiede_front")
+b, d = dunkle_platte(16)
+d.line((6, 16, 25, 16), fill=(88, 100, 114))
+speichere(b, "block/dunkel")
+# Leitstand: Pult mit Tasten, Bildschirm mit Balken
+b, d = bild((34, 42, 52), 17, 2)
+zufall = random.Random(3)
+for y in range(4, 28, 5):
+    for x in range(3, 28, 5):
+        d.rectangle((x, y, x + 3, y + 2), fill=zufall.choice([(96, 110, 122), (96, 110, 122), (70, 82, 94), TUERKIS, (90, 210, 120), (240, 200, 80)]))
+speichere(b, "block/pult")
+b, d = bild((14, 22, 29), 18, 1)
+d.rectangle((0, 0, 31, 31), outline=(96, 110, 122))
+d.rectangle((3, 3, 28, 5), fill=(38, 120, 120))
+for i, h in enumerate((9, 14, 6, 17, 11, 15, 8)):
+    d.rectangle((3 + i * 2, 28 - h, 3 + i * 2, 28), fill=TUERKIS if i % 3 else ORANGE)
+for i, f in enumerate(((90, 210, 120), (90, 210, 120), (240, 150, 60), (90, 210, 120), (90, 210, 120))):
+    d.rectangle((19, 9 + i * 4, 20, 10 + i * 4), fill=f)
+    d.line((22, 10 + i * 4, 28, 10 + i * 4), fill=(110, 130, 142))
+speichere(b, "block/bildschirm")
+# Magnet: Kupferspulen außen, leuchtende Bahn oben
+b, d = bild((196, 116, 74), 19, 6)
+for y in range(0, 32, 4):
+    d.line((0, y, 31, y), fill=(128, 70, 44))
+    d.line((0, y + 1, 31, y + 1), fill=(232, 160, 116))
+for x in (0, 13, 28):
+    d.rectangle((x, 0, x + 3 + (x == 13) * 2, 31), fill=(70, 82, 94))
+speichere(b, "block/spule")
+b, d = dunkle_platte(20)
+d.rectangle((9, 9, 22, 22), fill=(18, 26, 34))
+d.rectangle((12, 12, 19, 19), fill=(190, 250, 250))
+d.rectangle((11, 11, 20, 20), outline=TUERKIS)
+speichere(b, "block/bahn")
+b, d = dunkle_platte(21)
+d.ellipse((6, 6, 25, 25), fill=(20, 28, 36))
+d.ellipse((8, 8, 23, 23), outline=(255, 226, 122))
+d.ellipse((12, 12, 19, 19), fill=(255, 246, 216))
+speichere(b, "block/kern_oben")
 
 
 def gegenstand(name, zeichne):
@@ -273,6 +360,43 @@ def karte(d, b):
         d.point((x, 13), fill=(240, 190, 70))
 
 
+# ---------------- Proben: ein Feld wie an der Tafel
+SYMBOLE = {e: e.capitalize() for e in KERNE}
+GRUPPE = {"be": 1, "mg": 1, "k": 0, "b": 3, "he": 5, "ne": 5, "ar": 5, "nd": 6, "pu": 6}
+FARBEN = [(232, 150, 42), (221, 187, 50), (75, 144, 218), (47, 174, 151), (128, 184, 42), (162, 79, 210), (224, 96, 122)]
+for e in KERNE:
+    farbe = FARBEN[GRUPPE.get(e, 2)]
+    b = Image.new("RGBA", (32, 32))
+    d = ImageDraw.Draw(b)
+    d.rounded_rectangle((2, 2, 29, 29), 3, fill=tuple(c // 3 for c in farbe))
+    d.rounded_rectangle((3, 3, 28, 28), 2, fill=tuple((c + 255 * 2) // 3 for c in farbe))
+    d.rectangle((5, 5, 26, 26), fill=farbe)
+    d.line((5, 5, 26, 5), fill=tuple((c + 255) // 2 for c in farbe))
+    d.fontmode = "1"
+    d.text((16, 16), SYMBOLE[e], font=ImageFont.load_default(15), fill=(255, 255, 255), anchor="mm", stroke_width=1, stroke_fill=tuple(c // 3 for c in farbe))
+    speichere(b, "item/probe_" + e)
+b = Image.new("RGBA", (32, 32))
+d = ImageDraw.Draw(b)
+d.rectangle((1, 6, 30, 25), fill=(26, 34, 43), outline=(96, 110, 122))
+for x in range(18):
+    for y in range(7):
+        if x in (0, 17) or x < 2 and y > 0 or x > 11 and y in (1, 2) or 3 <= y <= 5:
+            b.putpixel((7 + x, 9 + y), FARBEN[0 if x == 0 else 1 if x == 1 else 2 if x < 12 else 3 if x < 16 else 4 if x == 16 else 5] + (255,))
+for x in range(2, 16):
+    for y in (18, 20):
+        b.putpixel((7 + x, y), FARBEN[6] + (255,))
+speichere(b, "item/periodensystem")
+b = Image.new("RGBA", (32, 32))
+d = ImageDraw.Draw(b)
+d.rectangle((1, 6, 30, 25), fill=(14, 22, 29), outline=TUERKIS)
+d.rectangle((3, 8, 28, 10), fill=(36, 60, 70))
+for i, h in enumerate((5, 9, 4, 11, 7, 10)):
+    d.rectangle((3 + i * 2, 23 - h, 3 + i * 2, 23), fill=TUERKIS if i % 2 else ORANGE)
+for i, f in enumerate(((90, 210, 120), (240, 150, 60), (90, 210, 120), (90, 210, 120))):
+    d.rectangle((17, 12 + i * 3, 18, 13 + i * 3), fill=f)
+    d.line((20, 13 + i * 3, 28, 13 + i * 3), fill=(150, 168, 180))
+speichere(b, "item/anzeigewand")
+
 gegenstand("aluminium", barren)
 gegenstand("konzentrat", haufen((150, 140, 132), (232, 176, 96), 3))
 gegenstand("reinkonzentrat", haufen((128, 150, 172), (196, 236, 250), 4))
@@ -312,6 +436,18 @@ m = json.loads((A / "models/block/spalter.json").read_text())
 m["textures"].update(f="atomwerk:block/fuegekammer_front", r="atomwerk:block/anschluss", l="atomwerk:block/anschluss", w="atomwerk:block/anschluss", o="atomwerk:block/anschluss",
                      u="atomwerk:block/auslass")
 schreibe(A / "models/block/fuegekammer.json", m)
+m["textures"].update(f="atomwerk:block/schmiede_front", h="atomwerk:block/hohl", particle="atomwerk:block/dunkel", **{k: "atomwerk:block/schmiede_anschluss" for k in "rlwo"})
+schreibe(A / "models/block/kernschmiede.json", m)
+for w in WAENDE:
+    schreibe(A / f"models/block/{w}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": "atomwerk:block/tafel"}})
+schraeg = {"origin": [8, 10, 11], "axis": "x", "angle": -22.5}
+modell("leitstand", dict(particle="dunkel", d="dunkel", p="pult", b="bildschirm", w="wand"), [
+    kasten([1, 0, 4], [15, 8, 15], alle="d"), kasten([0, 8, 1], [16, 10, 16], north="w", south="w", east="w", west="w", down="w", up="p"),
+    {**kasten([1, 9.5, 11], [15, 19, 12.5], alle="d", north="b"), "rotation": schraeg}])
+modell("magnet", dict(particle="dunkel", s="spule", b="bahn", u="dunkel"), [
+    kasten([0, 0, 0], [16, 3, 16], alle="u"), kasten([1, 3, 1], [15, 8, 15], north="s", south="s", east="s", west="s"), kasten([0, 8, 0], [16, 10, 16], alle="u", up="b")])
+modell("urknall", dict(particle="dunkel", d="dunkel", k="kern_oben", s="spule", a="schmiede_anschluss"), [
+    kasten([0, 0, 0], [16, 4, 16], alle="d"), kasten([2, 4, 2], [14, 12, 14], north="s", south="s", east="s", west="s"), kasten([0, 12, 0], [16, 16, 16], alle="d", up="k")])
 modell("faenger", dict(particle="wand", s="faenger_seite", o="anschluss", u="auslass"), [
     kasten([0, 3, 0], [16, 16, 16], north="s", south="s", east="s", west="s", up="o", down="u"),
     kasten([3, 0, 3], [13, 3, 13], north="u", south="u", east="u", west="u", down="u")])
@@ -342,8 +478,12 @@ schreibe(A / "blockstates/atomrohr.json", {"multipart": [
 for m in MASCHINEN:
     schreibe(A / f"blockstates/{m}.json", {"variants": {f"facing={s}": {"model": f"atomwerk:block/{m}", **DREHUNG[s]} for s in ("north", "east", "south", "west")}})
     schreibe(A / f"models/item/{m}.json", {"parent": f"atomwerk:block/{m}"})
+for w in WAENDE:
+    schreibe(A / f"blockstates/{w}.json", {"multipart": [{"apply": {"model": f"atomwerk:block/{w}"}}]})
+schreibe(A / "blockstates/magnet.json", {"variants": {"": {"model": "atomwerk:block/magnet"}}})
+schreibe(A / "models/item/magnet.json", {"parent": "atomwerk:block/magnet"})
 schreibe(A / "models/item/atomrohr.json", {"parent": "atomwerk:block/rohr_gerade"})
-for i in ("aluminium", "konzentrat", "reinkonzentrat", "kristallkonzentrat", "beschleuniger"):
+for i in ("aluminium", "konzentrat", "reinkonzentrat", "kristallkonzentrat", "beschleuniger", *WAENDE, *("probe_" + e for e in KERNE)):
     schreibe(A / f"models/item/{i}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"atomwerk:item/{i}"}})
 
 # ---------------------------------------------------------------- Texte
@@ -382,12 +522,55 @@ NAMEN = {
     "jei.atomwerk.spalten": ("Atome spalten", "Splitting"), "jei.atomwerk.fangen": ("Atome fangen", "Catching"), "jei.atomwerk.fuegen": ("Atome fügen", "Fusing"),
     "jei.atomwerk.hand": ("Handspalter: %s Bruchsteine", "Hand Splitter: %s cobblestone"), "jei.atomwerk.element": ("Element %s, Ordnungszahl %s", "Element %s, atomic number %s"),
     "jei.atomwerk.air": ("Aus der Luft", "From the air"), "jei.atomwerk.brine": ("Aus Wasser", "From water"),
+    "block.atomwerk.kernschmiede": ("Kernschmiede", "Core Forge"), "block.atomwerk.leitstand": ("Leitstand", "Control Desk"), "block.atomwerk.urknall": ("Urknall-Kern", "Big Bang Core"),
+    "block.atomwerk.periodensystem": ("Periodensystem", "Periodic Table"), "block.atomwerk.anzeigewand": ("Anzeigewand", "Status Wall"), "block.atomwerk.magnet": ("Supermagnet", "Supermagnet"),
+    "item.atomwerk.probe": ("Probe: %s", "Sample: %s"),
+    "tooltip.atomwerk.kernschmiede": ("Verschmilzt Atomkerne zu Elementen, die in keinem Gestein stecken. Nimmt Atome aus dem Ring, gibt nach unten aus.",
+                                      "Fuses atomic nuclei into elements found in no rock. Takes atoms from the ring, outputs downwards."),
+    "tooltip.atomwerk.leitstand": ("Zeigt alle Atom-Maschinen und schaltet sie aus der Ferne. Braucht keine Kabel.", "Shows every atom machine and switches it remotely. Needs no cables."),
+    "tooltip.atomwerk.urknall": ("Das große Ziel. Setz den Kern frei hin, der Kreis aus Supermagneten ist 13 Blöcke breit.", "The big goal. Place the core in the open, the circle of supermagnets is 13 blocks wide."),
+    "tooltip.atomwerk.periodensystem": ("Jedes Element leuchtet auf, sobald es einmal da war, und gibt einen dauerhaften Bonus. Atomrohr unten in der Mitte von hinten, unten oder der Seite anschließen.",
+                                        "Every element lights up once it has been delivered and grants a permanent bonus. Connect an atom tube to the bottom centre from behind or below."),
+    "tooltip.atomwerk.anzeigewand": ("Zeigt groß, was im Ring ist und welche Maschine steht.", "Shows in large what is in the ring and which machine has stopped."),
+    "tooltip.atomwerk.wall": ("Ein Gegenstand, ganze Wand: %s breit, %s hoch.", "One item, whole wall: %s wide, %s high."),
+    "tooltip.atomwerk.probe": ("Am Periodensystem: %s", "On the periodic table: %s"),
+    "tooltip.atomwerk.magnet": ("%s Stück bilden den Kreis um den Urknall-Kern. Klick damit auf den Kern, dann setzen sie sich von selbst.", "%s of them form the circle around the Big Bang Core. Use them on the core to place them automatically."),
+    "message.atomwerk.no_room": ("Die Wand braucht %s x %s freie Blöcke. Im Weg: %s, %s, %s", "The wall needs %s x %s free blocks. In the way: %s, %s, %s"),
+    "message.atomwerk.lit": ("%s leuchtet: %s (%s von %s)", "%s lights up: %s (%s of %s)"),
+    "message.atomwerk.magnets": ("Supermagnete: %s von %s", "Supermagnets: %s of %s"), "message.atomwerk.blocked": ("Hier ist etwas im Weg: %s, %s, %s", "Something is in the way: %s, %s, %s"),
+    "message.atomwerk.countdown": ("Urknall in %s", "Big Bang in %s"), "message.atomwerk.born": ("Ein neues Universum ist da", "A new universe is born"),
+    "status.atomwerk.off": ("Ausgeschaltet", "Switched off"),
+    "gui.atomwerk.control": ("Leitzentrale", "Control Centre"), "gui.atomwerk.control.empty": ("Noch keine Maschinen", "No machines yet"),
+    "gui.atomwerk.control.fine": ("Alles in Ordnung, %s Maschinen", "All fine, %s machines"), "gui.atomwerk.control.stands": ("%s von %s Maschinen stehen", "%s of %s machines stopped"),
+    "gui.atomwerk.control.all_on": ("Alle an", "All on"), "gui.atomwerk.control.all_off": ("Alle aus", "All off"), "gui.atomwerk.control.on": ("An", "On"), "gui.atomwerk.control.off": ("Aus", "Off"),
+    "gui.atomwerk.control.toggle": ("Klick schaltet um", "Click to switch"), "gui.atomwerk.control.use": ("Strom: %s FE/t", "Power: %s FE/t"),
+    "gui.atomwerk.control.table": ("Elemente: %s/%s", "Elements: %s/%s"), "gui.atomwerk.control.place": ("Steht bei %s, %s, %s", "Located at %s, %s, %s"),
+    "gui.atomwerk.control.show": ("Klick zeigt sie dir durch alle Wände", "Click to see it through walls"), "gui.atomwerk.control.elsewhere": ("In einer anderen Welt: %s", "In another dimension: %s"),
+    "gui.atomwerk.table.count": ("%s von %s leuchten", "%s of %s lit"), "gui.atomwerk.table.forge": ("Kommt aus der Kernschmiede. Probe hier anklicken oder einlegen.", "Made in the Core Forge. Use the sample on the wall."),
+    "gui.atomwerk.table.ring": ("Kommt aus dem Atomrohr: %s von %s", "Comes through the atom tube: %s of %s"), "gui.atomwerk.table.sum": ("Deine Boni", "Your bonuses"),
+    "gui.atomwerk.core.magnets": ("Supermagnete im Kreis: %s von %s", "Supermagnets in the circle: %s of %s"),
+    "gui.atomwerk.core.magnets.hint": ("Klick mit Supermagneten auf den Kern, dann setzen sie sich von selbst", "Use supermagnets on the core to place them automatically"),
+    "gui.atomwerk.core.table": ("Periodensystem: %s von %s leuchten", "Periodic table: %s of %s lit"), "gui.atomwerk.core.energy": ("Strom: %s von %s FE", "Power: %s of %s FE"),
+    "gui.atomwerk.core.atoms": ("Atome aus dem Ring", "Atoms from the ring"), "gui.atomwerk.core.samples": ("Proben aus der Kernschmiede", "Samples from the Core Forge"),
+    "gui.atomwerk.core.there": ("Ist drin", "Inserted"), "gui.atomwerk.core.insert": ("Fehlt noch: auf den Kern klicken oder einlegen", "Missing: use it on the core or pipe it in"),
+    "gui.atomwerk.core.ignite": ("Zünden", "Ignite"), "gui.atomwerk.core.running": ("Läuft", "Running"), "gui.atomwerk.core.not_yet": ("Erst muss alles oben grün sein", "Everything above must be green first"),
+    "gui.atomwerk.core.born1": ("Du hast ein Universum gebaut.", "You have built a universe."),
+    "gui.atomwerk.core.born2": ("Häng den Kern an einen Ring: Er liefert jedes Element, das dort gebraucht wird, so viel du willst.", "Connect the core to a ring: it delivers every element needed there, as much as you like."),
+    "gui.atomwerk.core.born3": ("An jeder Seite gibt er bis zu 2 Millionen FE je Tick ab. Ein Flux Stecker daneben genügt.", "Each side gives up to 2 million FE per tick. One Flux Plug next to it is enough."),
+    "gui.atomwerk.core.born4": ("Du darfst ihn abbauen und woanders neu hinstellen. Er braucht dort nur wieder den Kreis aus Supermagneten.", "You may move it anywhere. It only needs its circle of supermagnets again."),
+    "bonus.atomwerk.tempo": ("Maschinentempo +%s %%", "Machine speed +%s%%"), "bonus.atomwerk.sparen": ("Stromverbrauch -%s %%", "Power use -%s%%"), "bonus.atomwerk.ausbeute": ("Ausbeute +%s %%", "Yield +%s%%"),
+    "bonus.atomwerk.laufen": ("Lauftempo +%s %%", "Walking speed +%s%%"), "bonus.atomwerk.leben": ("Herzen +%s", "Hearts +%s"), "bonus.atomwerk.abbau": ("Abbautempo +%s %%", "Mining speed +%s%%"),
+    "bonus.atomwerk.fall": ("Sturzhöhe +%s Blöcke", "Safe fall +%s blocks"), "bonus.atomwerk.reichweite": ("Reichweite +%s", "Reach +%s"), "bonus.atomwerk.atem": ("Luft unter Wasser +%s", "Air under water +%s"),
+    "jei.atomwerk.schmieden": ("Kerne verschmelzen", "Fusing Nuclei"),
     "config.jade.plugin_atomwerk.status": ("Atomwerk: Status", "Atomwerk: status"),
 }
 ELEMENTE = dict(h=("Wasserstoff", "Hydrogen"), li=("Lithium", "Lithium"), c=("Kohlenstoff", "Carbon"), n=("Stickstoff", "Nitrogen"), o=("Sauerstoff", "Oxygen"), f=("Fluor", "Fluorine"),
                 na=("Natrium", "Sodium"), al=("Aluminium", "Aluminium"), si=("Silizium", "Silicon"), p=("Phosphor", "Phosphorus"), s=("Schwefel", "Sulfur"), cl=("Chlor", "Chlorine"),
                 ca=("Kalzium", "Calcium"), fe=("Eisen", "Iron"), cu=("Kupfer", "Copper"), sn=("Zinn", "Tin"), os=("Osmium", "Osmium"), au=("Gold", "Gold"), pb=("Blei", "Lead"),
-                u=("Uran", "Uranium"), yl=("Yellorium", "Yellorium"))
+                u=("Uran", "Uranium"), yl=("Yellorium", "Yellorium"),
+                he=("Helium", "Helium"), be=("Beryllium", "Beryllium"), b=("Bor", "Boron"), ne=("Neon", "Neon"), mg=("Magnesium", "Magnesium"), ar=("Argon", "Argon"), k=("Kalium", "Potassium"),
+                ti=("Titan", "Titanium"), cr=("Chrom", "Chromium"), mn=("Mangan", "Manganese"), co=("Kobalt", "Cobalt"), ni=("Nickel", "Nickel"), zn=("Zink", "Zinc"), mo=("Molybdän", "Molybdenum"),
+                ag=("Silber", "Silver"), nd=("Neodym", "Neodymium"), w=("Wolfram", "Tungsten"), ir=("Iridium", "Iridium"), pt=("Platin", "Platinum"), pu=("Plutonium", "Plutonium"))
 for e, namen in ELEMENTE.items():
     NAMEN["element.atomwerk." + e] = namen
 for i, sprache in enumerate(("de_de", "en_us")):
@@ -410,8 +593,9 @@ def nbt(art, wert):
     return b"".join(struct.pack(">b", a) + nbt(8, n) + nbt(a, w) for n, a, w in wert) + b"\0"
 
 
-felder = [[("pos", 9, (3, [x, 0, z])), ("state", 3, 0)] for x in range(10) for z in range(7)]
-raum = [("DataVersion", 3, 3955), ("size", 9, (3, [10, 6, 7])), ("palette", 9, (10, [[("Name", 8, "minecraft:smooth_stone")]])), ("blocks", 9, (10, felder)), ("entities", 9, (10, []))]
-pfad = D / "atomwerk/structure/raum.nbt"
-pfad.parent.mkdir(parents=True, exist_ok=True)
-pfad.write_bytes(gzip.compress(b"\x0a\0\0" + nbt(10, raum), mtime=0))
+for name, (breit, hoch, tief) in {"raum": (10, 6, 7), "halle": (21, 13, 21)}.items():
+    felder = [[("pos", 9, (3, [x, 0, z])), ("state", 3, 0)] for x in range(breit) for z in range(tief)]
+    raum = [("DataVersion", 3, 3955), ("size", 9, (3, [breit, hoch, tief])), ("palette", 9, (10, [[("Name", 8, "minecraft:smooth_stone")]])), ("blocks", 9, (10, felder)), ("entities", 9, (10, []))]
+    pfad = D / f"atomwerk/structure/{name}.nbt"
+    pfad.parent.mkdir(parents=True, exist_ok=True)
+    pfad.write_bytes(gzip.compress(b"\x0a\0\0" + nbt(10, raum), mtime=0))

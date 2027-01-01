@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DOD",
+    "CFC",
+    "ASA"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "O": {
+      "tag": "c:ingots/osmium"
+    },
+    "C": {
+      "tag": "c:circuits/advanced"
+    },
+    "F": {
+      "item": "atomwerk:fuegekammer"
+    },
+    "A": {
+      "tag": "c:ingots/aluminum"
+    },
+    "S": {
+      "item": "mekanism:steel_casing"
+    }
+  },
+  "result": {
+    "id": "atomwerk:kernschmiede",
+    "count": 1
+  }
+}

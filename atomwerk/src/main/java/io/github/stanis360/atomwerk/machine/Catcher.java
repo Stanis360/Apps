@@ -49,6 +49,11 @@ public final class Catcher extends Output {
     private int room;
 
     @Override
+    public int use() {
+        return 0;
+    }
+
+    @Override
     public int wants(Element e) {
         return e == element && !limited() ? Math.max(0, room - atoms) : 0;
     }

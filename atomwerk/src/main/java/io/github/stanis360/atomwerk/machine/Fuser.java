@@ -2,6 +2,8 @@ package io.github.stanis360.atomwerk.machine;
 
 import io.github.stanis360.atomwerk.Content;
 import io.github.stanis360.atomwerk.Element;
+import io.github.stanis360.atomwerk.hall.Bonus;
+import io.github.stanis360.atomwerk.hall.Progress;
 import io.github.stanis360.atomwerk.recipe.Book;
 import io.github.stanis360.atomwerk.recipe.FuseRecipe;
 import java.util.List;
@@ -16,15 +18,30 @@ import org.jetbrains.annotations.Nullable;
 
 /** Nimmt mehrere Elemente direkt aus dem Ring und setzt sie nach Formel zusammen. */
 public final class Fuser extends Output {
-    public static final int USE = 40;
+    private static final int USE = 40;
+    private static final int CORE_USE = 400;
     public final Power power = new Power();
     @Nullable
     private ResourceLocation choice;
     private int[] held = new int[Element.COUNT];
+    /** In Hundertsteln eines Ticks, wegen der Boni vom Periodensystem. */
     private int progress;
+    private int use;
 
     public Fuser(BlockPos pos, BlockState state) {
         super(Content.FUSER.get(), pos, state, 2);
+    }
+
+    /** Kernschmiede statt Fügekammer. */
+    public boolean core() {
+        return ((MachineBlock) getBlockState().getBlock()).kind == Kind.KERNSCHMIEDE;
+    }
+
+    /** Strom je Tick mit Beschleunigern und Boni. */
+    @Override
+    public int use() {
+        int count = level == null || level.isClientSide ? -1 : Progress.count(level, Bonus.SPAREN);
+        return count < 0 ? use : (core() ? CORE_USE : USE) * speed() * (100 - Bonus.SPAREN.shown * count) / 100;
     }
 
     @Nullable
@@ -61,7 +78,7 @@ public final class Fuser extends Output {
 
     public float progress() {
         FuseRecipe recipe = recipe();
-        return recipe == null ? 0 : Math.min(1, progress / (float) recipe.time());
+        return recipe == null ? 0 : Math.min(1, progress / (100F * recipe.time()));
     }
 
     @Override
@@ -72,7 +89,7 @@ public final class Fuser extends Output {
 
     @Override
     public int wants(Element e) {
-        FuseRecipe recipe = status == Status.LIMIT || status == Status.FULL || status == Status.NO_POWER ? null : recipe();
+        FuseRecipe recipe = status == Status.OFF || status == Status.LIMIT || status == Status.FULL || status == Status.NO_POWER ? null : recipe();
         return recipe == null ? 0 : Math.max(0, recipe.atoms().get(e) * (1 + speed()) - held[e.ordinal()]);
     }
 
@@ -91,7 +108,8 @@ public final class Fuser extends Output {
         if (!fits()) {
             return Status.FULL;
         }
-        if (power.getEnergyStored() < USE * speed()) {
+        int use = use();
+        if (power.getEnergyStored() < use) {
             return Status.NO_POWER;
         }
         for (Element e : Element.ALL) {
@@ -99,9 +117,9 @@ public final class Fuser extends Output {
                 return Status.WAITS;
             }
         }
-        power.use(USE * speed());
-        progress += speed();
-        if (progress >= recipe.time()) {
+        power.use(use);
+        progress += speed() * (100 + Bonus.TEMPO.shown * Progress.count(level, Bonus.TEMPO));
+        if (progress >= recipe.time() * 100) {
             progress = 0;
             for (Element e : Element.ALL) {
                 held[e.ordinal()] -= recipe.atoms().get(e);
@@ -113,7 +131,7 @@ public final class Fuser extends Output {
 
     @Override
     protected void choose(int index) {
-        List<RecipeHolder<FuseRecipe>> all = Book.fusing(level);
+        List<RecipeHolder<FuseRecipe>> all = Book.fusing(level, core());
         if (index < all.size()) {
             choice(all.get(index).id().equals(choice) ? null : all.get(index).id());
         }
@@ -127,6 +145,7 @@ public final class Fuser extends Output {
         tag.putIntArray("held", held.clone());
         tag.putInt("progress", progress);
         tag.putInt("power", power.getEnergyStored());
+        tag.putInt("use", use());
     }
 
     @Override
@@ -137,5 +156,6 @@ public final class Fuser extends Output {
         held = saved.length == Element.COUNT ? saved : new int[Element.COUNT];
         progress = tag.getInt("progress");
         power.set(tag.getInt("power"));
+        use = tag.getInt("use");
     }
 }

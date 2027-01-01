@@ -3,6 +3,13 @@ package io.github.stanis360.atomwerk.test;
 import io.github.stanis360.atomwerk.Atomwerk;
 import io.github.stanis360.atomwerk.Content;
 import io.github.stanis360.atomwerk.Element;
+import io.github.stanis360.atomwerk.hall.Cell;
+import io.github.stanis360.atomwerk.hall.CoreEntity;
+import io.github.stanis360.atomwerk.hall.Overview;
+import io.github.stanis360.atomwerk.hall.Progress;
+import io.github.stanis360.atomwerk.hall.Station;
+import io.github.stanis360.atomwerk.hall.TableEntity;
+import io.github.stanis360.atomwerk.hall.WallBlock;
 import io.github.stanis360.atomwerk.machine.Catcher;
 import io.github.stanis360.atomwerk.machine.Collector;
 import io.github.stanis360.atomwerk.machine.Fuser;
@@ -275,7 +282,132 @@ public final class AtomwerkTests {
         for (CatchRecipe recipe : Book.hand(t.getLevel())) {
             t.assertTrue(!recipe.result().isEmpty(), "Ergebnis");
         }
-        t.assertTrue(Book.fusing(t.getLevel()).size() > 30, "Formeln");
+        t.assertTrue(Book.fusing(t.getLevel(), false).size() > 30, "Formeln");
+        // Jedes Feld der Tafel ist erreichbar: aus dem Ring oder aus der Kernschmiede.
+        var forged = Book.fusing(t.getLevel(), true).stream().map(r -> r.value().result().getItem()).toList();
+        for (Cell cell : Cell.ALL) {
+            t.assertTrue(cell.ring != null || forged.contains(Content.SAMPLES.get(cell).get()), "Feld " + cell);
+        }
+        t.assertValueEqual(java.util.Arrays.stream(Cell.ALL).filter(c -> c.ring != null).count(), (long) Element.COUNT, "Alle Ringelemente an der Tafel");
         t.succeed();
+    }
+
+    private static final String HALL = "halle";
+
+    /** Eigener Durchgang: Das Periodensystem gilt für die ganze Welt und würde die anderen Tests schneller machen. */
+    @GameTest(template = HALL, batch = "tafel1", timeoutTicks = 900)
+    public static void tableLightsUp(GameTestHelper t) {
+        Splitter splitter = ring(t, true);
+        splitter.slots().setStackInSlot(1, new ItemStack(Content.BESCHLEUNIGER.get(), 8));
+        WallBlock.Table block = Content.TABLE.get();
+        BlockPos heart = new BlockPos(11, 2, 5);
+        var state = block.defaultBlockState().setValue(WallBlock.FACING, Direction.SOUTH);
+        t.setBlock(heart, state);
+        block.raise(t.getLevel(), t.absolutePos(heart), state);
+        t.assertBlockPresent(block, new BlockPos(2, 11, 5));
+        t.assertBlockPresent(block, new BlockPos(19, 2, 5));
+        // Der Ring endet bei x=7, z=4. Von dort führt ein Rohr hinter der Wand zum Kern.
+        for (int x = 8; x <= 11; x++) {
+            tube(t, new BlockPos(x, 2, 4));
+        }
+        var server = t.getLevel().getServer();
+        TableEntity table = t.getBlockEntity(heart);
+        t.runAtTickTime(700, () -> {
+            Progress progress = Progress.of(server);
+            t.assertTrue(progress.has(Cell.FE) && progress.has(Cell.SI), "Eisen und Silizium leuchten: " + progress.size() + " " + splitter.status());
+            t.assertTrue(!progress.has(Cell.N) && !progress.has(Cell.HE), "Stickstoff und Helium nicht");
+            t.assertValueEqual(splitter.status(), Status.NOBODY, "Spalter ruht, wenn sein Gestein nichts Neues bringt");
+            t.assertTrue(table.input.insertItem(0, new ItemStack(Content.SAMPLES.get(Cell.HE).get(), 3), false).getCount() == 2, "Eine Probe Helium genügt");
+            t.assertTrue(table.input.insertItem(0, new ItemStack(Content.SAMPLES.get(Cell.HE).get(), 2), false).getCount() == 2, "Kein zweites Mal");
+            BlockPos helium = new BlockPos(heart.getX() - 9 + Cell.HE.x, heart.getY() + Cell.HE.y, 5);
+            t.assertTrue(t.getBlockState(helium).getValue(WallBlock.LIT), "Feld leuchtet");
+            t.assertValueEqual(Progress.count(t.getLevel(), io.github.stanis360.atomwerk.hall.Bonus.FALL), progress.has(Cell.AL) ? 2 : 1, "Bonus zählt");
+            t.getLevel().destroyBlock(t.absolutePos(new BlockPos(5, 6, 5)), true);
+            t.assertBlockPresent(Blocks.AIR, heart);
+            t.assertBlockPresent(Blocks.AIR, new BlockPos(19, 11, 5));
+            t.assertItemEntityCountIs(Content.TABLE.get().asItem(), new BlockPos(5, 3, 5), 12, 1);
+            t.assertTrue(Progress.of(server).has(Cell.FE), "Bleibt nach dem Abbau");
+            t.succeed();
+        });
+    }
+
+    @GameTest(template = ROOM, batch = "tafel0", timeoutTicks = 200)
+    public static void deskSwitchesMachines(GameTestHelper t) {
+        Splitter splitter = ring(t, true);
+        Catcher iron = catcher(t, 3, Element.FE);
+        BlockPos pos = new BlockPos(9, 2, 5);
+        machine(t, pos, Kind.LEITSTAND, Direction.NORTH);
+        Station desk = t.getBlockEntity(pos);
+        var player = t.makeMockServerPlayerInLevel();
+        var server = t.getLevel().getServer();
+        t.runAtTickTime(60, () -> {
+            var rows = Overview.of(server, 99).rows().stream().filter(r -> r.pos().equals(t.absolutePos(MACHINE)) || r.pos().equals(t.absolutePos(new BlockPos(3, 2, 4)))).toList();
+            t.assertValueEqual(rows.size(), 2, "Beide Maschinen in der Liste");
+            t.assertValueEqual(Overview.load(Overview.of(server, 99).save(t.getLevel().registryAccess()), t.getLevel().registryAccess()).rows().size(), Overview.of(server, 99).rows().size(), "Übertragung");
+            for (var row : rows) {
+                desk.press(player, row.id() * 4 + Station.TOGGLE);
+                if (row.kind() == Kind.FAENGER) {
+                    desk.press(player, row.id() * 4 + Station.MORE);
+                }
+            }
+            t.assertTrue(iron.limit() > 0, "Halt bei: " + iron.limit());
+            int left = splitter.slots().getStackInSlot(0).getCount();
+            t.runAfterDelay(60, () -> {
+                t.assertValueEqual(splitter.status(), Status.OFF, "Spalter");
+                t.assertValueEqual(iron.status(), Status.OFF, "Fänger");
+                t.assertValueEqual(splitter.slots().getStackInSlot(0).getCount(), left, "Kein Gestein verbraucht");
+                desk.press(player, Station.ALL_ON);
+                t.runAfterDelay(5, () -> {
+                    t.assertValueEqual(splitter.status(), Status.RUNS, "Läuft wieder");
+                    player.discard();
+                    t.succeed();
+                });
+            });
+        });
+    }
+
+    @GameTest(template = HALL, batch = "tafel2", timeoutTicks = 900)
+    public static void bigBang(GameTestHelper t) {
+        BlockPos pos = new BlockPos(10, 2, 10);
+        machine(t, pos, Kind.URKNALL, Direction.NORTH);
+        CoreEntity core = t.getBlockEntity(pos);
+        var player = t.makeMockServerPlayerInLevel();
+        player.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        var server = t.getLevel().getServer();
+        var stack = new ItemStack(Content.MAGNET.get(), 64);
+        core.build(player, stack);
+        t.assertValueEqual(64 - stack.getCount(), CoreEntity.CIRCLE.size(), "Magnete verbraucht");
+        t.assertValueEqual(core.phase(), CoreEntity.Phase.LOAD, "Kreis steht");
+        // Kernschmiede am selben Rohr, sie nimmt, was der Kern später liefert
+        tube(t, pos.above());
+        BlockPos forge = pos.above().east();
+        t.setBlock(forge.below(), Blocks.CHEST);
+        machine(t, forge, Kind.KERNSCHMIEDE, Direction.NORTH);
+        Fuser fuser = t.getBlockEntity(forge);
+        fuser.choice(Atomwerk.id("schmieden/pu"));
+        t.assertTrue(fuser.recipe() != null && fuser.core(), "Formel für Plutonium");
+        t.onEachTick(() -> fuser.power.set(1_000_000));
+        core.fill();
+        core.press(player, 0);
+        t.assertValueEqual(core.phase(), CoreEntity.Phase.LOAD, "Ohne volles Periodensystem zündet nichts");
+        for (Cell cell : Cell.ALL) {
+            Progress.of(server).light(server, cell);
+        }
+        t.runAfterDelay(45, () -> {
+            t.assertValueEqual(core.phase(), CoreEntity.Phase.READY, "Bereit");
+            core.press(player, 0);
+        });
+        t.runAfterDelay(700, () -> {
+            t.assertValueEqual(core.phase(), CoreEntity.Phase.BORN, "Gezündet");
+            t.assertTrue(core.power.extractEnergy(5_000_000, true) == 2_000_000, "Gibt Strom");
+            int made = ((ChestBlockEntity) t.getBlockEntity(forge.below())).countItem(Content.SAMPLES.get(Cell.PU).get());
+            t.assertTrue(made >= 1, "Plutonium aus der Kernschmiede: " + made + " " + fuser.status());
+            t.assertTrue(player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH) > 20, "Mehr Herzen");
+            for (String name : new String[] {"tafel_erstes", "tafel_zehn", "tafel_ring", "tafel_voll", "urknall"}) {
+                t.assertTrue(player.getAdvancements().getOrStartProgress(server.getAdvancements().get(Atomwerk.id(name))).isDone(), name);
+            }
+            player.discard();
+            t.succeed();
+        });
     }
 }

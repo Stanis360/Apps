@@ -1,5 +1,5 @@
 package io.github.stanis360.atomwerk.machine;
 
-interface Ticks {
+public interface Ticks {
     void tick();
 }

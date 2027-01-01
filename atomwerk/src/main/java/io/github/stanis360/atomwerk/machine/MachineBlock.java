@@ -3,6 +3,10 @@ package io.github.stanis360.atomwerk.machine;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.stanis360.atomwerk.Content;
+import io.github.stanis360.atomwerk.hall.Board;
+import io.github.stanis360.atomwerk.hall.CoreEntity;
+import io.github.stanis360.atomwerk.hall.SampleItem;
+import io.github.stanis360.atomwerk.hall.Station;
 import io.github.stanis360.atomwerk.ring.RingBlock;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -79,10 +83,10 @@ public final class MachineBlock extends BaseEntityBlock implements RingBlock {
     public boolean opens(BlockGetter level, BlockPos pos, BlockState state, Direction side) {
         Direction front = state.getValue(FACING);
         return switch (kind) {
-            case HANDSPALTER -> false;
+            case HANDSPALTER, LEITSTAND -> false;
             case SPALTER -> side.getAxis().isHorizontal() && side.getAxis() != front.getAxis();
-            case LUFTSAMMLER -> true;
-            case FAENGER, FUEGEKAMMER, SOLEPUMPE -> side != Direction.DOWN;
+            case LUFTSAMMLER, URKNALL -> true;
+            case FAENGER, FUEGEKAMMER, KERNSCHMIEDE, SOLEPUMPE -> side != Direction.DOWN;
         };
     }
 
@@ -102,6 +106,16 @@ public final class MachineBlock extends BaseEntityBlock implements RingBlock {
             hand2.crank(player, stack);
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
+        if (level.getBlockEntity(pos) instanceof CoreEntity core && (stack.is(Content.MAGNET.get().asItem()) || stack.getItem() instanceof SampleItem)) {
+            if (!level.isClientSide) {
+                if (!(stack.getItem() instanceof SampleItem sample)) {
+                    core.build(player, stack);
+                } else if (core.accept(sample.cell)) {
+                    stack.consume(1, player);
+                }
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
@@ -113,6 +127,8 @@ public final class MachineBlock extends BaseEntityBlock implements RingBlock {
                 hand.turn(player);
             } else if (entity instanceof Panel panel) {
                 player.openMenu(panel, pos);
+            } else if (entity instanceof Board board) {
+                player.openMenu(board, pos);
             } else if (entity instanceof Collector collector) {
                 player.displayClientMessage(collector.status().text(), true);
             }
@@ -141,13 +157,15 @@ public final class MachineBlock extends BaseEntityBlock implements RingBlock {
             case HANDSPALTER -> new HandSplitter(pos, state);
             case SPALTER -> new Splitter(pos, state);
             case FAENGER -> new Catcher(pos, state);
-            case FUEGEKAMMER -> new Fuser(pos, state);
+            case FUEGEKAMMER, KERNSCHMIEDE -> new Fuser(pos, state);
             case LUFTSAMMLER, SOLEPUMPE -> new Collector(pos, state);
+            case LEITSTAND -> new Station(Content.DESK_ENTITY.get(), pos, state);
+            case URKNALL -> new CoreEntity(pos, state);
         };
     }
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide || kind == Kind.HANDSPALTER ? null : (l, pos, s, entity) -> ((Ticks) entity).tick();
+        return level.isClientSide || kind == Kind.HANDSPALTER || kind == Kind.LEITSTAND ? null : (l, pos, s, entity) -> ((Ticks) entity).tick();
     }
 }

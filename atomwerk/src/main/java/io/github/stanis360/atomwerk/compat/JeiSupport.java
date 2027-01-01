@@ -53,6 +53,7 @@ public final class JeiSupport implements IModPlugin {
     private static final RecipeType<Source> SPLIT = RecipeType.create(Atomwerk.ID, "spalten", Source.class);
     private static final RecipeType<CatchRecipe> CATCH = RecipeType.create(Atomwerk.ID, "fangen", CatchRecipe.class);
     private static final RecipeType<FuseRecipe> FUSE = RecipeType.create(Atomwerk.ID, "fuegen", FuseRecipe.class);
+    private static final RecipeType<FuseRecipe> CORE = RecipeType.create(Atomwerk.ID, "schmieden", FuseRecipe.class);
 
     private static ItemLike machine(Kind kind) {
         return Content.MACHINES.get(kind);
@@ -71,7 +72,7 @@ public final class JeiSupport implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new SplitCategory(gui), new CatchCategory(gui), new FuseCategory(gui));
+        registration.addRecipeCategories(new SplitCategory(gui), new CatchCategory(gui), new FuseCategory(gui, FUSE, Kind.FUEGEKAMMER), new FuseCategory(gui, CORE, Kind.KERNSCHMIEDE));
     }
 
     @Override
@@ -84,7 +85,8 @@ public final class JeiSupport implements IModPlugin {
         sources.add(new Source(Ingredient.EMPTY, Collector.BRINE, new ItemStack(machine(Kind.SOLEPUMPE))));
         registration.addRecipes(SPLIT, sources);
         registration.addRecipes(CATCH, level.getRecipeManager().getAllRecipesFor(Content.CATCH.get()).stream().map(RecipeHolder::value).sorted(java.util.Comparator.comparing(CatchRecipe::element)).toList());
-        registration.addRecipes(FUSE, Book.fusing(level).stream().map(RecipeHolder::value).toList());
+        registration.addRecipes(FUSE, Book.fusing(level, false).stream().map(RecipeHolder::value).toList());
+        registration.addRecipes(CORE, Book.fusing(level, true).stream().map(RecipeHolder::value).toList());
     }
 
     @Override
@@ -95,6 +97,7 @@ public final class JeiSupport implements IModPlugin {
         registration.addRecipeCatalyst(machine(Kind.FAENGER), CATCH);
         registration.addRecipeCatalyst(machine(Kind.HANDSPALTER), CATCH);
         registration.addRecipeCatalyst(machine(Kind.FUEGEKAMMER), FUSE);
+        registration.addRecipeCatalyst(machine(Kind.KERNSCHMIEDE), CORE);
     }
 
     private abstract static class Category<T> implements IRecipeCategory<T> {
@@ -207,8 +210,8 @@ public final class JeiSupport implements IModPlugin {
     }
 
     private static final class FuseCategory extends Category<FuseRecipe> {
-        FuseCategory(IGuiHelper gui) {
-            super(gui, FUSE, Kind.FUEGEKAMMER, 32);
+        FuseCategory(IGuiHelper gui, RecipeType<FuseRecipe> type, Kind kind) {
+            super(gui, type, kind, 32);
         }
 
         @Override

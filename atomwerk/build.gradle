@@ -78,3 +78,8 @@ tasks.named('processResources', ProcessResources) {
         expand expandProps
     }
 }
+
+// Das Periodensystem steht im Spielstand. Die Tests fangen deshalb jedes Mal mit einer leeren Tafel an.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst { delete 'run/world/data/atomwerk_tafel.dat' }
+}

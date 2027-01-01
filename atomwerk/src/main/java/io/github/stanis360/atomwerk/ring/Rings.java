@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import org.jetbrains.annotations.Nullable;
 
@@ -23,6 +24,17 @@ public final class Rings {
 
     public static void clear() {
         ALL.clear();
+    }
+
+    /** Alle Ringe in geladenen Welten dieses Servers. */
+    public static List<Ring> loaded(MinecraftServer server) {
+        List<Ring> found = new ArrayList<>();
+        ALL.forEach((level, rings) -> {
+            if (level.getServer() == server) {
+                found.addAll(rings.rings);
+            }
+        });
+        return found;
     }
 
     void add(RingNode node) {

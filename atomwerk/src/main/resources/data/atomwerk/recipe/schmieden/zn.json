@@ -1,0 +1,12 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "p": 1000
+  },
+  "result": {
+    "id": "atomwerk:probe_zn"
+  },
+  "time": 400,
+  "order": 12,
+  "core": true
+}

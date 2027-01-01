@@ -2,6 +2,8 @@ package io.github.stanis360.atomwerk.machine;
 
 import io.github.stanis360.atomwerk.Content;
 import io.github.stanis360.atomwerk.compat.Ae2Stock;
+import io.github.stanis360.atomwerk.hall.Overview;
+import io.github.stanis360.atomwerk.hall.Remote;
 import io.github.stanis360.atomwerk.ring.RingNode;
 import io.github.stanis360.atomwerk.ring.Taker;
 import net.minecraft.core.BlockPos;
@@ -18,7 +20,7 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Gemeinsames von Fänger und Fügekammer: Ausgabe nach unten und Anhalten bei einem Vorrat. */
-public abstract class Output extends RingNode implements Panel, Taker, Ticks {
+public abstract class Output extends RingNode implements Panel, Taker, Ticks, Remote {
     public static final int[] LIMITS = {0, 64, 256, 1024, 4096, 16_384, 65_536, 262_144, 1_048_576};
     private static final boolean AE2 = ModList.get().isLoaded("ae2");
     protected final ItemStackHandler slots;
@@ -26,6 +28,7 @@ public abstract class Output extends RingNode implements Panel, Taker, Ticks {
     private long stored = -1;
     protected Status status = Status.NO_CHOICE;
     private int age;
+    private boolean off;
 
     protected Output(BlockEntityType<?> type, BlockPos pos, BlockState state, int count) {
         super(type, pos, state);
@@ -62,6 +65,34 @@ public abstract class Output extends RingNode implements Panel, Taker, Ticks {
         return status;
     }
 
+    @Override
+    public boolean off() {
+        return off;
+    }
+
+    @Override
+    public void off(boolean off) {
+        this.off = off;
+        setChanged();
+    }
+
+    @Override
+    public ItemStack making() {
+        return product();
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        Overview.add(this);
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        Overview.remove(this);
+    }
+
     public int limit() {
         return LIMITS[limit];
     }
@@ -72,7 +103,7 @@ public abstract class Output extends RingNode implements Panel, Taker, Ticks {
     }
 
     public boolean limited() {
-        return limit > 0 && stored >= limit();
+        return off || limit > 0 && stored >= limit();
     }
 
     protected boolean fits() {
@@ -92,7 +123,7 @@ public abstract class Output extends RingNode implements Panel, Taker, Ticks {
             stored = count();
         }
         Status before = status;
-        status = limited() ? Status.LIMIT : work();
+        status = off ? Status.OFF : limited() ? Status.LIMIT : work();
         if (age % 4 == 0 && !slots.getStackInSlot(0).isEmpty()) {
             push();
         }
@@ -174,6 +205,7 @@ public abstract class Output extends RingNode implements Panel, Taker, Ticks {
     private void keep(CompoundTag tag, HolderLookup.Provider registries) {
         tag.put("slots", slots.serializeNBT(registries));
         tag.putByte("limit", (byte) limit);
+        tag.putBoolean("off", off);
         own(tag);
     }
 
@@ -184,6 +216,7 @@ public abstract class Output extends RingNode implements Panel, Taker, Ticks {
         super.loadAdditional(tag, registries);
         slots.deserializeNBT(registries, tag.getCompound("slots"));
         limit = Math.clamp(tag.getByte("limit"), 0, LIMITS.length - 1);
+        off = tag.getBoolean("off");
         if (tag.contains("status")) {
             status = Status.ALL[tag.getByte("status")];
             stored = tag.getLong("stored");

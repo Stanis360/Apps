@@ -2,6 +2,10 @@ package io.github.stanis360.atomwerk.machine;
 
 import io.github.stanis360.atomwerk.Content;
 import io.github.stanis360.atomwerk.Element;
+import io.github.stanis360.atomwerk.hall.Bonus;
+import io.github.stanis360.atomwerk.hall.Overview;
+import io.github.stanis360.atomwerk.hall.Progress;
+import io.github.stanis360.atomwerk.hall.Remote;
 import io.github.stanis360.atomwerk.recipe.Book;
 import io.github.stanis360.atomwerk.recipe.SplitRecipe;
 import io.github.stanis360.atomwerk.ring.Ring;
@@ -27,8 +31,8 @@ import org.jetbrains.annotations.Nullable;
  * Zerlegt Gestein und drückt die Atome rechts in den Ring. Links kommt zurück, was niemand braucht.
  * Ist der Ring voll, teilt der Spalter diesen Überschuss neu auf, statt neues Gestein zu nehmen.
  */
-public final class Splitter extends BlockEntity implements Panel, Ticks {
-    public static final int USE = 60;
+public final class Splitter extends BlockEntity implements Panel, Ticks, Remote {
+    private static final int USE = 60;
     private final ItemStackHandler slots = new ItemStackHandler(2) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
@@ -47,7 +51,10 @@ public final class Splitter extends BlockEntity implements Panel, Ticks {
     };
     public final Power power = new Power();
     private Status status = Status.NO_RING;
+    /** In Hundertsteln eines Ticks, wegen der Boni vom Periodensystem. */
     private int progress;
+    private int use;
+    private boolean off;
     private int time = 40;
     private boolean recycles;
     @Nullable
@@ -80,12 +87,34 @@ public final class Splitter extends BlockEntity implements Panel, Ticks {
         return status;
     }
 
+    @Override
+    public boolean off() {
+        return off;
+    }
+
+    @Override
+    public void off(boolean off) {
+        this.off = off;
+        setChanged();
+    }
+
+    @Override
+    public ItemStack making() {
+        return slots.getStackInSlot(0);
+    }
+
+    /** Strom je Tick mit Beschleunigern und Boni. */
+    @Override
+    public int use() {
+        return level == null || level.isClientSide ? use : USE * speed() * (100 - Bonus.SPAREN.shown * Progress.count(level, Bonus.SPAREN)) / 100;
+    }
+
     public boolean recycles() {
         return recycles;
     }
 
     public float progress() {
-        return Math.min(1, progress / (float) time);
+        return Math.min(1, progress / (100F * time));
     }
 
     public int speed() {
@@ -95,6 +124,7 @@ public final class Splitter extends BlockEntity implements Panel, Ticks {
     @Override
     public void onLoad() {
         super.onLoad();
+        Overview.add(this);
         if (level instanceof ServerLevel server) {
             Rings.touch(server, worldPosition);
         }
@@ -103,6 +133,7 @@ public final class Splitter extends BlockEntity implements Panel, Ticks {
     @Override
     public void setRemoved() {
         super.setRemoved();
+        Overview.remove(this);
         if (level instanceof ServerLevel server) {
             Rings.touch(server, worldPosition);
         }
@@ -121,7 +152,7 @@ public final class Splitter extends BlockEntity implements Panel, Ticks {
     @Override
     public void tick() {
         Status before = status;
-        status = work((ServerLevel) level);
+        status = off ? Status.OFF : work((ServerLevel) level);
         if (status != Status.RUNS) {
             progress = 0;
         }
@@ -157,19 +188,20 @@ public final class Splitter extends BlockEntity implements Panel, Ticks {
             return input ? Status.WAITS : Status.NO_INPUT;
         }
         time = recipe.time();
-        if (!power.use(USE * speed())) {
+        if (!power.use(use())) {
             return Status.NO_POWER;
         }
         recycles = again;
-        progress += speed();
-        if (progress >= time) {
-            progress -= time;
+        progress += speed() * (100 + Bonus.TEMPO.shown * Progress.count(level, Bonus.TEMPO));
+        if (progress >= time * 100) {
+            progress -= time * 100;
             if (feed) {
                 slots.extractItem(0, 1, false);
             } else {
                 ring.takeExcess(batch);
             }
-            ring.add(recipe.atoms(), level.getGameTime());
+            // Den Bonus gibt es nur auf frisches Gestein, der Rücklauf bleibt, was er ist.
+            ring.add(feed ? recipe.atoms().plus(Bonus.AUSBEUTE.shown * Progress.count(level, Bonus.AUSBEUTE)) : recipe.atoms(), level.getGameTime());
             setChanged();
         }
         return Status.RUNS;
@@ -189,6 +221,7 @@ public final class Splitter extends BlockEntity implements Panel, Ticks {
         tag.put("slots", slots.serializeNBT(registries));
         tag.putInt("power", power.getEnergyStored());
         tag.putInt("progress", progress);
+        tag.putBoolean("off", off);
         if (last != null) {
             tag.putString("last", last.toString());
         }
@@ -200,6 +233,8 @@ public final class Splitter extends BlockEntity implements Panel, Ticks {
         slots.deserializeNBT(registries, tag.getCompound("slots"));
         power.set(tag.getInt("power"));
         progress = tag.getInt("progress");
+        off = tag.getBoolean("off");
+        use = tag.getInt("use");
         last = ResourceLocation.tryParse(tag.getString("last").isEmpty() ? "-" : tag.getString("last"));
         if (tag.contains("status")) {
             status = Status.ALL[tag.getByte("status")];
@@ -218,6 +253,7 @@ public final class Splitter extends BlockEntity implements Panel, Ticks {
         CompoundTag tag = saveCustomOnly(registries);
         tag.putByte("status", (byte) status.ordinal());
         tag.putInt("time", time);
+        tag.putInt("use", use());
         tag.putBoolean("recycles", recycles);
         Ring ring = level instanceof ServerLevel server ? Rings.beside(server, worldPosition, out()) : null;
         if (ring != null) {

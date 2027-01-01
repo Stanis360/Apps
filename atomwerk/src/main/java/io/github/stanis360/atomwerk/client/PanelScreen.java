@@ -89,7 +89,7 @@ public final class PanelScreen extends AbstractContainerScreen<PanelMenu> {
     }
 
     private void splitter(GuiGraphics g, Splitter splitter) {
-        power(g, splitter.power, Splitter.USE * splitter.speed(), 36, 29, 54);
+        power(g, splitter.power, splitter.use(), 36, 29, 54);
         spots.add(new Spot(13, 65, 18, 18, -1, splitter.slots().getStackInSlot(1).isEmpty() ? List.of(Component.translatable("gui.atomwerk.speed")) : List.of()));
         int total = 0;
         for (int n : splitter.shownAmounts) {
@@ -157,7 +157,7 @@ public final class PanelScreen extends AbstractContainerScreen<PanelMenu> {
     }
 
     private void fuser(GuiGraphics g, Fuser fuser, int mouseX, int mouseY) {
-        List<RecipeHolder<FuseRecipe>> all = Book.fusing(minecraft.level);
+        List<RecipeHolder<FuseRecipe>> all = Book.fusing(minecraft.level, fuser.core());
         int rows = (all.size() + COLUMNS - 1) / COLUMNS;
         scroll = Math.clamp(scroll, 0, Math.max(0, rows - ROWS));
         Look.well(g, 11, 21, COLUMNS * 18 + 2, ROWS * 18 + 2);
@@ -181,7 +181,7 @@ public final class PanelScreen extends AbstractContainerScreen<PanelMenu> {
             g.fill(158, 22, 161, 22 + h, Look.DARK);
             g.fill(158, 22 + h * scroll / rows, 161, 22 + h * (scroll + ROWS) / rows, Look.ACCENT);
         }
-        power(g, fuser.power, Fuser.USE * fuser.speed(), 173, 44, 44);
+        power(g, fuser.power, fuser.use(), 173, 44, 44);
         spots.add(new Spot(169, 23, 18, 18, -1, fuser.slots().getStackInSlot(1).isEmpty() ? List.of(Component.translatable("gui.atomwerk.speed")) : List.of()));
         FuseRecipe recipe = fuser.recipe();
         if (recipe != null) {

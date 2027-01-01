@@ -3,7 +3,7 @@ package io.github.stanis360.atomwerk.machine;
 import net.minecraft.util.StringRepresentable;
 
 public enum Kind implements StringRepresentable {
-    HANDSPALTER, SPALTER, FAENGER, FUEGEKAMMER, LUFTSAMMLER, SOLEPUMPE;
+    HANDSPALTER, SPALTER, FAENGER, FUEGEKAMMER, LUFTSAMMLER, SOLEPUMPE, KERNSCHMIEDE, LEITSTAND, URKNALL;
 
     @Override
     public String getSerializedName() {

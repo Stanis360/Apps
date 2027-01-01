@@ -31,6 +31,11 @@ public final class Atoms {
         return new Atoms(n);
     }
 
+    /** Prozente mehr von allem, abgerundet. */
+    public Atoms plus(int percent) {
+        return percent == 0 ? this : new Atoms(java.util.Arrays.stream(amounts).map(n -> n + n * percent / 100).toArray());
+    }
+
     public Map<Element, Integer> map() {
         Map<Element, Integer> map = new EnumMap<>(Element.class);
         for (Element e : Element.ALL) {

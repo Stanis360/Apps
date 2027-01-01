@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomwerk:block/kernschmiede"
+    },
+    "facing=east": {
+      "model": "atomwerk:block/kernschmiede",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomwerk:block/kernschmiede",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomwerk:block/kernschmiede",
+      "y": 270
+    }
+  }
+}

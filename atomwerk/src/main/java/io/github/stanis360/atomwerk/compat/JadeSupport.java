@@ -1,6 +1,8 @@
 package io.github.stanis360.atomwerk.compat;
 
 import io.github.stanis360.atomwerk.Atomwerk;
+import io.github.stanis360.atomwerk.hall.Cell;
+import io.github.stanis360.atomwerk.hall.WallBlock;
 import io.github.stanis360.atomwerk.machine.Catcher;
 import io.github.stanis360.atomwerk.machine.Collector;
 import io.github.stanis360.atomwerk.machine.Fuser;
@@ -26,10 +28,20 @@ public final class JadeSupport implements IWailaPlugin, IBlockComponentProvider 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
         registration.registerBlockComponent(this, MachineBlock.class);
+        registration.registerBlockComponent(this, WallBlock.class);
     }
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
+        if (accessor.getBlock() instanceof WallBlock.Table table) {
+            Cell cell = Cell.at(table.x(accessor.getBlockState()), table.y(accessor.getBlockState()));
+            if (cell != null) {
+                boolean lit = accessor.getBlockState().getValue(WallBlock.LIT);
+                tooltip.add(Component.literal(cell.number + " ").append(cell.label()).withColor(lit ? Cell.color(cell.x, cell.y) : 0x8899A5));
+                tooltip.add(cell.bonus.text(1).withColor(lit ? 0x2FB57A : 0x6F8796));
+            }
+            return;
+        }
         switch (accessor.getBlockEntity()) {
             case HandSplitter hand when hand.recipe() != null ->
                     tooltip.add(Component.translatable("message.atomwerk.hand", hand.recipe().result().getHoverName(), hand.progress(), hand.recipe().hand()));
