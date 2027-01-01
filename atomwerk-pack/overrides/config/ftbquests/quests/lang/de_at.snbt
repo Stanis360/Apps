@@ -46,7 +46,7 @@
 	"quest.00E075B345348D25.title": "Wozu das alles?"
 	"quest.00F9720391D8A61F.quest_desc": [
 		"Der Spalter nimmt Gestein von &bjeder Seite&r an, auch aus einem Trichter. Zwei Wege liegen nah:"
-		"&6Steingenerator:&r Der Block aus Cobblegen Galore macht Bruchstein und gibt ihn an eine Kiste oder einen Trichter weiter."
+		"&6Steingenerator:&r Der Block aus Cobblegen Galore braucht Wasser und Lava an zwei Seiten, die sich gegenüberliegen. Er schiebt den Bruchstein nach oben. &bStell den Spalter direkt obendrauf&r, mehr brauchst du nicht."
 		"&6Knabber-Ableger:&r Dein Lebendes Werkzeug bekommt Nachwuchs, der für dich abbaut."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Spalter bekommt Bruchstein ohne mich&r."

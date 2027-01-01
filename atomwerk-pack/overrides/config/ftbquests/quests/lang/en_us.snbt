@@ -46,7 +46,7 @@
 	"quest.00E075B345348D25.title": "What is it for?"
 	"quest.00F9720391D8A61F.quest_desc": [
 		"The splitter accepts rock from &bevery side&r, also from a hopper. Two easy ways:"
-		"&6Stone generator:&r The block from Cobblegen Galore makes cobblestone and hands it to a chest or hopper."
+		"&6Stone generator:&r The block from Cobblegen Galore needs water and lava on two opposite sides. It pushes the cobblestone upwards. &bPut the splitter right on top&r, that is all you need."
 		"&6Nibbler offshoot:&r Your Living Tool gets offspring that mine for you."
 		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe splitter gets cobblestone without me&r."

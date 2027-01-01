@@ -57,7 +57,7 @@ Sie braucht Strom und gibt nach unten aus.""", 'mehr', [60, ('minecraft:redstone
 q('redstone', 'Redstone und Quarz', [('minecraft:redstone', 32), ('minecraft:quartz', 16)], """Zwei Fügekammern, eine für &cRedstone&r und eine für &fQuarz&r. Damit steht deine Grundversorgung, und alle großen Mods sind offen.
 Wie es weitergeht, steht in den Kapiteln &eBessere Steine&r, &eStrom&r und &eDas digitale Lager&r.""", 'fuege', [100, 'atomwerk:fuegekammer'], 'ziel', 'minecraft:redstone')
 q('stein_auto', 'Steine von allein', ('haken', 'Der Spalter bekommt Bruchstein ohne mich'), """Der Spalter nimmt Gestein von &bjeder Seite&r an, auch aus einem Trichter. Zwei Wege liegen nah:
-&6Steingenerator:&r Der Block aus Cobblegen Galore macht Bruchstein und gibt ihn an eine Kiste oder einen Trichter weiter.
+&6Steingenerator:&r Der Block aus Cobblegen Galore braucht Wasser und Lava an zwei Seiten, die sich gegenüberliegen. Er schiebt den Bruchstein nach oben. &bStell den Spalter direkt obendrauf&r, mehr brauchst du nicht.
 &6Knabber-Ableger:&r Dein Lebendes Werkzeug bekommt Nachwuchs, der für dich abbaut.""", 'faenger', [40, ('minecraft:hopper', 2)], 'haupt', 'cobblegengalore:block_gen_stone')
 q('schnell', 'Beschleuniger', ('atomwerk:beschleuniger', 4), """In Spalter und Fügekammer passen bis zu &bacht Beschleuniger&r. Jeder macht sie um ein volles Grundtempo schneller und braucht entsprechend mehr Strom.
 &6Tipp:&r Zuerst in den Spalter. Davon haben alle Fänger etwas.""", 'redstone', [60, ('atomwerk:beschleuniger', 2)], 'neben', None)

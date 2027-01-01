@@ -46,7 +46,7 @@ It needs power and outputs downwards.""")
 e('redstone', 'Redstone and quartz', """Two fusing chambers, one for &credstone&r and one for &fquartz&r. That completes your basic supply and opens all the big mods.
 Carry on in the chapters &eBetter Stones&r, &ePower&r and &eThe Digital Storage&r.""")
 e('stein_auto', 'Stones by themselves', """The splitter accepts rock from &bevery side&r, also from a hopper. Two easy ways:
-&6Stone generator:&r The block from Cobblegen Galore makes cobblestone and hands it to a chest or hopper.
+&6Stone generator:&r The block from Cobblegen Galore needs water and lava on two opposite sides. It pushes the cobblestone upwards. &bPut the splitter right on top&r, that is all you need.
 &6Nibbler offshoot:&r Your Living Tool gets offspring that mine for you.""", 'The splitter gets cobblestone without me')
 e('schnell', 'Accelerators', """Splitter and fusing chamber take up to &beight accelerators&r. Each one adds one full base speed and uses as much more power.
 &6Tip:&r Put them into the splitter first. Every catcher benefits.""")
