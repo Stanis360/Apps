@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "flickwerk:small_talisman"
+    },
+    "title": {
+      "translate": "advancement.flickwerk.root"
+    },
+    "description": {
+      "translate": "advancement.flickwerk.root.text"
+    },
+    "background": "minecraft:textures/block/smithing_table_top.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "flickwerk:small_talisman"
+          }
+        ]
+      }
+    }
+  }
+}

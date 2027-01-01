@@ -1,0 +1,174 @@
+{
+ "order": 6,
+ "min_tier": 4,
+ "danger": 4.8,
+ "color": "#ffd66b",
+ "relic": "zeitriss:relic_origin",
+ "echoes": [
+  "minecraft:wither_skeleton",
+  "minecraft:endermite"
+ ],
+ "entries": [
+  {
+   "blocks": [
+    "minecraft:obsidian"
+   ],
+   "weight": 5,
+   "filler": true
+  },
+  {
+   "blocks": [
+    "minecraft:deepslate"
+   ],
+   "weight": 5,
+   "filler": true
+  },
+  {
+   "blocks": [
+    "minecraft:blackstone"
+   ],
+   "weight": 4,
+   "filler": true
+  },
+  {
+   "blocks": [
+    "minecraft:gilded_blackstone"
+   ],
+   "weight": 1.5,
+   "filler": true
+  },
+  {
+   "blocks": [
+    "minecraft:crying_obsidian"
+   ],
+   "weight": 1.5,
+   "depth": 40,
+   "filler": true
+  },
+  {
+   "blocks": [
+    "minecraft:ancient_debris"
+   ],
+   "weight": 2.5,
+   "depth": 20
+  },
+  {
+   "blocks": [
+    "minecraft:diamond_ore"
+   ],
+   "weight": 6
+  },
+  {
+   "blocks": [
+    "minecraft:gold_ore"
+   ],
+   "weight": 6
+  },
+  {
+   "blocks": [
+    "minecraft:iron_ore"
+   ],
+   "weight": 6
+  },
+  {
+   "blocks": [
+    "#c:ores/platinum"
+   ],
+   "weight": 4
+  },
+  {
+   "blocks": [
+    "#c:ores/iridium"
+   ],
+   "weight": 4
+  },
+  {
+   "blocks": [
+    "#c:ores/uranium"
+   ],
+   "weight": 4
+  },
+  {
+   "blocks": [
+    "#c:ores/osmium"
+   ],
+   "weight": 5
+  },
+  {
+   "blocks": [
+    "#c:ores/draconium",
+    "draconicevolution:end_draconium_ore"
+   ],
+   "weight": 1.5,
+   "depth": 40
+  },
+  {
+   "blocks": [
+    "#c:ores/iesnium",
+    "occultism:iesnium_ore"
+   ],
+   "weight": 1.5,
+   "depth": 30
+  },
+  {
+   "blocks": [
+    "sternengiesserei:moon_silver_block"
+   ],
+   "weight": 0.12,
+   "depth": 80,
+   "min_tier": 5
+  },
+  {
+   "blocks": [
+    "sternengiesserei:lightning_gold_block"
+   ],
+   "weight": 0.07,
+   "depth": 100,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "sternengiesserei:void_steel_block"
+   ],
+   "weight": 0.04,
+   "depth": 120,
+   "min_tier": 6
+  },
+  {
+   "items": [
+    "minecraft:nether_star"
+   ],
+   "weight": 0.02,
+   "depth": 130,
+   "min_tier": 6
+  },
+  {
+   "items": [
+    "minecraft:breeze_rod"
+   ],
+   "weight": 0.4,
+   "depth": 60
+  },
+  {
+   "items": [
+    "minecraft:wither_skeleton_skull"
+   ],
+   "weight": 0.06,
+   "depth": 100
+  },
+  {
+   "items": [
+    "minecraft:totem_of_undying"
+   ],
+   "weight": 0.03,
+   "depth": 110
+  },
+  {
+   "items": [
+    "minecraft:trident"
+   ],
+   "weight": 0.03,
+   "depth": 110
+  }
+ ]
+}

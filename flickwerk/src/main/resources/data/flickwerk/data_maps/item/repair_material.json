@@ -1,0 +1,31 @@
+{
+  "values": {
+    "minecraft:shears": {
+      "tag": "c:ingots/iron"
+    },
+    "minecraft:bow": {
+      "tag": "c:strings"
+    },
+    "minecraft:crossbow": {
+      "tag": "c:strings"
+    },
+    "minecraft:fishing_rod": {
+      "tag": "c:strings"
+    },
+    "minecraft:flint_and_steel": {
+      "item": "minecraft:flint"
+    },
+    "minecraft:brush": {
+      "tag": "c:ingots/copper"
+    },
+    "minecraft:trident": {
+      "item": "minecraft:prismarine_shard"
+    },
+    "minecraft:carrot_on_a_stick": {
+      "item": "minecraft:carrot"
+    },
+    "minecraft:warped_fungus_on_a_stick": {
+      "item": "minecraft:warped_fungus"
+    }
+  }
+}

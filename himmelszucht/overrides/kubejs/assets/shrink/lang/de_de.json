@@ -1,0 +1,12 @@
+{
+  "item.mob_bottle.tooltip": "Enthält: %s",
+  "item.mob_bottle.tooltip_empty": "Rechtsklick mit einer Glasflasche auf ein geschrumpftes Wesen fängt es ein",
+  "item.mob_bottle.tooltip_with_name": "Enthält: %s (%s)",
+  "item.shrink.shrink_bottle": "Flasche für Kleines",
+  "item.shrink.shrinking_device": "Persönliches Schrumpfgerät",
+  "key.shrink.shrink": "Schrumpfen an/aus",
+  "shrink.deny_shrink": "Dieses Wesen lässt sich nicht schrumpfen",
+  "shrink.message.already_shrunk": "Das geht nicht, solange du geschrumpft bist",
+  "shrink.message.missing": "Größe des Wesens unbekannt",
+  "shrink.message.power": "Nicht genug Strom"
+}

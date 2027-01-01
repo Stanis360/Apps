@@ -1,0 +1,3 @@
+# Nur die Abweichung vom Standard, den Rest ergänzt das Spiel.
+# Wer mit Leviathan oder Zeitriss spielt, hat nie eine Supernova gezündet und soll trotzdem ins Sonnensystem kommen.
+capsule_needs_nova = false

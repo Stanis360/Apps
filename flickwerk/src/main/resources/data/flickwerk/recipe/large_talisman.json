@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "NAN",
+    "ATA",
+    "NSN"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "S": {
+      "tag": "c:nether_stars"
+    },
+    "T": {
+      "item": "flickwerk:talisman"
+    }
+  },
+  "result": {
+    "id": "flickwerk:large_talisman",
+    "count": 1
+  }
+}

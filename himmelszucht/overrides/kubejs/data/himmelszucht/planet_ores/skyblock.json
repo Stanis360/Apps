@@ -1,0 +1,5 @@
+{
+  "ores": [
+    {"blocks": ["minecraft:magma_block"], "weight": 5, "heat": 88, "pressure": 12, "min_tier": 1}
+  ]
+}

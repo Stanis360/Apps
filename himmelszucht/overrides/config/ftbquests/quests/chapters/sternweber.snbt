@@ -1,0 +1,773 @@
+{
+	autofocus_id: "11B94743D8C0AA8F"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "sternweber"
+	group: "5E587A27281132BD"
+	icon: {
+		id: "sternweber:star_wand"
+	}
+	id: "13799B3C4465F123"
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			id: "11B94743D8C0AA8F"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "sternweber:spell/vein"
+					criterion: ""
+					id: "786878C50F4D4731"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5B3DF39B43C17A01"
+					item: {
+						count: 1
+						id: "minecraft:lapis_lazuli"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "72ACB5A51F6E4CAB"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"22F595CB9BAA2141"
+			]
+			icon: {
+				id: "sternweber:star_wand"
+			}
+		}
+		{
+			id: "3A3C631D5BB30B07"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2B54ED55A2696885"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "33D21441027498AD"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "47E5725157DF1603"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"11B94743D8C0AA8F"
+			]
+			icon: {
+				id: "minecraft:writable_book"
+			}
+		}
+		{
+			id: "4D7ABC31CB534677"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "sternweber:storage"
+					criterion: ""
+					id: "6FE01EF264FD102B"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "12E9D06B258BFEAF"
+					item: {
+						count: 1
+						id: "minecraft:chest"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "4569109A2CE4A507"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"11B94743D8C0AA8F"
+			]
+			icon: {
+				id: "minecraft:chest"
+			}
+			optional: true
+		}
+		{
+			id: "30A538517F662A67"
+			shape: "circle"
+			size: 1.0d
+			x: 0.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "sternweber:spell/home"
+					criterion: ""
+					id: "5D46CC6D8806D465"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "548F90FE7E85E637"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "69653EA8BFD2C3FB"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"11B94743D8C0AA8F"
+			]
+			icon: {
+				id: "minecraft:ender_pearl"
+			}
+			optional: true
+		}
+		{
+			id: "0EEE83D8253D0C8D"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2AAD1702955DC7BD"
+					item: {
+						count: 1
+						id: "sternweber:star_eye"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1EE63CB4CE610637"
+					item: {
+						count: 1
+						id: "sternweber:star_dust_gold"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "6C39C81DEBFD791F"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"3A3C631D5BB30B07"
+			]
+			icon: {
+				id: "sternweber:star_eye"
+			}
+		}
+		{
+			id: "107C4A91D4B2F3CB"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "3A501B0E3574A113"
+					item: {
+						count: 1
+						id: "sternweber:star_eye"
+					}
+					type: "item"
+					count: 2L
+				}
+				{
+					advancement: "sternweber:farm"
+					criterion: ""
+					id: "280C7FA2FC9528CF"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "10A7DE321C529F15"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "120992D46C3386C7"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"0EEE83D8253D0C8D"
+			]
+			icon: {
+				id: "minecraft:wheat"
+			}
+			optional: true
+		}
+		{
+			id: "14E5E20DD365FF6F"
+			shape: "gear"
+			size: 1.0d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "6984E3F6EA7FC793"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2DA1F5601FDAD189"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "34A0D94C2EDC2247"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"3A3C631D5BB30B07"
+			]
+			icon: {
+				id: "minecraft:nether_star"
+			}
+			optional: true
+		}
+		{
+			id: "4216EECBE688388B"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "sternweber:beast/fox"
+					criterion: ""
+					id: "73040C5759F5FD65"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "25F6C7C35AE2B295"
+					item: {
+						count: 1
+						id: "minecraft:hopper"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "2543000227F02C41"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"14E5E20DD365FF6F"
+			]
+			icon: {
+				id: "minecraft:sweet_berries"
+			}
+		}
+		{
+			id: "6B240B9D0688E15B"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "sternweber:beast/hare"
+					criterion: ""
+					id: "4744F22188651CD1"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5CB8FE83E1F55D41"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3CECB76125294C5B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"14E5E20DD365FF6F"
+			]
+			icon: {
+				id: "minecraft:carrot"
+			}
+			optional: true
+		}
+		{
+			id: "035C3A2BA786D181"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "sternweber:beast/whale"
+					criterion: ""
+					id: "782CF381E5FC21D3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5EB8767A3370728F"
+					item: {
+						count: 1
+						id: "minecraft:cod"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "38A452D5AA3CA561"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"14E5E20DD365FF6F"
+			]
+			icon: {
+				id: "minecraft:cod"
+			}
+			optional: true
+		}
+		{
+			id: "7DA8882522488CB1"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "sternweber:beast/lion"
+					criterion: ""
+					id: "701BC3682E56D99F"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5ADEA10011192323"
+					item: {
+						count: 1
+						id: "minecraft:name_tag"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "6E5FE76B79A451C9"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"14E5E20DD365FF6F"
+			]
+			icon: {
+				id: "minecraft:gold_ingot"
+			}
+			optional: true
+		}
+		{
+			id: "4B89B08A20EF8D13"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "sternweber:beast/owl"
+					criterion: ""
+					id: "5EDB2B155BC6739B"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "21B666638EA90793"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "2AB004DF47887B93"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"4216EECBE688388B"
+			]
+			icon: {
+				id: "minecraft:amethyst_shard"
+			}
+		}
+		{
+			id: "52B58B85D043D06F"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "sternweber:swan_effect"
+					criterion: ""
+					id: "5C4DCC33B01BCD37"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "0786B50ED01D894D"
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "17A42314054285F9"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"4B89B08A20EF8D13"
+			]
+			icon: {
+				id: "minecraft:potion"
+			}
+			optional: true
+		}
+		{
+			id: "3724EB3BA0B22877"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "sternweber:beast_fed"
+					criterion: ""
+					id: "5C3C83DB07B0F137"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "54675A8E567398AD"
+					item: {
+						count: 1
+						id: "minecraft:glowstone_dust"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "324EAE865D3166D1"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"4216EECBE688388B"
+			]
+			icon: {
+				id: "minecraft:glowstone_dust"
+			}
+			optional: true
+		}
+		{
+			id: "6F2F28A5C1C30415"
+			shape: "hexagon"
+			size: 2.0d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "622774EACC255DAF"
+					item: {
+						count: 1
+						id: "sternweber:star_gate"
+					}
+					type: "item"
+					count: 2L
+				}
+				{
+					advancement: "sternweber:gate"
+					criterion: ""
+					id: "3CCD519762FF5429"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "151FA5EAA0FA8F4B"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "551F552A1823C1DB"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"3A3C631D5BB30B07"
+				"31AD64C55D638D59"
+			]
+			icon: {
+				id: "sternweber:star_gate"
+			}
+			hide_dependency_lines: true
+		}
+		{
+			id: "149C410FFE7C43DD"
+			shape: "circle"
+			size: 1.0d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "sternweber:beast_gate"
+					criterion: ""
+					id: "5D3EE19CD735AEC3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "340ADEE8F8A7B513"
+					item: {
+						count: 1
+						id: "minecraft:gold_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "7C3449AACE7F0121"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"6F2F28A5C1C30415"
+				"4216EECBE688388B"
+			]
+			icon: {
+				id: "minecraft:ender_eye"
+			}
+			optional: true
+			hide_dependency_lines: true
+		}
+		{
+			id: "23FE3FAF092AB161"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "sternweber:net_light"
+					criterion: ""
+					id: "7008B9A6141B11DB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "765BF518366396B5"
+					item: {
+						count: 1
+						id: "ae2:fluid_storage_cell_1k"
+					}
+					type: "item"
+				}
+				{
+					id: "632BE4615618BB09"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"3A3C631D5BB30B07"
+				"3743AEB2D5AB8F57"
+			]
+			icon: {
+				id: "ae2:fluid_storage_cell_1k"
+			}
+			optional: true
+			hide_dependency_lines: true
+		}
+		{
+			id: "130F4E80A5047233"
+			shape: "circle"
+			size: 1.0d
+			x: 14.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "sternweber:net_order"
+					criterion: ""
+					id: "00EEA051D6CF3FB1"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "458CCF1D17A76B05"
+					item: {
+						count: 1
+						id: "ae2:crafting_unit"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "48A669E427BBE1A1"
+					type: "xp"
+					xp: 120
+				}
+			]
+			dependencies: [
+				"23FE3FAF092AB161"
+			]
+			icon: {
+				id: "ae2:terminal"
+			}
+			optional: true
+		}
+		{
+			id: "526528010B4CFF87"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "4F3C877765ED7B27"
+					item: {
+						count: 1
+						id: "sternweber:night_log"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "4ABA8870D41FCBAB"
+					item: {
+						count: 1
+						id: "sternweber:star_dust_red"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "2D24E2B3C4916675"
+					item: {
+						count: 1
+						id: "sternweber:star_dust_green"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "4AF7E8DE045D7A9B"
+					item: {
+						count: 1
+						id: "sternweber:star_dust_blue"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "741860D9DF3535E7"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"31AD64C55D638D59"
+			]
+			icon: {
+				id: "sternweber:night_log"
+			}
+			optional: true
+		}
+	]
+}

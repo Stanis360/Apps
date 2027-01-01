@@ -1,0 +1,60 @@
+{
+ "ores": [
+  {
+   "blocks": [
+    "sternengiesserei:void_steel_block"
+   ],
+   "weight": 0.1,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "sternengiesserei:lightning_gold_block"
+   ],
+   "weight": 0.12,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "minecraft:ancient_debris"
+   ],
+   "weight": 5,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "minecraft:deepslate_diamond_ore"
+   ],
+   "weight": 9,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "minecraft:deepslate_emerald_ore"
+   ],
+   "weight": 6,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "#c:ores/iridium"
+   ],
+   "weight": 5,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "#c:ores/platinum"
+   ],
+   "weight": 5,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "#c:ores/draconium"
+   ],
+   "weight": 3,
+   "min_tier": 6
+  }
+ ]
+}
