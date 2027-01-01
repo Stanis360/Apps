@@ -177,7 +177,7 @@
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 		"&6Vorher nötig:&r „Redstone und Quarz“ (Der Anfang)."
-		"&aDanach:&r „Die Infusionsanlage“."
+		"&aDanach:&r „Die Infusionsanlage“, „Lava aus Bruchstein“."
 	]
 	"quest.175B6F7564CAC0CB.title": "Eine Straße für alle Rohstoffe"
 	"quest.194CBCFE27D53B8B.quest_desc": [
@@ -334,6 +334,14 @@
 		"&aDanach:&r „Die große Anzeigewand“."
 	]
 	"quest.3997FE62A99CFB8B.title": "Die Leitzentrale"
+	"quest.3F9433BC123A73BF.quest_desc": [
+		"&bSechs Bruchstein, zwei Kohle und ein leerer Eimer&r ergeben an der Werkbank einen Eimer Lava. Für den Zerkleinerer brauchst du zwei, die leeren Eimer bekommst du zurück."
+		"&6Von allein:&r Die Fügekammer baut volle Lavaeimer auch direkt aus dem Ring, das Eisen für den Eimer nimmt sie gleich mit."
+		"&7Als Brennstoff lohnt sich Lava nicht: Ein Eimer heizt nur so viel wie zwei Kohle.&r"
+		""
+		"&aDanach:&r „Zerkleinerer und Kies“."
+	]
+	"quest.3F9433BC123A73BF.title": "Lava aus Bruchstein"
 	"quest.3FE3521297C01209.quest_desc": [
 		"Ein zweiter Zerkleinerer macht aus Kies Sand, und die &6Anreicherungskammer&r macht aus Sand &6Gesteinskonzentrat&r."
 		"Darin stecken &eGold&r und Blei. Setz gleich einen Fänger für Gold in den Ring."

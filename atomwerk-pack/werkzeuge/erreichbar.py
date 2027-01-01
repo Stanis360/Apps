@@ -16,10 +16,11 @@ sys.path.insert(0, str(Path(__file__).parent))
 from kapitel import KAPITEL  # noqa: E402
 
 M = "minecraft:"
-# Was die Insel, die Notkiste und der Meißel hergeben
-ANFANG = """cobblestone stone dirt grass_block oak_log oak_sapling wheat_seeds sugar_cane bread apple bone_meal torch water_bucket lava_bucket stick
-white_bed redstone short_grass dandelion poppy atomwerk:handspalter""".split()
+# Was die Insel und der Meißel immer wieder hergeben. Einmaliges aus der Notkiste (Lava, Redstone) zählt nicht, das muss nachwachsen.
+ANFANG = """cobblestone stone dirt grass_block oak_log oak_sapling wheat_seeds sugar_cane bread apple bone_meal torch water_bucket stick
+white_bed short_grass dandelion poppy atomwerk:handspalter""".split()
 FOLGEN = {
+    "lava_bucket": "lava",
     # was man bekommt, sobald man etwas anderes hat
     "chicken_spawn_egg": "egg feather chicken", "cow_spawn_egg": "leather beef milk_bucket", "sheep_spawn_egg": "white_wool mutton",
     "pig_spawn_egg": "porkchop", "bee_spawn_egg": "honeycomb honey_bottle", "squid_spawn_egg": "ink_sac", "wheat_seeds": "wheat",
@@ -155,7 +156,7 @@ def main():
         else:
             zerlegt.append(zerlege(r, tags))
     zerlegt = [z for z in zerlegt if z[0] and z[1]]
-    habe = set(map(voll, ANFANG)) | {"minecraft:water", "minecraft:lava", "atom:n", "atom:o", "atom:h", "atom:na", "atom:cl", "atom:li", "atom:f"}
+    habe = set(map(voll, ANFANG)) | {"minecraft:water", "atom:n", "atom:o", "atom:h", "atom:na", "atom:cl", "atom:li", "atom:f"}
     erreicht = {i: 0 for i in habe}
     wachse(habe, zerlegt, erreicht)
     for kap in KAPITEL:

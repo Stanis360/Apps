@@ -11,6 +11,9 @@ ServerEvents.recipes(event => {
   event.shapeless('minecraft:warped_fungus', ['minecraft:brown_mushroom', 'minecraft:netherrack']).id('atomwerkpack:wirrpilz')
   event.shaped('8x minecraft:blackstone', ['CCC', 'CDC', 'CCC'], { C: 'minecraft:cobblestone', D: 'minecraft:black_dye' }).id('atomwerkpack:schwarzstein')
 
+  // Lava aus Bruchstein. Zwei Kohle hinein, und mehr als zwei Kohle brennt sie auch nicht (furnace_fuels.json).
+  event.shaped('minecraft:lava_bucket', ['CCC', 'KEK', 'CCC'], { C: '#c:cobblestones', K: '#minecraft:coals', E: 'minecraft:bucket' }).id('atomwerkpack:lavaeimer')
+
   // Schleim für klebrige Kolben und Leinen, lange bevor der erste Schleim auftaucht.
   event.shapeless('2x minecraft:slime_ball', ['minecraft:clay_ball', 'minecraft:kelp', 'minecraft:bone_meal']).id('atomwerkpack:schleim')
 

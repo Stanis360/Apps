@@ -73,8 +73,11 @@ q('stahl', 'Stahl und Schaltkreise', [('mekanism:ingot_steel', 8), ('mekanism:ba
 &6Schaltkreis:&r Osmium mit Redstone.
 &6Legierung:&r Kupfer mit Redstone.
 Aus diesen drei Teilen besteht fast jede Maschine von Mekanism.""", 'infuser', [60, ('mekanism:ingot_steel', 8)], 'haupt', None)
+q('lava', 'Lava aus Bruchstein', ('minecraft:lava_bucket', 2), """&bSechs Bruchstein, zwei Kohle und ein leerer Eimer&r ergeben an der Werkbank einen Eimer Lava. Für den Zerkleinerer brauchst du zwei, die leeren Eimer bekommst du zurück.
+&6Von allein:&r Die Fügekammer baut volle Lavaeimer auch direkt aus dem Ring, das Eisen für den Eimer nimmt sie gleich mit.
+&7Als Brennstoff lohnt sich Lava nicht: Ein Eimer heizt nur so viel wie zwei Kohle.&r""", 'm_plan', [30, ('minecraft:bucket', 2)], 'haupt', None)
 q('kies', 'Zerkleinerer und Kies', 'mekanism:crusher', """Der &6Zerkleinerer&r macht aus Bruchstein Kies. Leg den Kies in den Spalter, dann bekommst du 60 Prozent mehr Atome und zum ersten Mal &eSchwefel&r und &6Phosphor&r.
-&6Tipp:&r Stell im Menü bei den Seiten ein, wo Items hinein- und hinausgehen, und schalte den automatischen Auswurf ein. Dann reichen sich die Maschinen alles von selbst weiter.""", 'stahl', [60, ('mekanism:basic_control_circuit', 2)], 'haupt', None)
+&6Tipp:&r Stell im Menü bei den Seiten ein, wo Items hinein- und hinausgehen, und schalte den automatischen Auswurf ein. Dann reichen sich die Maschinen alles von selbst weiter.""", ('stahl', 'lava'), [60, ('mekanism:basic_control_circuit', 2)], 'haupt', None)
 q('konzentrat', 'Gesteinskonzentrat', ['mekanism:enrichment_chamber', ('atomwerk:konzentrat', 16)], """Ein zweiter Zerkleinerer macht aus Kies Sand, und die &6Anreicherungskammer&r macht aus Sand &6Gesteinskonzentrat&r.
 Darin stecken &eGold&r und Blei. Setz gleich einen Fänger für Gold in den Ring.""", 'kies', [80, ('minecraft:gold_ingot', 8)], 'ziel', 'atomwerk:konzentrat')
 q('rein', 'Reinkonzentrat', ['mekanism:purification_chamber', ('atomwerk:reinkonzentrat', 16)], """Die &9Klärkammer&r wäscht das Konzentrat mit Sauerstoff. Für den Anfang legst du &bFeuerstein&r in ihr Zusatzfach, sie macht sich den Sauerstoff daraus selbst. Ein Feuerstein reicht für zwei Stücke, und die Anreicherungskammer macht ihn aus Kies. Später liefert ihn ein Elektrolytischer Spalter aus Wasser.

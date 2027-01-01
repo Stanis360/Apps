@@ -1,6 +1,7 @@
 package io.github.stanis360.atomwerk.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,5 +20,11 @@ abstract class HeatGeneratorMixin {
             at = @At(value = "INVOKE", target = "Lmekanism/common/capabilities/energy/BasicEnergyContainer;getNeeded()J"))
     private long atomwerk$waitUntilWorthIt(long needed) {
         return needed < WORTH ? 0 : needed;
+    }
+
+    /** Fester Brennstoff wird im Tank zu Lava. Er zählt zehnfach, sonst wäre ein Eimer Lava so viel wert wie zwölf Kohle. */
+    @ModifyReturnValue(method = "lambda$getInitialInventory$2", require = 0, remap = false, at = @At("RETURN"))
+    private static int atomwerk$solidFuel(int lava) {
+        return lava * 10;
     }
 }

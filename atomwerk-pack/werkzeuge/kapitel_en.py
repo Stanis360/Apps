@@ -62,6 +62,9 @@ e('stahl', 'Steel and circuits', """&6Steel:&r Run iron through the infuser with
 &6Circuit:&r Osmium with redstone.
 &6Alloy:&r Copper with redstone.
 Almost every Mekanism machine is made of these three parts.""")
+e('lava', 'Lava from cobblestone', """&bSix cobblestone, two coal and an empty bucket&r make a bucket of lava at the crafting table. The crusher needs two, and you get the empty buckets back.
+&6By itself:&r The fusing chamber also builds full lava buckets straight from the ring, including the iron for the bucket.
+&7Lava is no good as fuel: a bucket heats only as much as two coal.&r""")
 e('kies', 'Crusher and gravel', """The &6crusher&r turns cobblestone into gravel. Put the gravel into the splitter for 60 percent more atoms and your first &esulfur&r and &6phosphorus&r.
 &6Tip:&r In the side settings you choose where items go in and out, and you can turn on auto eject. Then the machines hand everything on by themselves.""")
 e('konzentrat', 'Rock concentrate', """A second crusher turns gravel into sand, and the &6enrichment chamber&r turns sand into &6rock concentrate&r.

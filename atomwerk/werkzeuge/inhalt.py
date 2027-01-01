@@ -81,6 +81,8 @@ FORMELN = {
     "minecraft:dragon_breath": (1, dict(h=200, o=100, cl=100, f=60)), "minecraft:heart_of_the_sea": (1, dict(cu=800, si=800, cl=400, na=400, o=1200)),
     "minecraft:wet_sponge": (1, dict(c=300, h=400, s=60, o=300)), "mekanism:salt": (4, dict(na=60, cl=60)),
     "bigreactors:anglesite_crystal": (1, dict(pb=250, s=80, o=320)), "bigreactors:benitoite_crystal": (1, dict(si=300, o=450, ca=100, li=30)),
+    # Eisen für den Eimer, Gestein, und so viel Kohlenstoff, wie Lava beim Verbrennen wieder hergibt (zwei Kohle).
+    "minecraft:lava_bucket": (1, dict(fe=800, si=300, al=100, ca=60, o=400, c=500)),
 }
 for platz, (ergebnis, (zahl, atome)) in enumerate(FORMELN.items()):
     zeit = 20 if sum(atome.values()) < 500 else 60 if sum(atome.values()) < 2000 else 200

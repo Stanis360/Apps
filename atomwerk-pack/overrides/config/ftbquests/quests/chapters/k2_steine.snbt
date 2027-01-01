@@ -43,7 +43,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 2.5d
-			y: -2.0d
+			y: -2.5d
 			tasks: [
 				{
 					id: "0810CCACED05A851"
@@ -79,7 +79,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 5.0d
-			y: -2.0d
+			y: -2.5d
 			tasks: [
 				{
 					id: "372E7D3BF7BD4FAF"
@@ -130,11 +130,48 @@
 			]
 		}
 		{
+			id: "3F9433BC123A73BF"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -0.5d
+			tasks: [
+				{
+					id: "174FEC7E21843DCD"
+					item: {
+						count: 1
+						id: "minecraft:lava_bucket"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "6EDB841CB2574F83"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "74B6A726F5129173"
+					item: {
+						count: 1
+						id: "minecraft:bucket"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"175B6F7564CAC0CB"
+			]
+		}
+		{
 			id: "07415710D57A68D7"
 			shape: "square"
 			size: 1.25d
 			x: 7.5d
-			y: -2.0d
+			y: -1.5d
 			tasks: [
 				{
 					id: "24AFDB6375C2FAED"
@@ -163,6 +200,7 @@
 			]
 			dependencies: [
 				"38B03FFC94829FC3"
+				"3F9433BC123A73BF"
 			]
 		}
 		{
@@ -339,7 +377,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 2.5d
-			y: 2.0d
+			y: 1.5d
 			tasks: [
 				{
 					id: "3D9623A95C68B55D"
@@ -375,7 +413,7 @@
 			shape: "hexagon"
 			size: 2.0d
 			x: 15.0d
-			y: 0.0d
+			y: -0.5d
 			tasks: [
 				{
 					id: "0A0985CC2BDD9C65"
@@ -425,7 +463,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 10.0d
-			y: -0.5d
+			y: 1.5d
 			tasks: [
 				{
 					id: "1BDFF1AF04D2E265"
@@ -503,7 +541,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 10.0d
-			y: 1.5d
+			y: -0.5d
 			tasks: [
 				{
 					id: "6433578DF2FCEAC7"

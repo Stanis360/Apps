@@ -177,7 +177,7 @@
 		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
 		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
-		"&aNext:&r “The Metallurgic Infuser”."
+		"&aNext:&r “The Metallurgic Infuser”, “Lava from cobblestone”."
 	]
 	"quest.175B6F7564CAC0CB.title": "One line for every resource"
 	"quest.194CBCFE27D53B8B.quest_desc": [
@@ -334,6 +334,14 @@
 		"&aNext:&r “The big status wall”."
 	]
 	"quest.3997FE62A99CFB8B.title": "The control centre"
+	"quest.3F9433BC123A73BF.quest_desc": [
+		"&bSix cobblestone, two coal and an empty bucket&r make a bucket of lava at the crafting table. The crusher needs two, and you get the empty buckets back."
+		"&6By itself:&r The fusing chamber also builds full lava buckets straight from the ring, including the iron for the bucket."
+		"&7Lava is no good as fuel: a bucket heats only as much as two coal.&r"
+		""
+		"&aNext:&r “Crusher and gravel”."
+	]
+	"quest.3F9433BC123A73BF.title": "Lava from cobblestone"
 	"quest.3FE3521297C01209.quest_desc": [
 		"A second crusher turns gravel into sand, and the &6enrichment chamber&r turns sand into &6rock concentrate&r."
 		"It contains &egold&r and lead. Add a gold catcher to the ring right away."
