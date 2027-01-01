@@ -62,14 +62,10 @@ final class CoreRenderer implements BlockEntityRenderer<CoreEntity> {
         }
     }
 
-    /** Drei ineinander gedrehte Würfel sehen aus der Ferne wie eine Kugel aus. */
     private static void ball(VertexConsumer out, PoseStack pose, float r, float angle, int color) {
         pose.pushPose();
-        for (int i = 0; i < 3; i++) {
-            pose.mulPose(Axis.YP.rotationDegrees(angle + 30 * i));
-            pose.mulPose(Axis.XP.rotationDegrees(45 + angle * 0.3F));
-            Draw.cube(out, pose.last(), 0, 0, 0, r, FastColor.ARGB32.lerp(i * 0.12F, color, 0xFFFFFF), LightTexture.FULL_BRIGHT);
-        }
+        pose.mulPose(Axis.YP.rotationDegrees(angle));
+        Draw.ball(out, pose.last(), r, color);
         pose.popPose();
     }
 

@@ -127,7 +127,7 @@ def eigene(rezept, tags):
         if rezept.get("hand", 0):
             wege.append(([{M + "cobblestone"}, {MOD + "handspalter"}], {rezept["result"]["id"]}))
         return wege
-    return [{f"atom:{e}"} for e in rezept["atoms"]] + [{MOD + "fuegekammer"}], {rezept["result"]["id"]}
+    return [{f"atom:{e}"} for e in rezept["atoms"]] + [{MOD + ("kernschmiede" if rezept.get("core") else "fuegekammer")}], {rezept["result"]["id"]}
 
 
 def wachse(habe, rezepte, erreicht):
@@ -155,7 +155,7 @@ def main():
         else:
             zerlegt.append(zerlege(r, tags))
     zerlegt = [z for z in zerlegt if z[0] and z[1]]
-    habe = set(map(voll, ANFANG)) | {"minecraft:water", "minecraft:lava", "atom:n", "atom:o", "atom:h", "atom:na", "atom:cl"}
+    habe = set(map(voll, ANFANG)) | {"minecraft:water", "minecraft:lava", "atom:n", "atom:o", "atom:h", "atom:na", "atom:cl", "atom:li", "atom:f"}
     erreicht = {i: 0 for i in habe}
     wachse(habe, zerlegt, erreicht)
     for kap in KAPITEL:

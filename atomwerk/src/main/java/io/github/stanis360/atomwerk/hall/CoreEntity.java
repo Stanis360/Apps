@@ -19,6 +19,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -300,6 +301,17 @@ public final class CoreEntity extends RingNode implements Taker, Ticks, Board {
             setChanged();
             sync();
             player.closeContainer();
+        }
+    }
+
+    /** Was schon geladen ist, bleibt beim Abbauen im Gegenstand. */
+    public void pack(ItemStack stack) {
+        if (phase != Phase.BORN && (energy > 0 || samples != 0 || java.util.Arrays.stream(got).anyMatch(n -> n > 0))) {
+            CompoundTag tag = new CompoundTag();
+            keep(tag);
+            tag.putByte("phase", (byte) Phase.BUILD.ordinal());
+            tag.putInt("count", 0);
+            BlockItem.setBlockEntityData(stack, getType(), tag);
         }
     }
 

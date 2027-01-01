@@ -117,8 +117,40 @@ e('a_bauen', 'It builds itself', """Write recipes at the &bpattern terminal&r an
 Find the item in the terminal and click it with the &bmiddle mouse button&r.""")
 e('a_gase', 'Gases in storage', """With &6Applied Mekanistics&r oxygen, hydrogen chloride and all other Mekanism chemicals live in your ME network too.""")
 e('a_requester', 'Always enough', """The &bME Requester&r keeps your stock of crafted items. Enter an item and an amount, and it orders more when there is less.""")
-e('weiter', 'To be continued', """This is where the first version ends. The pack goes on, build whatever you like.
-Coming next: the &dcontrol room&r, the &dglowing periodic table&r and finally the &dBig Bang machine&r.""", 'Got it')
+e('weiter', 'On to the core', """Ring, reactor and storage are running. From here on it is all about &dthe big goal&r: collect every element and use them to ignite &dyour own Big Bang&r.
+The next chapter is called &bThe Core&r.""", 'Got it')
+
+# The Core
+KAPITEL_EN['k5_kern'] = ('The Core', 'Control centre, periodic table and your own Big Bang')
+e('c_leitstand', 'The control centre', """A desk that knows &ball your atom machines&r, without any cables. Whatever has stopped moves to the top, with the reason next to it.
+Switch machines on and off or set their stock limit without walking there. Click a row and &bthe machine glows through every wall&r.""")
+e('c_wand', 'The big status wall', """Seven blocks wide, four high, from a single item. It shows what is in the ring and who needs something right now.
+Right-click it to open the same menu as the desk.""")
+e('t_tafel', 'The periodic table', """Another whole wall, &b18 wide and 10 high&r. Its heart sits at the bottom centre: connect an &batom tube&r from your ring there, from behind or below.
+The table takes 1000 atoms of every element once, then the field glows &aforever&r. You may break and move it, nothing is lost.""")
+e('t_erstes', 'It glows', """Every element gives you and your machines a &asmall permanent bonus&r: more hearts, faster machines, less power, longer reach.
+Right-click the table to see what each field does and where the element comes from.""", 'Light up the first element')
+e('t_zehn', 'Ten elements', """Cobblestone alone gives you nine. &bGravel&r adds sulfur and phosphorus, the &bair collector&r adds nitrogen and hydrogen.""", 'Light up ten elements')
+e('t_ring', 'Everything in the ring', """&6Gold&r and &8lead&r come with the concentrate, &auranium&r and &eyellorium&r with the pure concentrate. The &bbrine pump&r takes chlorine, sodium, lithium and fluorine from water.
+The dark fields that remain are found in no rock in the world. You have to &dmake them yourself&r.""", 'Light up all 21 elements from the ring')
+e('k_schmiede', 'The Core Forge', """It fuses atomic nuclei. The rule is simple: &batomic numbers add up.&r Aluminium is 13, fluorine is 9, together that is 22, and that is titanium.
+It sits on the ring like a fusing chamber and outputs downwards. It needs &c400 FE per tick&r, more with accelerators.""")
+e('k_leicht', 'The light ones', """Helium is hydrogen twice, neon is fluorine and hydrogen, magnesium is carbon twice.
+Use the &bsample on the table&r and its field lights up. A hopper or an ME export bus on the heart of the table does it for you.""")
+e('k_metalle', 'The metals', """Nickel, zinc, silver, tungsten. JEI lists the formulas under &dFusing Nuclei&r.
+&6Tip:&r &bStop at 1&r in the core forge is enough for the table.""")
+e('k_schwer', 'The heavy ones', """Osmium and one hydrogen make iridium, two make platinum. Uranium and two hydrogen make &aplutonium&r.
+Do not worry: nothing here is radioactive.""")
+e('t_voll', 'All 41', """The whole wall glows. Your machines now run &a40 percent faster&r and need a quarter less power.
+And you know what the world is made of. Time to build a new one.""", 'Light up the whole periodic table')
+e('u_magnet', 'Forty supermagnets', """&bNeodymium&r is tin, fluorine and hydrogen. Add steel, refined obsidian and elite circuits from Mekanism. One recipe gives four magnets.""")
+e('u_kern', 'The Big Bang Core', """Find a free spot, &b13 by 13 blocks&r, and put the core in the middle. Small lights show where the magnets belong.
+Use the magnets on the core and they &bplace themselves&r. Mind this: tube and cable have to pass below or above the circle.""")
+e('u_laden', 'Everything there is', """The core needs &b10,000 atoms of each of the 21 ring elements&r, &done sample of each of the other 20&r and &cone billion FE&r (1G in the menu).
+It draws the atoms through an atom tube. A flux point is the best way to power it. Right-click the core to see what is missing.""", 'Core is connected to ring and power')
+e('u_knall', 'Let there be light', """All green? Then press &eIgnite&r and take a few steps back. Nothing will break.""", 'Ignite the Big Bang')
+e('u_danach', 'What now?', """Your universe gives you &aevery element your ring needs, without end&r, and &cup to 2 million FE per tick&r on each side.
+Connect a second ring and build whatever you like: a city, the biggest reactor, a bottomless storage. Thanks for playing.""", 'Got it')
 
 # The Living Tool
 KAPITEL_EN['f1_werkzeug'] = ('The Living Tool', 'A pickaxe that eats, learns and grows')

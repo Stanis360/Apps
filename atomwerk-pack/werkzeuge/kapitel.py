@@ -128,8 +128,40 @@ q('a_bauen', 'Es baut sich selbst', ['ae2:pattern_encoding_terminal', 'ae2:patte
 Such das Item in der Konsole und klick es mit der &bmittleren Maustaste&r an.""", 'a_controller', [200, ('ae2:blank_pattern', 16), 'ae2:molecular_assembler'], 'ziel', 'ae2:molecular_assembler')
 q('a_gase', 'Gase ins Lager', 'appmek:chemical_storage_cell_1k', """Mit &6Applied Mekanistics&r liegen auch Sauerstoff, Chlorwasserstoff und alle anderen Stoffe aus Mekanism in deinem ME-Netz.""", ('a_controller', 'rein'), [80], 'neben', None)
 q('a_requester', 'Immer genug da', 'merequester:requester', """Der &bME-Anforderer&r hält deinen Vorrat an Gebautem. Trag ein Item und eine Menge ein, und er bestellt nach, sobald weniger da ist.""", 'a_bauen', [100], 'neben', None)
-q('weiter', 'Fortsetzung folgt', ('haken', 'Verstanden'), """Hier endet die erste Fassung. Das Pack läuft weiter, du kannst bauen, was du willst.
-Als Nächstes kommen &ddie Leitzentrale&r, &ddas leuchtende Periodensystem&r und am Ende &ddie Urknall-Maschine&r.""", ('a_ring', 'r_an', 'kristall'), [500], 'ziel', 'minecraft:nether_star')
+q('weiter', 'Jetzt kommt der Kern', ('haken', 'Verstanden'), """Ring, Reaktor und Lager laufen. Ab hier geht es nur noch um &ddas große Ziel&r: alle Elemente sammeln und damit &deinen eigenen Urknall&r zünden.
+Das nächste Kapitel heißt &bDer Kern&r.""", ('a_ring', 'r_an', 'kristall'), [500], 'ziel', 'minecraft:nether_star')
+
+# ---------------------------------------------------------------- Der Kern
+q = kapitel('k5_kern', 'Der Kern', 'Leitzentrale, Periodensystem und dein eigener Urknall', 'atomwerk:periodensystem', HAUPT)
+q('c_leitstand', 'Die Leitzentrale', 'atomwerk:leitstand', """Ein Pult, das &balle deine Atom-Maschinen&r kennt, ganz ohne Kabel. Was steht, kommt nach oben, mit dem Grund daneben.
+Schalte Maschinen an und aus oder stell ihren Vorrat ein, ohne hinzulaufen. Klickst du auf eine Zeile, &bleuchtet die Maschine durch alle Wände&r.""", 'redstone', [60, ('atomwerk:atomrohr', 16)], 'ziel', None)
+q('c_wand', 'Die große Anzeigewand', 'atomwerk:anzeigewand', """Sieben Blöcke breit, vier hoch, aus einem einzigen Gegenstand. Sie zeigt, was im Ring ist und wer gerade etwas braucht.
+Ein Rechtsklick darauf öffnet dasselbe Menü wie am Leitstand.""", 'c_leitstand', [60], 'neben', None)
+q('t_tafel', 'Das Periodensystem', 'atomwerk:periodensystem', """Noch eine ganze Wand, &b18 breit und 10 hoch&r. Der Kern sitzt unten in der Mitte: Häng dort von hinten oder unten ein &bAtomrohr&r aus deinem Ring an.
+Die Tafel nimmt sich von jedem Element einmal 1000 Atome, dann leuchtet das Feld &afür immer&r. Du darfst sie abbauen und umstellen, es geht nichts verloren.""", 'redstone', [60, ('atomwerk:atomrohr', 16)], 'ziel', None)
+q('t_erstes', 'Es leuchtet', ('fort', 'atomwerk:tafel_erstes', 'Lass das erste Element leuchten'), """Jedes Element gibt dir und deinen Maschinen einen &akleinen dauerhaften Bonus&r: mehr Herzen, schnellere Maschinen, weniger Strom, mehr Reichweite.
+Ein Rechtsklick auf die Tafel zeigt, was welches Feld bringt und wo das Element herkommt.""", 't_tafel', [60, ('minecraft:glow_ink_sac', 4)], 'haupt', 'minecraft:glowstone_dust')
+q('t_zehn', 'Zehn Elemente', ('fort', 'atomwerk:tafel_zehn', 'Lass zehn Elemente leuchten'), """Aus Bruchstein allein kommen neun. &bKies&r bringt Schwefel und Phosphor, der &bLuftsammler&r Stickstoff und Wasserstoff.""", 't_erstes', [100, ('minecraft:diamond', 2)], 'haupt', 'atomwerk:luftsammler')
+q('t_ring', 'Alles, was im Ring fließt', ('fort', 'atomwerk:tafel_ring', 'Lass alle 21 Elemente aus dem Ring leuchten'), """&6Gold&r und &8Blei&r kommen mit dem Konzentrat, &aUran&r und &eYellorium&r mit dem Reinkonzentrat. Chlor, Natrium, Lithium und Fluor holt die &bSolepumpe&r aus dem Wasser.
+Die dunklen Felder danach gibt es in keinem Stein der Welt. Die musst du &dselbst machen&r.""", ('t_zehn', 'rein', 'sole'), [300, ('minecraft:diamond', 8)], 'ziel', 'atomwerk:reinkonzentrat')
+q('k_schmiede', 'Die Kernschmiede', 'atomwerk:kernschmiede', """Sie verschmilzt Atomkerne. Die Regel ist einfach: &bDie Ordnungszahlen zählen zusammen.&r Aluminium ist 13, Fluor ist 9, zusammen gibt das 22, und das ist Titan.
+Sie hängt am Ring wie eine Fügekammer und gibt nach unten aus. Sie braucht &c400 FE pro Tick&r, mit Beschleunigern mehr.""", ('t_zehn', 'diamant', 'stahl'), [200, ('atomwerk:beschleuniger', 4)], 'ziel', None)
+q('k_leicht', 'Die leichten', ['atomwerk:probe_he', 'atomwerk:probe_ne', 'atomwerk:probe_mg', 'atomwerk:probe_ti'], """Helium ist zweimal Wasserstoff, Neon ist Fluor und Wasserstoff, Magnesium ist zweimal Kohlenstoff.
+Klick mit der &bProbe auf die Tafel&r, und das Feld geht an. Ein Trichter oder ein ME-Exportbus am Kern der Tafel macht das von allein.""", ('k_schmiede', 'sole'), [150, ('minecraft:diamond', 4)], 'haupt', None)
+q('k_metalle', 'Die Metalle', ['atomwerk:probe_ni', 'atomwerk:probe_zn', 'atomwerk:probe_ag', 'atomwerk:probe_w'], """Nickel, Zink, Silber, Wolfram. Die Formeln stehen in JEI unter &dKerne verschmelzen&r.
+&6Tipp:&r &bHalt bei 1&r in der Kernschmiede reicht für die Tafel.""", 'k_leicht', [200, ('minecraft:diamond', 4)], 'haupt', None)
+q('k_schwer', 'Die schweren', ['atomwerk:probe_ir', 'atomwerk:probe_pt', 'atomwerk:probe_pu'], """Osmium und ein Wasserstoff sind Iridium, mit zweien Platin. Uran und zwei Wasserstoff sind &aPlutonium&r.
+Keine Sorge: Hier strahlt nichts.""", ('k_metalle', 'rein'), [300, ('minecraft:diamond', 8)], 'haupt', None)
+q('t_voll', 'Alle 41', ('fort', 'atomwerk:tafel_voll', 'Lass das ganze Periodensystem leuchten'), """Die ganze Wand leuchtet. Deine Maschinen laufen jetzt &aum 40 Prozent schneller&r und brauchen ein Viertel weniger Strom.
+Und du weißt, woraus die Welt gemacht ist. Zeit, eine neue zu bauen.""", ('t_ring', 'k_schwer'), [1000, 'minecraft:beacon'], 'ziel', 'atomwerk:periodensystem')
+q('u_magnet', 'Vierzig Supermagnete', ('atomwerk:magnet', 40), """&bNeodym&r ist Zinn, Fluor und Wasserstoff. Dazu Stahl, veredeltes Obsidian und Elite-Schaltkreise aus Mekanism. Ein Rezept gibt vier Magnete.""", ('t_voll', 's_flux'), [400, ('mekanism:elite_control_circuit', 4)], 'haupt', None)
+q('u_kern', 'Der Urknall-Kern', 'atomwerk:urknall', """Such dir einen freien Platz, &b13 mal 13 Blöcke&r, und stell den Kern in die Mitte. Kleine Lichter zeigen, wo die Magnete hingehören.
+Klick mit den Magneten auf den Kern, dann &bsetzen sie sich von selbst&r. Achtung: Rohr und Kabel müssen unter oder über dem Kreis hindurch.""", ('t_voll', 'enden'), [400], 'haupt', None)
+q('u_laden', 'Alles, was es gibt', ('haken', 'Kern hängt an Ring und Strom'), """Der Kern braucht &b10.000 Atome von jedem der 21 Ringelemente&r, &deine Probe von jedem der 20 anderen&r und &ceine Milliarde FE&r (im Menü: 1G).
+Die Atome zieht er sich über ein Atomrohr, den Strom gibt ihm am besten ein Flux Punkt. Ein Rechtsklick auf den Kern zeigt, was noch fehlt.""", ('u_magnet', 'u_kern'), [300], 'haupt', 'fluxnetworks:flux_point')
+q('u_knall', 'Es werde Licht', ('fort', 'atomwerk:urknall', 'Zünde den Urknall'), """Alles grün? Dann drück auf &eZünden&r und geh ein paar Schritte zurück. Es geht nichts kaputt.""", 'u_laden', [5000, ('minecraft:nether_star', 3)], 'ziel', 'atomwerk:urknall')
+q('u_danach', 'Und jetzt?', ('haken', 'Verstanden'), """Dein Universum gibt dir &ajedes Element, das dein Ring braucht, ohne Ende&r, und an jeder Seite &cbis zu 2 Millionen FE pro Tick&r.
+Häng einen zweiten Ring daran und bau, was du willst: eine Stadt, den größten Reaktor, ein Lager ohne Boden. Danke fürs Spielen.""", 'u_knall', [1000], 'info', 'minecraft:cake')
 
 # ---------------------------------------------------------------- Das Lebende Werkzeug
 q = kapitel('f1_werkzeug', 'Das Lebende Werkzeug', 'Eine Spitzhacke, die frisst, lernt und wächst', 'lebendeswerkzeug:living_tool', FREI)

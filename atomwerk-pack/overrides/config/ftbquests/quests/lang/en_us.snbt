@@ -11,6 +11,10 @@
 		"Buildings, wings and everything that makes life easier"
 	]
 	"chapter.480C55C46BBD43B1.title": "Your Island"
+	"chapter.5BE9845A13D25205.chapter_subtitle": [
+		"Control centre, periodic table and your own Big Bang"
+	]
+	"chapter.5BE9845A13D25205.title": "The Core"
 	"chapter.6B307BFF5421DCF9.chapter_subtitle": [
 		"With Mekanism every stone holds more"
 	]
@@ -67,6 +71,14 @@
 		"The fusing chamber supplies emerald and prismarine for the build."
 	]
 	"quest.0486DBD93126051F.title": "The leftovers are fuel too"
+	"quest.04B62178DF3A2377.quest_desc": [
+		"Find a free spot, &b13 by 13 blocks&r, and put the core in the middle. Small lights show where the magnets belong."
+		"Use the magnets on the core and they &bplace themselves&r. Mind this: tube and cable have to pass below or above the circle."
+		""
+		"&6Needed first:&r “Ender pearls and blaze rods” (Better Stones)."
+		"&aNext:&r “Everything there is”."
+	]
+	"quest.04B62178DF3A2377.title": "The Big Bang Core"
 	"quest.06D5C32478FD2C27.quest_desc": [
 		"Nothing here is required. Pick what you like."
 		""
@@ -92,6 +104,19 @@
 		"&aNext:&r “Does it have to run all the time?”."
 	]
 	"quest.08AD77D8B08D25FD.title": "The smallest reactor"
+	"quest.0C1276BC3A60CF1F.quest_desc": [
+		"Osmium and one hydrogen make iridium, two make platinum. Uranium and two hydrogen make &aplutonium&r."
+		"Do not worry: nothing here is radioactive."
+		""
+		"&6Needed first:&r “Pure concentrate” (Better Stones)."
+		"&aNext:&r “All 41”."
+	]
+	"quest.0C1276BC3A60CF1F.title": "The heavy ones"
+	"quest.0D7859BA0AA50A4B.quest_desc": [
+		"Seven blocks wide, four high, from a single item. It shows what is in the ring and who needs something right now."
+		"Right-click it to open the same menu as the desk."
+	]
+	"quest.0D7859BA0AA50A4B.title": "The big status wall"
 	"quest.0FA21C96449BBEC5.quest_desc": [
 		"Craft a wooden pickaxe and mine the cobblestone &bbetween water and lava&r. It grows back right away, as often as you like."
 		""
@@ -123,6 +148,12 @@
 		"&aNext:&r “Wind generators”."
 	]
 	"quest.13ABECCF184F4C2B.title": "Cables to start with"
+	"quest.145CCBFDE18F0A1F.quest_desc": [
+		"Cobblestone alone gives you nine. &bGravel&r adds sulfur and phosphorus, the &bair collector&r adds nitrogen and hydrogen."
+		""
+		"&aNext:&r “Everything in the ring”, “The Core Forge”."
+	]
+	"quest.145CCBFDE18F0A1F.title": "Ten elements"
 	"quest.148035353F226143.quest_desc": [
 		"Stone holds no nitrogen and no hydrogen. The air collector takes both &bfrom the air&r."
 		"Place it anywhere on the ring. It only adds something when a fusing chamber needs it."
@@ -169,7 +200,7 @@
 		"These come from the ring too. The pearl needs chlorine from the brine pump and phosphorus from gravel, the rod needs sulfur."
 		"Together they become eyes of ender, which you need for &dFlux Networks&r."
 		""
-		"&aNext:&r “Power without cables” (Power)."
+		"&aNext:&r “Power without cables” (Power), “The Big Bang Core” (The Core)."
 	]
 	"quest.2021909877C138AB.title": "Ender pearls and blaze rods"
 	"quest.214C4851B6B88283.quest_desc": [
@@ -191,6 +222,13 @@
 		"Can be upgraded without emptying them. They work below a catcher too."
 	]
 	"quest.21D50D6C9A21FDCD.title": "Better chests"
+	"quest.22D7168F4B10320F.quest_desc": [
+		"Every element gives you and your machines a &asmall permanent bonus&r: more hearts, faster machines, less power, longer reach."
+		"Right-click the table to see what each field does and where the element comes from."
+		""
+		"&aNext:&r “Ten elements”."
+	]
+	"quest.22D7168F4B10320F.title": "It glows"
 	"quest.22EF1CE81722E0F3.quest_desc": [
 		"Some things are not elements but &bcompounds&r. The fusing chamber sits in the ring like a catcher, takes several elements at once and builds redstone, quartz, clay, obsidian and much more."
 		"It needs power and outputs downwards."
@@ -217,6 +255,19 @@
 		"&6Needed first:&r “Steel and circuits” (Better Stones)."
 	]
 	"quest.26AD2115CF19BB03.title": "Glutton"
+	"quest.2A932B0463F15B53.quest_desc": [
+		"All green? Then press &eIgnite&r and take a few steps back. Nothing will break."
+		""
+		"&aNext:&r “What now?”."
+	]
+	"quest.2A932B0463F15B53.title": "Let there be light"
+	"quest.2C16EA9659E3AF8F.quest_desc": [
+		"Your universe gives you &aevery element your ring needs, without end&r, and &cup to 2 million FE per tick&r on each side."
+		"Connect a second ring and build whatever you like: a city, the biggest reactor, a bottomless storage. Thanks for playing."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+	]
+	"quest.2C16EA9659E3AF8F.title": "What now?"
 	"quest.2DCA5D621D1CD797.quest_desc": [
 		"Connect everything with &bglass cable&r. The energy acceptor gets power, the cell goes into the drive, and the crafting terminal shows your storage."
 		""
@@ -232,6 +283,14 @@
 		"&aNext:&r “One line for every resource” (Better Stones), “Diamonds from coal” (Better Stones), “Air Collector” (Better Stones), “How much power?” (Power)."
 	]
 	"quest.2E9EB975354D1C79.title": "Redstone and quartz"
+	"quest.306C6DC0D24D3BFD.quest_desc": [
+		"The core needs &b10,000 atoms of each of the 21 ring elements&r, &done sample of each of the other 20&r and &cone billion FE&r (1G in the menu)."
+		"It draws the atoms through an atom tube. A flux point is the best way to power it. Right-click the core to see what is missing."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bCore is connected to ring and power&r."
+		"&aNext:&r “Let there be light”."
+	]
+	"quest.306C6DC0D24D3BFD.title": "Everything there is"
 	"quest.3126BB9F2073C595.quest_desc": [
 		"With &6Applied Mekanistics&r oxygen, hydrogen chloride and all other Mekanism chemicals live in your ME network too."
 		""
@@ -263,9 +322,17 @@
 		"&6Alloy:&r Copper with redstone."
 		"Almost every Mekanism machine is made of these three parts."
 		""
-		"&aNext:&r “Crusher and gravel”, “Cables to start with” (Power), “Flux dust” (Power)."
+		"&aNext:&r “Crusher and gravel”, “Cables to start with” (Power), “Flux dust” (Power), “The Core Forge” (The Core)."
 	]
 	"quest.38B03FFC94829FC3.title": "Steel and circuits"
+	"quest.3997FE62A99CFB8B.quest_desc": [
+		"A desk that knows &ball your atom machines&r, without any cables. Whatever has stopped moves to the top, with the reason next to it."
+		"Switch machines on and off or set their stock limit without walking there. Click a row and &bthe machine glows through every wall&r."
+		""
+		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
+		"&aNext:&r “The big status wall”."
+	]
+	"quest.3997FE62A99CFB8B.title": "The control centre"
 	"quest.3FE3521297C01209.quest_desc": [
 		"A second crusher turns gravel into sand, and the &6enrichment chamber&r turns sand into &6rock concentrate&r."
 		"It contains &egold&r and lead. Add a gold catcher to the ring right away."
@@ -277,7 +344,7 @@
 		"Replace the chests below the catchers with &bME interfaces&r. &bStop at&r then counts what is in the whole storage."
 		"Set 4096 everywhere, for example. The ring then always makes what is missing and rests once everything is there."
 		""
-		"&aNext:&r “To be continued”."
+		"&aNext:&r “On to the core”."
 	]
 	"quest.4038A29F31691663.title": "The ring fills your storage"
 	"quest.404ECBF2C6EBCE49.quest_desc": [
@@ -286,12 +353,20 @@
 		"&aNext:&r “It builds itself”."
 	]
 	"quest.404ECBF2C6EBCE49.title": "Controller and channels"
+	"quest.407618AFAF438A81.quest_desc": [
+		"It fuses atomic nuclei. The rule is simple: &batomic numbers add up.&r Aluminium is 13, fluorine is 9, together that is 22, and that is titanium."
+		"It sits on the ring like a fusing chamber and outputs downwards. It needs &c400 FE per tick&r, more with accelerators."
+		""
+		"&6Needed first:&r “Diamonds from coal” (Better Stones), “Steel and circuits” (Better Stones)."
+		"&aNext:&r “The light ones”."
+	]
+	"quest.407618AFAF438A81.title": "The Core Forge"
 	"quest.4482F98C97EFF19D.quest_desc": [
 		"No. &bSwitched off it uses nothing.&r You can stop it at the controller at any time, and it cannot explode."
 		"To automate that, use two &credstone ports&r: one reports how full the energy buffer is, the other switches the reactor on and off with it. Put the second one into the floor instead of the casing."
 		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
-		"&aNext:&r “The leftovers are fuel too”, “To be continued” (The Digital Storage)."
+		"&aNext:&r “The leftovers are fuel too”, “On to the core” (The Digital Storage)."
 	]
 	"quest.4482F98C97EFF19D.title": "Does it have to run all the time?"
 	"quest.4527526D8F939E55.quest_desc": [
@@ -308,6 +383,14 @@
 		"Sits on your back and grows with you."
 	]
 	"quest.47326ECCBA28D483.title": "Backpack"
+	"quest.49C2C4F03EE8BFF5.quest_desc": [
+		"Another whole wall, &b18 wide and 10 high&r. Its heart sits at the bottom centre: connect an &batom tube&r from your ring there, from behind or below."
+		"The table takes 1000 atoms of every element once, then the field glows &aforever&r. You may break and move it, nothing is lost."
+		""
+		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
+		"&aNext:&r “It glows”."
+	]
+	"quest.49C2C4F03EE8BFF5.title": "The periodic table"
 	"quest.4A472EEF05B9992F.quest_desc": [
 		"&6Controller:&r right-click it, then create a network and select it."
 		"&aPlug:&r goes on your generators and feeds in."
@@ -315,12 +398,13 @@
 		"Select the same network in each. From now on power is everywhere, without cables."
 		""
 		"&6Needed first:&r “Ender pearls and blaze rods” (Better Stones)."
+		"&aNext:&r “Forty supermagnets” (The Core)."
 	]
 	"quest.4A472EEF05B9992F.title": "Power without cables"
 	"quest.507FE1E487F791CB.quest_desc": [
 		"It stands &bdirectly on a water block&r and takes out sodium, chlorine, lithium, fluorine and hydrogen. The water never runs out."
 		""
-		"&aNext:&r “Crystal concentrate”, “Ender pearls and blaze rods”."
+		"&aNext:&r “Crystal concentrate”, “Ender pearls and blaze rods”, “Everything in the ring” (The Core), “The light ones” (The Core)."
 	]
 	"quest.507FE1E487F791CB.title": "Brine Pump"
 	"quest.516A4FC831844AC5.quest_desc": [
@@ -357,6 +441,14 @@
 		"&aNext:&r “The Fusing Chamber”."
 	]
 	"quest.58E93454B26487FD.title": "One ring for everything"
+	"quest.59F1185A126E9679.quest_desc": [
+		"&6Gold&r and &8lead&r come with the concentrate, &auranium&r and &eyellorium&r with the pure concentrate. The &bbrine pump&r takes chlorine, sodium, lithium and fluorine from water."
+		"The dark fields that remain are found in no rock in the world. You have to &dmake them yourself&r."
+		""
+		"&6Needed first:&r “Pure concentrate” (Better Stones), “Brine Pump” (Better Stones)."
+		"&aNext:&r “All 41”."
+	]
+	"quest.59F1185A126E9679.title": "Everything in the ring"
 	"quest.5D27AF1579CB4CCF.quest_desc": [
 		"At the crafting table: iron in the corners, sky stone between them, and in the middle what the press works with. &6Gold&r for logic, &bcertus quartz&r for calculation, &3diamond&r for engineering, &7silicon&r for silicon."
 		""
@@ -383,13 +475,13 @@
 	]
 	"quest.62FF07815494A291.title": "Wind generators"
 	"quest.636B057B74E97829.quest_desc": [
-		"This is where the first version ends. The pack goes on, build whatever you like."
-		"Coming next: the &dcontrol room&r, the &dglowing periodic table&r and finally the &dBig Bang machine&r."
+		"Ring, reactor and storage are running. From here on it is all about &dthe big goal&r: collect every element and use them to ignite &dyour own Big Bang&r."
+		"The next chapter is called &bThe Core&r."
 		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
 		"&6Needed first:&r “Does it have to run all the time?” (Power), “Crystal concentrate” (Better Stones)."
 	]
-	"quest.636B057B74E97829.title": "To be continued"
+	"quest.636B057B74E97829.title": "On to the core"
 	"quest.63C95D0C4FE31F6B.quest_desc": [
 		"&61.&r In the inscriber: press on top, material in the middle. That makes a plate."
 		"&62.&r Plate on top, silicon plate at the bottom, redstone in the middle."
@@ -406,6 +498,14 @@
 		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
 	]
 	"quest.651EDF873A93362F.title": "Sky Wings"
+	"quest.65E5556C603EB413.quest_desc": [
+		"Helium is hydrogen twice, neon is fluorine and hydrogen, magnesium is carbon twice."
+		"Use the &bsample on the table&r and its field lights up. A hopper or an ME export bus on the heart of the table does it for you."
+		""
+		"&6Needed first:&r “Brine Pump” (Better Stones)."
+		"&aNext:&r “The metals”."
+	]
+	"quest.65E5556C603EB413.title": "The light ones"
 	"quest.6667728B3D79BFDF.quest_desc": [
 		"What you do often, it soon does better. After 150 stones it digs three by three, after 60 logs it fells whole trees. While crouching it stays with one block."
 		""
@@ -418,13 +518,35 @@
 		"&aNext:&r “Processors”."
 	]
 	"quest.6CB35F6D0450C55B.title": "Fluix crystals"
+	"quest.6D5F20133A4EB375.quest_desc": [
+		"The whole wall glows. Your machines now run &a40 percent faster&r and need a quarter less power."
+		"And you know what the world is made of. Time to build a new one."
+		""
+		"&aNext:&r “Forty supermagnets”, “The Big Bang Core”."
+	]
+	"quest.6D5F20133A4EB375.title": "All 41"
+	"quest.6F72941C4B4DA72D.quest_desc": [
+		"&bNeodymium&r is tin, fluorine and hydrogen. Add steel, refined obsidian and elite circuits from Mekanism. One recipe gives four magnets."
+		""
+		"&6Needed first:&r “Power without cables” (Power)."
+		"&aNext:&r “Everything there is”."
+	]
+	"quest.6F72941C4B4DA72D.title": "Forty supermagnets"
 	"quest.700F58D988CB2175.quest_desc": [
 		"The last step. The &3chemical injection chamber&r treats the pure concentrate with hydrogen chloride. Put &bsalt&r into its extra slot, one per piece. The fusing chamber makes salt from sodium and chlorine, both supplied by the brine pump."
 		"&b7000 atoms from each piece&r, seven times as many as at the start. Build enough tubes, the ring needs at least seven parts."
 		""
-		"&aNext:&r “To be continued” (The Digital Storage)."
+		"&aNext:&r “On to the core” (The Digital Storage)."
 	]
 	"quest.700F58D988CB2175.title": "Crystal concentrate"
+	"quest.743965C683156323.quest_desc": [
+		"Nickel, zinc, silver, tungsten. JEI lists the formulas under &dFusing Nuclei&r."
+		""
+		"&6Tip:&r &bStop at 1&r in the core forge is enough for the table."
+		""
+		"&aNext:&r “The heavy ones”."
+	]
+	"quest.743965C683156323.title": "The metals"
 	"quest.74E5960B5CA91B29.quest_desc": [
 		"One bronze ingot in the middle, food eight times around it: wheat calls a cow, seeds a chicken, a carrot a pig."
 		""
@@ -471,7 +593,7 @@
 		"A diamond is nothing but carbon, just a lot of it. The fusing chamber presses &b2500 C atoms&r into one gem. That equals ten coal."
 		""
 		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
-		"&aNext:&r “Crystal concentrate”, “The smallest reactor” (Power), “Four presses” (The Digital Storage)."
+		"&aNext:&r “Crystal concentrate”, “The smallest reactor” (Power), “Four presses” (The Digital Storage), “The Core Forge” (The Core)."
 	]
 	"quest.7BAA88D576E93C5D.title": "Diamonds from coal"
 	"quest.7BD0488C3A41C3D1.quest_desc": [
@@ -493,7 +615,7 @@
 		"The &9purification chamber&r washes the concentrate with oxygen. To begin with, put &bflint&r into its extra slot and it makes the oxygen itself. One flint lasts for two pieces, and the enrichment chamber makes it from gravel. Later an electrolytic separator supplies it from water."
 		"New inside: &auranium&r and &eyellorium&r, the fuel for your reactor."
 		""
-		"&aNext:&r “Crystal concentrate”, “Yellorium and graphite” (Power)."
+		"&aNext:&r “Crystal concentrate”, “Yellorium and graphite” (Power), “Everything in the ring” (The Core), “The heavy ones” (The Core)."
 	]
 	"quest.7EEB0BB1C6186E75.title": "Pure concentrate"
 	"quest.7F80A9C37C6CE8DD.quest_desc": [
@@ -508,16 +630,23 @@
 	"task.06C812E6048A43B3.title": "Got it"
 	"task.0D36CD4036674C91.title": "Called an animal"
 	"task.10344D146EDE9C9B.title": "Got it"
+	"task.16C49D13B56E8033.title": "Light up the first element"
 	"task.17FF44E157DB90FF.title": "Got it"
 	"task.1B3DFFD716FA7A45.title": "Let it grow to stage 3"
 	"task.251AB612BE6D7AB3.title": "Got it"
+	"task.25AB31F769A9032D.title": "Core is connected to ring and power"
 	"task.2FD882EBBC556EE5.title": "Got it"
 	"task.306CF0A840B86413.title": "It learned something"
+	"task.31679E2CE13878A5.title": "Light up the whole periodic table"
 	"task.33ABD409D4C04CFB.title": "Feed your tool"
 	"task.385B55EBABC8EC1D.title": "Hatch the egg"
 	"task.47211F3DD93E492D.title": "Got it"
 	"task.47837519EB260BBB.title": "Let it grow to stage 2"
 	"task.4F17DFB775F2DF21.title": "Got it"
 	"task.520CFDA92CA3833B.title": "Got it"
+	"task.54303C7D0913D345.title": "Light up ten elements"
+	"task.5BC4B6FB70A946CD.title": "Got it"
 	"task.683ED80265C1153F.title": "The splitter gets cobblestone without me"
+	"task.71CBB969AC5730B1.title": "Ignite the Big Bang"
+	"task.7B3279144DC400C1.title": "Light up all 21 elements from the ring"
 }

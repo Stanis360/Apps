@@ -37,11 +37,15 @@ public final class Look {
     /** Ein Feld wie im Periodensystem, 16 mal 16. */
     public static void chip(GuiGraphics g, Element e, int x, int y, boolean bright) {
         int c = 0xFF000000 | (bright ? e.color : FastColor.ARGB32.lerp(0.68F, e.color, 0x18212A));
+        double luma = (c >> 16 & 255) * 0.3 + (c >> 8 & 255) * 0.59 + (c & 255) * 0.11;
+        if (luma > 125) {
+            // Immer helle Schrift auf dunklerem Feld: Der Dunkelmodus dreht dunkle Schrift sonst zu Weiß auf Weiß.
+            c = 0xFF000000 | FastColor.ARGB32.lerp((float) (1 - 125 / luma), c, 0);
+        }
         g.fill(x, y, x + 16, y + 16, FastColor.ARGB32.multiply(c, 0xFF9A9A9A));
         g.fill(x, y, x + 15, y + 15, c);
         Font font = Minecraft.getInstance().font;
-        double luma = (c >> 16 & 255) * 0.3 + (c >> 8 & 255) * 0.59 + (c & 255) * 0.11;
-        g.drawString(font, e.symbol, x + 8 - font.width(e.symbol) / 2, y + 4, luma > 120 ? 0xFF101820 : 0xFFF4FAFC, false);
+        g.drawString(font, e.symbol, x + 8 - font.width(e.symbol) / 2, y + 4, 0xFFFFFFFF, false);
     }
 
     /** Zu langer Text wird kleiner statt abgeschnitten. */
@@ -56,6 +60,6 @@ public final class Look {
     }
 
     public static String number(long n) {
-        return n < 10_000 ? Long.toString(n) : n < 1_000_000 ? n / 1000 + "k" : String.format(java.util.Locale.ROOT, "%.1fM", n / 1e6);
+        return n < 10_000 ? Long.toString(n) : n < 1_000_000 ? n / 1000 + "k" : (n < 1_000_000_000 ? String.format(java.util.Locale.ROOT, "%.1fM", n / 1e6) : String.format(java.util.Locale.ROOT, "%.1fG", n / 1e9)).replace(".0", "");
     }
 }

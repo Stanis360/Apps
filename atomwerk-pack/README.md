@@ -10,6 +10,10 @@ Skyblock-Modpack für Minecraft 1.21.1 mit NeoForge 21.1.265, Thema Atome. Ein S
 4. Neue Welt anlegen. Im Reiter „Welt“ öffnet „Anpassen“ die Auswahl der Startinsel (Versuchsfeld, Kirschhain, Kaltlabor).
 5. Das Questbuch liegt im Inventar, Texte gibt es auf Deutsch und Englisch.
 
+### Von einer älteren Fassung umsteigen
+
+Neue ZIP genauso importieren, das gibt ein zweites Profil. Dann aus dem Ordner des alten Profils (in der App: drei Punkte, „Open Folder“) den Weltordner unter `saves` in den Ordner `saves` des neuen Profils kopieren. Vorhandene Ringe, Maschinen und Questfortschritt bleiben.
+
 Auf einem Server muss `allow-flight=true` und `level-type=skyblockbuilder\:skyblock` in `server.properties` stehen. Die Datei `lighty-…jar` gehört nur in den Client.
 
 ## Ordner

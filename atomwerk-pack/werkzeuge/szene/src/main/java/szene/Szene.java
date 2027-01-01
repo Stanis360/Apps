@@ -83,7 +83,7 @@ public final class Szene {
                     double x = Double.parseDouble(p[1]);
                     double y = Double.parseDouble(p[2]);
                     mc.screen.mouseClicked(x, y, 0);
-                    mc.screen.mouseReleased(x, y, 0);
+                    if (mc.screen != null) mc.screen.mouseReleased(x, y, 0);
                     wait = 5;
                 }
                 case "maus" -> {

@@ -370,14 +370,14 @@ public final class AtomwerkTests {
     public static void bigBang(GameTestHelper t) {
         BlockPos pos = new BlockPos(10, 2, 10);
         machine(t, pos, Kind.URKNALL, Direction.NORTH);
-        CoreEntity core = t.getBlockEntity(pos);
+        CoreEntity first = t.getBlockEntity(pos);
         var player = t.makeMockServerPlayerInLevel();
         player.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
         var server = t.getLevel().getServer();
         var stack = new ItemStack(Content.MAGNET.get(), 64);
-        core.build(player, stack);
+        first.build(player, stack);
         t.assertValueEqual(64 - stack.getCount(), CoreEntity.CIRCLE.size(), "Magnete verbraucht");
-        t.assertValueEqual(core.phase(), CoreEntity.Phase.LOAD, "Kreis steht");
+        t.assertValueEqual(first.phase(), CoreEntity.Phase.LOAD, "Kreis steht");
         // Kernschmiede am selben Rohr, sie nimmt, was der Kern später liefert
         tube(t, pos.above());
         BlockPos forge = pos.above().east();
@@ -387,9 +387,17 @@ public final class AtomwerkTests {
         fuser.choice(Atomwerk.id("schmieden/pu"));
         t.assertTrue(fuser.recipe() != null && fuser.core(), "Formel für Plutonium");
         t.onEachTick(() -> fuser.power.set(1_000_000));
-        core.fill();
+        first.fill();
+        // Abbauen und neu setzen kostet nichts von der Ladung
+        var drops = net.minecraft.world.level.block.Block.getDrops(first.getBlockState(), t.getLevel(), first.getBlockPos(), first);
+        t.assertValueEqual(drops.size(), 1, "Ein Kern");
+        t.setBlock(pos, Blocks.AIR);
+        machine(t, pos, Kind.URKNALL, Direction.NORTH);
+        net.minecraft.world.item.BlockItem.updateCustomBlockEntityTag(t.getLevel(), player, t.absolutePos(pos), drops.getFirst());
+        CoreEntity core = t.getBlockEntity(pos);
+        t.assertTrue(core.energy() == CoreEntity.ENERGY && core.sample(Cell.PU) && core.got(Element.FE) == CoreEntity.ATOMS, "Ladung bleibt im Gegenstand");
         core.press(player, 0);
-        t.assertValueEqual(core.phase(), CoreEntity.Phase.LOAD, "Ohne volles Periodensystem zündet nichts");
+        t.assertTrue(core.phase() != CoreEntity.Phase.COUNTDOWN, "Ohne volles Periodensystem zündet nichts");
         for (Cell cell : Cell.ALL) {
             Progress.of(server).light(server, cell);
         }

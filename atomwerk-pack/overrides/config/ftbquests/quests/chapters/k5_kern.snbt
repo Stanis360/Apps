@@ -1,0 +1,634 @@
+{
+	autofocus_id: "3997FE62A99CFB8B"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "k5_kern"
+	group: "4081F96F7848E997"
+	icon: {
+		id: "atomwerk:periodensystem"
+	}
+	id: "5BE9845A13D25205"
+	images: [ ]
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			id: "3997FE62A99CFB8B"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "04530107A5B3748F"
+					item: {
+						count: 1
+						id: "atomwerk:leitstand"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "437EB80221F85FA3"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "46BD8C595BDCC7CD"
+					item: {
+						count: 1
+						id: "atomwerk:atomrohr"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"2E9EB975354D1C79"
+			]
+		}
+		{
+			id: "0D7859BA0AA50A4B"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "66DB0352207E8075"
+					item: {
+						count: 1
+						id: "atomwerk:anzeigewand"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7B9C5CB9D33A246D"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"3997FE62A99CFB8B"
+			]
+			optional: true
+		}
+		{
+			id: "49C2C4F03EE8BFF5"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "51BD8986D8D9BB0B"
+					item: {
+						count: 1
+						id: "atomwerk:periodensystem"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "79E226F5D91D96AF"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "07053C6240462B35"
+					item: {
+						count: 1
+						id: "atomwerk:atomrohr"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"2E9EB975354D1C79"
+			]
+		}
+		{
+			id: "22D7168F4B10320F"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 1.0d
+			tasks: [
+				{
+					advancement: "atomwerk:tafel_erstes"
+					criterion: ""
+					id: "16C49D13B56E8033"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "76BDD575EC062977"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "660F5693A2DBF8D1"
+					item: {
+						count: 1
+						id: "minecraft:glow_ink_sac"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"49C2C4F03EE8BFF5"
+			]
+			icon: {
+				id: "minecraft:glowstone_dust"
+			}
+		}
+		{
+			id: "145CCBFDE18F0A1F"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 1.0d
+			tasks: [
+				{
+					advancement: "atomwerk:tafel_zehn"
+					criterion: ""
+					id: "54303C7D0913D345"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "213D4A440A960457"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "2C31B12E96094DE3"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"22D7168F4B10320F"
+			]
+			icon: {
+				id: "atomwerk:luftsammler"
+			}
+		}
+		{
+			id: "59F1185A126E9679"
+			shape: "hexagon"
+			size: 2.0d
+			x: 7.5d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "atomwerk:tafel_ring"
+					criterion: ""
+					id: "7B3279144DC400C1"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "6A7BE936453C407B"
+					type: "xp"
+					xp: 300
+				}
+				{
+					id: "19E42AB86864D61B"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"145CCBFDE18F0A1F"
+				"7EEB0BB1C6186E75"
+				"507FE1E487F791CB"
+			]
+			icon: {
+				id: "atomwerk:reinkonzentrat"
+			}
+		}
+		{
+			id: "407618AFAF438A81"
+			shape: "hexagon"
+			size: 2.0d
+			x: 7.5d
+			y: 2.0d
+			tasks: [
+				{
+					id: "35C9819335F29B55"
+					item: {
+						count: 1
+						id: "atomwerk:kernschmiede"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5178A16F29A98C8B"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "78BE9F75BB0937C1"
+					item: {
+						count: 1
+						id: "atomwerk:beschleuniger"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"145CCBFDE18F0A1F"
+				"7BAA88D576E93C5D"
+				"38B03FFC94829FC3"
+			]
+		}
+		{
+			id: "65E5556C603EB413"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "5B735F38FACD8FD7"
+					item: {
+						count: 1
+						id: "atomwerk:probe_he"
+					}
+					type: "item"
+				}
+				{
+					id: "47E7FAEE6CB1E8D3"
+					item: {
+						count: 1
+						id: "atomwerk:probe_ne"
+					}
+					type: "item"
+				}
+				{
+					id: "2187669456190787"
+					item: {
+						count: 1
+						id: "atomwerk:probe_mg"
+					}
+					type: "item"
+				}
+				{
+					id: "0A45272774DBF45B"
+					item: {
+						count: 1
+						id: "atomwerk:probe_ti"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5BE297C967A7B121"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "5A75861EC056AAE3"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"407618AFAF438A81"
+				"507FE1E487F791CB"
+			]
+		}
+		{
+			id: "743965C683156323"
+			shape: "square"
+			size: 1.25d
+			x: 12.5d
+			y: 2.0d
+			tasks: [
+				{
+					id: "369E8F75F37B0013"
+					item: {
+						count: 1
+						id: "atomwerk:probe_ni"
+					}
+					type: "item"
+				}
+				{
+					id: "76545E71CB14D7F1"
+					item: {
+						count: 1
+						id: "atomwerk:probe_zn"
+					}
+					type: "item"
+				}
+				{
+					id: "3E85AC58205C0557"
+					item: {
+						count: 1
+						id: "atomwerk:probe_ag"
+					}
+					type: "item"
+				}
+				{
+					id: "731390FF63005649"
+					item: {
+						count: 1
+						id: "atomwerk:probe_w"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "56D1033A779D16F7"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "256C433A5670ADED"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"65E5556C603EB413"
+			]
+		}
+		{
+			id: "0C1276BC3A60CF1F"
+			shape: "square"
+			size: 1.25d
+			x: 15.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "70D0DED446BD4BD1"
+					item: {
+						count: 1
+						id: "atomwerk:probe_ir"
+					}
+					type: "item"
+				}
+				{
+					id: "3BDC3EEBD5CAAFE9"
+					item: {
+						count: 1
+						id: "atomwerk:probe_pt"
+					}
+					type: "item"
+				}
+				{
+					id: "49A4FBFB8F3B67EB"
+					item: {
+						count: 1
+						id: "atomwerk:probe_pu"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "16D9BC4AD84C86F1"
+					type: "xp"
+					xp: 300
+				}
+				{
+					id: "7F8FB9A302FAEEA1"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"743965C683156323"
+				"7EEB0BB1C6186E75"
+			]
+		}
+		{
+			id: "6D5F20133A4EB375"
+			shape: "hexagon"
+			size: 2.0d
+			x: 17.5d
+			y: 1.0d
+			tasks: [
+				{
+					advancement: "atomwerk:tafel_voll"
+					criterion: ""
+					id: "31679E2CE13878A5"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "3B2A8FD00BEE268F"
+					type: "xp"
+					xp: 1000
+				}
+				{
+					id: "34F17D8C2F06AEDF"
+					item: {
+						count: 1
+						id: "minecraft:beacon"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"59F1185A126E9679"
+				"0C1276BC3A60CF1F"
+			]
+			icon: {
+				id: "atomwerk:periodensystem"
+			}
+		}
+		{
+			id: "6F72941C4B4DA72D"
+			shape: "square"
+			size: 1.25d
+			x: 20.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2985E7B565BEE557"
+					item: {
+						count: 1
+						id: "atomwerk:magnet"
+					}
+					type: "item"
+					count: 40L
+				}
+			]
+			rewards: [
+				{
+					id: "354F34FCC1902987"
+					type: "xp"
+					xp: 400
+				}
+				{
+					id: "20B445B49F4C180B"
+					item: {
+						count: 1
+						id: "mekanism:elite_control_circuit"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"6D5F20133A4EB375"
+				"4A472EEF05B9992F"
+			]
+		}
+		{
+			id: "04B62178DF3A2377"
+			shape: "square"
+			size: 1.25d
+			x: 20.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "2297F9A6410B5AA1"
+					item: {
+						count: 1
+						id: "atomwerk:urknall"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "49644276666A153B"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"6D5F20133A4EB375"
+				"2021909877C138AB"
+			]
+		}
+		{
+			id: "306C6DC0D24D3BFD"
+			shape: "square"
+			size: 1.25d
+			x: 22.5d
+			y: 1.0d
+			tasks: [
+				{
+					id: "25AB31F769A9032D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "5D8A92AB4B81D845"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"6F72941C4B4DA72D"
+				"04B62178DF3A2377"
+			]
+			icon: {
+				id: "fluxnetworks:flux_point"
+			}
+		}
+		{
+			id: "2A932B0463F15B53"
+			shape: "hexagon"
+			size: 2.0d
+			x: 25.0d
+			y: 1.0d
+			tasks: [
+				{
+					advancement: "atomwerk:urknall"
+					criterion: ""
+					id: "71CBB969AC5730B1"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "64782054AED27DEB"
+					type: "xp"
+					xp: 5000
+				}
+				{
+					id: "4B48E49C2A0383E7"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+					count: 3
+				}
+			]
+			dependencies: [
+				"306C6DC0D24D3BFD"
+			]
+			icon: {
+				id: "atomwerk:urknall"
+			}
+		}
+		{
+			id: "2C16EA9659E3AF8F"
+			shape: "gear"
+			size: 1.25d
+			x: 27.5d
+			y: 1.0d
+			tasks: [
+				{
+					id: "5BC4B6FB70A946CD"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "23514E56EE45E78F"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"2A932B0463F15B53"
+			]
+			icon: {
+				id: "minecraft:cake"
+			}
+		}
+	]
+}
