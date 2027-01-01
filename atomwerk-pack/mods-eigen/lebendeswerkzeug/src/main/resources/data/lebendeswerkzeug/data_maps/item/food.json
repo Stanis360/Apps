@@ -1,0 +1,85 @@
+{
+  "values": {
+    "#c:nuggets": 4,
+    "#c:ingots": 40,
+    "#c:nuggets/copper": 4,
+    "#c:ingots/copper": 40,
+    "#c:storage_blocks/copper": 360,
+    "#c:nuggets/iron": 8,
+    "#c:ingots/iron": 80,
+    "#c:storage_blocks/iron": 720,
+    "#c:nuggets/gold": 11,
+    "#c:ingots/gold": 100,
+    "#c:storage_blocks/gold": 900,
+    "#c:nuggets/ember_copper": 22,
+    "#c:ingots/ember_copper": 200,
+    "#c:storage_blocks/ember_copper": 1800,
+    "#c:nuggets/star_steel": 44,
+    "#c:ingots/star_steel": 400,
+    "#c:storage_blocks/star_steel": 3600,
+    "#c:nuggets/comet_gold": 111,
+    "#c:ingots/comet_gold": 1000,
+    "#c:storage_blocks/comet_gold": 9000,
+    "#c:nuggets/netherite": 333,
+    "#c:ingots/netherite": 3000,
+    "#c:storage_blocks/netherite": 27000,
+    "#c:nuggets/nova": 333,
+    "#c:ingots/nova": 3000,
+    "#c:storage_blocks/nova": 27000,
+    "#c:nuggets/moon_silver": {
+      "food": 555,
+      "boost": 222
+    },
+    "#c:ingots/moon_silver": {
+      "food": 5000,
+      "boost": 2000
+    },
+    "#c:storage_blocks/moon_silver": {
+      "food": 45000,
+      "boost": 18000
+    },
+    "#c:nuggets/lightning_gold": {
+      "food": 888,
+      "boost": 444
+    },
+    "#c:ingots/lightning_gold": {
+      "food": 8000,
+      "boost": 4000
+    },
+    "#c:storage_blocks/lightning_gold": {
+      "food": 72000,
+      "boost": 36000
+    },
+    "#c:nuggets/void_steel": {
+      "food": 2222,
+      "boost": 1111
+    },
+    "#c:ingots/void_steel": {
+      "food": 20000,
+      "boost": 10000
+    },
+    "#c:storage_blocks/void_steel": {
+      "food": 180000,
+      "boost": 90000
+    },
+    "#c:storage_blocks/aluminum": 360,
+    "#c:storage_blocks/brass": 360,
+    "#c:storage_blocks/bronze": 360,
+    "#c:storage_blocks/constantan": 360,
+    "#c:storage_blocks/electrum": 360,
+    "#c:storage_blocks/enderium": 360,
+    "#c:storage_blocks/invar": 360,
+    "#c:storage_blocks/iridium": 360,
+    "#c:storage_blocks/lead": 360,
+    "#c:storage_blocks/lumium": 360,
+    "#c:storage_blocks/nickel": 360,
+    "#c:storage_blocks/osmium": 360,
+    "#c:storage_blocks/platinum": 360,
+    "#c:storage_blocks/signalum": 360,
+    "#c:storage_blocks/silver": 360,
+    "#c:storage_blocks/steel": 360,
+    "#c:storage_blocks/tin": 360,
+    "#c:storage_blocks/uranium": 360,
+    "#c:storage_blocks/zinc": 360
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "atomwerk:fangen",
+  "element": "al",
+  "amount": 250,
+  "hand": 4,
+  "result": {
+    "id": "atomwerk:aluminium"
+  }
+}

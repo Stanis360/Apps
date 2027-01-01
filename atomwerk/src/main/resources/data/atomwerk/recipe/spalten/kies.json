@@ -1,0 +1,20 @@
+{
+  "type": "atomwerk:spalten",
+  "input": {
+    "tag": "c:gravels"
+  },
+  "atoms": {
+    "si": 340,
+    "fe": 230,
+    "al": 130,
+    "ca": 80,
+    "c": 120,
+    "cu": 90,
+    "sn": 50,
+    "os": 60,
+    "s": 60,
+    "p": 40,
+    "o": 400
+  },
+  "time": 40
+}

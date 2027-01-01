@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AGA",
+    "CWC",
+    "FOF"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:ingots/aluminum"
+    },
+    "G": {
+      "tag": "c:glass_blocks/cheap"
+    },
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "W": {
+      "item": "minecraft:crafting_table"
+    },
+    "F": {
+      "tag": "c:ingots/iron"
+    },
+    "O": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "id": "atomwerk:fuegekammer",
+    "count": 1
+  }
+}

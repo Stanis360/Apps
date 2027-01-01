@@ -1,0 +1,13 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "c": 1500,
+    "ca": 600,
+    "p": 400
+  },
+  "result": {
+    "id": "minecraft:wither_skeleton_skull",
+    "count": 1
+  },
+  "time": 200
+}

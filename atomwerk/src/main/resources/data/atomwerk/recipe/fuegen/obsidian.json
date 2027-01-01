@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "si": 200,
+    "o": 250,
+    "fe": 50,
+    "al": 50
+  },
+  "result": {
+    "id": "minecraft:obsidian",
+    "count": 1
+  },
+  "time": 60
+}

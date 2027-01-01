@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "al": 80,
+    "si": 80,
+    "o": 120,
+    "h": 40
+  },
+  "result": {
+    "id": "minecraft:clay_ball",
+    "count": 4
+  },
+  "time": 20
+}

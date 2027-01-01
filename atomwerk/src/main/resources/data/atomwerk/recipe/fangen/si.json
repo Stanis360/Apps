@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "atomwerk:fangen",
+  "element": "si",
+  "amount": 250,
+  "hand": 0,
+  "result": {
+    "id": "ae2:silicon"
+  }
+}

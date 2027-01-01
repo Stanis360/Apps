@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "al": 300,
+    "si": 500,
+    "o": 600,
+    "cu": 100
+  },
+  "result": {
+    "id": "minecraft:emerald",
+    "count": 1
+  },
+  "time": 60
+}

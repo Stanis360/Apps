@@ -1,0 +1,20 @@
+{
+  "parent": "himmelsfluegel:stage_4",
+  "display": {
+    "icon": {
+      "id": "minecraft:breeze_rod"
+    },
+    "title": {
+      "translate": "advancement.himmelsfluegel.rolled"
+    },
+    "description": {
+      "translate": "advancement.himmelsfluegel.rolled.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

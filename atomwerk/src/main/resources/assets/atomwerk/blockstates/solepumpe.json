@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomwerk:block/solepumpe"
+    },
+    "facing=east": {
+      "model": "atomwerk:block/solepumpe",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomwerk:block/solepumpe",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomwerk:block/solepumpe",
+      "y": 270
+    }
+  }
+}

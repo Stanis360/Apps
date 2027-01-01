@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "c": 60,
+    "h": 60,
+    "n": 30,
+    "o": 30
+  },
+  "result": {
+    "id": "minecraft:string",
+    "count": 2
+  },
+  "time": 20
+}

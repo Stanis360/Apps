@@ -1,0 +1,12 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "si": 120,
+    "o": 240
+  },
+  "result": {
+    "id": "minecraft:quartz",
+    "count": 2
+  },
+  "time": 20
+}

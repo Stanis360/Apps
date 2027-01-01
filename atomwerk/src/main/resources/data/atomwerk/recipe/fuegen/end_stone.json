@@ -1,0 +1,13 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "ca": 100,
+    "si": 120,
+    "o": 150
+  },
+  "result": {
+    "id": "minecraft:end_stone",
+    "count": 4
+  },
+  "time": 20
+}

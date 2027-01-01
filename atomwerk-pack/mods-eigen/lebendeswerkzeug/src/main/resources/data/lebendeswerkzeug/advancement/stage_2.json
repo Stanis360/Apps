@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:fed",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_block"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.stage_2"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.stage_2.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

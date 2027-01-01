@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [{"item": "minecraft:paper"}, {"item": "minecraft:paper"}, {"item": "minecraft:stick"}, {"tag": "c:dyes/blue"}],
+  "result": {"id": "luftschloss:blueprint", "count": 1}
+}

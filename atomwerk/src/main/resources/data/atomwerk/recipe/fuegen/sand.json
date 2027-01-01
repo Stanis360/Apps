@@ -1,0 +1,12 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "si": 80,
+    "o": 160
+  },
+  "result": {
+    "id": "minecraft:sand",
+    "count": 4
+  },
+  "time": 20
+}

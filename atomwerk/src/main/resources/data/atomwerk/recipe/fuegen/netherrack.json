@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "fe": 60,
+    "si": 100,
+    "o": 120,
+    "s": 30
+  },
+  "result": {
+    "id": "minecraft:netherrack",
+    "count": 4
+  },
+  "time": 20
+}

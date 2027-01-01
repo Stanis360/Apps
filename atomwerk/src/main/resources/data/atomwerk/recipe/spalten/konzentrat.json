@@ -1,0 +1,22 @@
+{
+  "type": "atomwerk:spalten",
+  "input": {
+    "item": "atomwerk:konzentrat"
+  },
+  "atoms": {
+    "si": 460,
+    "fe": 400,
+    "al": 210,
+    "ca": 110,
+    "c": 220,
+    "cu": 170,
+    "sn": 90,
+    "os": 110,
+    "s": 110,
+    "p": 80,
+    "pb": 60,
+    "au": 60,
+    "o": 520
+  },
+  "time": 40
+}

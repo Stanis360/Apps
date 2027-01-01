@@ -1,0 +1,29 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "Stanis360"
+description = '''
+Flügel, die mit jedem geflogenen Kilometer wachsen: frei fliegen, Dash, Boost, Sturzflug und Heimflug, in vier Arten zum Umschalten.
+'''
+
+[[mixins]]
+config = "himmelsfluegel.mixins.json"
+
+[[dependencies.himmelsfluegel]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.himmelsfluegel]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"

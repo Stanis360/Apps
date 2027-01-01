@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "s": 120,
+    "p": 80,
+    "cu": 60,
+    "c": 100
+  },
+  "result": {
+    "id": "minecraft:blaze_rod",
+    "count": 1
+  },
+  "time": 20
+}

@@ -1,0 +1,12 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "h": 160,
+    "o": 80
+  },
+  "result": {
+    "id": "minecraft:ice",
+    "count": 2
+  },
+  "time": 20
+}

@@ -1,0 +1,9 @@
+{
+  "type": "atomwerk:fangen",
+  "element": "ca",
+  "amount": 250,
+  "hand": 0,
+  "result": {
+    "id": "minecraft:calcite"
+  }
+}

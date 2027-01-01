@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "io.github.stanis360.himmelsfluegel.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["MoveCheckMixin"],
+  "injectors": {"defaultRequire": 1}
+}

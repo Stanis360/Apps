@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "c": 150,
+    "h": 150,
+    "n": 60,
+    "o": 80
+  },
+  "result": {
+    "id": "minecraft:leather",
+    "count": 1
+  },
+  "time": 20
+}

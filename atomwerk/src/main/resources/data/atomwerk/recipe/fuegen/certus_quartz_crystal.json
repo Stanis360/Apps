@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "si": 150,
+    "o": 250,
+    "al": 50
+  },
+  "result": {
+    "id": "ae2:certus_quartz_crystal",
+    "count": 1
+  },
+  "time": 20
+}

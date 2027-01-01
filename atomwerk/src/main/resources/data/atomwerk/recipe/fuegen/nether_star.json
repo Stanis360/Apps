@@ -1,0 +1,15 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "au": 1000,
+    "os": 2000,
+    "u": 1000,
+    "p": 1000,
+    "cl": 1000
+  },
+  "result": {
+    "id": "minecraft:nether_star",
+    "count": 1
+  },
+  "time": 200
+}

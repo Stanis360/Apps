@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "fe": 100,
+    "cu": 50,
+    "al": 50,
+    "o": 100
+  },
+  "result": {
+    "id": "minecraft:redstone",
+    "count": 2
+  },
+  "time": 20
+}

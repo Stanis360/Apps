@@ -1,0 +1,20 @@
+{
+  "parent": "himmelsfluegel:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:armor_stand"
+    },
+    "title": {
+      "translate": "advancement.himmelsfluegel.worn"
+    },
+    "description": {
+      "translate": "advancement.himmelsfluegel.worn.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

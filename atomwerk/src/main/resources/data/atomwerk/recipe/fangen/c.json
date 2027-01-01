@@ -1,0 +1,9 @@
+{
+  "type": "atomwerk:fangen",
+  "element": "c",
+  "amount": 250,
+  "hand": 3,
+  "result": {
+    "id": "minecraft:coal"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "al": 60,
+    "o": 80,
+    "p": 60,
+    "s": 40
+  },
+  "result": {
+    "id": "minecraft:glowstone_dust",
+    "count": 2
+  },
+  "time": 20
+}

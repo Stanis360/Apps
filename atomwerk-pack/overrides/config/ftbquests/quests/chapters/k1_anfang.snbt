@@ -1,0 +1,39 @@
+{
+	autofocus_id: "516A4FC831844AC5"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "k1_anfang"
+	group: "4081F96F7848E997"
+	icon: {
+		id: "minecraft:cobblestone"
+	}
+	id: "1329346ACD64BABF"
+	images: [ ]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "516A4FC831844AC5"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "10344D146EDE9C9B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "3E118F9B8C6E65DD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			icon: {
+				id: "ftbquests:book"
+			}
+		}
+	]
+}

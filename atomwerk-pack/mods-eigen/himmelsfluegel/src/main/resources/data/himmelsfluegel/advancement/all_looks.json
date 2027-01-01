@@ -1,0 +1,20 @@
+{
+  "parent": "himmelsfluegel:worn",
+  "display": {
+    "icon": {
+      "id": "minecraft:light_blue_dye"
+    },
+    "title": {
+      "translate": "advancement.himmelsfluegel.all_looks"
+    },
+    "description": {
+      "translate": "advancement.himmelsfluegel.all_looks.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

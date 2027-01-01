@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "si": 150,
+    "cu": 100,
+    "p": 80,
+    "cl": 60
+  },
+  "result": {
+    "id": "minecraft:ender_pearl",
+    "count": 1
+  },
+  "time": 20
+}

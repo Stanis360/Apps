@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "si": 300,
+    "os": 150,
+    "s": 100,
+    "o": 200
+  },
+  "result": {
+    "id": "minecraft:echo_shard",
+    "count": 1
+  },
+  "time": 60
+}

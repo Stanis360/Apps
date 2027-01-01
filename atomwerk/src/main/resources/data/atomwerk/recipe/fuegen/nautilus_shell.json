@@ -1,0 +1,13 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "ca": 400,
+    "c": 100,
+    "o": 300
+  },
+  "result": {
+    "id": "minecraft:nautilus_shell",
+    "count": 1
+  },
+  "time": 60
+}

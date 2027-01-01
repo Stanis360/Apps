@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bigreactors"
+    }
+  ],
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "si": 300,
+    "o": 450,
+    "ca": 100,
+    "li": 30
+  },
+  "result": {
+    "id": "bigreactors:benitoite_crystal",
+    "count": 1
+  },
+  "time": 60
+}
