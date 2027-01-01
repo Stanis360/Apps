@@ -9,5 +9,6 @@
     "id": "minecraft:bone",
     "count": 1
   },
-  "time": 20
+  "time": 20,
+  "order": 16
 }

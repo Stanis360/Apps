@@ -9,5 +9,6 @@
     "id": "minecraft:slime_ball",
     "count": 1
   },
-  "time": 20
+  "time": 20,
+  "order": 21
 }

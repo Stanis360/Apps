@@ -7,7 +7,7 @@
   ],
   "type": "mekanism:purifying",
   "chemical_input": {
-    "amount": 1,
+    "amount": 5,
     "chemical": "mekanism:oxygen"
   },
   "item_input": {
@@ -18,5 +18,5 @@
     "count": 1,
     "id": "atomwerk:reinkonzentrat"
   },
-  "per_tick_usage": true
+  "per_tick_usage": false
 }

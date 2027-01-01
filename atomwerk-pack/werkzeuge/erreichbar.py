@@ -30,6 +30,7 @@ FOLGEN = {
     "warped_fungus": "warped_stem", "moss_block": "azalea flowering_azalea azalea_leaves flowering_azalea_leaves", "crimson_nylium": "shroomlight", "sculk_catalyst": "sculk", "book": "ftbquests:book", "chorus_flower": "chorus_plant",
     "slime_spawn_egg": "slime_ball", "villager_spawn_egg": "carrot potato beetroot_seeds pumpkin_seeds melon_seeds experience_bottle",
     "ae2wtlib:wireless_pattern_encoding_terminal": "ae2wtlib:wireless_universal_terminal",
+    "bigreactors:basic_reactorcontroller": "bigreactors:cyanite_ingot",  # verbrauchter Brennstoff
     "ae2:charged_certus_quartz_crystal": "ae2:fluix_crystal", "ae2:condenser": "ae2:matter_ball ae2:singularity",
     "extendedae:entro_seed": "extendedae:entro_crystal extendedae:entro_shard extendedae:entro_dust",
 }

@@ -5,7 +5,7 @@
 	filename: "k1_anfang"
 	group: "4081F96F7848E997"
 	icon: {
-		id: "minecraft:cobblestone"
+		id: "atomwerk:handspalter"
 	}
 	id: "1329346ACD64BABF"
 	images: [ ]
@@ -30,10 +30,651 @@
 					type: "xp"
 					xp: 10
 				}
+				{
+					id: "59F83B8615A15DFD"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			icon: {
+				id: "atomwerk:spalter"
+			}
+		}
+		{
+			id: "3718804ACCF53C0D"
+			shape: "gear"
+			size: 1.25d
+			x: 2.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "4F17DFB775F2DF21"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "39B20D3E8E8FD73D"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "030B2B60792ABA51"
+					item: {
+						count: 1
+						id: "minecraft:apple"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"516A4FC831844AC5"
 			]
 			icon: {
 				id: "ftbquests:book"
 			}
+		}
+		{
+			id: "0FA21C96449BBEC5"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "0CFB05395912E6BB"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "3CC0C3C3CF6E8741"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "52FE0023D6D6EA1F"
+					item: {
+						count: 1
+						id: "minecraft:apple"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"3718804ACCF53C0D"
+			]
+		}
+		{
+			id: "55B474B56E7B3F89"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "7B96996109224A65"
+					item: {
+						count: 1
+						id: "minecraft:white_bed"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2F68AEB8874B4167"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "68DFEB8C847B610F"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"3718804ACCF53C0D"
+			]
+			optional: true
+		}
+		{
+			id: "14B77A63498F0DDF"
+			shape: "square"
+			size: 1.25d
+			x: 7.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "7A967BD94582BB7D"
+					item: {
+						count: 1
+						id: "atomwerk:handspalter"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "60EE366ED2B4203D"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "55F14233BD804853"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 32
+				}
+			]
+			dependencies: [
+				"0FA21C96449BBEC5"
+			]
+		}
+		{
+			id: "21BDCC8B57B0EEC7"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "320F59AE6A80932B"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+					count: 16L
+				}
+				{
+					id: "1760AF9C2CEC9BF5"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 12L
+				}
+				{
+					id: "09405F3DAB50C8B9"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "5B9181D82B831473"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "6CF2BAC4A1AF194D"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "30DB6A36FE77FDD3"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"14B77A63498F0DDF"
+			]
+		}
+		{
+			id: "25420A104762C905"
+			shape: "square"
+			size: 1.25d
+			x: 12.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "0F7125A219061243"
+					item: {
+						count: 1
+						id: "atomwerk:aluminium"
+					}
+					type: "item"
+					count: 8L
+				}
+				{
+					id: "06BD5AFE50991A2F"
+					item: {
+						count: 1
+						id: "mekanism:ingot_osmium"
+					}
+					type: "item"
+					count: 4L
+				}
+				{
+					id: "5A0FACAF8A339F4D"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
+					count: 12L
+				}
+			]
+			rewards: [
+				{
+					id: "438E46B4F125B077"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "75C9B61DC42512E9"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"21BDCC8B57B0EEC7"
+			]
+			icon: {
+				id: "atomwerk:aluminium"
+			}
+		}
+		{
+			id: "214C4851B6B88283"
+			shape: "square"
+			size: 1.25d
+			x: 15.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "0578470D6CB2BA23"
+					item: {
+						count: 1
+						id: "mekanismgenerators:heat_generator"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "126A5A62D775742F"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "47F05E19927667F5"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 32
+				}
+			]
+			dependencies: [
+				"25420A104762C905"
+			]
+		}
+		{
+			id: "7934D7F8E6F0A923"
+			shape: "square"
+			size: 1.25d
+			x: 17.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "4FE94126A294BB01"
+					item: {
+						count: 1
+						id: "atomwerk:spalter"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "797ED7D6AD8B69AB"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "26E86542516C4557"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"214C4851B6B88283"
+				"25420A104762C905"
+			]
+		}
+		{
+			id: "7BD0488C3A41C3D1"
+			shape: "square"
+			size: 1.25d
+			x: 20.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "546CFBDEA25338F5"
+					item: {
+						count: 1
+						id: "atomwerk:atomrohr"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "3E8B257B4877B3B5"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "47422634DD6AF60D"
+					item: {
+						count: 1
+						id: "atomwerk:atomrohr"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"7934D7F8E6F0A923"
+			]
+		}
+		{
+			id: "26200E42D37EF769"
+			shape: "hexagon"
+			size: 2.0d
+			x: 22.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "03E0E7A603EB37C3"
+					item: {
+						count: 1
+						id: "atomwerk:faenger"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3153F1DB75EED02D"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "286117581B06FC87"
+					item: {
+						count: 1
+						id: "atomwerk:faenger"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"7BD0488C3A41C3D1"
+			]
+		}
+		{
+			id: "10E444A5DE9BBC0B"
+			shape: "gear"
+			size: 1.25d
+			x: 25.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "251AB612BE6D7AB3"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "59F202E256A08EB9"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"26200E42D37EF769"
+			]
+			icon: {
+				id: "atomwerk:atomrohr"
+			}
+		}
+		{
+			id: "58E93454B26487FD"
+			shape: "square"
+			size: 1.25d
+			x: 27.5d
+			y: -2.0d
+			tasks: [
+				{
+					id: "7EEF662D3BE06D1F"
+					item: {
+						count: 1
+						id: "atomwerk:faenger"
+					}
+					type: "item"
+					count: 5L
+				}
+			]
+			rewards: [
+				{
+					id: "2363E8B39B52BEF9"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "12D2C3D96D5E38F5"
+					item: {
+						count: 1
+						id: "atomwerk:aluminium"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"10E444A5DE9BBC0B"
+			]
+		}
+		{
+			id: "22EF1CE81722E0F3"
+			shape: "square"
+			size: 1.25d
+			x: 30.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "26E1067B7487F7BD"
+					item: {
+						count: 1
+						id: "atomwerk:fuegekammer"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1158D07D4137C30B"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "0FE105239153064F"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"58E93454B26487FD"
+			]
+		}
+		{
+			id: "2E9EB975354D1C79"
+			shape: "hexagon"
+			size: 2.0d
+			x: 32.5d
+			y: -2.0d
+			tasks: [
+				{
+					id: "0DBD7D018637F4C1"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 32L
+				}
+				{
+					id: "07249E4099B6D3F1"
+					item: {
+						count: 1
+						id: "minecraft:quartz"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "7F12EF02B42E1A1B"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "602FB87A49AA6C0D"
+					item: {
+						count: 1
+						id: "atomwerk:fuegekammer"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"22EF1CE81722E0F3"
+			]
+			icon: {
+				id: "minecraft:redstone"
+			}
+		}
+		{
+			id: "00F9720391D8A61F"
+			shape: "square"
+			size: 1.25d
+			x: 25.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "683ED80265C1153F"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "67535D9DFFA4D8A5"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "68E8385187CD14B3"
+					item: {
+						count: 1
+						id: "minecraft:hopper"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"26200E42D37EF769"
+			]
+			icon: {
+				id: "cobblegengalore:block_gen_stone"
+			}
+		}
+		{
+			id: "57FC2BC8DFAB3715"
+			shape: "circle"
+			size: 1.0d
+			x: 35.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "5F87D318B4396C97"
+					item: {
+						count: 1
+						id: "atomwerk:beschleuniger"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "20ECF88A072D48A9"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "3B91BEE74093350F"
+					item: {
+						count: 1
+						id: "atomwerk:beschleuniger"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"2E9EB975354D1C79"
+			]
+			optional: true
 		}
 	]
 }

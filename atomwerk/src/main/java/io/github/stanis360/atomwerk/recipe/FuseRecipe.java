@@ -11,15 +11,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 
-/** Fügen: Atome nach Formel zu einem Stoff. */
-public record FuseRecipe(Atoms atoms, ItemStack result, int time) implements AtomRecipe {
+/** Fügen: Atome nach Formel zu einem Stoff. order bestimmt den Platz im Menü, das Wichtige steht vorn. */
+public record FuseRecipe(Atoms atoms, ItemStack result, int time, int order) implements AtomRecipe {
     public static final MapCodec<FuseRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Atoms.CODEC.fieldOf("atoms").forGetter(FuseRecipe::atoms),
             ItemStack.CODEC.fieldOf("result").forGetter(FuseRecipe::result),
-            Codec.intRange(1, 100_000).optionalFieldOf("time", 40).forGetter(FuseRecipe::time)
+            Codec.intRange(1, 100_000).optionalFieldOf("time", 40).forGetter(FuseRecipe::time),
+            Codec.INT.optionalFieldOf("order", 1000).forGetter(FuseRecipe::order)
     ).apply(i, FuseRecipe::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, FuseRecipe> STREAM = StreamCodec.composite(
-            Atoms.STREAM.cast(), FuseRecipe::atoms, ItemStack.STREAM_CODEC, FuseRecipe::result, ByteBufCodecs.VAR_INT, FuseRecipe::time, FuseRecipe::new);
+            Atoms.STREAM.cast(), FuseRecipe::atoms, ItemStack.STREAM_CODEC, FuseRecipe::result, ByteBufCodecs.VAR_INT, FuseRecipe::time, ByteBufCodecs.VAR_INT, FuseRecipe::order, FuseRecipe::new);
 
     @Override
     public RecipeSerializer<?> getSerializer() {

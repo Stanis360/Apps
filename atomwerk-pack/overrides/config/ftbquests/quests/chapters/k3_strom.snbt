@@ -1,0 +1,420 @@
+{
+	autofocus_id: "1EF69E583817F355"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "k3_strom"
+	group: "4081F96F7848E997"
+	icon: {
+		id: "fluxnetworks:flux_plug"
+	}
+	id: "704837FE142BA3F5"
+	images: [ ]
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			id: "1EF69E583817F355"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "47211F3DD93E492D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "1E72C22251BF5399"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "1662C17AF0D61AC7"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 32
+				}
+			]
+			dependencies: [
+				"2E9EB975354D1C79"
+			]
+			icon: {
+				id: "mekanismgenerators:heat_generator"
+			}
+		}
+		{
+			id: "13ABECCF184F4C2B"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -2.0d
+			tasks: [
+				{
+					id: "41ECD8019001AE5B"
+					item: {
+						count: 1
+						id: "mekanism:basic_universal_cable"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "2BA670B119C97DFB"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "7C14B57F78F63E33"
+					item: {
+						count: 1
+						id: "mekanism:basic_universal_cable"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"1EF69E583817F355"
+				"38B03FFC94829FC3"
+			]
+		}
+		{
+			id: "62FF07815494A291"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "79EA39984BB196A3"
+					item: {
+						count: 1
+						id: "mekanismgenerators:wind_generator"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "5A163BA3087806B9"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "2BF43FF58CCB988F"
+					item: {
+						count: 1
+						id: "mekanism:energy_tablet"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"13ABECCF184F4C2B"
+				"3FE3521297C01209"
+			]
+		}
+		{
+			id: "043FBFFA09A03F5B"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "1195E22F628BE18F"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_dust"
+					}
+					type: "item"
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "7E0FB72206B2D1EB"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "58A06987D727DFAD"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_dust"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"38B03FFC94829FC3"
+			]
+		}
+		{
+			id: "4A472EEF05B9992F"
+			shape: "hexagon"
+			size: 2.0d
+			x: 2.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "025D1AE32E76235F"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_controller"
+					}
+					type: "item"
+				}
+				{
+					id: "2FA7E3121E33B153"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_plug"
+					}
+					type: "item"
+				}
+				{
+					id: "67AA62F133F24F23"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_point"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "00207F19A08E0835"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "448B559A7D227471"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_point"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"043FBFFA09A03F5B"
+				"2021909877C138AB"
+			]
+			icon: {
+				id: "fluxnetworks:flux_point"
+			}
+		}
+		{
+			id: "582EE3271E94E1EB"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "67F578D1735C3085"
+					item: {
+						count: 1
+						id: "bigreactors:yellorium_ingot"
+					}
+					type: "item"
+					count: 16L
+				}
+				{
+					id: "76F91D9082EBAC4D"
+					item: {
+						count: 1
+						id: "bigreactors:graphite_ingot"
+					}
+					type: "item"
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "4086A1D3BACFA049"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "07B1B59DC33BE88F"
+					item: {
+						count: 1
+						id: "bigreactors:graphite_ingot"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"7EEB0BB1C6186E75"
+			]
+		}
+		{
+			id: "08AD77D8B08D25FD"
+			shape: "hexagon"
+			size: 2.0d
+			x: 2.5d
+			y: 2.0d
+			tasks: [
+				{
+					id: "5AB1271F0FD7762B"
+					item: {
+						count: 1
+						id: "bigreactors:basic_reactorcasing"
+					}
+					type: "item"
+					count: 21L
+				}
+				{
+					id: "0B030012FD3DC5B5"
+					item: {
+						count: 1
+						id: "bigreactors:basic_reactorcontroller"
+					}
+					type: "item"
+				}
+				{
+					id: "3AC098C6E7D051F7"
+					item: {
+						count: 1
+						id: "bigreactors:basic_reactorfuelrod"
+					}
+					type: "item"
+				}
+				{
+					id: "231075575620E825"
+					item: {
+						count: 1
+						id: "bigreactors:basic_reactorcontrolrod"
+					}
+					type: "item"
+				}
+				{
+					id: "29A61FCF13927B43"
+					item: {
+						count: 1
+						id: "bigreactors:basic_reactorpowertapfe_passive"
+					}
+					type: "item"
+				}
+				{
+					id: "5390959BFF91D3BF"
+					item: {
+						count: 1
+						id: "bigreactors:basic_reactorsolidaccessport"
+					}
+					type: "item"
+				}
+				{
+					id: "7D03C3EF7ADADFE7"
+					item: {
+						count: 1
+						id: "bigreactors:basic_reactorredstoneport"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "472FDFB9B829C7CF"
+					type: "xp"
+					xp: 300
+				}
+				{
+					id: "2E37506098AECB41"
+					item: {
+						count: 1
+						id: "bigreactors:yellorium_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"582EE3271E94E1EB"
+				"7BAA88D576E93C5D"
+			]
+			icon: {
+				id: "bigreactors:basic_reactorcontroller"
+			}
+		}
+		{
+			id: "4482F98C97EFF19D"
+			shape: "gear"
+			size: 1.25d
+			x: 5.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "520CFDA92CA3833B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "7D00B73779F00ADB"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"08AD77D8B08D25FD"
+			]
+			icon: {
+				id: "bigreactors:basic_reactorredstoneport"
+			}
+		}
+		{
+			id: "0486DBD93126051F"
+			shape: "hexagon"
+			size: 2.0d
+			x: 7.5d
+			y: 2.0d
+			tasks: [
+				{
+					id: "577632762F8CC341"
+					item: {
+						count: 1
+						id: "bigreactors:blutonium_ingot"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "0954F78A0934F1E5"
+					type: "xp"
+					xp: 300
+				}
+				{
+					id: "29E9FF7CC7A9F7DD"
+					item: {
+						count: 1
+						id: "bigreactors:yellorium_ingot"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"4482F98C97EFF19D"
+			]
+		}
+	]
+}

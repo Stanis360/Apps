@@ -11,5 +11,6 @@
     "id": "minecraft:nether_star",
     "count": 1
   },
-  "time": 200
+  "time": 200,
+  "order": 34
 }

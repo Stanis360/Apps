@@ -10,5 +10,6 @@
     "id": "minecraft:echo_shard",
     "count": 1
   },
-  "time": 60
+  "time": 60,
+  "order": 32
 }

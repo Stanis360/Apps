@@ -9,5 +9,6 @@
     "id": "minecraft:end_stone",
     "count": 4
   },
-  "time": 20
+  "time": 20,
+  "order": 9
 }

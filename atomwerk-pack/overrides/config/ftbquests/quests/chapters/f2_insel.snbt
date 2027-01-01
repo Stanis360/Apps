@@ -1,0 +1,532 @@
+{
+	autofocus_id: "06D5C32478FD2C27"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "f2_insel"
+	group: "14BAD64ADAE715D9"
+	icon: {
+		id: "luftschloss:blueprint"
+	}
+	id: "480C55C46BBD43B1"
+	images: [ ]
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			id: "06D5C32478FD2C27"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "17FF44E157DB90FF"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0AD5D160D97BCED7"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "5FAB7CD1B96AFE5D"
+					item: {
+						count: 1
+						id: "minecraft:lantern"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "7E56A8268E20AFEF"
+					item: {
+						count: 1
+						id: "minecraft:painting"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"0FA21C96449BBEC5"
+			]
+			icon: {
+				id: "minecraft:red_bed"
+			}
+		}
+		{
+			id: "6187D0588E33904F"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -11.0d
+			tasks: [
+				{
+					id: "73FFDC74EDFB81FD"
+					item: {
+						count: 1
+						id: "luftschloss:blueprint"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1FC88D730882DA07"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "4FA4B299CD77254F"
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+		}
+		{
+			id: "651EDF873A93362F"
+			shape: "hexagon"
+			size: 2.0d
+			x: 2.5d
+			y: -9.0d
+			tasks: [
+				{
+					id: "2DC791506B50EAE1"
+					item: {
+						count: 1
+						id: "himmelsfluegel:wings"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "319E96E8A6D32F55"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "7FA97141A838F99F"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+				"2E9EB975354D1C79"
+			]
+		}
+		{
+			id: "11C9298488B024E7"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -7.0d
+			tasks: [
+				{
+					id: "4200BF16CC1FF07B"
+					item: {
+						count: 1
+						id: "torchmaster:megatorch"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "637B77A367882A29"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "4E05FC90B968405F"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+					count: 32
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+				"3FE3521297C01209"
+				"7BAA88D576E93C5D"
+			]
+		}
+		{
+			id: "194CBCFE27D53B8B"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -5.0d
+			tasks: [
+				{
+					id: "77BC6376FE3CB9F9"
+					item: {
+						count: 1
+						id: "laserio:laser_node"
+					}
+					type: "item"
+					count: 2L
+				}
+				{
+					id: "266437936EAD53C3"
+					item: {
+						count: 1
+						id: "laserio:laser_wrench"
+					}
+					type: "item"
+				}
+				{
+					id: "2374FDE014FE9C29"
+					item: {
+						count: 1
+						id: "laserio:card_item"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "03038A04C55B58D9"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "193C327B246B675D"
+					item: {
+						count: 1
+						id: "laserio:card_item"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+				"2E9EB975354D1C79"
+			]
+		}
+		{
+			id: "21D50D6C9A21FDCD"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -3.0d
+			tasks: [
+				{
+					id: "57CF51B9AD1A378B"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:iron_chest"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "33FEA359B9B620EB"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "628DDDEEB3211ED3"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:basic_to_iron_tier_upgrade"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+		{
+			id: "47326ECCBA28D483"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "308477E870BE0FDD"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:backpack"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "427CBD255AD4BA7D"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "176AEC4ABEB9D847"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:pickup_upgrade"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+		{
+			id: "34D3942316154647"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 1.0d
+			tasks: [
+				{
+					id: "76A0AB47D7FF6AB5"
+					item: {
+						count: 1
+						id: "pylons:harvester_pylon"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4D075DC30ABB2AC3"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "4170B724A824256F"
+					item: {
+						count: 1
+						id: "minecraft:hay_block"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+				"2E9EB975354D1C79"
+			]
+			optional: true
+		}
+		{
+			id: "7A4FECD2BA4A058F"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 3.0d
+			tasks: [
+				{
+					id: "06984C921E60E6E5"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "3EC7C528288F7D77"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "0AA9D45B1C4AA08F"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			icon: {
+				id: "minecraft:cherry_sapling"
+			}
+			optional: true
+		}
+		{
+			id: "74E5960B5CA91B29"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 5.0d
+			tasks: [
+				{
+					id: "0D36CD4036674C91"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "677B3C39555D5455"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "5D4225A85B216BEF"
+					item: {
+						count: 1
+						id: "minecraft:wheat"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "6740CC4D3BC95137"
+					item: {
+						count: 1
+						id: "minecraft:lead"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+				"7F80A9C37C6CE8DD"
+			]
+			icon: {
+				id: "minecraft:cow_spawn_egg"
+			}
+			optional: true
+		}
+		{
+			id: "00B5CA9F0AB3BF29"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 7.0d
+			tasks: [
+				{
+					id: "39A22217C3BFEF17"
+					item: {
+						count: 1
+						id: "waystones:waystone"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3BBF877E3462F6CF"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "006B2C2250749C29"
+					item: {
+						count: 1
+						id: "waystones:warp_stone"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+		{
+			id: "4566233ADA7E8247"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 9.0d
+			tasks: [
+				{
+					id: "55105CA0BB58B9C7"
+					item: {
+						count: 1
+						id: "compactmachines:new_machine"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4DF7296CE2B48FB3"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "4BA92F842CC5E96B"
+					item: {
+						count: 1
+						id: "minecraft:glowstone"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+				"2E9EB975354D1C79"
+			]
+			optional: true
+		}
+		{
+			id: "7856F0599B371E23"
+			shape: "diamond"
+			size: 1.25d
+			x: 2.5d
+			y: 11.0d
+			tasks: [
+				{
+					id: "611681CFE04995AD"
+					item: {
+						count: 1
+						id: "tiab:time_in_a_bottle"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1BC751012259A97F"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "31F269EE47FCC263"
+					item: {
+						count: 1
+						id: "minecraft:clock"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+				"7EEB0BB1C6186E75"
+				"7BAA88D576E93C5D"
+				"507FE1E487F791CB"
+			]
+			optional: true
+		}
+	]
+}

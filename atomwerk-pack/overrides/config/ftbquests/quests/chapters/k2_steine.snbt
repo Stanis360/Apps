@@ -1,0 +1,561 @@
+{
+	autofocus_id: "175B6F7564CAC0CB"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "k2_steine"
+	group: "4081F96F7848E997"
+	icon: {
+		id: "mekanism:enrichment_chamber"
+	}
+	id: "6B307BFF5421DCF9"
+	images: [ ]
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			id: "175B6F7564CAC0CB"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "2FD882EBBC556EE5"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "7D549D05D8F96601"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"2E9EB975354D1C79"
+			]
+			icon: {
+				id: "atomwerk:konzentrat"
+			}
+		}
+		{
+			id: "7F80A9C37C6CE8DD"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -2.0d
+			tasks: [
+				{
+					id: "0810CCACED05A851"
+					item: {
+						count: 1
+						id: "mekanism:metallurgic_infuser"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "58F7939E39B09DE5"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "6EE9CF775F1855BB"
+					item: {
+						count: 1
+						id: "mekanism:ingot_osmium"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"175B6F7564CAC0CB"
+			]
+		}
+		{
+			id: "38B03FFC94829FC3"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "372E7D3BF7BD4FAF"
+					item: {
+						count: 1
+						id: "mekanism:ingot_steel"
+					}
+					type: "item"
+					count: 8L
+				}
+				{
+					id: "05883AFE0E3326E3"
+					item: {
+						count: 1
+						id: "mekanism:basic_control_circuit"
+					}
+					type: "item"
+					count: 4L
+				}
+				{
+					id: "39BD9DE3D3BE7CC7"
+					item: {
+						count: 1
+						id: "mekanism:alloy_infused"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "61D712CAA2F64FF1"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "2059F86E4BD027DB"
+					item: {
+						count: 1
+						id: "mekanism:ingot_steel"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"7F80A9C37C6CE8DD"
+			]
+		}
+		{
+			id: "07415710D57A68D7"
+			shape: "square"
+			size: 1.25d
+			x: 7.5d
+			y: -2.0d
+			tasks: [
+				{
+					id: "24AFDB6375C2FAED"
+					item: {
+						count: 1
+						id: "mekanism:crusher"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4CE69FBE85866D81"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "535BAE05DF999B0F"
+					item: {
+						count: 1
+						id: "mekanism:basic_control_circuit"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"38B03FFC94829FC3"
+			]
+		}
+		{
+			id: "3FE3521297C01209"
+			shape: "hexagon"
+			size: 2.0d
+			x: 10.0d
+			y: -2.5d
+			tasks: [
+				{
+					id: "1A306D7878D107D3"
+					item: {
+						count: 1
+						id: "mekanism:enrichment_chamber"
+					}
+					type: "item"
+				}
+				{
+					id: "71B6AFEE95345939"
+					item: {
+						count: 1
+						id: "atomwerk:konzentrat"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "2A9F1C417E3D68D7"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "5F91A917A46AF48D"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"07415710D57A68D7"
+			]
+			icon: {
+				id: "atomwerk:konzentrat"
+			}
+		}
+		{
+			id: "7EEB0BB1C6186E75"
+			shape: "hexagon"
+			size: 2.0d
+			x: 12.5d
+			y: -2.5d
+			tasks: [
+				{
+					id: "2186ABDB85D218E5"
+					item: {
+						count: 1
+						id: "mekanism:purification_chamber"
+					}
+					type: "item"
+				}
+				{
+					id: "0D5A157ADFFF48BD"
+					item: {
+						count: 1
+						id: "atomwerk:reinkonzentrat"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "74AE7A40C304C07D"
+					type: "xp"
+					xp: 120
+				}
+				{
+					id: "1977255AA9A348BD"
+					item: {
+						count: 1
+						id: "mekanism:advanced_control_circuit"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"3FE3521297C01209"
+			]
+			icon: {
+				id: "atomwerk:reinkonzentrat"
+			}
+		}
+		{
+			id: "7BAA88D576E93C5D"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "75FA99FBB3170DB3"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "66D869AE09D81613"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "62785DC27C3B1105"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"2E9EB975354D1C79"
+			]
+		}
+		{
+			id: "148035353F226143"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "422459EF6E1BED29"
+					item: {
+						count: 1
+						id: "atomwerk:luftsammler"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "23015ADDC24632A3"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "110E753B6D44B38F"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"2E9EB975354D1C79"
+			]
+		}
+		{
+			id: "507FE1E487F791CB"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 2.0d
+			tasks: [
+				{
+					id: "3D9623A95C68B55D"
+					item: {
+						count: 1
+						id: "atomwerk:solepumpe"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "351D039C4CC1F071"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "1086C46451D3971F"
+					item: {
+						count: 1
+						id: "mekanism:salt"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"148035353F226143"
+			]
+		}
+		{
+			id: "700F58D988CB2175"
+			shape: "hexagon"
+			size: 2.0d
+			x: 15.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "0A0985CC2BDD9C65"
+					item: {
+						count: 1
+						id: "mekanism:chemical_injection_chamber"
+					}
+					type: "item"
+				}
+				{
+					id: "77CF36070682E30B"
+					item: {
+						count: 1
+						id: "atomwerk:kristallkonzentrat"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "086F7CBF3ACBD68B"
+					type: "xp"
+					xp: 250
+				}
+				{
+					id: "0C24B516B7370C8B"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"7EEB0BB1C6186E75"
+				"7BAA88D576E93C5D"
+				"507FE1E487F791CB"
+			]
+			icon: {
+				id: "atomwerk:kristallkonzentrat"
+			}
+		}
+		{
+			id: "4527526D8F939E55"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -0.5d
+			tasks: [
+				{
+					id: "1BDFF1AF04D2E265"
+					item: {
+						count: 1
+						id: "minecraft:string"
+					}
+					type: "item"
+					count: 8L
+				}
+				{
+					id: "082F9C738A367333"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+					count: 4L
+				}
+				{
+					id: "1B8537D1F7700631"
+					item: {
+						count: 1
+						id: "minecraft:bone"
+					}
+					type: "item"
+					count: 4L
+				}
+				{
+					id: "7FC316AD3012169D"
+					item: {
+						count: 1
+						id: "minecraft:gunpowder"
+					}
+					type: "item"
+					count: 8L
+				}
+				{
+					id: "4E932E889A880E55"
+					item: {
+						count: 1
+						id: "minecraft:slime_ball"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "098F45900C7C3379"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "05E4E43124C1AC7B"
+					item: {
+						count: 1
+						id: "minecraft:string"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"148035353F226143"
+				"07415710D57A68D7"
+			]
+			icon: {
+				id: "minecraft:string"
+			}
+			optional: true
+		}
+		{
+			id: "2021909877C138AB"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 1.5d
+			tasks: [
+				{
+					id: "6433578DF2FCEAC7"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 4L
+				}
+				{
+					id: "37009F32928E4029"
+					item: {
+						count: 1
+						id: "minecraft:blaze_rod"
+					}
+					type: "item"
+					count: 2L
+				}
+				{
+					id: "612C59A8C31C6C37"
+					item: {
+						count: 1
+						id: "minecraft:ender_eye"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "11ACBE3012DE2A3B"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "3E132A8DA4DD4FF3"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"507FE1E487F791CB"
+				"07415710D57A68D7"
+			]
+			icon: {
+				id: "minecraft:ender_eye"
+			}
+		}
+	]
+}

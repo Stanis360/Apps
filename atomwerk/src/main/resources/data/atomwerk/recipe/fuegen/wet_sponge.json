@@ -10,5 +10,6 @@
     "id": "minecraft:wet_sponge",
     "count": 1
   },
-  "time": 60
+  "time": 60,
+  "order": 37
 }

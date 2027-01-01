@@ -10,5 +10,6 @@
     "id": "minecraft:shulker_shell",
     "count": 1
   },
-  "time": 60
+  "time": 60,
+  "order": 29
 }

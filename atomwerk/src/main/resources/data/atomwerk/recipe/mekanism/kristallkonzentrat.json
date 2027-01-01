@@ -7,7 +7,7 @@
   ],
   "type": "mekanism:injecting",
   "chemical_input": {
-    "amount": 1,
+    "amount": 2,
     "chemical": "mekanism:hydrogen_chloride"
   },
   "item_input": {
@@ -18,5 +18,5 @@
     "count": 1,
     "id": "atomwerk:kristallkonzentrat"
   },
-  "per_tick_usage": true
+  "per_tick_usage": false
 }

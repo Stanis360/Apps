@@ -11,8 +11,8 @@ import net.minecraft.core.Direction;
 
 /** Die Atome im Rohr. Ein Atom behält beim Übergang ins nächste Rohr seine Farbe. */
 final class TubeRenderer implements BlockEntityRenderer<TubeEntity> {
-    private static final int ATOMS = 2;
-    private static final float TICKS = 14;
+    private static final int ATOMS = 3;
+    private static final float TICKS = 18;
 
     @Override
     public void render(TubeEntity tube, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
@@ -40,7 +40,7 @@ final class TubeRenderer implements BlockEntityRenderer<TubeEntity> {
             int which = (step - tube.place()) * ATOMS + k;
             Element e = Element.ALL[mix[Math.floorMod(which, mix.length)]];
             float sway = (Math.floorMod(which * 7, 5) - 2) * 0.018F;
-            Draw.cube(out, pose.last(), x + sway, y + sway * 0.7F, z - sway, e.number > 20 ? 0.085F : 0.065F, e.color, LightTexture.FULL_BRIGHT);
+            Draw.cube(out, pose.last(), x + sway, y + sway * 0.7F, z - sway, e.number > 20 ? 0.095F : 0.075F, e.color, LightTexture.FULL_BRIGHT);
         }
     }
 

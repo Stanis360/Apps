@@ -10,5 +10,6 @@
     "id": "minecraft:netherite_scrap",
     "count": 1
   },
-  "time": 60
+  "time": 60,
+  "order": 28
 }

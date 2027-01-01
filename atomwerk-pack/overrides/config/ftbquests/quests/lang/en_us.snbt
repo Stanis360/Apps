@@ -1,15 +1,523 @@
 {
 	"chapter.1329346ACD64BABF.chapter_subtitle": [
-		"From cobblestone to your first atoms"
+		"From cobblestone to your first ring"
 	]
 	"chapter.1329346ACD64BABF.title": "The Beginning"
+	"chapter.2953B2D11BEE00D9.chapter_subtitle": [
+		"AE2 as soon as redstone runs"
+	]
+	"chapter.2953B2D11BEE00D9.title": "The Digital Storage"
+	"chapter.480C55C46BBD43B1.chapter_subtitle": [
+		"Buildings, wings and everything that makes life easier"
+	]
+	"chapter.480C55C46BBD43B1.title": "Your Island"
+	"chapter.6B307BFF5421DCF9.chapter_subtitle": [
+		"With Mekanism every stone holds more"
+	]
+	"chapter.6B307BFF5421DCF9.title": "Better Stones"
+	"chapter.6B7FD61822117F5D.chapter_subtitle": [
+		"A pickaxe that eats, learns and grows"
+	]
+	"chapter.6B7FD61822117F5D.title": "The Living Tool"
+	"chapter.704837FE142BA3F5.chapter_subtitle": [
+		"Flux Networks and your own reactor"
+	]
+	"chapter.704837FE142BA3F5.title": "Power"
+	"chapter_group.14BAD64ADAE715D9.title": "Optional"
 	"chapter_group.4081F96F7848E997.title": "The Path of Atoms"
 	"file.0000000000000001.title": "Atomwerk"
-	"quest.516A4FC831844AC5.quest_desc": [
-		"You have a small island and the remains of an old lab. That is all you need."
+	"quest.00B5CA9F0AB3BF29.quest_desc": [
+		"Jump back and forth between your islands."
+	]
+	"quest.00B5CA9F0AB3BF29.title": "Waystones"
+	"quest.00E075B345348D25.quest_desc": [
+		"&bApplied Energistics 2&r shows everything you own in one place and crafts at the push of a button. Your ring works with it: if a catcher stands on an &bME interface&r, everything goes straight into storage."
+		""
+		"&6Tip:&r Hold &bG&r over an AE2 item to open its own guide."
 		""
 		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
+		"&aNext:&r “Certus, silicon and sky stone”."
+	]
+	"quest.00E075B345348D25.title": "What is it for?"
+	"quest.00F9720391D8A61F.quest_desc": [
+		"The splitter accepts rock from &bevery side&r, also from a hopper. Two easy ways:"
+		"&6Stone generator:&r The block from Cobblegen Galore makes cobblestone and hands it to a chest or hopper."
+		"&6Nibbler offshoot:&r Your Living Tool gets offspring that mine for you."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bThe splitter gets cobblestone without me&r."
+	]
+	"quest.00F9720391D8A61F.title": "Stones by themselves"
+	"quest.043FBFFA09A03F5B.quest_desc": [
+		"Seven redstone, one obsidian and an &6advanced control circuit&r make 16 flux dust. The fusing chamber builds obsidian."
+		""
+		"&6Needed first:&r “Steel and circuits” (Better Stones)."
+		"&aNext:&r “Power without cables”."
+	]
+	"quest.043FBFFA09A03F5B.title": "Flux dust"
+	"quest.047F650F046600C9.quest_desc": [
+		"Write recipes at the &bpattern terminal&r and put them into the &bpattern provider&r. The assembler next to it crafts them, the crafting storage remembers the job."
+		"Find the item in the terminal and click it with the &bmiddle mouse button&r."
+		""
+		"&aNext:&r “Always enough”."
+	]
+	"quest.047F650F046600C9.title": "It builds itself"
+	"quest.0486DBD93126051F.quest_desc": [
+		"Spent yellorium becomes &bcyanite&r. The &6reprocessor&r turns two cyanite and some water into one &9blutonium&r ingot, which is fuel again."
+		"The fusing chamber supplies emerald and prismarine for the build."
+	]
+	"quest.0486DBD93126051F.title": "The leftovers are fuel too"
+	"quest.06D5C32478FD2C27.quest_desc": [
+		"Nothing here is required. Pick what you like."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “Cobblestone” (The Beginning)."
+		"&aNext:&r “Ready-made buildings”, “Sky Wings”, “No more monsters”, “Laser IO”."
+	]
+	"quest.06D5C32478FD2C27.title": "Make it nice"
+	"quest.07415710D57A68D7.quest_desc": [
+		"The &6crusher&r turns cobblestone into gravel. Put the gravel into the splitter for 60 percent more atoms and your first &esulfur&r and &6phosphorus&r."
+		""
+		"&6Tip:&r In the side settings you choose where items go in and out, and you can turn on auto eject. Then the machines hand everything on by themselves."
+		""
+		"&aNext:&r “Rock concentrate”, “Ender pearls and blaze rods”."
+	]
+	"quest.07415710D57A68D7.title": "Crusher and gravel"
+	"quest.08AD77D8B08D25FD.quest_desc": [
+		"A cube, &bthree by three by three&r. One fuel rod goes in the centre, the control rod right above it in the ceiling."
+		"All edges are casing, and so is the middle of the floor. In the middles of the four sides place the controller, power tap, access port and one redstone port."
+		"Right-click the controller to switch it on. Fuel goes into the access port."
+		""
+		"&6Needed first:&r “Diamonds from coal” (Better Stones)."
+		"&aNext:&r “Does it have to run all the time?”."
+	]
+	"quest.08AD77D8B08D25FD.title": "The smallest reactor"
+	"quest.0FA21C96449BBEC5.quest_desc": [
+		"Craft a wooden pickaxe and mine the cobblestone &bbetween water and lava&r. It grows back right away, as often as you like."
+		""
+		"&6Tip:&r Stand next to your saplings and &bcrouch a few times&r. They grow much faster."
+		""
+		"&aNext:&r “The Hand Splitter”."
+	]
+	"quest.0FA21C96449BBEC5.title": "Cobblestone"
+	"quest.10E444A5DE9BBC0B.quest_desc": [
+		"When the ring is full, the splitter takes back on the left what &bnobody is catching right now&r and splits it again. The rest turns into iron, copper and everything else once more."
+		"So you need no trash can, and the line never clogs as long as the circle is &bclosed&r. If it is open, the splitter tells you."
+		""
+		"&6Tip:&r The splitter menu shows every atom in the ring. Those outlined in turquoise are being caught, the others return."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&aNext:&r “One ring for everything”."
+	]
+	"quest.10E444A5DE9BBC0B.title": "Why nothing is lost"
+	"quest.11C9298488B024E7.quest_desc": [
+		"The &6mega torch&r keeps monsters away from a large area. You need gold, diamonds, wood and torches."
+		""
+		"&6Needed first:&r “Rock concentrate” (Better Stones), “Diamonds from coal” (Better Stones)."
+	]
+	"quest.11C9298488B024E7.title": "No more monsters"
+	"quest.13ABECCF184F4C2B.quest_desc": [
+		"Steel, redstone, steel makes eight &6universal cables&r. They carry the power until Flux Networks takes over."
+		""
+		"&6Needed first:&r “Steel and circuits” (Better Stones)."
+		"&aNext:&r “Wind generators”."
+	]
+	"quest.13ABECCF184F4C2B.title": "Cables to start with"
+	"quest.148035353F226143.quest_desc": [
+		"Stone holds no nitrogen and no hydrogen. The air collector takes both &bfrom the air&r."
+		"Place it anywhere on the ring. It only adds something when a fusing chamber needs it."
+		""
+		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
+		"&aNext:&r “Brine Pump”."
+	]
+	"quest.148035353F226143.title": "Air Collector"
+	"quest.14B77A63498F0DDF.quest_desc": [
+		"It is in your starter chest. Place it and click it with an &bempty hand&r to pick the element. Crouch to go backwards."
+		"Then hold &bcobblestone and keep the right mouse button pressed&r. Each turn takes one stone, and four stones give you one ingot."
+		"No power and no furnace needed."
+		""
+		"&aNext:&r “First metals”."
+	]
+	"quest.14B77A63498F0DDF.title": "The Hand Splitter"
+	"quest.175B6F7564CAC0CB.quest_desc": [
+		"If you prepare the rock, &beach piece yields more atoms&r, and more of everything at once:"
+		"&7Cobblestone&r 1000, &7gravel&r 1600, &6rock concentrate&r 2600, &9pure concentrate&r 4200, &3crystal concentrate&r 7000."
+		"Each step also brings &anew elements&r. So you build just one line in front of the splitter, not one per resource."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
+		"&aNext:&r “The Metallurgic Infuser”."
+	]
+	"quest.175B6F7564CAC0CB.title": "One line for every resource"
+	"quest.194CBCFE27D53B8B.quest_desc": [
+		"Instead of pipes you connect small nodes with &claser beams&r. Click two nodes one after the other with the laser wrench."
+		"Each node takes cards: one pulls out (extract), the other puts in (insert). Good for the way from crusher to splitter until AE2 takes over."
+		""
+		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
+	]
+	"quest.194CBCFE27D53B8B.title": "Laser IO"
+	"quest.1EF69E583817F355.quest_desc": [
+		"The splitter uses 60 FE per tick, a fusing chamber 40, more with accelerators. A few &6heat generators&r are enough at first."
+		"Then come &bwind generators&r, and your goal is the &eExtreme Reactor&r. Mekanism's reactors exist too, but nothing requires them."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
+		"&aNext:&r “Cables to start with”."
+	]
+	"quest.1EF69E583817F355.title": "How much power?"
+	"quest.2021909877C138AB.quest_desc": [
+		"These come from the ring too. The pearl needs chlorine from the brine pump and phosphorus from gravel, the rod needs sulfur."
+		"Together they become eyes of ender, which you need for &dFlux Networks&r."
+		""
+		"&aNext:&r “Power without cables” (Power)."
+	]
+	"quest.2021909877C138AB.title": "Ender pearls and blaze rods"
+	"quest.214C4851B6B88283.quest_desc": [
+		"The &6heat generator&r burns anything a furnace burns. It also runs on lava. Make coal for it in the hand splitter, later you will catch it."
+		"Place it &bright next to&r your next machine and you do not need a cable yet."
+		""
+		"&aNext:&r “The Atom Splitter”."
+	]
+	"quest.214C4851B6B88283.title": "First power"
+	"quest.21BDCC8B57B0EEC7.quest_desc": [
+		"Set the hand splitter to &6Fe&r for iron, &6Cu&r for copper and &6C&r for coal."
+		""
+		"&6Tip:&r Eight copper and one coal make the egg for the &dLiving Tool&r, a pickaxe that never breaks. It has its own chapter."
+		""
+		"&aNext:&r “Aluminium, osmium and sand”."
+	]
+	"quest.21BDCC8B57B0EEC7.title": "First metals"
+	"quest.21D50D6C9A21FDCD.quest_desc": [
+		"Can be upgraded without emptying them. They work below a catcher too."
+	]
+	"quest.21D50D6C9A21FDCD.title": "Better chests"
+	"quest.22EF1CE81722E0F3.quest_desc": [
+		"Some things are not elements but &bcompounds&r. The fusing chamber sits in the ring like a catcher, takes several elements at once and builds redstone, quartz, clay, obsidian and much more."
+		"It needs power and outputs downwards."
+		""
+		"&aNext:&r “Redstone and quartz”."
+	]
+	"quest.22EF1CE81722E0F3.title": "The Fusing Chamber"
+	"quest.25420A104762C905.quest_desc": [
+		"&6Al&r gives aluminium for tubes and catchers, &6Os&r gives osmium for Mekanism, and &6Si&r gives sand. Two stones make one sand, and a furnace turns it into glass."
+		""
+		"&aNext:&r “First power”, “The Atom Splitter”."
+	]
+	"quest.25420A104762C905.title": "Aluminium, osmium and sand"
+	"quest.26200E42D37EF769.quest_desc": [
+		"A catcher sits &bin the line&r, just like a tube. Put a &bchest below it&r and pick &6Fe&r in its menu. From now on iron drops into the chest, ready as ingots."
+		"It needs no power."
+		""
+		"&aNext:&r “Why nothing is lost”, “Stones by themselves”."
+	]
+	"quest.26200E42D37EF769.title": "The first catcher"
+	"quest.26AD2115CF19BB03.quest_desc": [
+		"This time it wants &7steel&r. The ability &6Way Home&r sends everything you mine straight into a chest or your ME network."
+		""
+		"&6Needed first:&r “Steel and circuits” (Better Stones)."
+	]
+	"quest.26AD2115CF19BB03.title": "Glutton"
+	"quest.2DCA5D621D1CD797.quest_desc": [
+		"Connect everything with &bglass cable&r. The energy acceptor gets power, the cell goes into the drive, and the crafting terminal shows your storage."
+		""
+		"&6Tip:&r The &b+&r in JEI places any recipe into the terminal for you."
+		""
+		"&aNext:&r “The ring fills your storage”, “Controller and channels”."
+	]
+	"quest.2DCA5D621D1CD797.title": "Your storage is alive"
+	"quest.2E9EB975354D1C79.quest_desc": [
+		"Two fusing chambers, one for &credstone&r and one for &fquartz&r. That completes your basic supply and opens all the big mods."
+		"Carry on in the chapters &eBetter Stones&r, &ePower&r and &eThe Digital Storage&r."
+		""
+		"&aNext:&r “One line for every resource” (Better Stones), “Diamonds from coal” (Better Stones), “Air Collector” (Better Stones), “How much power?” (Power)."
+	]
+	"quest.2E9EB975354D1C79.title": "Redstone and quartz"
+	"quest.3126BB9F2073C595.quest_desc": [
+		"With &6Applied Mekanistics&r oxygen, hydrogen chloride and all other Mekanism chemicals live in your ME network too."
+		""
+		"&6Needed first:&r “Pure concentrate” (Better Stones)."
+	]
+	"quest.3126BB9F2073C595.title": "Gases in storage"
+	"quest.34D3942316154647.quest_desc": [
+		"The harvester pylon harvests and replants a large area. Other pylons give you lasting potion effects or keep visitors away."
+		""
+		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
+	]
+	"quest.34D3942316154647.title": "Pylons"
+	"quest.367C01B9E6DAB749.quest_desc": [
+		"The &bME Requester&r keeps your stock of crafted items. Enter an item and an amount, and it orders more when there is less."
+	]
+	"quest.367C01B9E6DAB749.title": "Always enough"
+	"quest.3718804ACCF53C0D.quest_desc": [
+		"&6Click an item&r in a task and JEI shows its recipe. Over any item in your inventory, &bR&r shows the recipe and &bU&r shows what it is good for. This also works with the coloured &belements&r."
+		"Below each quest you see &awhat comes next&r. &eSquares&r are the main path, hexagons are big goals, small circles are optional."
+		"Look at a machine and the top of the screen tells you &bwhether it runs and what it is missing&r."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&aNext:&r “Cobblestone”."
+	]
+	"quest.3718804ACCF53C0D.title": "How this book helps"
+	"quest.38B03FFC94829FC3.quest_desc": [
+		"&6Steel:&r Run iron through the infuser with coal twice, then smelt the dust."
+		"&6Circuit:&r Osmium with redstone."
+		"&6Alloy:&r Copper with redstone."
+		"Almost every Mekanism machine is made of these three parts."
+		""
+		"&aNext:&r “Crusher and gravel”, “Cables to start with” (Power), “Flux dust” (Power)."
+	]
+	"quest.38B03FFC94829FC3.title": "Steel and circuits"
+	"quest.3FE3521297C01209.quest_desc": [
+		"A second crusher turns gravel into sand, and the &6enrichment chamber&r turns sand into &6rock concentrate&r."
+		"It contains &egold&r and lead. Add a gold catcher to the ring right away."
+		""
+		"&aNext:&r “Pure concentrate”, “Wind generators” (Power), “Four presses” (The Digital Storage)."
+	]
+	"quest.3FE3521297C01209.title": "Rock concentrate"
+	"quest.4038A29F31691663.quest_desc": [
+		"Replace the chests below the catchers with &bME interfaces&r. &bStop at&r then counts what is in the whole storage."
+		"Set 4096 everywhere, for example. The ring then always makes what is missing and rests once everything is there."
+		""
+		"&aNext:&r “To be continued”."
+	]
+	"quest.4038A29F31691663.title": "The ring fills your storage"
+	"quest.404ECBF2C6EBCE49.quest_desc": [
+		"Without a controller only &beight devices&r work. With it, each of its six sides carries 32 channels, a normal cable eight of them and a dense one all 32."
+		""
+		"&aNext:&r “It builds itself”."
+	]
+	"quest.404ECBF2C6EBCE49.title": "Controller and channels"
+	"quest.4482F98C97EFF19D.quest_desc": [
+		"No. &bSwitched off it uses nothing.&r You can stop it at the controller at any time, and it cannot explode."
+		"To automate that, use two &credstone ports&r: one reports how full the energy buffer is, the other switches the reactor on and off with it. Put the second one into the floor instead of the casing."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&aNext:&r “The leftovers are fuel too”, “To be continued” (The Digital Storage)."
+	]
+	"quest.4482F98C97EFF19D.title": "Does it have to run all the time?"
+	"quest.4527526D8F939E55.quest_desc": [
+		"String, leather, bones, gunpowder, slime: living things are made of the same atoms as everything else. The fusing chamber builds &bwhat others have to fight for&r."
+	]
+	"quest.4527526D8F939E55.title": "Without a single fight"
+	"quest.4566233ADA7E8247.quest_desc": [
+		"A small cube with a large room inside. Five sizes, good for noisy factories."
+		""
+		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
+	]
+	"quest.4566233ADA7E8247.title": "A room in a room"
+	"quest.47326ECCBA28D483.quest_desc": [
+		"Sits on your back and grows with you."
+	]
+	"quest.47326ECCBA28D483.title": "Backpack"
+	"quest.4A472EEF05B9992F.quest_desc": [
+		"&6Controller:&r right-click it, then create a network and select it."
+		"&aPlug:&r goes on your generators and feeds in."
+		"&cPoint:&r goes on your machines and gives out."
+		"Select the same network in each. From now on power is everywhere, without cables."
+		""
+		"&6Needed first:&r “Ender pearls and blaze rods” (Better Stones)."
+	]
+	"quest.4A472EEF05B9992F.title": "Power without cables"
+	"quest.507FE1E487F791CB.quest_desc": [
+		"It stands &bdirectly on a water block&r and takes out sodium, chlorine, lithium, fluorine and hydrogen. The water never runs out."
+		""
+		"&aNext:&r “Crystal concentrate”, “Ender pearls and blaze rods”."
+	]
+	"quest.507FE1E487F791CB.title": "Brine Pump"
+	"quest.516A4FC831844AC5.quest_desc": [
+		"You have a small island, a stone generator and the remains of an old lab. That is all you need."
+		"&bCobblestone is made of atoms&r, and almost everything is in there: iron, copper, aluminium, carbon, osmium. You split it, let the atoms run in a circle and catch what you need."
+		"None of this is luck. One stone &aalways gives the same atoms&r."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&aNext:&r “How this book helps”."
 	]
 	"quest.516A4FC831844AC5.title": "Welcome"
+	"quest.55B474B56E7B3F89.quest_desc": [
+		"There is a bed in the starter chest. Sleep every night and &cno phantoms&r will come. They only show up after three days without sleep."
+		"If you need more wool: &bfour plants&r make one block at the crafting table. Saplings, seeds, flowers, wheat and sugar cane all work, mixed too."
+	]
+	"quest.55B474B56E7B3F89.title": "Quiet nights"
+	"quest.57FC2BC8DFAB3715.quest_desc": [
+		"Splitter and fusing chamber take up to &beight accelerators&r. Each one adds one full base speed and uses as much more power."
+		""
+		"&6Tip:&r Put them into the splitter first. Every catcher benefits."
+	]
+	"quest.57FC2BC8DFAB3715.title": "Accelerators"
+	"quest.582EE3271E94E1EB.quest_desc": [
+		"You catch &eyellorium&r from the ring as soon as &9pure concentrate&r goes in. &7Graphite&r is simply coal from a furnace."
+		""
+		"&6Needed first:&r “Pure concentrate” (Better Stones)."
+		"&aNext:&r “The smallest reactor”."
+	]
+	"quest.582EE3271E94E1EB.title": "Yellorium and graphite"
+	"quest.58E93454B26487FD.quest_desc": [
+		"For each resource, set &bone more catcher into the same ring&r: copper, aluminium, osmium, tin and coal. You need no other machines for that."
+		"Under &bStop at&r you set how much should be in the chest. Once there is enough, the catcher pauses and the others get more."
+		""
+		"&aNext:&r “The Fusing Chamber”."
+	]
+	"quest.58E93454B26487FD.title": "One ring for everything"
+	"quest.5D27AF1579CB4CCF.quest_desc": [
+		"At the crafting table: iron in the corners, sky stone between them, and in the middle what the press works with. &6Gold&r for logic, &bcertus quartz&r for calculation, &3diamond&r for engineering, &7silicon&r for silicon."
+		""
+		"&6Needed first:&r “Rock concentrate” (Better Stones), “Diamonds from coal” (Better Stones)."
+		"&aNext:&r “Processors”."
+	]
+	"quest.5D27AF1579CB4CCF.title": "Four presses"
+	"quest.5EA49C117E5F4AAD.quest_desc": [
+		"When the bar is full, click &bGrow&r. It eats &6bronze&r for that. The infuser makes it from copper and tin dust."
+		"From now on an &boffshoot&r grows on its handle: little helpers that mine, place or click without power."
+		""
+		"&6Needed first:&r “The Metallurgic Infuser” (Better Stones)."
+		"&aNext:&r “Glutton”."
+	]
+	"quest.5EA49C117E5F4AAD.title": "Nipper"
+	"quest.6187D0588E33904F.quest_desc": [
+		"The &bblueprint&r puts up whole buildings for you: factory halls, clean rooms, bridges, islands. Right-click opens the list, you see the building as a preview first and then place it."
+	]
+	"quest.6187D0588E33904F.title": "Ready-made buildings"
+	"quest.62FF07815494A291.quest_desc": [
+		"The higher they stand, the more power they make, and they never need fuel. Ideal on an island in the sky."
+		""
+		"&6Needed first:&r “Rock concentrate” (Better Stones)."
+	]
+	"quest.62FF07815494A291.title": "Wind generators"
+	"quest.636B057B74E97829.quest_desc": [
+		"This is where the first version ends. The pack goes on, build whatever you like."
+		"Coming next: the &dcontrol room&r, the &dglowing periodic table&r and finally the &dBig Bang machine&r."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above."
+		"&6Needed first:&r “Does it have to run all the time?” (Power), “Crystal concentrate” (Better Stones)."
+	]
+	"quest.636B057B74E97829.title": "To be continued"
+	"quest.63C95D0C4FE31F6B.quest_desc": [
+		"&61.&r In the inscriber: press on top, material in the middle. That makes a plate."
+		"&62.&r Plate on top, silicon plate at the bottom, redstone in the middle."
+		""
+		"&6Tip:&r Build five. Four keep one press each, the fifth puts everything together."
+		""
+		"&aNext:&r “Your storage is alive”."
+	]
+	"quest.63C95D0C4FE31F6B.title": "Processors"
+	"quest.651EDF873A93362F.quest_desc": [
+		"Iron, copper, redstone and a piece of cloth. Put them on and jump off the island."
+		"Upgrade them with iron, osmium, refined obsidian and finally netherite."
+		""
+		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
+	]
+	"quest.651EDF873A93362F.title": "Sky Wings"
+	"quest.6667728B3D79BFDF.quest_desc": [
+		"What you do often, it soon does better. After 150 stones it digs three by three, after 60 logs it fells whole trees. While crouching it stays with one block."
+		""
+		"&aNext:&r “Nipper”."
+	]
+	"quest.6667728B3D79BFDF.title": "It watches you"
+	"quest.6CB35F6D0450C55B.quest_desc": [
+		"Charge certus quartz in the &6charger&r. Then throw &bcharged certus, redstone and nether quartz&r into water together, one of each. Whole stacks work too."
+		""
+		"&aNext:&r “Processors”."
+	]
+	"quest.6CB35F6D0450C55B.title": "Fluix crystals"
+	"quest.700F58D988CB2175.quest_desc": [
+		"The last step. The &3chemical injection chamber&r treats the pure concentrate with hydrogen chloride. Put &bsalt&r into its extra slot, one per piece. The fusing chamber makes salt from sodium and chlorine, both supplied by the brine pump."
+		"&b7000 atoms from each piece&r, seven times as many as at the start. Build enough tubes, the ring needs at least seven parts."
+		""
+		"&aNext:&r “To be continued” (The Digital Storage)."
+	]
+	"quest.700F58D988CB2175.title": "Crystal concentrate"
+	"quest.74E5960B5CA91B29.quest_desc": [
+		"One bronze ingot in the middle, food eight times around it: wheat calls a cow, seeds a chicken, a carrot a pig."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bCalled an animal&r."
+		"&6Needed first:&r “The Metallurgic Infuser” (Better Stones)."
+	]
+	"quest.74E5960B5CA91B29.title": "Calling animals"
+	"quest.76259652C5910E69.quest_desc": [
+		"&bCrouch and right-click into the air&r to open its menu. Click a metal at the bottom to move it into the pouch. It eats from there by itself, the cheapest first."
+		""
+		"&6Tip:&r Copper and tin from the ring are plenty."
+		""
+		"&aNext:&r “It watches you”."
+	]
+	"quest.76259652C5910E69.title": "The food pouch"
+	"quest.7856F0599B371E23.quest_desc": [
+		"It collects time while you carry it. Click a machine and it runs faster."
+		""
+		"&6Needed first:&r “Pure concentrate” (Better Stones), “Diamonds from coal” (Better Stones), “Brine Pump” (Better Stones)."
+	]
+	"quest.7856F0599B371E23.title": "Time in a bottle"
+	"quest.7934D7F8E6F0A923.quest_desc": [
+		"It takes cobblestone and pushes the atoms out on the side with the &3turquoise ring&r. That is the right side when you stand in front of it. They come back on the side with the &6orange ring&r."
+		"Your hand splitter becomes its heart. Build a second one if you still need it, it only costs wood and stone."
+		""
+		"&aNext:&r “The Ring”."
+	]
+	"quest.7934D7F8E6F0A923.title": "The Atom Splitter"
+	"quest.7A4FECD2BA4A058F.quest_desc": [
+		"An oak sapling plus one ingredient becomes another kind: bone meal makes birch, coal spruce, sand acacia, redstone cherry. JEI shows them all."
+		""
+		"&6Tick it yourself:&r click the grey check mark under “Tasks” above, once this is true: &bBred a new sapling&r."
+	]
+	"quest.7A4FECD2BA4A058F.title": "Other trees"
+	"quest.7B200E5B5002E641.quest_desc": [
+		"Eight copper ingots around one piece of coal. Put the egg &bright next to something hot&r: a campfire, lava or a running furnace. Your tool hatches after 90 seconds."
+		"It is a pickaxe, axe, shovel, hoe and sword in one and never breaks."
+		""
+		"&6Needed first:&r “First metals” (The Beginning)."
+		"&aNext:&r “The food pouch”."
+	]
+	"quest.7B200E5B5002E641.title": "A copper egg"
+	"quest.7BAA88D576E93C5D.quest_desc": [
+		"A diamond is nothing but carbon, just a lot of it. The fusing chamber presses &b2500 C atoms&r into one gem. That equals ten coal."
+		""
+		"&6Needed first:&r “Redstone and quartz” (The Beginning)."
+		"&aNext:&r “Crystal concentrate”, “The smallest reactor” (Power), “Four presses” (The Digital Storage)."
+	]
+	"quest.7BAA88D576E93C5D.title": "Diamonds from coal"
+	"quest.7BD0488C3A41C3D1.quest_desc": [
+		"Start the tubes &bon the right of the splitter, go around once and back in on the left&r. A simple rectangle is fine."
+		"Each tube holds 1000 atoms. &bEight parts&r are enough for cobblestone, 16 leave room for later."
+		""
+		"&6Tip:&r Do two tubes touch that should not? &bCrouch and click with an empty hand&r to close or open the connection."
+		""
+		"&aNext:&r “The first catcher”."
+	]
+	"quest.7BD0488C3A41C3D1.title": "The Ring"
+	"quest.7E71D96EC1B3CD77.quest_desc": [
+		"&bSilicon&r comes from a catcher, the fusing chamber builds the rest. No need to search for meteorites."
+		""
+		"&aNext:&r “Fluix crystals”, “Four presses”."
+	]
+	"quest.7E71D96EC1B3CD77.title": "Certus, silicon and sky stone"
+	"quest.7EEB0BB1C6186E75.quest_desc": [
+		"The &9purification chamber&r washes the concentrate with oxygen. To begin with, put &bflint&r into its extra slot and it makes the oxygen itself. One flint lasts for two pieces, and the enrichment chamber makes it from gravel. Later an electrolytic separator supplies it from water."
+		"New inside: &auranium&r and &eyellorium&r, the fuel for your reactor."
+		""
+		"&aNext:&r “Crystal concentrate”, “Yellorium and graphite” (Power)."
+	]
+	"quest.7EEB0BB1C6186E75.title": "Pure concentrate"
+	"quest.7F80A9C37C6CE8DD.quest_desc": [
+		"The &6metallurgic infuser&r combines metal with redstone or coal. It only needs iron, furnaces, redstone and osmium."
+		"In its menu the additive goes into the slot on the far left, the metal into the middle."
+		""
+		"&aNext:&r “Steel and circuits”."
+	]
+	"quest.7F80A9C37C6CE8DD.title": "The Metallurgic Infuser"
+	"task.008AFC2F2F4E445F.title": "Got it"
+	"task.06984C921E60E6E5.title": "Bred a new sapling"
+	"task.06C812E6048A43B3.title": "Got it"
+	"task.0D36CD4036674C91.title": "Called an animal"
 	"task.10344D146EDE9C9B.title": "Got it"
+	"task.17FF44E157DB90FF.title": "Got it"
+	"task.1B3DFFD716FA7A45.title": "Let it grow to stage 3"
+	"task.251AB612BE6D7AB3.title": "Got it"
+	"task.2FD882EBBC556EE5.title": "Got it"
+	"task.306CF0A840B86413.title": "It learned something"
+	"task.33ABD409D4C04CFB.title": "Feed your tool"
+	"task.385B55EBABC8EC1D.title": "Hatch the egg"
+	"task.47211F3DD93E492D.title": "Got it"
+	"task.47837519EB260BBB.title": "Let it grow to stage 2"
+	"task.4F17DFB775F2DF21.title": "Got it"
+	"task.520CFDA92CA3833B.title": "Got it"
+	"task.683ED80265C1153F.title": "The splitter gets cobblestone without me"
 }

@@ -82,9 +82,9 @@ FORMELN = {
     "minecraft:wet_sponge": (1, dict(c=300, h=400, s=60, o=300)), "mekanism:salt": (4, dict(na=60, cl=60)),
     "bigreactors:anglesite_crystal": (1, dict(pb=250, s=80, o=320)), "bigreactors:benitoite_crystal": (1, dict(si=300, o=450, ca=100, li=30)),
 }
-for ergebnis, (zahl, atome) in FORMELN.items():
+for platz, (ergebnis, (zahl, atome)) in enumerate(FORMELN.items()):
     zeit = 20 if sum(atome.values()) < 500 else 60 if sum(atome.values()) < 2000 else 200
-    rezept("fuegen/" + ergebnis.split(":")[1], {"type": "atomwerk:fuegen", "atoms": atome, "result": {"id": ergebnis, "count": zahl}, "time": zeit}, *mods_von(ergebnis))
+    rezept("fuegen/" + ergebnis.split(":")[1], {"type": "atomwerk:fuegen", "atoms": atome, "result": {"id": ergebnis, "count": zahl}, "time": zeit, "order": platz}, *mods_von(ergebnis))
 
 
 def form(ergebnis, zahl, muster, **zutaten):
@@ -105,9 +105,10 @@ form("beschleuniger", 1, ["RQR", "QAQ", "RQR"], R="#c:dusts/redstone", Q="minecr
 
 MEK = "mekanism"
 rezept("mekanism/konzentrat", {"type": "mekanism:enriching", "input": {"count": 1, "tag": "c:sands"}, "output": {"count": 1, "id": "atomwerk:konzentrat"}}, MEK)
-for art, gas, rein, raus in (("purifying", "oxygen", "konzentrat", "reinkonzentrat"), ("injecting", "hydrogen_chloride", "reinkonzentrat", "kristallkonzentrat")):
-    rezept(f"mekanism/{raus}", {"type": f"mekanism:{art}", "chemical_input": {"amount": 1, "chemical": f"mekanism:{gas}"},
-                               "item_input": {"count": 1, "item": f"atomwerk:{rein}"}, "output": {"count": 1, "id": f"atomwerk:{raus}"}, "per_tick_usage": True}, MEK)
+# Menge je Stück, nicht je Tick: Ein Feuerstein (10) reicht für zwei, ein Salz (2) für eins. So geht es auch ohne Gasleitung.
+for art, gas, menge, rein, raus in (("purifying", "oxygen", 5, "konzentrat", "reinkonzentrat"), ("injecting", "hydrogen_chloride", 2, "reinkonzentrat", "kristallkonzentrat")):
+    rezept(f"mekanism/{raus}", {"type": f"mekanism:{art}", "chemical_input": {"amount": menge, "chemical": f"mekanism:{gas}"},
+                               "item_input": {"count": 1, "item": f"atomwerk:{rein}"}, "output": {"count": 1, "id": f"atomwerk:{raus}"}, "per_tick_usage": False}, MEK)
 # Mekanism macht aus Sand wieder Kies. Das braucht niemand, und es stünde dem Konzentrat im Weg.
 schreibe(D / "mekanism/recipe/enriching/conversion/sand_to_gravel.json", {"neoforge:conditions": [{"type": "neoforge:false"}], "type": "mekanism:enriching",
          "input": {"count": 1, "tag": "c:sands"}, "output": {"count": 1, "id": "minecraft:gravel"}})

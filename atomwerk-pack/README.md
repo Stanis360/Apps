@@ -21,11 +21,12 @@ Auf einem Server muss `allow-flight=true` und `level-type=skyblockbuilder\:skybl
 - `werkzeuge/aufbau.py`: Aufbau-Bilder für die Quests (`szene`, `fotos`, `bilder`)
 - `werkzeuge/insel.py`: Startinseln, `logo.py`: Logo für den Startbildschirm
 - `werkzeuge/export.js`: auf einem Testserver als `z_export.js` nach `kubejs/server_scripts/` legen, schreibt Items und Rezepte heraus
+- `werkzeuge/szene/`: startet den Client mit dem ganzen Pack, spielt ein Drehbuch ab und macht Bildschirmfotos
 - `werkzeuge/erreichbar.py`: prüft mit dem Export, ob jedes Quest-Item herstellbar ist
 
 ## Pack bauen
 
-Erst `./gradlew build` in `../atomwerk` und in jedem Ordner unter `mods-eigen`, dann:
+Erst `./gradlew build` in `../atomwerk` (eigene Maschinen, Inhalte kommen aus `werkzeuge/inhalt.py`) und in jedem Ordner unter `mods-eigen`, dann:
 
 ```
 python3 werkzeuge/pack.py ausgabe ../atomwerk/build/libs/*.jar mods-eigen/*/build/libs/*.jar --pruefen

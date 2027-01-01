@@ -9,5 +9,6 @@
     "id": "minecraft:wither_skeleton_skull",
     "count": 1
   },
-  "time": 200
+  "time": 200,
+  "order": 33
 }

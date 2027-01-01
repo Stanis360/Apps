@@ -36,6 +36,6 @@ public final class Book {
     }
 
     public static List<RecipeHolder<FuseRecipe>> fusing(Level level) {
-        return level.getRecipeManager().getAllRecipesFor(Content.FUSE.get()).stream().sorted(Comparator.comparing(r -> r.id().getPath())).toList();
+        return level.getRecipeManager().getAllRecipesFor(Content.FUSE.get()).stream().sorted(Comparator.<RecipeHolder<FuseRecipe>>comparingInt(r -> r.value().order()).thenComparing(r -> r.id().toString())).toList();
     }
 }
