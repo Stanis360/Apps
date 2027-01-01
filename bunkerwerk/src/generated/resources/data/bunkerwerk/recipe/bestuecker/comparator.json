@@ -1,0 +1,40 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "bestuecker",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:transistor"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:stone"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:redstone"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:quartz"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:comparator",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 300,
+ "netz": false
+}

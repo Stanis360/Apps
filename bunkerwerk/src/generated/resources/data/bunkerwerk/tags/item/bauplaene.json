@@ -1,0 +1,13 @@
+{
+ "values": [
+  "bunkerwerk:bauplan_zerlegen",
+  "bunkerwerk:bauplan_schmelzen",
+  "bunkerwerk:bauplan_mechanik",
+  "bunkerwerk:bauplan_chemie",
+  "bunkerwerk:bauplan_leben",
+  "bunkerwerk:bauplan_baustoffe",
+  "bunkerwerk:bauplan_recycling",
+  "bunkerwerk:bauplan_elektronik",
+  "bunkerwerk:bauplan_hochtechnik"
+ ]
+}

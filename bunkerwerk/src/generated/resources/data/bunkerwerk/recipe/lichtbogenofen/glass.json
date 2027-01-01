@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "lichtbogenofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:sands/colorless"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:glass",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 30,
+ "fe": 40,
+ "netz": true
+}

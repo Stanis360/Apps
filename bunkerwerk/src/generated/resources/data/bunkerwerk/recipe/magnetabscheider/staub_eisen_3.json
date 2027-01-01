@@ -1,0 +1,27 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "magnetabscheider",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_stein"
+   },
+   "anzahl": 16
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_eisen",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:sand",
+   "anzahl": 12,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 30,
+ "netz": false
+}

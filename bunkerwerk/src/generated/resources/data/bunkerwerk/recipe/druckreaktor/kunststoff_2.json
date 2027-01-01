@@ -1,0 +1,20 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "druckreaktor",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:ethen",
+   "menge": 500
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:kunststoff",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 180,
+ "netz": false
+}

@@ -1,0 +1,43 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "metallfilter",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:metallkorn"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/salt"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_blei",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_silber",
+   "anzahl": 1,
+   "chance": 0.6
+  },
+  {
+   "item": "bunkerwerk:staub_gold",
+   "anzahl": 1,
+   "chance": 0.3
+  },
+  {
+   "item": "bunkerwerk:staub_wolfram",
+   "anzahl": 1,
+   "chance": 0.4
+  }
+ ],
+ "zeit": 160,
+ "fe": 100,
+ "netz": false
+}

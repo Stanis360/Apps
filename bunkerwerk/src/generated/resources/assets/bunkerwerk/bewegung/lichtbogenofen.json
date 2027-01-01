@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/lichtbogenofen_elektroden","art":"heben","achse":"y","drehpunkt":[8,18,8],"tempo":20,"weg":1.5,"phase":0,"leuchtet":false,"modell_aus":"bunkerwerk:block/teil/lichtbogenofen_elektroden_aus"},{"modell":"bunkerwerk:block/teil/lichtbogenofen_bogen","art":"fest","achse":"y","drehpunkt":[8,8,8],"tempo":90,"weg":0,"phase":0,"leuchtet":true}]

@@ -1,0 +1,517 @@
+{
+	id: "7514851BA09114DA"
+	filename: "leben"
+	group: "46132AA0784D686B"
+	order_index: 5
+	icon: {
+		id: "bunkerwerk:bauplan_leben"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "7809010B23846C47"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "7809010B23846C47"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.75d
+			tasks: [
+				{
+					id: "3A5DF92F13BE94E6"
+					type: "advancement"
+					advancement: "bunkerwerk:halle_leben"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "7E6E6FAD7F1ECD59"
+					type: "item"
+					item: {
+						id: "minecraft:golden_carrot"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "746C7D0803CC70DD"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"7A36D0D7314B684B"
+			]
+			icon: {
+				id: "bunkerwerk:bauplan_leben"
+				count: 1
+			}
+		}
+		{
+			id: "0C49E90554C5746D"
+			x: 2.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1D1DAC392E8B446E"
+					type: "item"
+					item: {
+						id: "bunkerwerk:bauplan_leben"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "3B387B8798480885"
+					type: "item"
+					item: {
+						id: "minecraft:bone_meal"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"7809010B23846C47"
+			]
+		}
+		{
+			id: "704E84AB52C76F93"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6CDD9B7863DF0B9D"
+					type: "item"
+					item: {
+						id: "bunkerwerk:pflanzenkammer"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "16D7B13A79AF60CF"
+					type: "item"
+					item: {
+						id: "minecraft:sugar_cane"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"0C49E90554C5746D"
+			]
+		}
+		{
+			id: "3CCC10F81AC26DDF"
+			x: 6.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "312926EF365DEE13"
+					type: "item"
+					item: {
+						id: "bunkerwerk:naehrstoffmischer"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "70339F163AE337B9"
+					type: "item"
+					item: {
+						id: "minecraft:dirt"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"704E84AB52C76F93"
+			]
+		}
+		{
+			id: "2056686A1545C471"
+			x: 9.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "54B169966B1725FB"
+					type: "item"
+					item: {
+						id: "bunkerwerk:naehrsubstrat"
+						count: 1
+					}
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "48C36769696CA50A"
+					type: "item"
+					item: {
+						id: "minecraft:sugar"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"3CCC10F81AC26DDF"
+			]
+		}
+		{
+			id: "56AD236A1809D739"
+			x: 11.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3205D81F02EC810A"
+					type: "item"
+					item: {
+						id: "bunkerwerk:zelltank"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "563CEC875AD34321"
+					type: "item"
+					item: {
+						id: "minecraft:wheat"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"2056686A1545C471"
+			]
+		}
+		{
+			id: "790532B7CE51637A"
+			x: 13.5d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "49D3DF51C7136076"
+					type: "item"
+					item: {
+						id: "minecraft:leather"
+						count: 1
+					}
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "484F12B7E4445FD9"
+					type: "item"
+					item: {
+						id: "minecraft:cooked_beef"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"56AD236A1809D739"
+			]
+			optional: true
+		}
+		{
+			id: "548C4A04A05E2AEE"
+			x: 13.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "05AE918FE96A47D8"
+					type: "item"
+					item: {
+						id: "bunkerwerk:beutesimulator"
+						count: 1
+					}
+				}
+				{
+					id: "441F7F219BDEDCC4"
+					type: "item"
+					item: {
+						id: "bunkerwerk:koeder"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "7BBA3B07FF8D9A33"
+					type: "item"
+					item: {
+						id: "minecraft:feather"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"56AD236A1809D739"
+			]
+		}
+		{
+			id: "70CC948597608BC5"
+			x: 15.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "623A754EC3ED414C"
+					type: "item"
+					item: {
+						id: "minecraft:ender_pearl"
+						count: 1
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "6F73711313AECA52"
+					type: "item"
+					item: {
+						id: "minecraft:obsidian"
+						count: 1
+					}
+					count: 4
+				}
+				{
+					id: "6B351837B4257DA3"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"548C4A04A05E2AEE"
+			]
+		}
+		{
+			id: "046CA71C2E739154"
+			x: 15.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "59A2E36E387A6A49"
+					type: "item"
+					item: {
+						id: "minecraft:blaze_rod"
+						count: 1
+					}
+					count: 4L
+				}
+				{
+					id: "19636F14966F508C"
+					type: "item"
+					item: {
+						id: "minecraft:ghast_tear"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "6B27FABB50672AE1"
+					type: "item"
+					item: {
+						id: "minecraft:glowstone_dust"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"548C4A04A05E2AEE"
+			]
+			optional: true
+		}
+		{
+			id: "5F2BBCD069457BDD"
+			x: 18.0d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "12683D55FC24A636"
+					type: "item"
+					item: {
+						id: "minecraft:nether_star"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "518FF820BD4C759D"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"046CA71C2E739154"
+			]
+			optional: true
+		}
+		{
+			id: "416A6F6493F2FB82"
+			x: 6.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "195F2329767CCC44"
+					type: "item"
+					item: {
+						id: "bunkerwerk:baumkammer"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "186B2A41F1FBB0F2"
+					type: "item"
+					item: {
+						id: "minecraft:oak_sapling"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"704E84AB52C76F93"
+			]
+			optional: true
+		}
+		{
+			id: "6F289C10A9AF58D6"
+			x: 9.0d
+			y: 1.75d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "24C77A89BC54E53C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:gaertank"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "0BCE0E3C43A82AAB"
+					type: "item"
+					item: {
+						id: "bunkerwerk:biomasse"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"3CCC10F81AC26DDF"
+			]
+		}
+		{
+			id: "1F11D6EF71B62BC8"
+			x: 11.25d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "00E29FF1ED552737"
+					type: "item"
+					item: {
+						id: "bunkerwerk:algentank"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "349654B746C96B96"
+					type: "item"
+					item: {
+						id: "minecraft:kelp"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"2056686A1545C471"
+			]
+			optional: true
+		}
+		{
+			id: "0D3947F51530AC88"
+			x: 9.0d
+			y: -1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "2429C8444002D1FB"
+					type: "item"
+					item: {
+						id: "bunkerwerk:pilzkeller"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "1341DBF28A686008"
+					type: "item"
+					item: {
+						id: "minecraft:moss_block"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"3CCC10F81AC26DDF"
+			]
+			optional: true
+		}
+	]
+}

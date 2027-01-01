@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "schweissroboter",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:plates/steel"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:cobblestone"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:stahlwand",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 100,
+ "netz": true
+}

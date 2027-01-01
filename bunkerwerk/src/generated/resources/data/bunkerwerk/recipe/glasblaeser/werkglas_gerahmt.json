@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "glasblaeser",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:sands/colorless"
+   },
+   "anzahl": 8
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/iron"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:werkglas_gerahmt",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 80,
+ "netz": true
+}

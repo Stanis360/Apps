@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "stanze",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:plates/iron"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/steel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:lueftungsgitter",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 60,
+ "fe": 60,
+ "netz": true
+}

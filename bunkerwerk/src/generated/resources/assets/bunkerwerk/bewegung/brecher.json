@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/brecher_walze_vorn","art":"drehen","achse":"x","drehpunkt":[8,16,4.7],"tempo":160,"weg":0,"phase":0,"leuchtet":false},{"modell":"bunkerwerk:block/teil/brecher_walze_hinten","art":"drehen","achse":"x","drehpunkt":[8,16,11.3],"tempo":-160,"weg":0,"phase":0,"leuchtet":false}]

@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "hammerwerk",
+ "ein": [
+  {
+   "zutat": {
+    "item": "ae2:quartz_block"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:certus_quartz_crystal",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 30,
+ "netz": false
+}

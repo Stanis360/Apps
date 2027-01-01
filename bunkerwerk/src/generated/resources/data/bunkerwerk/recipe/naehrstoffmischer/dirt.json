@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "naehrstoffmischer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_stein"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:biomasse"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:dirt",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 80,
+ "netz": true
+}

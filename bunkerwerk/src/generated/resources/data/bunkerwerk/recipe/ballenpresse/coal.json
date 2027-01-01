@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "ballenpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:restmuell"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:coal",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 60,
+ "netz": false
+}

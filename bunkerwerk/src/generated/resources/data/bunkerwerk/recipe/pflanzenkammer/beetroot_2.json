@@ -1,0 +1,39 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pflanzenkammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:beetroot_seeds"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:bone_meal"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naehrloesung",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:beetroot",
+   "anzahl": 8,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:beetroot_seeds",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 60,
+ "netz": false
+}

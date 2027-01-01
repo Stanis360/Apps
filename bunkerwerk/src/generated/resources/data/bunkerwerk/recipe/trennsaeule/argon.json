@@ -1,0 +1,23 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "trennsaeule",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:stickstoff",
+   "menge": 1000
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:argon",
+   "menge": 100
+  },
+  {
+   "fluid": "bunkerwerk:sauerstoff",
+   "menge": 100
+  }
+ ],
+ "zeit": 120,
+ "fe": 120,
+ "netz": true
+}

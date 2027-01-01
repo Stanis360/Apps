@@ -1,0 +1,31 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "naehrstoffmischer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_stein"
+   },
+   "anzahl": 2
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:ammoniak",
+   "menge": 100
+  },
+  {
+   "fluid": "minecraft:water",
+   "menge": 500
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:naehrloesung",
+   "menge": 1000
+  }
+ ],
+ "zeit": 120,
+ "fe": 80,
+ "netz": false
+}

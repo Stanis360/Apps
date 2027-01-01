@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "W  ",
+  "WW ",
+  "WWW"
+ ],
+ "key": {
+  "W": {
+   "item": "bunkerwerk:stahlboden"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:stahlboden_treppe",
+  "count": 4
+ }
+}

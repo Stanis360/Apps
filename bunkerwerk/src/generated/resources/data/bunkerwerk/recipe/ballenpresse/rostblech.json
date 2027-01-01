@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "ballenpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:blechschrott"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_stein"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:rostblech",
+   "anzahl": 16,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 60,
+ "netz": true
+}

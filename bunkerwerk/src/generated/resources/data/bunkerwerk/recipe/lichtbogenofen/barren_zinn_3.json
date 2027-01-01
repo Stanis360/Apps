@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "lichtbogenofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:washed_raw_materials/tin"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:barren_zinn",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 50,
+ "fe": 40,
+ "netz": false
+}

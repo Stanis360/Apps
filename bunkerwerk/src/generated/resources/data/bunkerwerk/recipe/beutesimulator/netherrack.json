@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "beutesimulator",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:koeder"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:cobblestone"
+   },
+   "anzahl": 16
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:netherrack",
+   "anzahl": 16,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 160,
+ "netz": true
+}

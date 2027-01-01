@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "fraese",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/steel"
+   },
+   "anzahl": 3
+  },
+  {
+   "zutat": {
+    "tag": "c:screws/iron"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:bohrkopf",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 80,
+ "netz": true
+}

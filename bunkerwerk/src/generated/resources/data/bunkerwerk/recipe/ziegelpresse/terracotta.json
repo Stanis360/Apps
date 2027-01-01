@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "ziegelpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:clay"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_stein"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:terracotta",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 60,
+ "netz": true
+}

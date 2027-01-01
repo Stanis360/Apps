@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "III",
+  " I ",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "tag": "c:plates/iron"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:stahltraeger",
+  "count": 6
+ }
+}

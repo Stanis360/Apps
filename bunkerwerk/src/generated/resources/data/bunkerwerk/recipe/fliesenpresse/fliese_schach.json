@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "fliesenpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:fliese_weiss"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:fliese_schwarz"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:fliese_schach",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 60,
+ "fe": 80,
+ "netz": true
+}

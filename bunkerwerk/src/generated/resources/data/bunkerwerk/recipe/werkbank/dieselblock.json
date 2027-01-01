@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PVP",
+  "MGM",
+  "ZLZ"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/steel"
+  },
+  "V": {
+   "item": "bunkerwerk:ventil"
+  },
+  "M": {
+   "item": "bunkerwerk:motor"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "Z": {
+   "item": "minecraft:piston"
+  },
+  "L": {
+   "item": "bunkerwerk:lager"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:dieselblock",
+  "count": 1
+ }
+}

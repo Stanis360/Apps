@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "materiedrucker",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:urmaterie"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:glass_bottle"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:experience_bottle",
+   "anzahl": 16,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 3000,
+ "netz": true
+}

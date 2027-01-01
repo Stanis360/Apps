@@ -1,0 +1,37 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "entloeter",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:altplatine"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:altkupfer",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:draht_loetzinn",
+   "anzahl": 1,
+   "chance": 0.6
+  },
+  {
+   "item": "bunkerwerk:draht_gold",
+   "anzahl": 1,
+   "chance": 0.3
+  },
+  {
+   "item": "bunkerwerk:schaltkreis_1",
+   "anzahl": 1,
+   "chance": 0.15
+  }
+ ],
+ "zeit": 120,
+ "fe": 100,
+ "netz": false
+}

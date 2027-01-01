@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "druckreaktor",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_stein"
+   },
+   "anzahl": 2
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:ammoniak",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:bone_meal",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 180,
+ "netz": false
+}

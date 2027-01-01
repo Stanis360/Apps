@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "legierungsofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "bunkerwerk:schmelzgut/gold"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "bunkerwerk:schmelzgut/silver"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:barren_elektrum",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 60,
+ "netz": true
+}

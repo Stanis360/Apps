@@ -1,0 +1,43 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "hammerwerk",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:druse"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_stein"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:lapis_lazuli",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:quartz",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:emerald",
+   "anzahl": 1,
+   "chance": 0.25
+  },
+  {
+   "item": "minecraft:glowstone_dust",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "zeit": 100,
+ "fe": 30,
+ "netz": false
+}

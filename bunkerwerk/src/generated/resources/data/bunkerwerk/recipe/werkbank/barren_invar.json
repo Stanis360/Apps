@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "bunkerwerk:block_invar"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_invar",
+  "count": 9
+ }
+}

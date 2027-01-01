@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:blasting",
+ "category": "misc",
+ "ingredient": [
+  {
+   "tag": "c:raw_materials/lead"
+  },
+  {
+   "tag": "c:crushed_raw_materials/lead"
+  },
+  {
+   "tag": "c:washed_raw_materials/lead"
+  },
+  {
+   "tag": "c:concentrates/lead"
+  },
+  {
+   "tag": "c:dusts/lead"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_blei"
+ },
+ "experience": 0.7,
+ "cookingtime": 100
+}

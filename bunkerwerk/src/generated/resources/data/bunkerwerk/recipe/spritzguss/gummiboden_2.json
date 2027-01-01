@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "spritzguss",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:pressmasse"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/coal"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:gummiboden",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 100,
+ "netz": false
+}

@@ -1,0 +1,724 @@
+{
+	id: "1A4A583C58102386"
+	filename: "ankunft"
+	group: "4169561754AE5303"
+	order_index: 0
+	icon: {
+		id: "minecraft:lantern"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "3F6391110565F166"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "3F6391110565F166"
+			x: 0.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "60D156ED855F8C74"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "040B7DB960B67FA3"
+					type: "item"
+					item: {
+						id: "minecraft:bread"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			icon: {
+				id: "minecraft:lantern"
+				count: 1
+			}
+		}
+		{
+			id: "1205BC81BFDE67D7"
+			x: 2.25d
+			y: 1.75d
+			shape: "rsquare"
+			size: 0.9d
+			tasks: [
+				{
+					id: "70F82E49FF819414"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "3CD6A8E40C60C270"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"3F6391110565F166"
+			]
+			icon: {
+				id: "ftbquests:book"
+				count: 1
+			}
+			optional: true
+		}
+		{
+			id: "2B8C873D6F0D7016"
+			x: 2.25d
+			y: -1.75d
+			shape: "rsquare"
+			size: 0.9d
+			tasks: [
+				{
+					id: "7C8194DF67DCA7C4"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "7A89D49254BB8484"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"3F6391110565F166"
+			]
+			icon: {
+				id: "minecraft:knowledge_book"
+				count: 1
+			}
+			optional: true
+		}
+		{
+			id: "13E07B7F74776FCF"
+			x: 2.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "63BF90F61A2F48E0"
+					type: "item"
+					item: {
+						id: "bunkerwerk:tunnelbohrer"
+						count: 1
+					}
+				}
+				{
+					id: "6C22743113888574"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schwungrad"
+						count: 1
+					}
+				}
+				{
+					id: "71C2878EF9E24D75"
+					type: "item"
+					item: {
+						id: "bunkerwerk:leitung"
+						count: 1
+					}
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "0FD9A157A7FFD09D"
+					type: "item"
+					item: {
+						id: "minecraft:torch"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"3F6391110565F166"
+			]
+			icon: {
+				id: "minecraft:chest"
+				count: 1
+			}
+		}
+		{
+			id: "63F5BACDAAE02EBD"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4ED153C0D0ED4387"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "1EA9D139A68A969F"
+					type: "item"
+					item: {
+						id: "minecraft:coal"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"13E07B7F74776FCF"
+			]
+			icon: {
+				id: "bunkerwerk:schwungrad"
+				count: 1
+			}
+		}
+		{
+			id: "209CC0EB167E9EAB"
+			x: 6.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "59D96B72351880AE"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "10852B9E2A3ABBA2"
+					type: "item"
+					item: {
+						id: "minecraft:bread"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"63F5BACDAAE02EBD"
+			]
+			icon: {
+				id: "bunkerwerk:tunnelbohrer"
+				count: 1
+			}
+		}
+		{
+			id: "442D1B2BCAECF2B4"
+			x: 9.0d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "776DBAD659DE2FEC"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2270C2A1F4F229D2"
+					type: "item"
+					item: {
+						id: "sophisticatedstorage:gold_barrel"
+						count: 1
+					}
+				}
+				{
+					id: "4D9A19FD15EF850A"
+					type: "item"
+					item: {
+						id: "sophisticatedstorage:stack_upgrade_tier_2"
+						count: 1
+					}
+				}
+				{
+					id: "5EFA8D655360289A"
+					type: "item"
+					item: {
+						id: "bunkerwerk:leitung"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"209CC0EB167E9EAB"
+			]
+			icon: {
+				id: "bunkerwerk:leitung"
+				count: 1
+			}
+			optional: true
+		}
+		{
+			id: "136D881C8095E676"
+			x: 9.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "03FDB486BFAF87DF"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "69132D3C2CF22EAF"
+					type: "item"
+					item: {
+						id: "minecraft:raw_iron"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"209CC0EB167E9EAB"
+			]
+			icon: {
+				id: "bunkerwerk:brecher"
+				count: 1
+			}
+		}
+		{
+			id: "0C3D714F70EC2BCE"
+			x: 11.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "741842BB94046AFB"
+					type: "item"
+					item: {
+						id: "minecraft:iron_ingot"
+						count: 1
+					}
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "2C9B9A22C188FCC8"
+					type: "item"
+					item: {
+						id: "minecraft:torch"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"136D881C8095E676"
+			]
+			icon: {
+				id: "bunkerwerk:lichtbogenofen"
+				count: 1
+			}
+		}
+		{
+			id: "276BE39626B054D7"
+			x: 13.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "548E47474CB8BE8E"
+					type: "item"
+					item: {
+						id: "bunkerwerk:leitung"
+						count: 1
+					}
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "1821174B0EBB55BE"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"0C3D714F70EC2BCE"
+			]
+			icon: {
+				id: "bunkerwerk:leitung"
+				count: 1
+			}
+		}
+		{
+			id: "20A2CDAF900AA5C3"
+			x: 15.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "326C730C85937535"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4A414EA9B14C82E9"
+					type: "item"
+					item: {
+						id: "minecraft:hopper"
+						count: 1
+					}
+				}
+			]
+			dependencies: [
+				"276BE39626B054D7"
+			]
+			icon: {
+				id: "minecraft:hopper"
+				count: 1
+			}
+		}
+		{
+			id: "185B3102ECF27870"
+			x: 18.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.75d
+			tasks: [
+				{
+					id: "7F7E298C40FFA927"
+					type: "advancement"
+					advancement: "bunkerwerk:halle_zerlegen"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "40A387FB5EE09D86"
+					type: "item"
+					item: {
+						id: "minecraft:cooked_beef"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "274FC0B8D26B213A"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"20A2CDAF900AA5C3"
+			]
+			icon: {
+				id: "bunkerwerk:bauplan_zerlegen"
+				count: 1
+			}
+		}
+		{
+			id: "751021BA936605D6"
+			x: 4.5d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "1E49B6D53E0CD480"
+					type: "item"
+					item: {
+						id: "minecraft:bread"
+						count: 1
+					}
+					count: 4L
+				}
+				{
+					id: "0B70BE7B1464BB64"
+					type: "item"
+					item: {
+						id: "minecraft:baked_potato"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "4E0930684D6B9D96"
+					type: "item"
+					item: {
+						id: "minecraft:bone_meal"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"13E07B7F74776FCF"
+			]
+			icon: {
+				id: "minecraft:wheat"
+				count: 1
+			}
+			optional: true
+		}
+		{
+			id: "3225920F355F5A86"
+			x: 6.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "1F35E8022AFEDE12"
+					type: "item"
+					item: {
+						id: "minecraft:oak_log"
+						count: 1
+					}
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "6A2CE89482363389"
+					type: "item"
+					item: {
+						id: "minecraft:oak_sapling"
+						count: 1
+					}
+					count: 2
+				}
+				{
+					id: "49AC4740F2A332E5"
+					type: "item"
+					item: {
+						id: "minecraft:bone_meal"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"751021BA936605D6"
+			]
+			icon: {
+				id: "minecraft:oak_sapling"
+				count: 1
+			}
+			optional: true
+		}
+		{
+			id: "676841DA14E0C7B7"
+			x: 4.5d
+			y: -1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "4A444FEC8DC9A42A"
+					type: "item"
+					item: {
+						id: "minecraft:cobblestone"
+						count: 1
+					}
+					count: 64L
+				}
+			]
+			rewards: [
+				{
+					id: "0332DE5F90077827"
+					type: "item"
+					item: {
+						id: "minecraft:torch"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"13E07B7F74776FCF"
+			]
+			icon: {
+				id: "minecraft:iron_pickaxe"
+				count: 1
+			}
+			optional: true
+		}
+		{
+			id: "33833BE27DF3816D"
+			x: 6.75d
+			y: -1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "228FD1878609BB81"
+					type: "item"
+					item: {
+						id: "bunkerwerk:werkbeton"
+						count: 1
+					}
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "549216219E853796"
+					type: "item"
+					item: {
+						id: "bunkerwerk:warnstreifen"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"676841DA14E0C7B7"
+			]
+			optional: true
+		}
+		{
+			id: "1962AB986DF61631"
+			x: 13.5d
+			y: 3.5d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "5413638AFC5A02E8"
+					type: "item"
+					item: {
+						id: "bunkerwerk:gehaeuse_1"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "16A7EB3F5CD47549"
+					type: "item"
+					item: {
+						id: "minecraft:flint"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"0C3D714F70EC2BCE"
+			]
+			optional: true
+		}
+		{
+			id: "31EFDF0FF23680F2"
+			x: 15.75d
+			y: 3.5d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "0893015956E593C5"
+					type: "item"
+					item: {
+						id: "bunkerwerk:brecher"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "505746917511678B"
+					type: "item"
+					item: {
+						id: "bunkerwerk:leitung"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"1962AB986DF61631"
+			]
+			optional: true
+		}
+		{
+			id: "1918FBA86D0C1B9F"
+			x: 15.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "4EF71096205870AC"
+					type: "item"
+					item: {
+						id: "bunkerwerk:akku"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "0EE9519EE0F5B1FC"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"276BE39626B054D7"
+			]
+			optional: true
+		}
+		{
+			id: "3472CEA4A8802F7D"
+			x: 13.5d
+			y: -1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "5F584F6FD31BD3F4"
+					type: "item"
+					item: {
+						id: "sophisticatedstorage:barrel"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "50AA8FD284612FC6"
+					type: "item"
+					item: {
+						id: "minecraft:oak_log"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"0C3D714F70EC2BCE"
+			]
+			optional: true
+		}
+	]
+}

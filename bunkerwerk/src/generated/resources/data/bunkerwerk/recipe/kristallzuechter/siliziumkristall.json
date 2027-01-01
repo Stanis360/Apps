@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "kristallzuechter",
+ "ein": [
+  {
+   "zutat": {
+    "item": "ae2:silicon"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "minecraft:quartz"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:siliziumkristall",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 240,
+ "fe": 160,
+ "netz": true
+}

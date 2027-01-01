@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "giesserei",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:gussform"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:diamond"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "minecraft:netherrack"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:netherite_upgrade_smithing_template",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 400,
+ "fe": 60,
+ "netz": true
+}

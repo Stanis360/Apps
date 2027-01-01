@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "muehle",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/tin"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_zinn",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 20,
+ "netz": true
+}

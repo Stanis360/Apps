@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "giesserei",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:gussform"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/iron"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "ae2:certus_quartz_crystal"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:calculation_processor_press",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 60,
+ "netz": true
+}

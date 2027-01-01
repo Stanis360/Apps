@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "BBB",
+  "BBB"
+ ],
+ "key": {
+  "B": {
+   "tag": "c:ingots/invar"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:block_invar",
+  "count": 1
+ }
+}

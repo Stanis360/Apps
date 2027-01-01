@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pilzkeller",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:sculk"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:redstone"
+   },
+   "anzahl": 2
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naehrloesung",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:sculk_sensor",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 60,
+ "netz": true
+}

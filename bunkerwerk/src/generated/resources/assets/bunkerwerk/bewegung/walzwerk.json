@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/walzwerk_walze_oben","art":"drehen","achse":"x","drehpunkt":[8,14.2,8],"tempo":90,"weg":0,"phase":0,"leuchtet":false},{"modell":"bunkerwerk:block/teil/walzwerk_walze_unten","art":"drehen","achse":"x","drehpunkt":[8,5.8,8],"tempo":-90,"weg":0,"phase":0,"leuchtet":false}]

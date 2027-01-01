@@ -1,0 +1,23 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "cracker",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naphtha",
+   "menge": 1000
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:ethen",
+   "menge": 1200
+  },
+  {
+   "fluid": "bunkerwerk:wasserstoff",
+   "menge": 300
+  }
+ ],
+ "zeit": 120,
+ "fe": 140,
+ "netz": true
+}

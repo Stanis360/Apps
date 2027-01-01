@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "laserschneider",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/tungsten_carbide"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:argon",
+   "menge": 50
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:fraeskopf",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 800,
+ "netz": false
+}

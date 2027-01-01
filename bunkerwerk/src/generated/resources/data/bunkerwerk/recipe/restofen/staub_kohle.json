@@ -1,0 +1,32 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "restofen",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:altreifen"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_kohle",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:filterstaub",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_schwefel",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "zeit": 160,
+ "fe": 80,
+ "netz": false
+}

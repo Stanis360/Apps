@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "ziegelpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:cobblestone"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:zement"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:werkbeton_ziegel",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 60,
+ "netz": true
+}

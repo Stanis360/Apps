@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CKC",
+  "K K",
+  "CKC"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:cobblestone"
+  },
+  "K": {
+   "item": "minecraft:gravel"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:werkbeton",
+  "count": 8
+ }
+}

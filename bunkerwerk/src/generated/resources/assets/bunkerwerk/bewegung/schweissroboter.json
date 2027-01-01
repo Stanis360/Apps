@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/schweissroboter_arm","art":"schwenken","achse":"y","drehpunkt":[8,6,10],"tempo":16,"weg":12,"phase":0,"leuchtet":false},{"modell":"bunkerwerk:block/teil/schweissroboter_lichtbogen","art":"fest","achse":"y","drehpunkt":[8,9,4],"tempo":90,"weg":0,"phase":0,"leuchtet":true}]

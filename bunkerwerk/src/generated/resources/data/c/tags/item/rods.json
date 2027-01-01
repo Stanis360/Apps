@@ -1,0 +1,9 @@
+{
+ "values": [
+  "#c:rods/iron",
+  "#c:rods/copper",
+  "#c:rods/steel",
+  "#c:rods/titanium",
+  "#c:rods/tungsten"
+ ]
+}

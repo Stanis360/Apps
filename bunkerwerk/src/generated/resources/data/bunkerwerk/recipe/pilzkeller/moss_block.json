@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pilzkeller",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:biomasse"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "minecraft:cobblestone"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:moss_block",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 60,
+ "netz": true
+}

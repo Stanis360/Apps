@@ -1,0 +1,39 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pilzkeller",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:sculk"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:bone"
+   },
+   "anzahl": 2
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naehrloesung",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:sculk_catalyst",
+   "anzahl": 1,
+   "chance": 0.5
+  },
+  {
+   "item": "minecraft:sculk_shrieker",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "zeit": 120,
+ "fe": 60,
+ "netz": false
+}

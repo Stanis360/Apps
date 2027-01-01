@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "fliesenpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:clay_ball"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "minecraft:bone_meal"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:fliese_weiss",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 80,
+ "netz": true
+}

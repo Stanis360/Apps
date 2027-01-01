@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "hochofen",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:cobblestone"
+   },
+   "anzahl": 8
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:koks"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:schlacke",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 60,
+ "netz": true
+}

@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "bunkerwerk:block_urstahl"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_urstahl",
+  "count": 9
+ }
+}

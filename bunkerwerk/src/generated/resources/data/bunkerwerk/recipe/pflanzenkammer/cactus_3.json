@@ -1,0 +1,44 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pflanzenkammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:sand"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:bone_meal"
+   },
+   "anzahl": 2
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:cactus",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:bamboo",
+   "anzahl": 1,
+   "chance": 0.5
+  },
+  {
+   "item": "minecraft:sugar_cane",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "zeit": 160,
+ "fe": 60,
+ "netz": false
+}

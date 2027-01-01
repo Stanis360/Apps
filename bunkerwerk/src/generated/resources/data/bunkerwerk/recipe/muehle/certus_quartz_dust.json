@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "muehle",
+ "ein": [
+  {
+   "zutat": {
+    "item": "ae2:certus_quartz_crystal"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:certus_quartz_dust",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 40,
+ "fe": 20,
+ "netz": true
+}

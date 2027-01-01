@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "brecher",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:raw_materials/iridium"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:bruch_iridium",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 150,
+ "fe": 20,
+ "netz": true
+}

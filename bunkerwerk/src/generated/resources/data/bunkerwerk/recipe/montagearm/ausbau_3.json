@@ -1,0 +1,58 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "montagearm",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schaltkreis_2"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:motor_stark"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:kunststoff"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:isolator"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:altkupfer"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/aluminum"
+   },
+   "anzahl": 2
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:biooel",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:ausbau_3",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 100,
+ "netz": true
+}

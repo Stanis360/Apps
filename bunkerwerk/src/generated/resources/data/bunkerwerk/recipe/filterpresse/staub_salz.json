@@ -1,0 +1,31 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "filterpresse",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:metallsole",
+   "menge": 1000
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_salz",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:erzsand",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 500
+  }
+ ],
+ "zeit": 100,
+ "fe": 100,
+ "netz": true
+}

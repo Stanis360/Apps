@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pilzkeller",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:brown_mushroom"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:brown_mushroom",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 60,
+ "netz": false
+}

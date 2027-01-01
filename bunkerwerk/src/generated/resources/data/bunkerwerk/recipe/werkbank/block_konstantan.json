@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "BBB",
+  "BBB"
+ ],
+ "key": {
+  "B": {
+   "tag": "c:ingots/constantan"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:block_konstantan",
+  "count": 1
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "BBB",
+  "BBB"
+ ],
+ "key": {
+  "B": {
+   "tag": "c:ingots/titanium"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:block_titan",
+  "count": 1
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "values": {
+  "bunkerwerk:koks": {
+   "burn_time": 3200
+  },
+  "bunkerwerk:staub_kohle": {
+   "burn_time": 1600
+  },
+  "bunkerwerk:staub_holz": {
+   "burn_time": 300
+  },
+  "bunkerwerk:biomasse": {
+   "burn_time": 400
+  },
+  "bunkerwerk:graphit": {
+   "burn_time": 3200
+  }
+ }
+}

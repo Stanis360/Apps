@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "walzwerk",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/tungsten"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:platte_wolfram",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 150,
+ "fe": 40,
+ "netz": true
+}

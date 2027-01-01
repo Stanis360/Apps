@@ -1,0 +1,83 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+if (project.hasProperty('ausgabeIn')) {
+    layout.buildDirectory = file(ausgabeIn)
+}
+group = 'io.github.stanis360'
+
+sourceSets.main.resources.srcDir 'src/generated/resources'
+
+base {
+    archivesName = "bunkerwerk-neoforge-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = neo_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+    }
+
+    mods {
+        bunkerwerk {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // AE2 ist Pflicht, alles hängt direkt am ME-Netz.
+    implementation "maven.modrinth:ae2:${ae2_version}"
+    runtimeOnly "maven.modrinth:guideme:${guideme_version}"
+    compileOnly "maven.modrinth:jei:${jei_version}"
+}
+
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+def expandProps = [
+        mod_id           : mod_id,
+        mod_name         : mod_name,
+        mod_version      : mod_version,
+        minecraft_version: minecraft_version,
+]
+
+tasks.named('processResources', ProcessResources) {
+    inputs.properties expandProps
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand expandProps
+    }
+}

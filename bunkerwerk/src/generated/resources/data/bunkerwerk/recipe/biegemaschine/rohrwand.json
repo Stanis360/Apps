@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "biegemaschine",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:plates/copper"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/iron"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:rohrwand",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 60,
+ "fe": 60,
+ "netz": true
+}

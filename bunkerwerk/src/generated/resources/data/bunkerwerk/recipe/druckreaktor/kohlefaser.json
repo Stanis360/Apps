@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "druckreaktor",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:dusts/coal"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naphtha",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:kohlefaser",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 180,
+ "netz": true
+}

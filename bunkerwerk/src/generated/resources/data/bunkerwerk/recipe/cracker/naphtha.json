@@ -1,0 +1,21 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "cracker",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:kunststoff"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:naphtha",
+   "menge": 400
+  }
+ ],
+ "zeit": 120,
+ "fe": 140,
+ "netz": false
+}

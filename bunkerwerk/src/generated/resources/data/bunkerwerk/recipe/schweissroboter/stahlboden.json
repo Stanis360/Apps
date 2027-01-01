@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "schweissroboter",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:plates/steel"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "c:rods/steel"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:stahlboden",
+   "anzahl": 16,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 100,
+ "netz": true
+}

@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "brecher",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:raw_iron_block"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:bruch_eisen",
+   "anzahl": 18,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 500,
+ "fe": 20,
+ "netz": false
+}

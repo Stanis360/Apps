@@ -1,0 +1,27 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "filterpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:aktivkohle"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 4000
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:reinstwasser",
+   "menge": 4000
+  }
+ ],
+ "zeit": 100,
+ "fe": 100,
+ "netz": true
+}

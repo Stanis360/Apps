@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BZB",
+  "RGR",
+  "BZB"
+ ],
+ "key": {
+  "B": {
+   "tag": "c:plates/lead"
+  },
+  "Z": {
+   "tag": "c:plates/tin"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_1"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:akku",
+  "count": 2
+ }
+}

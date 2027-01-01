@@ -1,0 +1,601 @@
+{
+	id: "1DB0E779CB687328"
+	filename: "rohstoffe_strom"
+	group: "3821ABBA99255C1D"
+	order_index: 13
+	icon: {
+		id: "bunkerwerk:tunnelbohrer"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "244EC2CE4234B864"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "244EC2CE4234B864"
+			x: 0.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "438515E8FE1223A1"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "756FA4670FC555E2"
+					type: "item"
+					item: {
+						id: "minecraft:torch"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"209CC0EB167E9EAB"
+			]
+			icon: {
+				id: "bunkerwerk:tunnelbohrer"
+				count: 1
+			}
+		}
+		{
+			id: "6B3AB18F2C3C70F2"
+			x: 2.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1A126C2E3EBAD4E8"
+					type: "item"
+					item: {
+						id: "minecraft:raw_gold"
+						count: 1
+					}
+					count: 4L
+				}
+				{
+					id: "3933C176DBFEF4F3"
+					type: "item"
+					item: {
+						id: "minecraft:glowstone_dust"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "7D181214275F5494"
+					type: "item"
+					item: {
+						id: "minecraft:coal"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"244EC2CE4234B864"
+				"634344BE331F4E47"
+			]
+			icon: {
+				id: "bunkerwerk:tunnelbohrer"
+				count: 1
+			}
+		}
+		{
+			id: "12B4AB16FF47CD7E"
+			x: 4.5d
+			y: 1.75d
+			shape: "rsquare"
+			size: 0.9d
+			tasks: [
+				{
+					id: "5E99A1CD13561C34"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2DC426E0DFC48FF4"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"6B3AB18F2C3C70F2"
+			]
+			icon: {
+				id: "minecraft:raw_copper"
+				count: 1
+			}
+			optional: true
+		}
+		{
+			id: "4CCA551DC7A597AD"
+			x: 6.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "33552367469C3353"
+					type: "item"
+					item: {
+						id: "bunkerwerk:tunnelbohrer"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "448166758EF12973"
+					type: "item"
+					item: {
+						id: "bunkerwerk:leitung"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"12B4AB16FF47CD7E"
+			]
+			optional: true
+		}
+		{
+			id: "1F15664ECD12AB03"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3A4EB8DAF8EABFAF"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schrottschacht"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "25FDFA243CC5A8E6"
+					type: "item"
+					item: {
+						id: "minecraft:bread"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "46A0EEBC5EA69853"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"6B3AB18F2C3C70F2"
+				"59E88B02A0245546"
+				"4879F6B8C3CE2650"
+			]
+		}
+		{
+			id: "031F3CF5F65C1AC0"
+			x: 6.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4241BB1ABB472A80"
+					type: "item"
+					item: {
+						id: "bunkerwerk:tiefbrunnen"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "585B1A6252DCC3E6"
+					type: "item"
+					item: {
+						id: "bunkerwerk:leitung"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "2AF3396F415A9640"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"1F15664ECD12AB03"
+				"1024CC51B83AB373"
+			]
+		}
+		{
+			id: "5D48ABD58CE2FE03"
+			x: 9.0d
+			y: 0.0d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "3E02D963CD51D1F1"
+					type: "item"
+					item: {
+						id: "bunkerwerk:tiefbrunnen"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "72F5A92DD8421C7C"
+					type: "item"
+					item: {
+						id: "minecraft:bucket"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"031F3CF5F65C1AC0"
+			]
+			optional: true
+		}
+		{
+			id: "719F860DD51D1A0E"
+			x: 2.25d
+			y: -1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "6FA0FE69BA07D034"
+					type: "item"
+					item: {
+						id: "bunkerwerk:tank"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "42F6D01D013E94C1"
+					type: "item"
+					item: {
+						id: "minecraft:glass"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"244EC2CE4234B864"
+			]
+			optional: true
+		}
+		{
+			id: "086538413B46942D"
+			x: 2.25d
+			y: 5.25d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "56126232569CFA2F"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schwungrad"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "45DF1BC8F7142ECA"
+					type: "item"
+					item: {
+						id: "minecraft:coal"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"244EC2CE4234B864"
+			]
+		}
+		{
+			id: "29FB8D4538161E83"
+			x: 4.5d
+			y: 5.25d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1063701DF01E0F7B"
+					type: "item"
+					item: {
+						id: "bunkerwerk:akku"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "3FECD5FEEC0A9E99"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"086538413B46942D"
+			]
+		}
+		{
+			id: "396DF53B610F01D9"
+			x: 6.75d
+			y: 5.25d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "785A699A9EF0315A"
+					type: "item"
+					item: {
+						id: "bunkerwerk:erdwaerme"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "71E29AFFE2251F6A"
+					type: "item"
+					item: {
+						id: "minecraft:bread"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "1663B7F0A9C396E5"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"29FB8D4538161E83"
+				"59E88B02A0245546"
+				"1024CC51B83AB373"
+			]
+		}
+		{
+			id: "35D4A107674253D2"
+			x: 9.0d
+			y: 5.25d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "291A7DC6AFCCD950"
+					type: "item"
+					item: {
+						id: "bunkerwerk:dieselblock"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "392FB010B92C7C54"
+					type: "item"
+					item: {
+						id: "bunkerwerk:leitung"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "5D9816CC70924F53"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"396DF53B610F01D9"
+				"031F3CF5F65C1AC0"
+				"4879F6B8C3CE2650"
+			]
+		}
+		{
+			id: "12D87BC93A0A69B8"
+			x: 11.25d
+			y: 5.25d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6A8F2BAA04A363C7"
+					type: "item"
+					item: {
+						id: "bunkerwerk:gasturbine"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "5630FAB58C39920C"
+					type: "item"
+					item: {
+						id: "minecraft:diamond"
+						count: 1
+					}
+					count: 4
+				}
+				{
+					id: "33FB412D0893AE4F"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"35D4A107674253D2"
+				"2DD9AE6CC944B07E"
+			]
+		}
+		{
+			id: "234A91BD5417CC4F"
+			x: 13.5d
+			y: 5.25d
+			shape: "gear"
+			size: 2.25d
+			tasks: [
+				{
+					id: "30BB7DDA6504A220"
+					type: "item"
+					item: {
+						id: "bunkerwerk:plasmakraftwerk"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "1BD8F3231E436F36"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"12D87BC93A0A69B8"
+				"6589B41114F84270"
+			]
+		}
+		{
+			id: "6AA4817F03874BE2"
+			x: 6.75d
+			y: 7.0d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "325BD1CAFFD7D60A"
+					type: "item"
+					item: {
+						id: "bunkerwerk:ausbau_2"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "067F5F42D34C4C4E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"29FB8D4538161E83"
+				"1B1F426911C00EE6"
+			]
+			optional: true
+		}
+		{
+			id: "26B94C514DB4C100"
+			x: 6.75d
+			y: 3.5d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "69D2908CC7E3A7A1"
+					type: "item"
+					item: {
+						id: "fluxnetworks:flux_plug"
+						count: 1
+					}
+				}
+				{
+					id: "3084916A36A46C5E"
+					type: "item"
+					item: {
+						id: "fluxnetworks:flux_point"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "34114D7EB167C38A"
+					type: "item"
+					item: {
+						id: "fluxnetworks:flux_dust"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"29FB8D4538161E83"
+				"70CC948597608BC5"
+			]
+			optional: true
+		}
+		{
+			id: "639FA1DF564989C7"
+			x: 4.5d
+			y: 7.0d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "344746A9D731C651"
+					type: "item"
+					item: {
+						id: "minecraft:charcoal"
+						count: 1
+					}
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "05C3D5CE458E00CE"
+					type: "item"
+					item: {
+						id: "minecraft:oak_sapling"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"086538413B46942D"
+			]
+			optional: true
+		}
+	]
+}

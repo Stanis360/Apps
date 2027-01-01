@@ -1,0 +1,364 @@
+{
+	id: "5BD48D891C891561"
+	filename: "grosses_tor"
+	group: "46132AA0784D686B"
+	order_index: 10
+	icon: {
+		id: "bunkerwerk:meister_hochtechnik"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "286CF345C37DEB83"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "286CF345C37DEB83"
+			x: 0.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "5DC2F16B8E143734"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "6631C0B86B0EC0A7"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"0C2BCD4CAD155FA8"
+				"3DFEE589B3518050"
+			]
+			icon: {
+				id: "minecraft:iron_door"
+				count: 1
+			}
+		}
+		{
+			id: "67565A11A708DC61"
+			x: 6.0d
+			y: -7.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "59A36EAC45CC9B5D"
+					type: "item"
+					item: {
+						id: "bunkerwerk:meister_zerlegen"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "5406643D5137EBA0"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"286CF345C37DEB83"
+			]
+		}
+		{
+			id: "7294932CCE51E2C3"
+			x: 6.0d
+			y: -5.25d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3A0FA04D33F683AF"
+					type: "item"
+					item: {
+						id: "bunkerwerk:meister_schmelzen"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "3EC98BBEF4811069"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"286CF345C37DEB83"
+			]
+		}
+		{
+			id: "495381BBC49958B4"
+			x: 6.0d
+			y: -3.5d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6E73521BAD3D70A0"
+					type: "item"
+					item: {
+						id: "bunkerwerk:meister_mechanik"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "0F8EFBB0CE01F50A"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"286CF345C37DEB83"
+			]
+		}
+		{
+			id: "42076065AF2598E7"
+			x: 6.0d
+			y: -1.75d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "33BF37510F51D960"
+					type: "item"
+					item: {
+						id: "bunkerwerk:meister_chemie"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "610D5BC59B3E4105"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"286CF345C37DEB83"
+			]
+		}
+		{
+			id: "1E3514B1584857F1"
+			x: 6.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "54E6C362D5BE2952"
+					type: "item"
+					item: {
+						id: "bunkerwerk:meister_leben"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "5A770900B955E8C0"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"286CF345C37DEB83"
+				"56AD236A1809D739"
+			]
+		}
+		{
+			id: "5EA985999DAA4E94"
+			x: 6.0d
+			y: 1.75d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "35974E80445F531D"
+					type: "item"
+					item: {
+						id: "bunkerwerk:meister_baustoffe"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "29C5E8F668084333"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"286CF345C37DEB83"
+				"4DB1346B84C5588B"
+			]
+		}
+		{
+			id: "6D52CAB87FA09341"
+			x: 6.0d
+			y: 3.5d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4AB97011C886AC11"
+					type: "item"
+					item: {
+						id: "bunkerwerk:meister_recycling"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "723FD06EF164ED7F"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"286CF345C37DEB83"
+				"2225825083A51C09"
+			]
+		}
+		{
+			id: "44956F65E3488E52"
+			x: 6.0d
+			y: 5.25d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3A188E4C55F79FF9"
+					type: "item"
+					item: {
+						id: "bunkerwerk:meister_elektronik"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "6146CD05D83EFE07"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"286CF345C37DEB83"
+			]
+		}
+		{
+			id: "354DF47013A8E14F"
+			x: 6.0d
+			y: 7.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "466997104E052CBF"
+					type: "item"
+					item: {
+						id: "bunkerwerk:meister_hochtechnik"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "48E9948F5A4FF9D0"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"286CF345C37DEB83"
+			]
+		}
+		{
+			id: "7DD93847E4BEA197"
+			x: 12.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.75d
+			tasks: [
+				{
+					id: "1637362B42A75B4B"
+					type: "advancement"
+					advancement: "bunkerwerk:tor"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "4DFE24C8BFDFC61A"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"67565A11A708DC61"
+				"7294932CCE51E2C3"
+				"495381BBC49958B4"
+				"42076065AF2598E7"
+				"1E3514B1584857F1"
+				"5EA985999DAA4E94"
+				"6D52CAB87FA09341"
+				"44956F65E3488E52"
+				"354DF47013A8E14F"
+			]
+			icon: {
+				id: "bunkerwerk:bauplan_hochtechnik"
+				count: 1
+			}
+		}
+		{
+			id: "11607A22D161D0BC"
+			x: 15.0d
+			y: 0.0d
+			shape: "gear"
+			size: 2.25d
+			tasks: [
+				{
+					id: "7ADD5A45202E5827"
+					type: "advancement"
+					advancement: "bunkerwerk:weltmaschine"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "3902DED70F03C366"
+					type: "item"
+					item: {
+						id: "minecraft:cake"
+						count: 1
+					}
+				}
+				{
+					id: "7B613A7E1C7F55E3"
+					type: "xp"
+					xp: 2000
+				}
+			]
+			dependencies: [
+				"7DD93847E4BEA197"
+			]
+			icon: {
+				id: "bunkerwerk:meister_hochtechnik"
+				count: 1
+			}
+		}
+	]
+}

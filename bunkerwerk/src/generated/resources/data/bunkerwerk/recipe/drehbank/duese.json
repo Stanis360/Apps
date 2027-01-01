@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "drehbank",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/bronze"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:duese",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 60,
+ "netz": true
+}

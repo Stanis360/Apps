@@ -1,0 +1,38 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pflanzenkammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:melon_seeds"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:melon",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:melon_slice",
+   "anzahl": 12,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:melon_seeds",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 60,
+ "netz": true
+}

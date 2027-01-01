@@ -1,0 +1,43 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "elektrolysebad",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:natron"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:metallsole",
+   "menge": 1000
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_kupfer",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_nickel",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_silber",
+   "anzahl": 1,
+   "chance": 0.5
+  },
+  {
+   "item": "bunkerwerk:staub_kobalt",
+   "anzahl": 1,
+   "chance": 0.3
+  }
+ ],
+ "zeit": 120,
+ "fe": 160,
+ "netz": false
+}

@@ -1,0 +1,40 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "kristallzuechter",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:amethyst_shard"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "minecraft:quartz"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "ae2:certus_quartz_crystal"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:natronlauge",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:tiefenkristall",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 240,
+ "fe": 160,
+ "netz": true
+}

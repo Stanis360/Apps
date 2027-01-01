@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "zelltank",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:naehrsubstrat"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:sugar"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:zellkultur",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 120,
+ "netz": true
+}

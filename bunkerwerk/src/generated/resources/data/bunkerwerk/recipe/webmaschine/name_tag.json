@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "webmaschine",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:string"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:paper"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:iron_nugget"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:name_tag",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 80,
+ "netz": true
+}

@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "item": "bunkerwerk:keramik"
+  },
+  "B": {
+   "item": "bunkerwerk:heizspule"
+  },
+  "C": {
+   "item": "bunkerwerk:greifarm"
+  },
+  "D": {
+   "tag": "c:wires/solder"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_elektronik"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:loetstrasse",
+  "count": 1
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "lichtbogenofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:dusts/copper"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:copper_ingot",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 50,
+ "fe": 40,
+ "netz": false
+}

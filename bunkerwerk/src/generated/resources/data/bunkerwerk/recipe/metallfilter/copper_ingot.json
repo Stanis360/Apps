@@ -1,0 +1,37 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "metallfilter",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:altkupfer"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:copper_ingot",
+   "anzahl": 4,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_silber",
+   "anzahl": 1,
+   "chance": 0.25
+  },
+  {
+   "item": "bunkerwerk:staub_gold",
+   "anzahl": 1,
+   "chance": 0.2
+  },
+  {
+   "item": "bunkerwerk:staub_nickel",
+   "anzahl": 1,
+   "chance": 0.2
+  }
+ ],
+ "zeit": 160,
+ "fe": 100,
+ "netz": false
+}

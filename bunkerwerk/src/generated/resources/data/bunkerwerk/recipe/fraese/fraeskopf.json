@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "fraese",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/tungsten_carbide"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:rods/steel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:fraeskopf",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 240,
+ "fe": 80,
+ "netz": true
+}

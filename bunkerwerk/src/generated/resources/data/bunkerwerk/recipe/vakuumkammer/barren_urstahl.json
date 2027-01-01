@@ -1,0 +1,52 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "vakuumkammer",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "bunkerwerk:schmelzgut/titanium"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "bunkerwerk:schmelzgut/tungsten"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "bunkerwerk:schmelzgut/iridium"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/steel"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "minecraft:netherite_scrap"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:urmaterie"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:barren_urstahl",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 400,
+ "fe": 1000,
+ "netz": true
+}

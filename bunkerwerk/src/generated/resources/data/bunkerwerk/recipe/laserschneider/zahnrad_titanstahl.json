@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "laserschneider",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:plates/titanium_steel"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:zahnrad_titanstahl",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 800,
+ "netz": false
+}

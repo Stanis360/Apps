@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "materiedrucker",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:urmaterie"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:ender_pearl"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:shulker_shell",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 3000,
+ "netz": false
+}

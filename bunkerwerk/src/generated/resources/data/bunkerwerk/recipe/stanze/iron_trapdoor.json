@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "stanze",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:plates/iron"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "c:rods/iron"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:iron_trapdoor",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 60,
+ "fe": 60,
+ "netz": false
+}

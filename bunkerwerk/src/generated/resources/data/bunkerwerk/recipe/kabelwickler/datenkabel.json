@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "kabelwickler",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:glasfaser"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:kunststoff"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/silver"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:datenkabel",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 240,
+ "netz": true
+}

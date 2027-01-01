@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "montagearm",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:wires/copper"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "c:rods/iron"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:spule",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 60,
+ "fe": 100,
+ "netz": true
+}

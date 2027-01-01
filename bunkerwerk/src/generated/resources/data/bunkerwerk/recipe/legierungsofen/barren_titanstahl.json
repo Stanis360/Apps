@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "legierungsofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/steel"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "bunkerwerk:schmelzgut/titanium"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:barren_titanstahl",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 240,
+ "fe": 60,
+ "netz": true
+}

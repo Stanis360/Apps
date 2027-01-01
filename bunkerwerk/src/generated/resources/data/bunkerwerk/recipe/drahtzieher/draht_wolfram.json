@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "drahtzieher",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/tungsten"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:draht_wolfram",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 150,
+ "fe": 40,
+ "netz": true
+}

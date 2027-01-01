@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "kabelwickler",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:wires/copper"
+   },
+   "anzahl": 8
+  },
+  {
+   "zutat": {
+    "tag": "c:rods/iron"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:spule",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 240,
+ "netz": false
+}

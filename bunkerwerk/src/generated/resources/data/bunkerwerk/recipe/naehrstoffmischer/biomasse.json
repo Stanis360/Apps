@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "naehrstoffmischer",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "minecraft:leaves"
+   },
+   "anzahl": 6
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:biomasse",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 80,
+ "netz": true
+}

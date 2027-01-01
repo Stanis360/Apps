@@ -1,0 +1,52 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "lichtbogenofen",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:elektrode"
+   },
+   "anzahl": 128
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:tiegel"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/invar"
+   },
+   "anzahl": 256
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/titanium_steel"
+   },
+   "anzahl": 128
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:heizspule"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/primal_steel"
+   },
+   "anzahl": 8
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:meister_schmelzen",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 400,
+ "fe": 40,
+ "netz": true
+}

@@ -1,0 +1,49 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "algentank",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:algen"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "minecraft:bone_meal"
+   },
+   "anzahl": 2
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:tube_coral_block",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:brain_coral_block",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:bubble_coral_block",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:fire_coral_block",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 80,
+ "netz": true
+}

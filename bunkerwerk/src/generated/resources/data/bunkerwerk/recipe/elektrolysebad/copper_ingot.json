@@ -1,0 +1,38 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "elektrolysebad",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:altkupfer"
+   },
+   "anzahl": 2
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:schwefelsaeure",
+   "menge": 50
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:copper_ingot",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_gold",
+   "anzahl": 1,
+   "chance": 0.25
+  },
+  {
+   "item": "bunkerwerk:staub_silber",
+   "anzahl": 1,
+   "chance": 0.25
+  }
+ ],
+ "zeit": 120,
+ "fe": 160,
+ "netz": false
+}

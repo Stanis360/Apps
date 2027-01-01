@@ -1,0 +1,37 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "sortierer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:restmuell"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:altglas",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:bone",
+   "anzahl": 1,
+   "chance": 0.4
+  },
+  {
+   "item": "minecraft:string",
+   "anzahl": 1,
+   "chance": 0.4
+  },
+  {
+   "item": "minecraft:leather",
+   "anzahl": 1,
+   "chance": 0.25
+  }
+ ],
+ "zeit": 160,
+ "fe": 80,
+ "netz": false
+}

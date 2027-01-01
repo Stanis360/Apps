@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pflanzenkammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:rose_bush"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:rose_bush",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 60,
+ "netz": false
+}

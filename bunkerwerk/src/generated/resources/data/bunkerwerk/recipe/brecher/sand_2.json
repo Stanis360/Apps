@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "brecher",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:sandstone/blocks"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:sand",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 50,
+ "fe": 20,
+ "netz": false
+}

@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "teilchenring",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "bunkerwerk:schmelzgut/lead"
+   },
+   "anzahl": 8
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:plasma",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:gold_ingot",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 4000,
+ "netz": false
+}

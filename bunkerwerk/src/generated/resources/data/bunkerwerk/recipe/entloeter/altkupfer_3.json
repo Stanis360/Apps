@@ -1,0 +1,32 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "entloeter",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schaltkreis_1"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:altkupfer",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:redstone",
+   "anzahl": 4,
+   "chance": 0.75
+  },
+  {
+   "item": "bunkerwerk:draht_loetzinn",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 100,
+ "netz": false
+}

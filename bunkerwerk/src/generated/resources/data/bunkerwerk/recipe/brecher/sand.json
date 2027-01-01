@@ -1,0 +1,32 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "brecher",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:gravel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:sand",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:flint",
+   "anzahl": 1,
+   "chance": 0.1
+  },
+  {
+   "item": "bunkerwerk:erzsand",
+   "anzahl": 1,
+   "chance": 0.1
+  }
+ ],
+ "zeit": 20,
+ "fe": 20,
+ "netz": true
+}

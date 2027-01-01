@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "kristallzuechter",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:amethyst_shard"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_quarz"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:amethyst_shard",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 240,
+ "fe": 160,
+ "netz": false
+}

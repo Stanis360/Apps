@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "waferschneider",
+ "ein": [
+  {
+   "zutat": {
+    "item": "ae2:silicon"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:printed_silicon",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 240,
+ "netz": true
+}

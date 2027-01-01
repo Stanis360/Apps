@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "stranggussanlage",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/copper"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:stab_kupfer",
+   "anzahl": 12,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 80,
+ "netz": false
+}

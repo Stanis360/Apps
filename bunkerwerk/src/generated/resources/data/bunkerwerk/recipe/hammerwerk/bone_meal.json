@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "hammerwerk",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:bone_block"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:bone_meal",
+   "anzahl": 9,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 30,
+ "netz": false
+}

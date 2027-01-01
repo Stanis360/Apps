@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:learned",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_log"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.talent_wood"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.talent_wood.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "aetzbad",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:fasermatte"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:foils/copper"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:epoxid"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:aetzmittel",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:platine_fein",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 260,
+ "netz": true
+}

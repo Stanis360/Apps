@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": [
+  {
+   "tag": "c:raw_materials/silver"
+  },
+  {
+   "tag": "c:crushed_raw_materials/silver"
+  },
+  {
+   "tag": "c:washed_raw_materials/silver"
+  },
+  {
+   "tag": "c:concentrates/silver"
+  },
+  {
+   "tag": "c:dusts/silver"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_silber"
+ },
+ "experience": 0.7,
+ "cookingtime": 200
+}

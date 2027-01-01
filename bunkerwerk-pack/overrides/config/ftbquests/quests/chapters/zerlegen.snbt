@@ -1,0 +1,415 @@
+{
+	id: "52A9ADC12A44595B"
+	filename: "zerlegen"
+	group: "46132AA0784D686B"
+	order_index: 1
+	icon: {
+		id: "bunkerwerk:bauplan_zerlegen"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "0D46713752E8BC6D"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "0D46713752E8BC6D"
+			x: 0.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "046482603C38E6CC"
+					type: "item"
+					item: {
+						id: "bunkerwerk:bauplan_zerlegen"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "488DA2DBACB85FD7"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"185B3102ECF27870"
+			]
+		}
+		{
+			id: "634344BE331F4E47"
+			x: 2.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "28124F39EDF98FF8"
+					type: "item"
+					item: {
+						id: "ae2:certus_quartz_crystal"
+						count: 1
+					}
+					count: 4L
+				}
+				{
+					id: "11C125A4BC47E8C5"
+					type: "item"
+					item: {
+						id: "minecraft:quartz"
+						count: 1
+					}
+					count: 4L
+				}
+				{
+					id: "110574AAAB8BE351"
+					type: "item"
+					item: {
+						id: "bunkerwerk:druse"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "53AE1552A9951DF3"
+					type: "item"
+					item: {
+						id: "minecraft:torch"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"0D46713752E8BC6D"
+			]
+			icon: {
+				id: "bunkerwerk:tunnelbohrer"
+				count: 1
+			}
+		}
+		{
+			id: "4C79CA0C611CDABA"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4FD8B75103805A1B"
+					type: "item"
+					item: {
+						id: "bunkerwerk:muehle"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "7503D70A70A34173"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"634344BE331F4E47"
+			]
+		}
+		{
+			id: "1D17838588E45F98"
+			x: 6.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "185CBC6681770BAA"
+					type: "item"
+					item: {
+						id: "ae2:silicon"
+						count: 1
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "0EE037016351C7BD"
+					type: "item"
+					item: {
+						id: "minecraft:quartz"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"4C79CA0C611CDABA"
+			]
+			optional: true
+		}
+		{
+			id: "431EDFCD7BE10C21"
+			x: 6.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "48789AE14B892517"
+					type: "item"
+					item: {
+						id: "bunkerwerk:hammerwerk"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "2A30966A2D08B676"
+					type: "item"
+					item: {
+						id: "minecraft:torch"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"4C79CA0C611CDABA"
+			]
+		}
+		{
+			id: "6A76513C2349DF27"
+			x: 9.0d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "58BA38DD52C1ADE4"
+					type: "item"
+					item: {
+						id: "minecraft:diamond"
+						count: 1
+					}
+				}
+				{
+					id: "47DDFBCD013F805A"
+					type: "item"
+					item: {
+						id: "minecraft:lapis_lazuli"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "453A14AE5ECD5766"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"431EDFCD7BE10C21"
+			]
+			icon: {
+				id: "minecraft:diamond"
+				count: 1
+			}
+			optional: true
+		}
+		{
+			id: "4D370AE8E864B1EF"
+			x: 9.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "5B0C1C5787A4B581"
+					type: "item"
+					item: {
+						id: "bunkerwerk:bruch_eisen"
+						count: 1
+					}
+					count: 64L
+				}
+			]
+			rewards: [
+				{
+					id: "557263A6C06D1685"
+					type: "item"
+					item: {
+						id: "bunkerwerk:leitung"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"431EDFCD7BE10C21"
+			]
+		}
+		{
+			id: "51BEDA4D814D5E0B"
+			x: 2.25d
+			y: 5.25d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "1827FF1F41045F56"
+					type: "item"
+					item: {
+						id: "bunkerwerk:ultraschallbad"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "3EB3307CA75CD3D3"
+					type: "item"
+					item: {
+						id: "minecraft:bucket"
+						count: 1
+					}
+				}
+			]
+			dependencies: [
+				"0D46713752E8BC6D"
+				"072E4A15290B2B59"
+			]
+			optional: true
+		}
+		{
+			id: "346998BC5EFFA60F"
+			x: 4.5d
+			y: 5.25d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "38B967F690A6546C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:flotationsbecken"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "41F82E5501901F3D"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"51BEDA4D814D5E0B"
+				"001A717C5C97A818"
+			]
+			optional: true
+		}
+		{
+			id: "137640DCF4867CAD"
+			x: 6.75d
+			y: 5.25d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "1EC5F713ED19759A"
+					type: "item"
+					item: {
+						id: "bunkerwerk:saeurebad"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "318036E9DB61B0EA"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"346998BC5EFFA60F"
+			]
+			optional: true
+		}
+		{
+			id: "14E12C8E23B539BF"
+			x: 4.5d
+			y: 3.5d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "15DFBFAB573D9949"
+					type: "item"
+					item: {
+						id: "bunkerwerk:magnetabscheider"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "7587FA23A4DC8741"
+					type: "item"
+					item: {
+						id: "bunkerwerk:erzsand"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"634344BE331F4E47"
+				"001A717C5C97A818"
+			]
+			optional: true
+		}
+		{
+			id: "75E901433542AC80"
+			x: 6.75d
+			y: 3.5d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "0A7F5514C7B77E15"
+					type: "item"
+					item: {
+						id: "bunkerwerk:zentrifuge"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "626F44E1E180B488"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"14E12C8E23B539BF"
+			]
+			optional: true
+		}
+	]
+}

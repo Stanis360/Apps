@@ -1,0 +1,21 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "lichtbogenofen",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:cobblestone"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "minecraft:lava",
+   "menge": 1000
+  }
+ ],
+ "zeit": 200,
+ "fe": 40,
+ "netz": true
+}

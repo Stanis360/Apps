@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": [
+  {
+   "tag": "c:raw_materials/iridium"
+  },
+  {
+   "tag": "c:crushed_raw_materials/iridium"
+  },
+  {
+   "tag": "c:washed_raw_materials/iridium"
+  },
+  {
+   "tag": "c:concentrates/iridium"
+  },
+  {
+   "tag": "c:dusts/iridium"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_iridium"
+ },
+ "experience": 0.7,
+ "cookingtime": 200
+}

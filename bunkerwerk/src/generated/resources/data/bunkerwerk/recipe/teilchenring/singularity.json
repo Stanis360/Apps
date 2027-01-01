@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "teilchenring",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:urmaterie"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "ae2:sky_dust"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:singularity",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 4000,
+ "netz": true
+}

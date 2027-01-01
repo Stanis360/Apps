@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "muehle",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "minecraft:planks"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_holz",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 20,
+ "fe": 20,
+ "netz": false
+}

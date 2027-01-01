@@ -1,0 +1,19 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "gasverfluessiger",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:stickstoff",
+   "menge": 1000
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:fluessigstickstoff",
+   "menge": 500
+  }
+ ],
+ "zeit": 120,
+ "fe": 140,
+ "netz": true
+}

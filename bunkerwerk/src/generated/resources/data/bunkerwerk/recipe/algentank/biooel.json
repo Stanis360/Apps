@@ -1,0 +1,21 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "algentank",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:algen"
+   },
+   "anzahl": 8
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:biooel",
+   "menge": 500
+  }
+ ],
+ "zeit": 120,
+ "fe": 80,
+ "netz": true
+}

@@ -1,0 +1,2520 @@
+{
+ "gegenstaende": [
+  {
+   "id": "roh_zinn",
+   "form": "roh",
+   "farbe": "#C3D5DE",
+   "de": "Rohes Zinn",
+   "en": "Raw Tin"
+  },
+  {
+   "id": "roh_blei",
+   "form": "roh",
+   "farbe": "#6A6F8C",
+   "de": "Rohes Blei",
+   "en": "Raw Lead"
+  },
+  {
+   "id": "roh_silber",
+   "form": "roh",
+   "farbe": "#E3EEF5",
+   "de": "Rohes Silber",
+   "en": "Raw Silver"
+  },
+  {
+   "id": "roh_nickel",
+   "form": "roh",
+   "farbe": "#D6D0A0",
+   "de": "Rohes Nickel",
+   "en": "Raw Nickel"
+  },
+  {
+   "id": "roh_aluminium",
+   "form": "roh",
+   "farbe": "#B9C4CC",
+   "de": "Rohes Aluminium",
+   "en": "Raw Aluminium"
+  },
+  {
+   "id": "roh_lithium",
+   "form": "roh",
+   "farbe": "#E8D5DA",
+   "de": "Rohes Lithium",
+   "en": "Raw Lithium"
+  },
+  {
+   "id": "roh_kobalt",
+   "form": "roh",
+   "farbe": "#3E63C9",
+   "de": "Rohes Kobalt",
+   "en": "Raw Cobalt"
+  },
+  {
+   "id": "roh_titan",
+   "form": "roh",
+   "farbe": "#8E8AA8",
+   "de": "Rohes Titan",
+   "en": "Raw Titanium"
+  },
+  {
+   "id": "roh_wolfram",
+   "form": "roh",
+   "farbe": "#4B5358",
+   "de": "Rohes Wolfram",
+   "en": "Raw Tungsten"
+  },
+  {
+   "id": "roh_iridium",
+   "form": "roh",
+   "farbe": "#C9E8DF",
+   "de": "Rohes Iridium",
+   "en": "Raw Iridium"
+  },
+  {
+   "id": "bruch_eisen",
+   "form": "bruch",
+   "farbe": "#D8D8D8",
+   "de": "Eisenbruch",
+   "en": "Crushed Iron"
+  },
+  {
+   "id": "bruch_kupfer",
+   "form": "bruch",
+   "farbe": "#E0734D",
+   "de": "Kupferbruch",
+   "en": "Crushed Copper"
+  },
+  {
+   "id": "bruch_gold",
+   "form": "bruch",
+   "farbe": "#FAD64A",
+   "de": "Goldbruch",
+   "en": "Crushed Gold"
+  },
+  {
+   "id": "bruch_zinn",
+   "form": "bruch",
+   "farbe": "#C3D5DE",
+   "de": "Zinnbruch",
+   "en": "Crushed Tin"
+  },
+  {
+   "id": "bruch_blei",
+   "form": "bruch",
+   "farbe": "#6A6F8C",
+   "de": "Bleibruch",
+   "en": "Crushed Lead"
+  },
+  {
+   "id": "bruch_silber",
+   "form": "bruch",
+   "farbe": "#E3EEF5",
+   "de": "Silberbruch",
+   "en": "Crushed Silver"
+  },
+  {
+   "id": "bruch_nickel",
+   "form": "bruch",
+   "farbe": "#D6D0A0",
+   "de": "Nickelbruch",
+   "en": "Crushed Nickel"
+  },
+  {
+   "id": "bruch_aluminium",
+   "form": "bruch",
+   "farbe": "#B9C4CC",
+   "de": "Aluminiumbruch",
+   "en": "Crushed Aluminium"
+  },
+  {
+   "id": "bruch_lithium",
+   "form": "bruch",
+   "farbe": "#E8D5DA",
+   "de": "Lithiumbruch",
+   "en": "Crushed Lithium"
+  },
+  {
+   "id": "bruch_kobalt",
+   "form": "bruch",
+   "farbe": "#3E63C9",
+   "de": "Kobaltbruch",
+   "en": "Crushed Cobalt"
+  },
+  {
+   "id": "bruch_titan",
+   "form": "bruch",
+   "farbe": "#8E8AA8",
+   "de": "Titanbruch",
+   "en": "Crushed Titanium"
+  },
+  {
+   "id": "bruch_wolfram",
+   "form": "bruch",
+   "farbe": "#4B5358",
+   "de": "Wolframbruch",
+   "en": "Crushed Tungsten"
+  },
+  {
+   "id": "bruch_iridium",
+   "form": "bruch",
+   "farbe": "#C9E8DF",
+   "de": "Iridiumbruch",
+   "en": "Crushed Iridium"
+  },
+  {
+   "id": "rein_eisen",
+   "form": "rein",
+   "farbe": "#D8D8D8",
+   "de": "Gewaschener Eisenbruch",
+   "en": "Washed Iron"
+  },
+  {
+   "id": "rein_kupfer",
+   "form": "rein",
+   "farbe": "#E0734D",
+   "de": "Gewaschener Kupferbruch",
+   "en": "Washed Copper"
+  },
+  {
+   "id": "rein_gold",
+   "form": "rein",
+   "farbe": "#FAD64A",
+   "de": "Gewaschener Goldbruch",
+   "en": "Washed Gold"
+  },
+  {
+   "id": "rein_zinn",
+   "form": "rein",
+   "farbe": "#C3D5DE",
+   "de": "Gewaschener Zinnbruch",
+   "en": "Washed Tin"
+  },
+  {
+   "id": "rein_blei",
+   "form": "rein",
+   "farbe": "#6A6F8C",
+   "de": "Gewaschener Bleibruch",
+   "en": "Washed Lead"
+  },
+  {
+   "id": "rein_silber",
+   "form": "rein",
+   "farbe": "#E3EEF5",
+   "de": "Gewaschener Silberbruch",
+   "en": "Washed Silver"
+  },
+  {
+   "id": "rein_nickel",
+   "form": "rein",
+   "farbe": "#D6D0A0",
+   "de": "Gewaschener Nickelbruch",
+   "en": "Washed Nickel"
+  },
+  {
+   "id": "rein_aluminium",
+   "form": "rein",
+   "farbe": "#B9C4CC",
+   "de": "Gewaschener Aluminiumbruch",
+   "en": "Washed Aluminium"
+  },
+  {
+   "id": "rein_lithium",
+   "form": "rein",
+   "farbe": "#E8D5DA",
+   "de": "Gewaschener Lithiumbruch",
+   "en": "Washed Lithium"
+  },
+  {
+   "id": "rein_kobalt",
+   "form": "rein",
+   "farbe": "#3E63C9",
+   "de": "Gewaschener Kobaltbruch",
+   "en": "Washed Cobalt"
+  },
+  {
+   "id": "rein_titan",
+   "form": "rein",
+   "farbe": "#8E8AA8",
+   "de": "Gewaschener Titanbruch",
+   "en": "Washed Titanium"
+  },
+  {
+   "id": "rein_wolfram",
+   "form": "rein",
+   "farbe": "#4B5358",
+   "de": "Gewaschener Wolframbruch",
+   "en": "Washed Tungsten"
+  },
+  {
+   "id": "rein_iridium",
+   "form": "rein",
+   "farbe": "#C9E8DF",
+   "de": "Gewaschener Iridiumbruch",
+   "en": "Washed Iridium"
+  },
+  {
+   "id": "konzentrat_eisen",
+   "form": "konzentrat",
+   "farbe": "#D8D8D8",
+   "de": "Eisenkonzentrat",
+   "en": "Iron Concentrate"
+  },
+  {
+   "id": "konzentrat_kupfer",
+   "form": "konzentrat",
+   "farbe": "#E0734D",
+   "de": "Kupferkonzentrat",
+   "en": "Copper Concentrate"
+  },
+  {
+   "id": "konzentrat_gold",
+   "form": "konzentrat",
+   "farbe": "#FAD64A",
+   "de": "Goldkonzentrat",
+   "en": "Gold Concentrate"
+  },
+  {
+   "id": "konzentrat_zinn",
+   "form": "konzentrat",
+   "farbe": "#C3D5DE",
+   "de": "Zinnkonzentrat",
+   "en": "Tin Concentrate"
+  },
+  {
+   "id": "konzentrat_blei",
+   "form": "konzentrat",
+   "farbe": "#6A6F8C",
+   "de": "Bleikonzentrat",
+   "en": "Lead Concentrate"
+  },
+  {
+   "id": "konzentrat_silber",
+   "form": "konzentrat",
+   "farbe": "#E3EEF5",
+   "de": "Silberkonzentrat",
+   "en": "Silver Concentrate"
+  },
+  {
+   "id": "konzentrat_nickel",
+   "form": "konzentrat",
+   "farbe": "#D6D0A0",
+   "de": "Nickelkonzentrat",
+   "en": "Nickel Concentrate"
+  },
+  {
+   "id": "konzentrat_aluminium",
+   "form": "konzentrat",
+   "farbe": "#B9C4CC",
+   "de": "Aluminiumkonzentrat",
+   "en": "Aluminium Concentrate"
+  },
+  {
+   "id": "konzentrat_lithium",
+   "form": "konzentrat",
+   "farbe": "#E8D5DA",
+   "de": "Lithiumkonzentrat",
+   "en": "Lithium Concentrate"
+  },
+  {
+   "id": "konzentrat_kobalt",
+   "form": "konzentrat",
+   "farbe": "#3E63C9",
+   "de": "Kobaltkonzentrat",
+   "en": "Cobalt Concentrate"
+  },
+  {
+   "id": "konzentrat_titan",
+   "form": "konzentrat",
+   "farbe": "#8E8AA8",
+   "de": "Titankonzentrat",
+   "en": "Titanium Concentrate"
+  },
+  {
+   "id": "konzentrat_wolfram",
+   "form": "konzentrat",
+   "farbe": "#4B5358",
+   "de": "Wolframkonzentrat",
+   "en": "Tungsten Concentrate"
+  },
+  {
+   "id": "konzentrat_iridium",
+   "form": "konzentrat",
+   "farbe": "#C9E8DF",
+   "de": "Iridiumkonzentrat",
+   "en": "Iridium Concentrate"
+  },
+  {
+   "id": "staub_eisen",
+   "form": "staub",
+   "farbe": "#D8D8D8",
+   "de": "Eisenstaub",
+   "en": "Iron Dust"
+  },
+  {
+   "id": "staub_kupfer",
+   "form": "staub",
+   "farbe": "#E0734D",
+   "de": "Kupferstaub",
+   "en": "Copper Dust"
+  },
+  {
+   "id": "staub_gold",
+   "form": "staub",
+   "farbe": "#FAD64A",
+   "de": "Goldstaub",
+   "en": "Gold Dust"
+  },
+  {
+   "id": "staub_zinn",
+   "form": "staub",
+   "farbe": "#C3D5DE",
+   "de": "Zinnstaub",
+   "en": "Tin Dust"
+  },
+  {
+   "id": "staub_blei",
+   "form": "staub",
+   "farbe": "#6A6F8C",
+   "de": "Bleistaub",
+   "en": "Lead Dust"
+  },
+  {
+   "id": "staub_silber",
+   "form": "staub",
+   "farbe": "#E3EEF5",
+   "de": "Silberstaub",
+   "en": "Silver Dust"
+  },
+  {
+   "id": "staub_nickel",
+   "form": "staub",
+   "farbe": "#D6D0A0",
+   "de": "Nickelstaub",
+   "en": "Nickel Dust"
+  },
+  {
+   "id": "staub_aluminium",
+   "form": "staub",
+   "farbe": "#B9C4CC",
+   "de": "Aluminiumstaub",
+   "en": "Aluminium Dust"
+  },
+  {
+   "id": "staub_lithium",
+   "form": "staub",
+   "farbe": "#E8D5DA",
+   "de": "Lithiumstaub",
+   "en": "Lithium Dust"
+  },
+  {
+   "id": "staub_kobalt",
+   "form": "staub",
+   "farbe": "#3E63C9",
+   "de": "Kobaltstaub",
+   "en": "Cobalt Dust"
+  },
+  {
+   "id": "staub_titan",
+   "form": "staub",
+   "farbe": "#8E8AA8",
+   "de": "Titanstaub",
+   "en": "Titanium Dust"
+  },
+  {
+   "id": "staub_wolfram",
+   "form": "staub",
+   "farbe": "#4B5358",
+   "de": "Wolframstaub",
+   "en": "Tungsten Dust"
+  },
+  {
+   "id": "staub_iridium",
+   "form": "staub",
+   "farbe": "#C9E8DF",
+   "de": "Iridiumstaub",
+   "en": "Iridium Dust"
+  },
+  {
+   "id": "barren_zinn",
+   "form": "barren",
+   "farbe": "#C3D5DE",
+   "de": "Zinnbarren",
+   "en": "Tin Ingot"
+  },
+  {
+   "id": "barren_blei",
+   "form": "barren",
+   "farbe": "#6A6F8C",
+   "de": "Bleibarren",
+   "en": "Lead Ingot"
+  },
+  {
+   "id": "barren_silber",
+   "form": "barren",
+   "farbe": "#E3EEF5",
+   "de": "Silberbarren",
+   "en": "Silver Ingot"
+  },
+  {
+   "id": "barren_nickel",
+   "form": "barren",
+   "farbe": "#D6D0A0",
+   "de": "Nickelbarren",
+   "en": "Nickel Ingot"
+  },
+  {
+   "id": "barren_aluminium",
+   "form": "barren",
+   "farbe": "#B9C4CC",
+   "de": "Aluminiumbarren",
+   "en": "Aluminium Ingot"
+  },
+  {
+   "id": "barren_lithium",
+   "form": "barren",
+   "farbe": "#E8D5DA",
+   "de": "Lithiumbarren",
+   "en": "Lithium Ingot"
+  },
+  {
+   "id": "barren_kobalt",
+   "form": "barren",
+   "farbe": "#3E63C9",
+   "de": "Kobaltbarren",
+   "en": "Cobalt Ingot"
+  },
+  {
+   "id": "barren_titan",
+   "form": "barren",
+   "farbe": "#8E8AA8",
+   "de": "Titanbarren",
+   "en": "Titanium Ingot"
+  },
+  {
+   "id": "barren_wolfram",
+   "form": "barren",
+   "farbe": "#4B5358",
+   "de": "Wolframbarren",
+   "en": "Tungsten Ingot"
+  },
+  {
+   "id": "barren_iridium",
+   "form": "barren",
+   "farbe": "#C9E8DF",
+   "de": "Iridiumbarren",
+   "en": "Iridium Ingot"
+  },
+  {
+   "id": "barren_bronze",
+   "form": "barren",
+   "farbe": "#C98B3C",
+   "de": "Bronzebarren",
+   "en": "Bronze Ingot"
+  },
+  {
+   "id": "barren_stahl",
+   "form": "barren",
+   "farbe": "#7F8890",
+   "de": "Stahlbarren",
+   "en": "Steel Ingot"
+  },
+  {
+   "id": "barren_loetzinn",
+   "form": "barren",
+   "farbe": "#A6B0B8",
+   "de": "Lötzinnbarren",
+   "en": "Solder Ingot"
+  },
+  {
+   "id": "barren_elektrum",
+   "form": "barren",
+   "farbe": "#EBDD86",
+   "de": "Elektrumbarren",
+   "en": "Electrum Ingot"
+  },
+  {
+   "id": "barren_invar",
+   "form": "barren",
+   "farbe": "#A3AD98",
+   "de": "Invarbarren",
+   "en": "Invar Ingot"
+  },
+  {
+   "id": "barren_konstantan",
+   "form": "barren",
+   "farbe": "#D29A6E",
+   "de": "Konstantanbarren",
+   "en": "Constantan Ingot"
+  },
+  {
+   "id": "barren_titanstahl",
+   "form": "barren",
+   "farbe": "#5F6480",
+   "de": "Titanstahlbarren",
+   "en": "Titanium Steel Ingot"
+  },
+  {
+   "id": "barren_hartmetall",
+   "form": "barren",
+   "farbe": "#3A3F45",
+   "de": "Hartmetallbarren",
+   "en": "Carbide Ingot"
+  },
+  {
+   "id": "barren_supraleiter",
+   "form": "barren",
+   "farbe": "#5AD1E8",
+   "de": "Supraleiterbarren",
+   "en": "Superconductor Ingot"
+  },
+  {
+   "id": "barren_urstahl",
+   "form": "barren",
+   "farbe": "#B0463A",
+   "de": "Urstahlbarren",
+   "en": "Primal Steel Ingot"
+  },
+  {
+   "id": "platte_eisen",
+   "form": "platte",
+   "farbe": "#D8D8D8",
+   "de": "Eisenplatte",
+   "en": "Iron Plate"
+  },
+  {
+   "id": "platte_kupfer",
+   "form": "platte",
+   "farbe": "#E0734D",
+   "de": "Kupferplatte",
+   "en": "Copper Plate"
+  },
+  {
+   "id": "platte_gold",
+   "form": "platte",
+   "farbe": "#FAD64A",
+   "de": "Goldplatte",
+   "en": "Gold Plate"
+  },
+  {
+   "id": "platte_zinn",
+   "form": "platte",
+   "farbe": "#C3D5DE",
+   "de": "Zinnplatte",
+   "en": "Tin Plate"
+  },
+  {
+   "id": "platte_blei",
+   "form": "platte",
+   "farbe": "#6A6F8C",
+   "de": "Bleiplatte",
+   "en": "Lead Plate"
+  },
+  {
+   "id": "platte_silber",
+   "form": "platte",
+   "farbe": "#E3EEF5",
+   "de": "Silberplatte",
+   "en": "Silver Plate"
+  },
+  {
+   "id": "platte_nickel",
+   "form": "platte",
+   "farbe": "#D6D0A0",
+   "de": "Nickelplatte",
+   "en": "Nickel Plate"
+  },
+  {
+   "id": "platte_aluminium",
+   "form": "platte",
+   "farbe": "#B9C4CC",
+   "de": "Aluminiumplatte",
+   "en": "Aluminium Plate"
+  },
+  {
+   "id": "platte_titan",
+   "form": "platte",
+   "farbe": "#8E8AA8",
+   "de": "Titanplatte",
+   "en": "Titanium Plate"
+  },
+  {
+   "id": "platte_wolfram",
+   "form": "platte",
+   "farbe": "#4B5358",
+   "de": "Wolframplatte",
+   "en": "Tungsten Plate"
+  },
+  {
+   "id": "platte_iridium",
+   "form": "platte",
+   "farbe": "#C9E8DF",
+   "de": "Iridiumplatte",
+   "en": "Iridium Plate"
+  },
+  {
+   "id": "platte_bronze",
+   "form": "platte",
+   "farbe": "#C98B3C",
+   "de": "Bronzeplatte",
+   "en": "Bronze Plate"
+  },
+  {
+   "id": "platte_stahl",
+   "form": "platte",
+   "farbe": "#7F8890",
+   "de": "Stahlplatte",
+   "en": "Steel Plate"
+  },
+  {
+   "id": "platte_invar",
+   "form": "platte",
+   "farbe": "#A3AD98",
+   "de": "Invarplatte",
+   "en": "Invar Plate"
+  },
+  {
+   "id": "platte_titanstahl",
+   "form": "platte",
+   "farbe": "#5F6480",
+   "de": "Titanstahlplatte",
+   "en": "Titanium Steel Plate"
+  },
+  {
+   "id": "platte_hartmetall",
+   "form": "platte",
+   "farbe": "#3A3F45",
+   "de": "Hartmetallplatte",
+   "en": "Carbide Plate"
+  },
+  {
+   "id": "platte_urstahl",
+   "form": "platte",
+   "farbe": "#B0463A",
+   "de": "Urstahlplatte",
+   "en": "Primal Steel Plate"
+  },
+  {
+   "id": "draht_kupfer",
+   "form": "draht",
+   "farbe": "#E0734D",
+   "de": "Kupferdraht",
+   "en": "Copper Wire"
+  },
+  {
+   "id": "draht_gold",
+   "form": "draht",
+   "farbe": "#FAD64A",
+   "de": "Golddraht",
+   "en": "Gold Wire"
+  },
+  {
+   "id": "draht_silber",
+   "form": "draht",
+   "farbe": "#E3EEF5",
+   "de": "Silberdraht",
+   "en": "Silver Wire"
+  },
+  {
+   "id": "draht_wolfram",
+   "form": "draht",
+   "farbe": "#4B5358",
+   "de": "Wolframdraht",
+   "en": "Tungsten Wire"
+  },
+  {
+   "id": "draht_stahl",
+   "form": "draht",
+   "farbe": "#7F8890",
+   "de": "Stahldraht",
+   "en": "Steel Wire"
+  },
+  {
+   "id": "draht_loetzinn",
+   "form": "draht",
+   "farbe": "#A6B0B8",
+   "de": "Lötzinndraht",
+   "en": "Solder Wire"
+  },
+  {
+   "id": "draht_elektrum",
+   "form": "draht",
+   "farbe": "#EBDD86",
+   "de": "Elektrumdraht",
+   "en": "Electrum Wire"
+  },
+  {
+   "id": "draht_konstantan",
+   "form": "draht",
+   "farbe": "#D29A6E",
+   "de": "Konstantandraht",
+   "en": "Constantan Wire"
+  },
+  {
+   "id": "draht_supraleiter",
+   "form": "draht",
+   "farbe": "#5AD1E8",
+   "de": "Supraleiterdraht",
+   "en": "Superconductor Wire"
+  },
+  {
+   "id": "zahnrad_eisen",
+   "form": "zahnrad",
+   "farbe": "#D8D8D8",
+   "de": "Eisenzahnrad",
+   "en": "Iron Gear"
+  },
+  {
+   "id": "zahnrad_bronze",
+   "form": "zahnrad",
+   "farbe": "#C98B3C",
+   "de": "Bronzezahnrad",
+   "en": "Bronze Gear"
+  },
+  {
+   "id": "zahnrad_stahl",
+   "form": "zahnrad",
+   "farbe": "#7F8890",
+   "de": "Stahlzahnrad",
+   "en": "Steel Gear"
+  },
+  {
+   "id": "zahnrad_titanstahl",
+   "form": "zahnrad",
+   "farbe": "#5F6480",
+   "de": "Titanstahlzahnrad",
+   "en": "Titanium Steel Gear"
+  },
+  {
+   "id": "stab_eisen",
+   "form": "stab",
+   "farbe": "#D8D8D8",
+   "de": "Eisenstab",
+   "en": "Iron Rod"
+  },
+  {
+   "id": "stab_kupfer",
+   "form": "stab",
+   "farbe": "#E0734D",
+   "de": "Kupferstab",
+   "en": "Copper Rod"
+  },
+  {
+   "id": "stab_stahl",
+   "form": "stab",
+   "farbe": "#7F8890",
+   "de": "Stahlstab",
+   "en": "Steel Rod"
+  },
+  {
+   "id": "stab_titan",
+   "form": "stab",
+   "farbe": "#8E8AA8",
+   "de": "Titanstab",
+   "en": "Titanium Rod"
+  },
+  {
+   "id": "stab_wolfram",
+   "form": "stab",
+   "farbe": "#4B5358",
+   "de": "Wolframstab",
+   "en": "Tungsten Rod"
+  },
+  {
+   "id": "schraube_eisen",
+   "form": "schraube",
+   "farbe": "#D8D8D8",
+   "de": "Eisenschrauben",
+   "en": "Iron Screws"
+  },
+  {
+   "id": "schraube_stahl",
+   "form": "schraube",
+   "farbe": "#7F8890",
+   "de": "Stahlschrauben",
+   "en": "Steel Screws"
+  },
+  {
+   "id": "schraube_titan",
+   "form": "schraube",
+   "farbe": "#8E8AA8",
+   "de": "Titanschrauben",
+   "en": "Titanium Screws"
+  },
+  {
+   "id": "rohr_kupfer",
+   "form": "rohr",
+   "farbe": "#E0734D",
+   "de": "Kupferrohr",
+   "en": "Copper Pipe"
+  },
+  {
+   "id": "rohr_stahl",
+   "form": "rohr",
+   "farbe": "#7F8890",
+   "de": "Stahlrohr",
+   "en": "Steel Pipe"
+  },
+  {
+   "id": "rohr_titan",
+   "form": "rohr",
+   "farbe": "#8E8AA8",
+   "de": "Titanrohr",
+   "en": "Titanium Pipe"
+  },
+  {
+   "id": "folie_kupfer",
+   "form": "folie",
+   "farbe": "#E0734D",
+   "de": "Kupferfolie",
+   "en": "Copper Foil"
+  },
+  {
+   "id": "folie_aluminium",
+   "form": "folie",
+   "farbe": "#B9C4CC",
+   "de": "Aluminiumfolie",
+   "en": "Aluminium Foil"
+  },
+  {
+   "id": "folie_gold",
+   "form": "folie",
+   "farbe": "#FAD64A",
+   "de": "Goldfolie",
+   "en": "Gold Foil"
+  },
+  {
+   "id": "feder_stahl",
+   "form": "feder",
+   "farbe": "#7F8890",
+   "de": "Stahlfeder",
+   "en": "Steel Spring"
+  },
+  {
+   "id": "staub_kohle",
+   "form": "staub",
+   "farbe": "#2B2B2E",
+   "de": "Kohlenstaub",
+   "en": "Coal Dust"
+  },
+  {
+   "id": "staub_quarz",
+   "form": "staub",
+   "farbe": "#EDE6DC",
+   "de": "Quarzstaub",
+   "en": "Quartz Dust"
+  },
+  {
+   "id": "staub_obsidian",
+   "form": "staub",
+   "farbe": "#3B2A55",
+   "de": "Obsidianstaub",
+   "en": "Obsidian Dust"
+  },
+  {
+   "id": "staub_diamant",
+   "form": "staub",
+   "farbe": "#7FE6DE",
+   "de": "Diamantstaub",
+   "en": "Diamond Dust"
+  },
+  {
+   "id": "staub_schwefel",
+   "form": "staub",
+   "farbe": "#E8DC3A",
+   "de": "Schwefel",
+   "en": "Sulfur"
+  },
+  {
+   "id": "staub_salz",
+   "form": "staub",
+   "farbe": "#F4F1EA",
+   "de": "Salz",
+   "en": "Salt"
+  },
+  {
+   "id": "staub_holz",
+   "form": "staub",
+   "farbe": "#B98B55",
+   "de": "Holzmehl",
+   "en": "Wood Flour"
+  },
+  {
+   "id": "staub_stein",
+   "form": "staub",
+   "farbe": "#8D8D8D",
+   "de": "Steinmehl",
+   "en": "Stone Flour"
+  },
+  {
+   "id": "erzsand",
+   "form": "staub",
+   "farbe": "#7A5F52",
+   "de": "Erzsand",
+   "en": "Ore Sand"
+  },
+  {
+   "id": "druse",
+   "form": "bruch",
+   "farbe": "#9A7BC8",
+   "de": "Kristalldruse",
+   "en": "Crystal Geode"
+  },
+  {
+   "id": "schlacke",
+   "form": "bruch",
+   "farbe": "#4A4038",
+   "de": "Schlacke",
+   "en": "Slag"
+  },
+  {
+   "id": "koks",
+   "form": "bruch",
+   "farbe": "#3C3C42",
+   "de": "Koks",
+   "en": "Coke"
+  },
+  {
+   "id": "elektrode",
+   "form": "stab",
+   "farbe": "#45454D",
+   "de": "Graphitelektrode",
+   "en": "Graphite Electrode"
+  },
+  {
+   "id": "feuerfestziegel",
+   "form": "ziegel",
+   "farbe": "#D9B48A",
+   "de": "Feuerfestziegel",
+   "en": "Refractory Brick"
+  },
+  {
+   "id": "tiegel",
+   "form": "tiegel",
+   "farbe": "#6E5A4C",
+   "de": "Schmelztiegel",
+   "en": "Crucible"
+  },
+  {
+   "id": "gussform",
+   "form": "form",
+   "farbe": "#9A7C5C",
+   "de": "Gussform",
+   "en": "Casting Mould"
+  },
+  {
+   "id": "gehaeuse_1",
+   "form": "gehaeuse",
+   "farbe": "#9AA0A4",
+   "de": "Eisengehäuse",
+   "en": "Iron Casing"
+  },
+  {
+   "id": "gehaeuse_2",
+   "form": "gehaeuse",
+   "farbe": "#6C7780",
+   "de": "Stahlgehäuse",
+   "en": "Steel Casing"
+  },
+  {
+   "id": "gehaeuse_3",
+   "form": "gehaeuse",
+   "farbe": "#585D7C",
+   "de": "Titanstahlgehäuse",
+   "en": "Titanium Steel Casing"
+  },
+  {
+   "id": "motor",
+   "form": "motor",
+   "farbe": "#C06A3A",
+   "de": "Motor",
+   "en": "Motor"
+  },
+  {
+   "id": "motor_stark",
+   "form": "motor",
+   "farbe": "#3E63C9",
+   "de": "Starkmotor",
+   "en": "Heavy Motor"
+  },
+  {
+   "id": "pumpe",
+   "form": "pumpe",
+   "farbe": "#4E82B4",
+   "de": "Pumpe",
+   "en": "Pump"
+  },
+  {
+   "id": "heizspule",
+   "form": "spule",
+   "farbe": "#E2602A",
+   "de": "Heizspule",
+   "en": "Heating Coil"
+  },
+  {
+   "id": "spule",
+   "form": "spule",
+   "farbe": "#E0734D",
+   "de": "Kupferspule",
+   "en": "Copper Coil"
+  },
+  {
+   "id": "magnet",
+   "form": "magnet",
+   "farbe": "#C23B3B",
+   "de": "Magnet",
+   "en": "Magnet"
+  },
+  {
+   "id": "lager",
+   "form": "ring",
+   "farbe": "#AEB6BC",
+   "de": "Kugellager",
+   "en": "Ball Bearing"
+  },
+  {
+   "id": "welle",
+   "form": "stab",
+   "farbe": "#A8ADB2",
+   "de": "Welle",
+   "en": "Shaft"
+  },
+  {
+   "id": "ventil",
+   "form": "ventil",
+   "farbe": "#B4552F",
+   "de": "Ventil",
+   "en": "Valve"
+  },
+  {
+   "id": "duese",
+   "form": "duese",
+   "farbe": "#8C9298",
+   "de": "Düse",
+   "en": "Nozzle"
+  },
+  {
+   "id": "filter",
+   "form": "filter",
+   "farbe": "#C8C0A8",
+   "de": "Filtereinsatz",
+   "en": "Filter Cartridge"
+  },
+  {
+   "id": "leiterplatte",
+   "form": "platine",
+   "farbe": "#3F8F4F",
+   "de": "Leere Leiterplatte",
+   "en": "Blank Circuit Board"
+  },
+  {
+   "id": "schaltkreis_1",
+   "form": "platine",
+   "farbe": "#6BBF59",
+   "de": "Einfache Schaltung",
+   "en": "Simple Circuit"
+  },
+  {
+   "id": "schaltkreis_2",
+   "form": "platine",
+   "farbe": "#3F9FD8",
+   "de": "Verbesserte Schaltung",
+   "en": "Improved Circuit"
+  },
+  {
+   "id": "greifarm",
+   "form": "greifarm",
+   "farbe": "#E0A030",
+   "de": "Greifarm",
+   "en": "Gripper Arm"
+  },
+  {
+   "id": "turbinenrad",
+   "form": "rad",
+   "farbe": "#9FB0BC",
+   "de": "Turbinenrad",
+   "en": "Turbine Wheel"
+  },
+  {
+   "id": "bohrkopf",
+   "form": "bohrkopf",
+   "farbe": "#70767C",
+   "de": "Bohrkopf",
+   "en": "Drill Head"
+  },
+  {
+   "id": "saegeblatt",
+   "form": "rad",
+   "farbe": "#C4CCD2",
+   "de": "Sägeblatt",
+   "en": "Saw Blade"
+  },
+  {
+   "id": "schleifscheibe",
+   "form": "rad",
+   "farbe": "#9C6B4A",
+   "de": "Schleifscheibe",
+   "en": "Grinding Wheel"
+  },
+  {
+   "id": "fraeskopf",
+   "form": "bohrkopf",
+   "farbe": "#3A3F45",
+   "de": "Hartmetallfräser",
+   "en": "Carbide Cutter"
+  },
+  {
+   "id": "kunststoff",
+   "form": "platte",
+   "farbe": "#E6E6E0",
+   "de": "Kunststoff",
+   "en": "Plastic"
+  },
+  {
+   "id": "gummi",
+   "form": "platte",
+   "farbe": "#2E2E30",
+   "de": "Gummi",
+   "en": "Rubber"
+  },
+  {
+   "id": "epoxid",
+   "form": "brocken",
+   "farbe": "#D8A23A",
+   "de": "Epoxidharz",
+   "en": "Epoxy Resin"
+  },
+  {
+   "id": "natron",
+   "form": "staub",
+   "farbe": "#EEF2F4",
+   "de": "Natron",
+   "en": "Soda"
+  },
+  {
+   "id": "katalysator",
+   "form": "gitter",
+   "farbe": "#C9B26A",
+   "de": "Katalysator",
+   "en": "Catalyst"
+  },
+  {
+   "id": "aktivkohle",
+   "form": "staub",
+   "farbe": "#1E1E22",
+   "de": "Aktivkohle",
+   "en": "Activated Carbon"
+  },
+  {
+   "id": "graphit",
+   "form": "barren",
+   "farbe": "#55555E",
+   "de": "Graphit",
+   "en": "Graphite"
+  },
+  {
+   "id": "siliziumkristall",
+   "form": "kristall",
+   "farbe": "#6F7C90",
+   "de": "Siliziumkristall",
+   "en": "Silicon Boule"
+  },
+  {
+   "id": "tiefenkristall",
+   "form": "kristall",
+   "farbe": "#38C6B4",
+   "de": "Tiefenkristall",
+   "en": "Deep Crystal"
+  },
+  {
+   "id": "dotierstoff",
+   "form": "flasche",
+   "farbe": "#C77BD8",
+   "de": "Dotierstoff",
+   "en": "Dopant"
+  },
+  {
+   "id": "kohlefaser",
+   "form": "gewebe",
+   "farbe": "#303036",
+   "de": "Kohlefaser",
+   "en": "Carbon Fibre"
+  },
+  {
+   "id": "naehrsubstrat",
+   "form": "brocken",
+   "farbe": "#8A5A3A",
+   "de": "Nährsubstrat",
+   "en": "Nutrient Substrate"
+  },
+  {
+   "id": "algen",
+   "form": "blatt",
+   "farbe": "#3E9A4A",
+   "de": "Algen",
+   "en": "Algae"
+  },
+  {
+   "id": "biomasse",
+   "form": "brocken",
+   "farbe": "#6B8E3A",
+   "de": "Biomasse",
+   "en": "Biomass"
+  },
+  {
+   "id": "zellkultur",
+   "form": "schale",
+   "farbe": "#E89AA8",
+   "de": "Zellkultur",
+   "en": "Cell Culture"
+  },
+  {
+   "id": "eiweiss",
+   "form": "brocken",
+   "farbe": "#E8C8A0",
+   "de": "Eiweißmasse",
+   "en": "Protein Mass"
+  },
+  {
+   "id": "koeder",
+   "form": "flasche",
+   "farbe": "#A03A50",
+   "de": "Beuteessenz",
+   "en": "Loot Essence"
+  },
+  {
+   "id": "zement",
+   "form": "staub",
+   "farbe": "#A9A79F",
+   "de": "Zement",
+   "en": "Cement"
+  },
+  {
+   "id": "pressmasse",
+   "form": "brocken",
+   "farbe": "#5A3A28",
+   "de": "Pressmasse",
+   "en": "Moulding Compound"
+  },
+  {
+   "id": "isolator",
+   "form": "isolator",
+   "farbe": "#7A4A30",
+   "de": "Isolator",
+   "en": "Insulator"
+  },
+  {
+   "id": "glasfaser",
+   "form": "gewebe",
+   "farbe": "#D4ECEC",
+   "de": "Glasfaser",
+   "en": "Glass Fibre"
+  },
+  {
+   "id": "fasermatte",
+   "form": "gewebe",
+   "farbe": "#A8D0B8",
+   "de": "Fasermatte",
+   "en": "Fibre Mat"
+  },
+  {
+   "id": "keramik",
+   "form": "platte",
+   "farbe": "#F0E8DC",
+   "de": "Technische Keramik",
+   "en": "Technical Ceramic"
+  },
+  {
+   "id": "linse",
+   "form": "linse",
+   "farbe": "#B8E4F4",
+   "de": "Linse",
+   "en": "Lens"
+  },
+  {
+   "id": "schrott",
+   "form": "schrott",
+   "farbe": "#8A6A50",
+   "de": "Mischschrott",
+   "en": "Mixed Scrap"
+  },
+  {
+   "id": "blechschrott",
+   "form": "schrott",
+   "farbe": "#9AA2A8",
+   "de": "Blechschrott",
+   "en": "Sheet Scrap"
+  },
+  {
+   "id": "altelektronik",
+   "form": "schrott",
+   "farbe": "#4F7F58",
+   "de": "Altelektronik",
+   "en": "E-Waste"
+  },
+  {
+   "id": "altkabel",
+   "form": "draht",
+   "farbe": "#7A4038",
+   "de": "Altkabel",
+   "en": "Old Cable"
+  },
+  {
+   "id": "altbatterie",
+   "form": "zelle",
+   "farbe": "#6A7A40",
+   "de": "Altbatterie",
+   "en": "Old Battery"
+  },
+  {
+   "id": "altreifen",
+   "form": "ring",
+   "farbe": "#2A2A2C",
+   "de": "Altreifen",
+   "en": "Old Tyre"
+  },
+  {
+   "id": "altglas",
+   "form": "bruch",
+   "farbe": "#A8D8C0",
+   "de": "Altglas",
+   "en": "Glass Cullet"
+  },
+  {
+   "id": "restmuell",
+   "form": "schrott",
+   "farbe": "#6E6455",
+   "de": "Restmüll",
+   "en": "Residual Waste"
+  },
+  {
+   "id": "altplatine",
+   "form": "platine",
+   "farbe": "#5F7A48",
+   "de": "Altplatine",
+   "en": "Salvaged Board"
+  },
+  {
+   "id": "altkupfer",
+   "form": "barren",
+   "farbe": "#A85A3C",
+   "de": "Altkupfer",
+   "en": "Salvaged Copper"
+  },
+  {
+   "id": "metallkorn",
+   "form": "bruch",
+   "farbe": "#A0A098",
+   "de": "Metallkorn",
+   "en": "Metal Granules"
+  },
+  {
+   "id": "filterstaub",
+   "form": "staub",
+   "farbe": "#7C7468",
+   "de": "Filterstaub",
+   "en": "Filter Dust"
+  },
+  {
+   "id": "asche",
+   "form": "staub",
+   "farbe": "#B0ACA6",
+   "de": "Asche",
+   "en": "Ash"
+  },
+  {
+   "id": "schrottballen",
+   "form": "ballen",
+   "farbe": "#80705E",
+   "de": "Schrottballen",
+   "en": "Scrap Bale"
+  },
+  {
+   "id": "wafer",
+   "form": "scheibe",
+   "farbe": "#7C88A0",
+   "de": "Wafer",
+   "en": "Wafer"
+  },
+  {
+   "id": "wafer_belichtet",
+   "form": "scheibe",
+   "farbe": "#B07CC8",
+   "de": "Belichteter Wafer",
+   "en": "Exposed Wafer"
+  },
+  {
+   "id": "wafer_fertig",
+   "form": "scheibe",
+   "farbe": "#5AB0D8",
+   "de": "Geätzter Wafer",
+   "en": "Etched Wafer"
+  },
+  {
+   "id": "maske",
+   "form": "platte",
+   "farbe": "#8A3FA8",
+   "de": "Belichtungsmaske",
+   "en": "Photomask"
+  },
+  {
+   "id": "chip_logik",
+   "form": "chip",
+   "farbe": "#4F6FD8",
+   "de": "Logikchip",
+   "en": "Logic Chip"
+  },
+  {
+   "id": "chip_speicher",
+   "form": "chip",
+   "farbe": "#3FA86A",
+   "de": "Speicherchip",
+   "en": "Memory Chip"
+  },
+  {
+   "id": "chip_leistung",
+   "form": "chip",
+   "farbe": "#D8783A",
+   "de": "Leistungschip",
+   "en": "Power Chip"
+  },
+  {
+   "id": "kondensator",
+   "form": "bauteil",
+   "farbe": "#3A5AB8",
+   "de": "Kondensator",
+   "en": "Capacitor"
+  },
+  {
+   "id": "widerstand",
+   "form": "bauteil",
+   "farbe": "#C8A878",
+   "de": "Widerstand",
+   "en": "Resistor"
+  },
+  {
+   "id": "transistor",
+   "form": "bauteil",
+   "farbe": "#38383E",
+   "de": "Transistor",
+   "en": "Transistor"
+  },
+  {
+   "id": "platine_fein",
+   "form": "platine",
+   "farbe": "#2F5FA8",
+   "de": "Feinleiterplatte",
+   "en": "Fine Circuit Board"
+  },
+  {
+   "id": "schaltkreis_3",
+   "form": "platine",
+   "farbe": "#8A5AE0",
+   "de": "Präzisionsschaltkreis",
+   "en": "Precision Circuit"
+  },
+  {
+   "id": "schaltkreis_4",
+   "form": "platine",
+   "farbe": "#E0A83A",
+   "de": "Hochleistungsrechner",
+   "en": "High Performance Computer"
+  },
+  {
+   "id": "datenkabel",
+   "form": "kabel",
+   "farbe": "#4FD0D8",
+   "de": "Datenkabel",
+   "en": "Data Cable"
+  },
+  {
+   "id": "leistungskabel",
+   "form": "kabel",
+   "farbe": "#D85A3A",
+   "de": "Leistungskabel",
+   "en": "Power Cable"
+  },
+  {
+   "id": "steuereinheit",
+   "form": "geraet",
+   "farbe": "#7A5CD6",
+   "de": "Steuereinheit",
+   "en": "Control Unit"
+  },
+  {
+   "id": "lasermodul",
+   "form": "geraet",
+   "farbe": "#E83A4A",
+   "de": "Lasermodul",
+   "en": "Laser Module"
+  },
+  {
+   "id": "akkuzelle",
+   "form": "zelle",
+   "farbe": "#5AC85A",
+   "de": "Akkuzelle",
+   "en": "Battery Cell"
+  },
+  {
+   "id": "kristall_geladen",
+   "form": "kristall",
+   "farbe": "#6AF0FF",
+   "de": "Geladener Tiefenkristall",
+   "en": "Charged Deep Crystal"
+  },
+  {
+   "id": "feldspule",
+   "form": "spule",
+   "farbe": "#5AD1E8",
+   "de": "Feldspule",
+   "en": "Field Coil"
+  },
+  {
+   "id": "nanofaser",
+   "form": "gewebe",
+   "farbe": "#6A8CA8",
+   "de": "Nanofaser",
+   "en": "Nanofibre"
+  },
+  {
+   "id": "vakuumkapsel",
+   "form": "kapsel",
+   "farbe": "#B8C8D8",
+   "de": "Vakuumkapsel",
+   "en": "Vacuum Capsule"
+  },
+  {
+   "id": "urmaterie",
+   "form": "kugel",
+   "farbe": "#A040E0",
+   "de": "Urmaterie",
+   "en": "Primal Matter"
+  },
+  {
+   "id": "schaltkreis_5",
+   "form": "platine",
+   "farbe": "#4FF0D0",
+   "de": "Quantenrechner",
+   "en": "Quantum Computer"
+  },
+  {
+   "id": "plasmazelle",
+   "form": "zelle",
+   "farbe": "#F070F0",
+   "de": "Plasmazelle",
+   "en": "Plasma Cell"
+  },
+  {
+   "id": "ausbau_2",
+   "form": "ausbau",
+   "farbe": "#4FC3F7",
+   "de": "Ausbausatz Stufe 2",
+   "en": "Upgrade Kit Tier 2"
+  },
+  {
+   "id": "ausbau_3",
+   "form": "ausbau",
+   "farbe": "#66BB6A",
+   "de": "Ausbausatz Stufe 3",
+   "en": "Upgrade Kit Tier 3"
+  },
+  {
+   "id": "ausbau_4",
+   "form": "ausbau",
+   "farbe": "#FFB300",
+   "de": "Ausbausatz Stufe 4",
+   "en": "Upgrade Kit Tier 4"
+  },
+  {
+   "id": "ausbau_5",
+   "form": "ausbau",
+   "farbe": "#E040FB",
+   "de": "Ausbausatz Stufe 5",
+   "en": "Upgrade Kit Tier 5"
+  },
+  {
+   "id": "bauplan_zerlegen",
+   "form": "bauplan",
+   "farbe": "#C9641A",
+   "de": "Bauplan Zerlegen",
+   "en": "Blueprint: Crushing"
+  },
+  {
+   "id": "bauplan_schmelzen",
+   "form": "bauplan",
+   "farbe": "#C2502A",
+   "de": "Bauplan Schmelzen",
+   "en": "Blueprint: Smelting"
+  },
+  {
+   "id": "bauplan_mechanik",
+   "form": "bauplan",
+   "farbe": "#E0AC1C",
+   "de": "Bauplan Mechanik",
+   "en": "Blueprint: Mechanics"
+  },
+  {
+   "id": "bauplan_chemie",
+   "form": "bauplan",
+   "farbe": "#8A55D6",
+   "de": "Bauplan Chemie",
+   "en": "Blueprint: Chemistry"
+  },
+  {
+   "id": "bauplan_leben",
+   "form": "bauplan",
+   "farbe": "#4CAF50",
+   "de": "Bauplan Leben",
+   "en": "Blueprint: Life"
+  },
+  {
+   "id": "bauplan_baustoffe",
+   "form": "bauplan",
+   "farbe": "#C06048",
+   "de": "Bauplan Baustoffe",
+   "en": "Blueprint: Building Materials"
+  },
+  {
+   "id": "bauplan_recycling",
+   "form": "bauplan",
+   "farbe": "#2FA8A0",
+   "de": "Bauplan Recycling",
+   "en": "Blueprint: Recycling"
+  },
+  {
+   "id": "bauplan_elektronik",
+   "form": "bauplan",
+   "farbe": "#3F86E0",
+   "de": "Bauplan Elektronik",
+   "en": "Blueprint: Electronics"
+  },
+  {
+   "id": "bauplan_hochtechnik",
+   "form": "bauplan",
+   "farbe": "#D89BFF",
+   "de": "Bauplan Hochtechnik",
+   "en": "Blueprint: High Tech"
+  },
+  {
+   "id": "meister_zerlegen",
+   "form": "meister",
+   "farbe": "#C9641A",
+   "de": "Ewiger Mahlstein",
+   "en": "Everlasting Millstone"
+  },
+  {
+   "id": "meister_schmelzen",
+   "form": "meister",
+   "farbe": "#C2502A",
+   "de": "Flammenherz",
+   "en": "Heart of Flame"
+  },
+  {
+   "id": "meister_mechanik",
+   "form": "meister",
+   "farbe": "#E0AC1C",
+   "de": "Großes Uhrwerk",
+   "en": "Grand Clockwork"
+  },
+  {
+   "id": "meister_chemie",
+   "form": "meister",
+   "farbe": "#8A55D6",
+   "de": "Stein der Weisen",
+   "en": "Philosopher's Stone"
+  },
+  {
+   "id": "meister_leben",
+   "form": "meister",
+   "farbe": "#4CAF50",
+   "de": "Samen der Welt",
+   "en": "Seed of the World"
+  },
+  {
+   "id": "meister_baustoffe",
+   "form": "meister",
+   "farbe": "#C06048",
+   "de": "Schlussstein",
+   "en": "Keystone"
+  },
+  {
+   "id": "meister_recycling",
+   "form": "meister",
+   "farbe": "#2FA8A0",
+   "de": "Kreislaufring",
+   "en": "Ring of Renewal"
+  },
+  {
+   "id": "meister_elektronik",
+   "form": "meister",
+   "farbe": "#3F86E0",
+   "de": "Denkendes Auge",
+   "en": "Thinking Eye"
+  },
+  {
+   "id": "meister_hochtechnik",
+   "form": "meister",
+   "farbe": "#D89BFF",
+   "de": "Gebändigter Stern",
+   "en": "Tamed Star"
+  }
+ ],
+ "bloecke": [
+  {
+   "id": "werkbeton",
+   "form": "werkbeton",
+   "art": "voll",
+   "farbe": "#9A9A96",
+   "de": "Werkbeton",
+   "en": "Bunker Concrete"
+  },
+  {
+   "id": "werkbeton_glatt",
+   "form": "werkbeton_glatt",
+   "art": "voll",
+   "farbe": "#A6A6A2",
+   "de": "Glatter Werkbeton",
+   "en": "Smooth Bunker Concrete"
+  },
+  {
+   "id": "werkbeton_ziegel",
+   "form": "werkbeton_ziegel",
+   "art": "voll",
+   "farbe": "#92928E",
+   "de": "Werkbetonziegel",
+   "en": "Bunker Concrete Bricks"
+  },
+  {
+   "id": "werkbeton_fliese",
+   "form": "werkbeton_fliese",
+   "art": "voll",
+   "farbe": "#A0A09C",
+   "de": "Werkbetonfliese",
+   "en": "Bunker Concrete Tiles"
+  },
+  {
+   "id": "werkbeton_dunkel",
+   "form": "werkbeton_dunkel",
+   "art": "voll",
+   "farbe": "#55565A",
+   "de": "Dunkler Werkbeton",
+   "en": "Dark Bunker Concrete"
+  },
+  {
+   "id": "werkbeton_saeule",
+   "form": "werkbeton_saeule",
+   "art": "saeule",
+   "farbe": "#9A9A96",
+   "de": "Werkbetonsäule",
+   "en": "Bunker Concrete Pillar"
+  },
+  {
+   "id": "werkbeton_treppe",
+   "form": "werkbeton_treppe",
+   "art": "treppe",
+   "farbe": "#9A9A96",
+   "von": "werkbeton",
+   "de": "Werkbetontreppe",
+   "en": "Bunker Concrete Stairs"
+  },
+  {
+   "id": "werkbeton_stufe",
+   "form": "werkbeton_stufe",
+   "art": "stufe",
+   "farbe": "#9A9A96",
+   "von": "werkbeton",
+   "de": "Werkbetonstufe",
+   "en": "Bunker Concrete Slab"
+  },
+  {
+   "id": "werkbeton_ziegel_treppe",
+   "form": "werkbeton_ziegel_treppe",
+   "art": "treppe",
+   "farbe": "#92928E",
+   "von": "werkbeton_ziegel",
+   "de": "Werkbetonziegeltreppe",
+   "en": "Bunker Concrete Brick Stairs"
+  },
+  {
+   "id": "werkbeton_ziegel_stufe",
+   "form": "werkbeton_ziegel_stufe",
+   "art": "stufe",
+   "farbe": "#92928E",
+   "von": "werkbeton_ziegel",
+   "de": "Werkbetonziegelstufe",
+   "en": "Bunker Concrete Brick Slab"
+  },
+  {
+   "id": "werkbeton_dunkel_treppe",
+   "form": "werkbeton_dunkel_treppe",
+   "art": "treppe",
+   "farbe": "#55565A",
+   "von": "werkbeton_dunkel",
+   "de": "Dunkle Werkbetontreppe",
+   "en": "Dark Bunker Concrete Stairs"
+  },
+  {
+   "id": "werkbeton_dunkel_stufe",
+   "form": "werkbeton_dunkel_stufe",
+   "art": "stufe",
+   "farbe": "#55565A",
+   "von": "werkbeton_dunkel",
+   "de": "Dunkle Werkbetonstufe",
+   "en": "Dark Bunker Concrete Slab"
+  },
+  {
+   "id": "warnstreifen",
+   "form": "warnstreifen",
+   "art": "voll",
+   "farbe": "#E8B818",
+   "de": "Warnstreifen gelb",
+   "en": "Yellow Hazard Stripes"
+  },
+  {
+   "id": "warnstreifen_rot",
+   "form": "warnstreifen_rot",
+   "art": "voll",
+   "farbe": "#C83028",
+   "de": "Warnstreifen rot",
+   "en": "Red Hazard Stripes"
+  },
+  {
+   "id": "stahlboden",
+   "form": "stahlboden",
+   "art": "voll",
+   "farbe": "#6C7780",
+   "de": "Stahlboden",
+   "en": "Steel Floor"
+  },
+  {
+   "id": "stahlboden_treppe",
+   "form": "stahlboden_treppe",
+   "art": "treppe",
+   "farbe": "#6C7780",
+   "von": "stahlboden",
+   "de": "Stahltreppe",
+   "en": "Steel Stairs"
+  },
+  {
+   "id": "stahlboden_stufe",
+   "form": "stahlboden_stufe",
+   "art": "stufe",
+   "farbe": "#6C7780",
+   "von": "stahlboden",
+   "de": "Stahlstufe",
+   "en": "Steel Slab"
+  },
+  {
+   "id": "riffelblech",
+   "form": "riffelblech",
+   "art": "voll",
+   "farbe": "#868E94",
+   "de": "Riffelblech",
+   "en": "Tread Plate"
+  },
+  {
+   "id": "gitterrost",
+   "form": "gitterrost",
+   "art": "gitter",
+   "farbe": "#5E666C",
+   "de": "Gitterrost",
+   "en": "Steel Grating"
+  },
+  {
+   "id": "lueftungsgitter",
+   "form": "lueftungsgitter",
+   "art": "gitter",
+   "farbe": "#7C848A",
+   "de": "Lüftungsgitter",
+   "en": "Vent Grille"
+  },
+  {
+   "id": "stahltraeger",
+   "form": "stahltraeger",
+   "art": "saeule",
+   "farbe": "#7A3A30",
+   "de": "Stahlträger",
+   "en": "Steel Girder"
+  },
+  {
+   "id": "stahlwand",
+   "form": "stahlwand",
+   "art": "voll",
+   "farbe": "#727C84",
+   "de": "Stahlwand",
+   "en": "Steel Wall"
+  },
+  {
+   "id": "rostblech",
+   "form": "rostblech",
+   "art": "voll",
+   "farbe": "#8C5434",
+   "de": "Rostblech",
+   "en": "Rusty Sheet Metal"
+  },
+  {
+   "id": "wellblech",
+   "form": "wellblech",
+   "art": "voll",
+   "farbe": "#A2AAB0",
+   "de": "Wellblech",
+   "en": "Corrugated Metal"
+  },
+  {
+   "id": "kabelschacht",
+   "form": "kabelschacht",
+   "art": "voll",
+   "farbe": "#4A4E54",
+   "de": "Kabelschacht",
+   "en": "Cable Duct"
+  },
+  {
+   "id": "rohrwand",
+   "form": "rohrwand",
+   "art": "voll",
+   "farbe": "#8A5A40",
+   "de": "Rohrwand",
+   "en": "Pipe Wall"
+  },
+  {
+   "id": "bleiwand",
+   "form": "bleiwand",
+   "art": "voll",
+   "farbe": "#5C6078",
+   "de": "Bleiwand",
+   "en": "Lead Wall"
+  },
+  {
+   "id": "werkglas",
+   "form": "werkglas",
+   "art": "glas",
+   "farbe": "#B8D0D4",
+   "de": "Werkglas",
+   "en": "Bunker Glass"
+  },
+  {
+   "id": "werkglas_gerahmt",
+   "form": "werkglas_gerahmt",
+   "art": "glas",
+   "farbe": "#7A8A90",
+   "de": "Gerahmtes Werkglas",
+   "en": "Framed Bunker Glass"
+  },
+  {
+   "id": "reinraumglas",
+   "form": "reinraumglas",
+   "art": "glas",
+   "farbe": "#D0F0FA",
+   "de": "Reinraumglas",
+   "en": "Cleanroom Glass"
+  },
+  {
+   "id": "reinraumwand",
+   "form": "reinraumwand",
+   "art": "voll",
+   "farbe": "#ECF0F2",
+   "de": "Reinraumwand",
+   "en": "Cleanroom Wall"
+  },
+  {
+   "id": "fliese_weiss",
+   "form": "fliese_weiss",
+   "art": "voll",
+   "farbe": "#E6E6E0",
+   "de": "Weiße Fliesen",
+   "en": "White Tiles"
+  },
+  {
+   "id": "fliese_schwarz",
+   "form": "fliese_schwarz",
+   "art": "voll",
+   "farbe": "#2C2C30",
+   "de": "Schwarze Fliesen",
+   "en": "Black Tiles"
+  },
+  {
+   "id": "fliese_schach",
+   "form": "fliese_schach",
+   "art": "voll",
+   "farbe": "#8A8A88",
+   "de": "Schachbrettfliesen",
+   "en": "Checkered Tiles"
+  },
+  {
+   "id": "gummiboden",
+   "form": "gummiboden",
+   "art": "voll",
+   "farbe": "#38383C",
+   "de": "Gummiboden",
+   "en": "Rubber Floor"
+  },
+  {
+   "id": "wandpaneel",
+   "form": "wandpaneel",
+   "art": "voll",
+   "farbe": "#7A5A44",
+   "de": "Wandpaneel",
+   "en": "Wall Panel"
+  },
+  {
+   "id": "akustikpaneel",
+   "form": "akustikpaneel",
+   "art": "voll",
+   "farbe": "#5A5E6A",
+   "de": "Akustikpaneel",
+   "en": "Acoustic Panel"
+  },
+  {
+   "id": "schrottwand",
+   "form": "schrottwand",
+   "art": "voll",
+   "farbe": "#7C6A58",
+   "de": "Schrottwand",
+   "en": "Scrap Wall"
+  },
+  {
+   "id": "kristallblock",
+   "form": "kristallblock",
+   "art": "voll",
+   "farbe": "#38C6B4",
+   "de": "Tiefenkristallblock",
+   "en": "Deep Crystal Block"
+  },
+  {
+   "id": "leuchte_zerlegen",
+   "form": "leuchte",
+   "art": "lampe",
+   "farbe": "#C9641A",
+   "de": "Orange Bunkerleuchte",
+   "en": "Orange Bunker Light"
+  },
+  {
+   "id": "leuchte_schmelzen",
+   "form": "leuchte",
+   "art": "lampe",
+   "farbe": "#C2502A",
+   "de": "Rostrote Bunkerleuchte",
+   "en": "Rust Red Bunker Light"
+  },
+  {
+   "id": "leuchte_mechanik",
+   "form": "leuchte",
+   "art": "lampe",
+   "farbe": "#E0AC1C",
+   "de": "Gelbe Bunkerleuchte",
+   "en": "Yellow Bunker Light"
+  },
+  {
+   "id": "leuchte_chemie",
+   "form": "leuchte",
+   "art": "lampe",
+   "farbe": "#8A55D6",
+   "de": "Violette Bunkerleuchte",
+   "en": "Purple Bunker Light"
+  },
+  {
+   "id": "leuchte_leben",
+   "form": "leuchte",
+   "art": "lampe",
+   "farbe": "#4CAF50",
+   "de": "Grüne Bunkerleuchte",
+   "en": "Green Bunker Light"
+  },
+  {
+   "id": "leuchte_baustoffe",
+   "form": "leuchte",
+   "art": "lampe",
+   "farbe": "#C06048",
+   "de": "Ziegelrote Bunkerleuchte",
+   "en": "Brick Red Bunker Light"
+  },
+  {
+   "id": "leuchte_recycling",
+   "form": "leuchte",
+   "art": "lampe",
+   "farbe": "#2FA8A0",
+   "de": "Türkise Bunkerleuchte",
+   "en": "Teal Bunker Light"
+  },
+  {
+   "id": "leuchte_elektronik",
+   "form": "leuchte",
+   "art": "lampe",
+   "farbe": "#3F86E0",
+   "de": "Blaue Bunkerleuchte",
+   "en": "Blue Bunker Light"
+  },
+  {
+   "id": "leuchte_hochtechnik",
+   "form": "leuchte",
+   "art": "lampe",
+   "farbe": "#D89BFF",
+   "de": "Lavendelfarbene Bunkerleuchte",
+   "en": "Lavender Bunker Light"
+  },
+  {
+   "id": "block_zinn",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#C3D5DE",
+   "de": "Zinnblock",
+   "en": "Block of Tin"
+  },
+  {
+   "id": "block_blei",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#6A6F8C",
+   "de": "Bleiblock",
+   "en": "Block of Lead"
+  },
+  {
+   "id": "block_silber",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#E3EEF5",
+   "de": "Silberblock",
+   "en": "Block of Silver"
+  },
+  {
+   "id": "block_nickel",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#D6D0A0",
+   "de": "Nickelblock",
+   "en": "Block of Nickel"
+  },
+  {
+   "id": "block_aluminium",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#B9C4CC",
+   "de": "Aluminiumblock",
+   "en": "Block of Aluminium"
+  },
+  {
+   "id": "block_lithium",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#E8D5DA",
+   "de": "Lithiumblock",
+   "en": "Block of Lithium"
+  },
+  {
+   "id": "block_kobalt",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#3E63C9",
+   "de": "Kobaltblock",
+   "en": "Block of Cobalt"
+  },
+  {
+   "id": "block_titan",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#8E8AA8",
+   "de": "Titanblock",
+   "en": "Block of Titanium"
+  },
+  {
+   "id": "block_wolfram",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#4B5358",
+   "de": "Wolframblock",
+   "en": "Block of Tungsten"
+  },
+  {
+   "id": "block_iridium",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#C9E8DF",
+   "de": "Iridiumblock",
+   "en": "Block of Iridium"
+  },
+  {
+   "id": "block_bronze",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#C98B3C",
+   "de": "Bronzeblock",
+   "en": "Block of Bronze"
+  },
+  {
+   "id": "block_stahl",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#7F8890",
+   "de": "Stahlblock",
+   "en": "Block of Steel"
+  },
+  {
+   "id": "block_loetzinn",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#A6B0B8",
+   "de": "Lötzinnblock",
+   "en": "Block of Solder"
+  },
+  {
+   "id": "block_elektrum",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#EBDD86",
+   "de": "Elektrumblock",
+   "en": "Block of Electrum"
+  },
+  {
+   "id": "block_invar",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#A3AD98",
+   "de": "Invarblock",
+   "en": "Block of Invar"
+  },
+  {
+   "id": "block_konstantan",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#D29A6E",
+   "de": "Konstantanblock",
+   "en": "Block of Constantan"
+  },
+  {
+   "id": "block_titanstahl",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#5F6480",
+   "de": "Titanstahlblock",
+   "en": "Block of Titanium Steel"
+  },
+  {
+   "id": "block_hartmetall",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#3A3F45",
+   "de": "Hartmetallblock",
+   "en": "Block of Carbide"
+  },
+  {
+   "id": "block_supraleiter",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#5AD1E8",
+   "de": "Supraleiterblock",
+   "en": "Block of Superconductor"
+  },
+  {
+   "id": "block_urstahl",
+   "form": "metallblock",
+   "art": "voll",
+   "farbe": "#B0463A",
+   "de": "Urstahlblock",
+   "en": "Block of Primal Steel"
+  }
+ ],
+ "fluide": [
+  {
+   "id": "rohoel",
+   "form": "fluessig",
+   "farbe": "#2A2320",
+   "de": "Rohöl",
+   "en": "Crude Oil"
+  },
+  {
+   "id": "diesel",
+   "form": "fluessig",
+   "farbe": "#C89A3A",
+   "de": "Diesel",
+   "en": "Diesel"
+  },
+  {
+   "id": "naphtha",
+   "form": "fluessig",
+   "farbe": "#D8C070",
+   "de": "Rohbenzin",
+   "en": "Naphtha"
+  },
+  {
+   "id": "schmierstoff",
+   "form": "fluessig",
+   "farbe": "#A07A20",
+   "de": "Schmierstoff",
+   "en": "Lubricant"
+  },
+  {
+   "id": "biooel",
+   "form": "fluessig",
+   "farbe": "#A8B83A",
+   "de": "Bio-Öl",
+   "en": "Bio Oil"
+  },
+  {
+   "id": "alkohol",
+   "form": "fluessig",
+   "farbe": "#E4E0F0",
+   "de": "Alkohol",
+   "en": "Alcohol"
+  },
+  {
+   "id": "metallsole",
+   "form": "fluessig",
+   "farbe": "#6E8A8C",
+   "de": "Metallsole",
+   "en": "Metal Brine"
+  },
+  {
+   "id": "schwefelsaeure",
+   "form": "fluessig",
+   "farbe": "#E8DF3A",
+   "de": "Schwefelsäure",
+   "en": "Sulfuric Acid"
+  },
+  {
+   "id": "salzsaeure",
+   "form": "fluessig",
+   "farbe": "#C8E08A",
+   "de": "Salzsäure",
+   "en": "Hydrochloric Acid"
+  },
+  {
+   "id": "natronlauge",
+   "form": "fluessig",
+   "farbe": "#B8C8E8",
+   "de": "Natronlauge",
+   "en": "Sodium Hydroxide Solution"
+  },
+  {
+   "id": "flotationsmittel",
+   "form": "fluessig",
+   "farbe": "#D8B8A0",
+   "de": "Schaummittel",
+   "en": "Frothing Agent"
+  },
+  {
+   "id": "kunstharz",
+   "form": "fluessig",
+   "farbe": "#C87A2A",
+   "de": "Flüssiges Kunstharz",
+   "en": "Liquid Resin"
+  },
+  {
+   "id": "fotolack",
+   "form": "fluessig",
+   "farbe": "#B03A78",
+   "de": "Fotolack",
+   "en": "Photoresist"
+  },
+  {
+   "id": "aetzmittel",
+   "form": "fluessig",
+   "farbe": "#6AC84A",
+   "de": "Ätzmittel",
+   "en": "Etchant"
+  },
+  {
+   "id": "reinstwasser",
+   "form": "fluessig",
+   "farbe": "#A8D8F8",
+   "de": "Reinstwasser",
+   "en": "Ultrapure Water"
+  },
+  {
+   "id": "kuehlmittel",
+   "form": "fluessig",
+   "farbe": "#3AB8D8",
+   "de": "Kühlmittel",
+   "en": "Coolant"
+  },
+  {
+   "id": "fluessigstickstoff",
+   "form": "fluessig",
+   "farbe": "#C8E8F8",
+   "de": "Flüssigstickstoff",
+   "en": "Liquid Nitrogen"
+  },
+  {
+   "id": "naehrloesung",
+   "form": "fluessig",
+   "farbe": "#7AB84A",
+   "de": "Nährlösung",
+   "en": "Nutrient Solution"
+  },
+  {
+   "id": "abwasser",
+   "form": "fluessig",
+   "farbe": "#6A6A4A",
+   "de": "Schlammwasser",
+   "en": "Sludge Water"
+  },
+  {
+   "id": "erdgas",
+   "form": "gas",
+   "farbe": "#D8E8C8",
+   "de": "Erdgas",
+   "en": "Natural Gas"
+  },
+  {
+   "id": "biogas",
+   "form": "gas",
+   "farbe": "#A8C87A",
+   "de": "Biogas",
+   "en": "Biogas"
+  },
+  {
+   "id": "wasserstoff",
+   "form": "gas",
+   "farbe": "#E8F0F8",
+   "de": "Wasserstoff",
+   "en": "Hydrogen"
+  },
+  {
+   "id": "sauerstoff",
+   "form": "gas",
+   "farbe": "#B8D8F8",
+   "de": "Sauerstoff",
+   "en": "Oxygen"
+  },
+  {
+   "id": "stickstoff",
+   "form": "gas",
+   "farbe": "#C8D0E8",
+   "de": "Stickstoff",
+   "en": "Nitrogen"
+  },
+  {
+   "id": "chlor",
+   "form": "gas",
+   "farbe": "#C8E85A",
+   "de": "Chlor",
+   "en": "Chlorine"
+  },
+  {
+   "id": "ammoniak",
+   "form": "gas",
+   "farbe": "#A8E8D8",
+   "de": "Ammoniak",
+   "en": "Ammonia"
+  },
+  {
+   "id": "ethen",
+   "form": "gas",
+   "farbe": "#E8D8B8",
+   "de": "Ethen",
+   "en": "Ethylene"
+  },
+  {
+   "id": "argon",
+   "form": "gas",
+   "farbe": "#B89AE8",
+   "de": "Argon",
+   "en": "Argon"
+  },
+  {
+   "id": "plasma",
+   "form": "gas",
+   "farbe": "#F080F0",
+   "de": "Plasma",
+   "en": "Plasma"
+  }
+ ]
+}

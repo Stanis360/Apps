@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/iron"
+  },
+  "B": {
+   "item": "bunkerwerk:motor"
+  },
+  "C": {
+   "item": "bunkerwerk:magnet"
+  },
+  "D": {
+   "item": "bunkerwerk:spule"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_zerlegen"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:magnetabscheider",
+  "count": 1
+ }
+}

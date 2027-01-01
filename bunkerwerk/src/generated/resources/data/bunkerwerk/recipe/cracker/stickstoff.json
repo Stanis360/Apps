@@ -1,0 +1,23 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "cracker",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:ammoniak",
+   "menge": 1000
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:stickstoff",
+   "menge": 300
+  },
+  {
+   "fluid": "bunkerwerk:wasserstoff",
+   "menge": 900
+  }
+ ],
+ "zeit": 120,
+ "fe": 140,
+ "netz": false
+}

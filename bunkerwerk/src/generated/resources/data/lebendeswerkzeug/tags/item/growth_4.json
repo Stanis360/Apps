@@ -1,0 +1,12 @@
+{
+ "values": [
+  {
+   "id": "#c:ingots/titanium_steel",
+   "required": false
+  },
+  {
+   "id": "#c:ingots/tungsten_carbide",
+   "required": false
+  }
+ ]
+}

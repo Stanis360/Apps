@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "druckreaktor",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:katalysator"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:ethen",
+   "menge": 1000
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:kunststoff",
+   "anzahl": 16,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 180,
+ "netz": true
+}

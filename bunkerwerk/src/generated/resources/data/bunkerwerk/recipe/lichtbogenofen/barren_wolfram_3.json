@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "lichtbogenofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:washed_raw_materials/tungsten"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:barren_wolfram",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 150,
+ "fe": 40,
+ "netz": false
+}

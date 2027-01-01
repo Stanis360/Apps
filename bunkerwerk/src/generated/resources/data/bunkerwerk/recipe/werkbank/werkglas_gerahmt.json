@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "EGE",
+  "GGG",
+  "EGE"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "E": {
+   "tag": "c:plates/iron"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:werkglas_gerahmt",
+  "count": 8
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:ingots/iron"
+  },
+  "B": {
+   "item": "minecraft:redstone"
+  },
+  "C": {
+   "tag": "c:ingots/copper"
+  },
+  "D": {
+   "item": "minecraft:coal"
+  },
+  "G": {
+   "item": "minecraft:furnace"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_schmelzen"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:lichtbogenofen",
+  "count": 1
+ }
+}

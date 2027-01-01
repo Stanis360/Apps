@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "kaeltekammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:packed_ice"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:fluessigstickstoff",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:blue_ice",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 240,
+ "fe": 800,
+ "netz": true
+}

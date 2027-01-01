@@ -1,0 +1,52 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "ziegelpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:werkbeton"
+   },
+   "anzahl": 512
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:reinraumglas"
+   },
+   "anzahl": 256
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:keramik"
+   },
+   "anzahl": 128
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:feuerfestziegel"
+   },
+   "anzahl": 256
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:isolator"
+   },
+   "anzahl": 128
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/primal_steel"
+   },
+   "anzahl": 8
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:meister_baustoffe",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 400,
+ "fe": 60,
+ "netz": true
+}

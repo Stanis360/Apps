@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "brecher",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:raw_materials/titanium"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:bruch_titan",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 20,
+ "netz": true
+}

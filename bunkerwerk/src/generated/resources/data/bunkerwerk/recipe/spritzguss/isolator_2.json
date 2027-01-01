@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "spritzguss",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:kunststoff"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_stein"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:isolator",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 100,
+ "netz": false
+}

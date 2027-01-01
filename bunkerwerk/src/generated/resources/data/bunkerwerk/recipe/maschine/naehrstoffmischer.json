@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/aluminum"
+  },
+  "B": {
+   "item": "bunkerwerk:motor"
+  },
+  "C": {
+   "item": "bunkerwerk:duese"
+  },
+  "D": {
+   "item": "minecraft:hopper"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_leben"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:naehrstoffmischer",
+  "count": 1
+ }
+}

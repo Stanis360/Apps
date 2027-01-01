@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PWP",
+  "WPW",
+  "PWP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "W": {
+   "item": "bunkerwerk:werkbeton"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:riffelblech",
+  "count": 8
+ }
+}

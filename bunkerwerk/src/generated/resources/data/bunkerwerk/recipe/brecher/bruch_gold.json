@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "brecher",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:raw_materials/gold"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:bruch_gold",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 50,
+ "fe": 20,
+ "netz": true
+}

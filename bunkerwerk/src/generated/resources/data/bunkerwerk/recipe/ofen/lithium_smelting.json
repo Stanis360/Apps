@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": [
+  {
+   "tag": "c:raw_materials/lithium"
+  },
+  {
+   "tag": "c:crushed_raw_materials/lithium"
+  },
+  {
+   "tag": "c:washed_raw_materials/lithium"
+  },
+  {
+   "tag": "c:concentrates/lithium"
+  },
+  {
+   "tag": "c:dusts/lithium"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_lithium"
+ },
+ "experience": 0.7,
+ "cookingtime": 200
+}

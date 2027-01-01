@@ -1,0 +1,40 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "montagearm",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schaltkreis_2"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:motor"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/steel"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "c:screws/steel"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:ausbau_2",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 240,
+ "fe": 100,
+ "netz": true
+}

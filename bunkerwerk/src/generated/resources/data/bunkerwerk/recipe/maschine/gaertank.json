@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "minecraft:planks"
+  },
+  "B": {
+   "item": "bunkerwerk:ventil"
+  },
+  "C": {
+   "item": "bunkerwerk:heizspule"
+  },
+  "D": {
+   "tag": "c:pipes/copper"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_leben"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:gaertank",
+  "count": 1
+ }
+}

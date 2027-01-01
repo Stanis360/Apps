@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/kabelwickler_spule","art":"drehen","achse":"y","drehpunkt":[6.6,12,7.6],"tempo":200,"weg":0,"phase":0,"leuchtet":false},{"modell":"bunkerwerk:block/teil/kabelwickler_fuehrung","art":"heben","achse":"y","drehpunkt":[12,12,7],"tempo":14,"weg":6,"phase":0,"leuchtet":false}]

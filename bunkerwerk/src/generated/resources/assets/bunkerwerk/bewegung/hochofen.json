@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/hochofen_gichtflamme","art":"fest","achse":"y","drehpunkt":[8,8,8],"tempo":90,"weg":0,"phase":0,"leuchtet":true},{"modell":"bunkerwerk:block/teil/hochofen_glocke","art":"heben","achse":"y","drehpunkt":[8,26,9],"tempo":8,"weg":1.4,"phase":0,"leuchtet":false}]

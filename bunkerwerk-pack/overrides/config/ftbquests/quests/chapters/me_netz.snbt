@@ -1,0 +1,1000 @@
+{
+	id: "6DF8D6EECC5D6339"
+	filename: "me_netz"
+	group: "3821ABBA99255C1D"
+	order_index: 11
+	icon: {
+		id: "ae2:fluix_glass_cable"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "6D6288AEED1022AF"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "6D6288AEED1022AF"
+			x: 0.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3A5A1949D4CB09BA"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "465391C94619C36A"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"1D17838588E45F98"
+			]
+			icon: {
+				id: "ae2:fluix_glass_cable"
+				count: 1
+			}
+		}
+		{
+			id: "539805EFE851EB5F"
+			x: 2.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3F12E385EDFDFC47"
+					type: "item"
+					item: {
+						id: "ae2:charger"
+						count: 1
+					}
+				}
+				{
+					id: "5F94AD4B2F243AD0"
+					type: "item"
+					item: {
+						id: "ae2:charged_certus_quartz_crystal"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "6859C37AB09A74A6"
+					type: "item"
+					item: {
+						id: "ae2:certus_quartz_crystal"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"6D6288AEED1022AF"
+			]
+		}
+		{
+			id: "6B6AFCBE794F8ED9"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "60A7E819F5952DDC"
+					type: "item"
+					item: {
+						id: "ae2:fluix_crystal"
+						count: 1
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "18A1F30A038BB5F5"
+					type: "item"
+					item: {
+						id: "minecraft:quartz"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"539805EFE851EB5F"
+			]
+		}
+		{
+			id: "22A8D4A9877D0DBA"
+			x: 6.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "422BEE5D265832A5"
+					type: "item"
+					item: {
+						id: "ae2:fluix_glass_cable"
+						count: 1
+					}
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "23521034D288DBC5"
+					type: "item"
+					item: {
+						id: "minecraft:glass"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"6B6AFCBE794F8ED9"
+			]
+		}
+		{
+			id: "7C0E6EDB97F7E281"
+			x: 9.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "5D156414A5A59E7A"
+					type: "item"
+					item: {
+						id: "bunkerwerk:akku"
+						count: 1
+					}
+				}
+				{
+					id: "7C2540B4F57491D1"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0ECD786845C9544E"
+					type: "item"
+					item: {
+						id: "ae2:fluix_glass_cable"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"22A8D4A9877D0DBA"
+				"1918FBA86D0C1B9F"
+			]
+		}
+		{
+			id: "7C3EA6222E0C2C49"
+			x: 11.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4EA398AEC9624693"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "123E1B2386D58936"
+					type: "item"
+					item: {
+						id: "ae2:fluix_glass_cable"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"7C0E6EDB97F7E281"
+			]
+			icon: {
+				id: "bunkerwerk:lichtbogenofen"
+				count: 1
+			}
+		}
+		{
+			id: "0968760ADCEF73B3"
+			x: 13.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "58C062688A5E6C8E"
+					type: "item"
+					item: {
+						id: "ae2:inscriber"
+						count: 1
+					}
+				}
+				{
+					id: "0CFECBF3D8C056E4"
+					type: "item"
+					item: {
+						id: "ae2:logic_processor"
+						count: 1
+					}
+					count: 2L
+				}
+				{
+					id: "27CF469C020AB89D"
+					type: "item"
+					item: {
+						id: "ae2:calculation_processor"
+						count: 1
+					}
+					count: 2L
+				}
+				{
+					id: "1DD46331A7152D4C"
+					type: "item"
+					item: {
+						id: "ae2:engineering_processor"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "3B37063320C0FAB5"
+					type: "item"
+					item: {
+						id: "ae2:silicon"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"7C3EA6222E0C2C49"
+				"19EB014CAB1F62FF"
+				"6A76513C2349DF27"
+			]
+		}
+		{
+			id: "321781EC8DD89608"
+			x: 15.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4C9A1635000284F7"
+					type: "item"
+					item: {
+						id: "ae2:drive"
+						count: 1
+					}
+				}
+				{
+					id: "56B9C980C75A7162"
+					type: "item"
+					item: {
+						id: "ae2:item_storage_cell_1k"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "312A009B5D70B824"
+					type: "item"
+					item: {
+						id: "minecraft:gold_ingot"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"0968760ADCEF73B3"
+			]
+		}
+		{
+			id: "065C426F28E3CBE4"
+			x: 18.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "62E46371D7BBF2A0"
+					type: "item"
+					item: {
+						id: "ae2:crafting_terminal"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "7C629136CFBE5B02"
+					type: "item"
+					item: {
+						id: "minecraft:torch"
+						count: 1
+					}
+					count: 32
+				}
+			]
+			dependencies: [
+				"321781EC8DD89608"
+			]
+		}
+		{
+			id: "48B834A67F679420"
+			x: 20.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1ADCC68CC26E49E1"
+					type: "item"
+					item: {
+						id: "ae2:1k_crafting_storage"
+						count: 1
+					}
+				}
+				{
+					id: "49EF25200E79C506"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4C7EE6A6300D7CD3"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"065C426F28E3CBE4"
+			]
+		}
+		{
+			id: "19801B50D3B43C34"
+			x: 22.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "39A50F22A95746A7"
+					type: "item"
+					item: {
+						id: "bunkerwerk:platte_eisen"
+						count: 1
+					}
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "304E1B8994FAB20D"
+					type: "item"
+					item: {
+						id: "minecraft:bread"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "723E6A84234BA309"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"48B834A67F679420"
+				"3CCB80A74AF3DE9A"
+			]
+		}
+		{
+			id: "7750B87021632B9C"
+			x: 24.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "15BA7D7A8ABC7393"
+					type: "item"
+					item: {
+						id: "ae2:pattern_encoding_terminal"
+						count: 1
+					}
+				}
+				{
+					id: "3C45A1B2BD473DE9"
+					type: "item"
+					item: {
+						id: "ae2:blank_pattern"
+						count: 1
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "5484404EA103BC4A"
+					type: "item"
+					item: {
+						id: "ae2:blank_pattern"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"19801B50D3B43C34"
+			]
+		}
+		{
+			id: "4E1DDF2145B53CFA"
+			x: 27.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1B28D58A838BB22B"
+					type: "item"
+					item: {
+						id: "ae2:molecular_assembler"
+						count: 1
+					}
+				}
+				{
+					id: "3C0FD9ED5E760081"
+					type: "item"
+					item: {
+						id: "ae2:pattern_provider"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "36422C9BF4978F24"
+					type: "item"
+					item: {
+						id: "minecraft:diamond"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"7750B87021632B9C"
+			]
+		}
+		{
+			id: "452C47C0269927ED"
+			x: 29.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "1C748B9879B9B3E9"
+					type: "item"
+					item: {
+						id: "ae2:controller"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "4FBBBF8204A5C8FE"
+					type: "item"
+					item: {
+						id: "ae2:fluix_glass_cable"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"4E1DDF2145B53CFA"
+			]
+		}
+		{
+			id: "6D896191088E4BE9"
+			x: 31.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "20A1C0A2A668EA39"
+					type: "item"
+					item: {
+						id: "ae2:item_storage_cell_64k"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "7EBF3C5573CAB3C1"
+					type: "item"
+					item: {
+						id: "minecraft:diamond"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"452C47C0269927ED"
+			]
+		}
+		{
+			id: "19EA758AAFC1C9E2"
+			x: 33.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4753C5C5215168CD"
+					type: "item"
+					item: {
+						id: "megacells:item_storage_cell_1m"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "49041335D4D56022"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"6D896191088E4BE9"
+			]
+		}
+		{
+			id: "5FAC843E1C4A1555"
+			x: 18.0d
+			y: 3.5d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "1628D9E7574BEA91"
+					type: "item"
+					item: {
+						id: "ae2:fluid_storage_cell_4k"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "1E054557BCAFF44E"
+					type: "item"
+					item: {
+						id: "minecraft:bucket"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"321781EC8DD89608"
+			]
+			optional: true
+		}
+		{
+			id: "12703DB90C123D86"
+			x: 20.25d
+			y: 3.5d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "61DF295F39CA4C37"
+					type: "item"
+					item: {
+						id: "extendedae:infinity_water_cell"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "01008005724EA6E6"
+					type: "item"
+					item: {
+						id: "minecraft:bucket"
+						count: 1
+					}
+				}
+			]
+			dependencies: [
+				"5FAC843E1C4A1555"
+			]
+			optional: true
+		}
+		{
+			id: "3FB89CE1F2618F70"
+			x: 18.0d
+			y: -1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "2A1B7BB934D46B41"
+					type: "item"
+					item: {
+						id: "ae2:cell_workbench"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "321894EAFF62D7AF"
+					type: "item"
+					item: {
+						id: "minecraft:iron_ingot"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"321781EC8DD89608"
+				"62AF061130F9E284"
+			]
+			optional: true
+		}
+		{
+			id: "25E9F64E3810A48E"
+			x: 20.25d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "7392A123E3FC8572"
+					type: "item"
+					item: {
+						id: "ae2:storage_bus"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "0EE16F93D1D9382D"
+					type: "item"
+					item: {
+						id: "minecraft:chest"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"065C426F28E3CBE4"
+			]
+			optional: true
+		}
+		{
+			id: "4F44FE8E7DD5BCA9"
+			x: 24.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "6C764060389506BA"
+					type: "item"
+					item: {
+						id: "merequester:requester"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "47E78FE56C926DB2"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"19801B50D3B43C34"
+			]
+			optional: true
+		}
+		{
+			id: "69ACDD8E928F72D5"
+			x: 22.5d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "562FF3675D1A4728"
+					type: "item"
+					item: {
+						id: "ae2:crafting_accelerator"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "3650F4F8106B36F4"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"48B834A67F679420"
+			]
+			optional: true
+		}
+		{
+			id: "6B3719FF3453B3F9"
+			x: 29.25d
+			y: 5.25d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "34787B02D87FA212"
+					type: "item"
+					item: {
+						id: "extendedae:ex_pattern_provider"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "55CF30EFFC155732"
+					type: "item"
+					item: {
+						id: "ae2:blank_pattern"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"4E1DDF2145B53CFA"
+				"70CC948597608BC5"
+			]
+			optional: true
+		}
+		{
+			id: "12909BA1DAE7ED09"
+			x: 31.5d
+			y: 3.5d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "0EF41C8310ECA34D"
+					type: "item"
+					item: {
+						id: "ae2:wireless_crafting_terminal"
+						count: 1
+					}
+				}
+				{
+					id: "588842AB310F2A57"
+					type: "item"
+					item: {
+						id: "ae2:wireless_access_point"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "25D10E829CC7317A"
+					type: "item"
+					item: {
+						id: "minecraft:ender_pearl"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"452C47C0269927ED"
+				"70CC948597608BC5"
+			]
+			optional: true
+		}
+		{
+			id: "613BAC3876EFB221"
+			x: 33.75d
+			y: 3.5d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "0985AE468ED0FAB0"
+					type: "item"
+					item: {
+						id: "aeinfinitybooster:infinity_card"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "2BAD47C65A10D483"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"12909BA1DAE7ED09"
+				"4226D37ADA511AD2"
+			]
+			optional: true
+		}
+		{
+			id: "210792CE2EF07E20"
+			x: 36.0d
+			y: 0.0d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "75DB984245D7F647"
+					type: "item"
+					item: {
+						id: "advanced_ae:quantum_core"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "5F52E538C433EC50"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"19EA758AAFC1C9E2"
+				"70CC948597608BC5"
+			]
+			optional: true
+		}
+		{
+			id: "10D79F82308D3223"
+			x: 31.5d
+			y: 5.25d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "77A5ACB8D24390CE"
+					type: "item"
+					item: {
+						id: "extendedae:assembler_matrix_frame"
+						count: 1
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "6CC2E7EF68CAEAA3"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"6B3719FF3453B3F9"
+			]
+			optional: true
+		}
+		{
+			id: "72A2E1D2E978DDC3"
+			x: 33.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "14CE32D9A017BC4B"
+					type: "item"
+					item: {
+						id: "ae2things:disk_drive_64k"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "41E4D1274A92F7C8"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"6D896191088E4BE9"
+				"4226D37ADA511AD2"
+			]
+			optional: true
+		}
+		{
+			id: "1C92E3CFD176D3FA"
+			x: 36.0d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "0224CEF29D1A385F"
+					type: "item"
+					item: {
+						id: "megacells:bulk_item_cell"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "77DDADC8F2CD34CF"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"72A2E1D2E978DDC3"
+			]
+			optional: true
+		}
+	]
+}

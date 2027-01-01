@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "gewindeschneider",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:rods/steel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:schraube_stahl",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 40,
+ "fe": 60,
+ "netz": true
+}

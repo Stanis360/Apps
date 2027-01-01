@@ -1,0 +1,27 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "batterieoeffner",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:akkuzelle"
+   },
+   "anzahl": 12
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_lithium",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_kobalt",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "zeit": 120,
+ "fe": 80,
+ "netz": false
+}

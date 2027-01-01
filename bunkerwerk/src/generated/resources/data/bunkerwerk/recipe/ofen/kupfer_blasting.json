@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:blasting",
+ "category": "misc",
+ "ingredient": [
+  {
+   "tag": "c:raw_materials/copper"
+  },
+  {
+   "tag": "c:crushed_raw_materials/copper"
+  },
+  {
+   "tag": "c:washed_raw_materials/copper"
+  },
+  {
+   "tag": "c:concentrates/copper"
+  },
+  {
+   "tag": "c:dusts/copper"
+  }
+ ],
+ "result": {
+  "id": "minecraft:copper_ingot"
+ },
+ "experience": 0.7,
+ "cookingtime": 100
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ISI",
+  "CFC",
+  "ISI"
+ ],
+ "key": {
+  "I": {
+   "tag": "c:ingots/iron"
+  },
+  "S": {
+   "item": "minecraft:smooth_stone"
+  },
+  "C": {
+   "tag": "c:ingots/copper"
+  },
+  "F": {
+   "item": "minecraft:furnace"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:schwungrad",
+  "count": 1
+ }
+}

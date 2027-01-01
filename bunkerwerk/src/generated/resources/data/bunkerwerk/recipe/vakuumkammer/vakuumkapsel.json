@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "vakuumkammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:reinraumglas"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/titanium_steel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:argon",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:vakuumkapsel",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 240,
+ "fe": 1000,
+ "netz": true
+}

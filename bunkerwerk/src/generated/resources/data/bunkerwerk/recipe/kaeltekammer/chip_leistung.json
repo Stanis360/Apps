@@ -1,0 +1,40 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "kaeltekammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:wafer_fertig"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:dotierstoff"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/silver"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:fluessigstickstoff",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:chip_leistung",
+   "anzahl": 10,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 800,
+ "netz": false
+}

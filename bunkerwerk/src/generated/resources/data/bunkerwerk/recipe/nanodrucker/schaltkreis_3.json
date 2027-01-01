@@ -1,0 +1,40 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "nanodrucker",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:platine_fein"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:wafer_fertig"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:nanofaser"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/solder"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:schaltkreis_3",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 2000,
+ "netz": false
+}

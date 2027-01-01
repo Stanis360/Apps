@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/aluminum"
+  },
+  "B": {
+   "item": "bunkerwerk:heizspule"
+  },
+  "C": {
+   "item": "bunkerwerk:tiegel"
+  },
+  "D": {
+   "item": "bunkerwerk:schaltkreis_2"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_chemie"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:kristallzuechter",
+  "count": 1
+ }
+}

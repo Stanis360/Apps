@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/montagearm_drehtisch","art":"drehen","achse":"y","drehpunkt":[7,5,6.6],"tempo":30,"weg":0,"phase":0,"leuchtet":false},{"modell":"bunkerwerk:block/teil/montagearm_arm","art":"schwenken","achse":"y","drehpunkt":[13.5,20,13.5],"tempo":14,"weg":-24,"phase":0,"leuchtet":false}]

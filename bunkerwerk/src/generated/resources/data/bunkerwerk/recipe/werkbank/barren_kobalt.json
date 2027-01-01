@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "bunkerwerk:block_kobalt"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_kobalt",
+  "count": 9
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/steel"
+  },
+  "B": {
+   "item": "bunkerwerk:schaltkreis_2"
+  },
+  "C": {
+   "item": "bunkerwerk:gitterrost"
+  },
+  "D": {
+   "item": "bunkerwerk:magnet"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_leben"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:beutesimulator",
+  "count": 1
+ }
+}

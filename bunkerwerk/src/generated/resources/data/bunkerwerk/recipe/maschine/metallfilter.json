@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/invar"
+  },
+  "B": {
+   "item": "bunkerwerk:tiegel"
+  },
+  "C": {
+   "item": "bunkerwerk:filter"
+  },
+  "D": {
+   "item": "bunkerwerk:heizspule"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_recycling"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:metallfilter",
+  "count": 1
+ }
+}

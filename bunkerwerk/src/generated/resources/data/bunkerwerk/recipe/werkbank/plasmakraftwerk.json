@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "UFU",
+  "PGP",
+  "UCU"
+ ],
+ "key": {
+  "U": {
+   "tag": "c:plates/primal_steel"
+  },
+  "F": {
+   "item": "bunkerwerk:feldspule"
+  },
+  "P": {
+   "item": "bunkerwerk:plasmazelle"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_3"
+  },
+  "C": {
+   "item": "bunkerwerk:schaltkreis_5"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:plasmakraftwerk",
+  "count": 1
+ }
+}

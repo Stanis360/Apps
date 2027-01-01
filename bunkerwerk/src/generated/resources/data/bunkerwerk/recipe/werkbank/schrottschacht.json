@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PMP",
+  "KGK",
+  "PBP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/steel"
+  },
+  "M": {
+   "item": "bunkerwerk:motor"
+  },
+  "K": {
+   "item": "minecraft:chain"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "B": {
+   "item": "bunkerwerk:bohrkopf"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:schrottschacht",
+  "count": 1
+ }
+}

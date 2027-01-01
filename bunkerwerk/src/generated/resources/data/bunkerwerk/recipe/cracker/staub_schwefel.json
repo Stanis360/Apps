@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "cracker",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:gummi"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_schwefel",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:rohoel",
+   "menge": 300
+  }
+ ],
+ "zeit": 120,
+ "fe": 140,
+ "netz": false
+}

@@ -1,0 +1,39 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "zelltank",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:zellkultur"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:seagrass"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naehrloesung",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:turtle_scute",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:salmon",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 120,
+ "netz": true
+}

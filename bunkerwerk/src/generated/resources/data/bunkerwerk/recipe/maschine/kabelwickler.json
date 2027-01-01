@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "item": "bunkerwerk:kunststoff"
+  },
+  "B": {
+   "item": "bunkerwerk:motor_stark"
+  },
+  "C": {
+   "item": "bunkerwerk:isolator"
+  },
+  "D": {
+   "tag": "c:springs/steel"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_elektronik"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:kabelwickler",
+  "count": 1
+ }
+}

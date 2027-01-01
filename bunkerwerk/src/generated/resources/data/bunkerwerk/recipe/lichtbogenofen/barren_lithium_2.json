@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "lichtbogenofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:raw_materials/lithium"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:barren_lithium",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 40,
+ "netz": false
+}

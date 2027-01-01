@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "lithograf",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:diamond"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:fotolack",
+   "menge": 50
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:printed_engineering_processor",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 320,
+ "netz": true
+}

@@ -1,0 +1,4 @@
+[tileentity]
+	#Maschinen gehören einzeln und mit Absicht gesetzt.
+	TEList = ["bunkerwerk", "lebendeswerkzeug", "ae2", "chiselsandbits"]
+	TEWhitelist = false

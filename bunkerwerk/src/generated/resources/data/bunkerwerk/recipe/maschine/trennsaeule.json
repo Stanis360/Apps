@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:pipes/steel"
+  },
+  "B": {
+   "item": "bunkerwerk:heizspule"
+  },
+  "C": {
+   "item": "bunkerwerk:ventil"
+  },
+  "D": {
+   "item": "bunkerwerk:filter"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_chemie"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:trennsaeule",
+  "count": 1
+ }
+}

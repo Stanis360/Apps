@@ -1,0 +1,52 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "montagearm",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:gears/titanium_steel"
+   },
+   "anzahl": 128
+  },
+  {
+   "zutat": {
+    "tag": "c:gears/bronze"
+   },
+   "anzahl": 128
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:motor_stark"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:greifarm"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:lager"
+   },
+   "anzahl": 128
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/primal_steel"
+   },
+   "anzahl": 8
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:meister_mechanik",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 400,
+ "fe": 100,
+ "netz": true
+}

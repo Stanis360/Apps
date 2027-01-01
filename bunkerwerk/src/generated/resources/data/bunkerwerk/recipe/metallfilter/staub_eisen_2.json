@@ -1,0 +1,43 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "metallfilter",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:metallkorn"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/coal"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_eisen",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_nickel",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_titan",
+   "anzahl": 1,
+   "chance": 0.5
+  },
+  {
+   "item": "bunkerwerk:staub_kobalt",
+   "anzahl": 1,
+   "chance": 0.3
+  }
+ ],
+ "zeit": 160,
+ "fe": 100,
+ "netz": false
+}

@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": [
+  {
+   "tag": "c:raw_materials/tin"
+  },
+  {
+   "tag": "c:crushed_raw_materials/tin"
+  },
+  {
+   "tag": "c:washed_raw_materials/tin"
+  },
+  {
+   "tag": "c:concentrates/tin"
+  },
+  {
+   "tag": "c:dusts/tin"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_zinn"
+ },
+ "experience": 0.7,
+ "cookingtime": 200
+}

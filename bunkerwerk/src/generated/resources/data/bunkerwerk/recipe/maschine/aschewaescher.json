@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/tin"
+  },
+  "B": {
+   "item": "bunkerwerk:pumpe"
+  },
+  "C": {
+   "item": "bunkerwerk:filter"
+  },
+  "D": {
+   "item": "bunkerwerk:motor"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_recycling"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:aschewaescher",
+  "count": 1
+ }
+}

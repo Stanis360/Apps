@@ -1,0 +1,31 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "trennsaeule",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:dusts/coal"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:diesel",
+   "menge": 1000
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:schmierstoff",
+   "menge": 600
+  },
+  {
+   "fluid": "bunkerwerk:naphtha",
+   "menge": 300
+  }
+ ],
+ "zeit": 120,
+ "fe": 120,
+ "netz": true
+}

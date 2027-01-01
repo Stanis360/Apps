@@ -1,0 +1,13 @@
+# Oben rechts melden sich nur noch das Questbuch und echte Hinweise des Spiels.
+[client]
+	[client.blocked_toasts]
+		advancements = true
+		recipes = true
+		tutorial = true
+		system = false
+		global_vanilla = false
+		global_modded = false
+		global = false
+	[client.visual_options]
+		toast_count = 2
+		translucent = true

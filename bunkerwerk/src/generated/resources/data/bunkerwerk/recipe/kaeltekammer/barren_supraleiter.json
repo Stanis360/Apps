@@ -1,0 +1,40 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "kaeltekammer",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/electrum"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/cobalt"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:tiefenkristall"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:fluessigstickstoff",
+   "menge": 500
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:barren_supraleiter",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 800,
+ "netz": true
+}

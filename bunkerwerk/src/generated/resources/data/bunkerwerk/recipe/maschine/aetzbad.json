@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "item": "bunkerwerk:kunststoff"
+  },
+  "B": {
+   "item": "bunkerwerk:pumpe"
+  },
+  "C": {
+   "item": "bunkerwerk:keramik"
+  },
+  "D": {
+   "tag": "c:pipes/titanium"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_elektronik"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:aetzbad",
+  "count": 1
+ }
+}

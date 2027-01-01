@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "minecraft:planks"
+  },
+  "B": {
+   "item": "bunkerwerk:motor"
+  },
+  "C": {
+   "tag": "c:springs/steel"
+  },
+  "D": {
+   "item": "bunkerwerk:greifarm"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_baustoffe"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:webmaschine",
+  "count": 1
+ }
+}

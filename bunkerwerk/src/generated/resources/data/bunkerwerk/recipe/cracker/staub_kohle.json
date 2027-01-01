@@ -1,0 +1,26 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "cracker",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:diesel",
+   "menge": 1000
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_kohle",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:naphtha",
+   "menge": 700
+  }
+ ],
+ "zeit": 120,
+ "fe": 140,
+ "netz": false
+}

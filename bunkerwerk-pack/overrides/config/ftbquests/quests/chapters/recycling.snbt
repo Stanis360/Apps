@@ -1,0 +1,404 @@
+{
+	id: "727F8E1434228C47"
+	filename: "recycling"
+	group: "46132AA0784D686B"
+	order_index: 7
+	icon: {
+		id: "bunkerwerk:bauplan_recycling"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "0289E8E447B12B44"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "0289E8E447B12B44"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.75d
+			tasks: [
+				{
+					id: "1545FF4CEAEE0304"
+					type: "advancement"
+					advancement: "bunkerwerk:halle_recycling"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "6FD17F6876D9FC1C"
+					type: "item"
+					item: {
+						id: "minecraft:cooked_beef"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "2FA3E810ACE1E070"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"7A36D0D7314B684B"
+			]
+			icon: {
+				id: "bunkerwerk:bauplan_recycling"
+				count: 1
+			}
+		}
+		{
+			id: "765A6B51668F3DAF"
+			x: 2.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "07C547A02DB3A9B3"
+					type: "item"
+					item: {
+						id: "bunkerwerk:bauplan_recycling"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "472DF4F232B0B3D1"
+					type: "item"
+					item: {
+						id: "bunkerwerk:leitung"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"0289E8E447B12B44"
+			]
+		}
+		{
+			id: "7FEEA192F89BCBCF"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "41ED8DE724669840"
+					type: "item"
+					item: {
+						id: "bunkerwerk:sortierer"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "1C53E2704A2D1909"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schrott"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"765A6B51668F3DAF"
+				"1F15664ECD12AB03"
+			]
+		}
+		{
+			id: "6A4B3A4754D8D18E"
+			x: 6.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "750DF9CEEB161B27"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schredder"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "189E820457E47978"
+					type: "item"
+					item: {
+						id: "bunkerwerk:altkabel"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"7FEEA192F89BCBCF"
+			]
+		}
+		{
+			id: "40EA372D5E22F901"
+			x: 9.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "29A5E57E8FC09B1C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:entloeter"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "0452E774F0446636"
+					type: "item"
+					item: {
+						id: "bunkerwerk:altplatine"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"6A4B3A4754D8D18E"
+			]
+		}
+		{
+			id: "45414133747FC5B4"
+			x: 11.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "2124B82F4DDD4594"
+					type: "item"
+					item: {
+						id: "bunkerwerk:altkupfer"
+						count: 1
+					}
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "23704BEA6996BFA0"
+					type: "item"
+					item: {
+						id: "minecraft:gold_ingot"
+						count: 1
+					}
+					count: 2
+				}
+				{
+					id: "4B17A8AFC2C47933"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"40EA372D5E22F901"
+			]
+		}
+		{
+			id: "5FC3061FD948EE9F"
+			x: 9.0d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "3DAF1D81BB63FEF4"
+					type: "item"
+					item: {
+						id: "bunkerwerk:metallfilter"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "59249FFA38725894"
+					type: "item"
+					item: {
+						id: "bunkerwerk:metallkorn"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"6A4B3A4754D8D18E"
+			]
+			optional: true
+		}
+		{
+			id: "6E0E92CBC5E827E3"
+			x: 11.25d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "2984A9F46BAF02BB"
+					type: "item"
+					item: {
+						id: "bunkerwerk:barren_titan"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "7D1C61DB66B8D5BE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"5FC3061FD948EE9F"
+			]
+			optional: true
+		}
+		{
+			id: "69610033CE84FEA3"
+			x: 6.75d
+			y: -1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "6EFA4DC3371B8B7E"
+					type: "item"
+					item: {
+						id: "bunkerwerk:ballenpresse"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "46570CB2D5594AFA"
+					type: "item"
+					item: {
+						id: "bunkerwerk:rostblech"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"7FEEA192F89BCBCF"
+			]
+			optional: true
+		}
+		{
+			id: "2225825083A51C09"
+			x: 6.75d
+			y: 3.5d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "76AF66516595595E"
+					type: "item"
+					item: {
+						id: "bunkerwerk:restofen"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "60B39E686CA04E43"
+					type: "item"
+					item: {
+						id: "bunkerwerk:restmuell"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"7FEEA192F89BCBCF"
+			]
+		}
+		{
+			id: "4AF75B0C43A0523C"
+			x: 9.0d
+			y: 3.5d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "7CC4DDFBB9AC329C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:aschewaescher"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "394CBAF7681D6EC4"
+					type: "item"
+					item: {
+						id: "bunkerwerk:asche"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"2225825083A51C09"
+			]
+			optional: true
+		}
+		{
+			id: "3FBF6392728413F7"
+			x: 4.5d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "2EE2CC2CF1E8B76E"
+					type: "item"
+					item: {
+						id: "bunkerwerk:batterieoeffner"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "3ED4A5E263ED11D1"
+					type: "item"
+					item: {
+						id: "bunkerwerk:altbatterie"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"765A6B51668F3DAF"
+			]
+			optional: true
+		}
+	]
+}

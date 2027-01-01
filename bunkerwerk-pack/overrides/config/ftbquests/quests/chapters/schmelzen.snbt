@@ -1,0 +1,555 @@
+{
+	id: "0F0496ECFCC141A0"
+	filename: "schmelzen"
+	group: "46132AA0784D686B"
+	order_index: 2
+	icon: {
+		id: "bunkerwerk:bauplan_schmelzen"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "072E4A15290B2B59"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "072E4A15290B2B59"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.75d
+			tasks: [
+				{
+					id: "5062512965C7DC5A"
+					type: "advancement"
+					advancement: "bunkerwerk:halle_schmelzen"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "42D006ACE03B6CBE"
+					type: "item"
+					item: {
+						id: "minecraft:bread"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "6BD5E1C299625E0F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"4D370AE8E864B1EF"
+			]
+			icon: {
+				id: "bunkerwerk:bruch_eisen"
+				count: 1
+			}
+		}
+		{
+			id: "55A00D1CF9F0B68C"
+			x: 2.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4AB18CE267F74BA2"
+					type: "item"
+					item: {
+						id: "bunkerwerk:bauplan_schmelzen"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "0E0FA92884466D63"
+					type: "item"
+					item: {
+						id: "minecraft:clay_ball"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"072E4A15290B2B59"
+			]
+		}
+		{
+			id: "3CCB80A74AF3DE9A"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "471FEBDFF81D5C8E"
+					type: "item"
+					item: {
+						id: "bunkerwerk:walzwerk"
+						count: 1
+					}
+				}
+				{
+					id: "6EE3E08D22E0B722"
+					type: "item"
+					item: {
+						id: "bunkerwerk:platte_eisen"
+						count: 1
+					}
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "44B5A0E1A0BCA615"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"55A00D1CF9F0B68C"
+			]
+		}
+		{
+			id: "1A8AE8D6D899D3A6"
+			x: 6.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4536F54D1C11268C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:drahtzieher"
+						count: 1
+					}
+				}
+				{
+					id: "514E1DC50FC6652F"
+					type: "item"
+					item: {
+						id: "bunkerwerk:draht_kupfer"
+						count: 1
+					}
+					count: 24L
+				}
+			]
+			rewards: [
+				{
+					id: "28B81D381175070F"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"3CCB80A74AF3DE9A"
+			]
+		}
+		{
+			id: "59C933E97B8FDBA2"
+			x: 9.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "219BACD9CA60C77C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:giesserei"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "74A05B4E5DC7E5C2"
+					type: "item"
+					item: {
+						id: "minecraft:clay_ball"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"1A8AE8D6D899D3A6"
+			]
+		}
+		{
+			id: "19EB014CAB1F62FF"
+			x: 15.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "623329A35500EAB4"
+					type: "item"
+					item: {
+						id: "ae2:silicon_press"
+						count: 1
+					}
+				}
+				{
+					id: "0280EF592DEC5DBF"
+					type: "item"
+					item: {
+						id: "ae2:logic_processor_press"
+						count: 1
+					}
+				}
+				{
+					id: "3F4908815BA69CD4"
+					type: "item"
+					item: {
+						id: "ae2:calculation_processor_press"
+						count: 1
+					}
+				}
+				{
+					id: "3B5A38E425B92187"
+					type: "item"
+					item: {
+						id: "ae2:engineering_processor_press"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "0B7D34783144AF42"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"244E0533EB3AEC08"
+			]
+			icon: {
+				id: "ae2:silicon_press"
+				count: 1
+			}
+			optional: true
+		}
+		{
+			id: "228124B9CD26666C"
+			x: 11.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3607EF0C388BCA19"
+					type: "item"
+					item: {
+						id: "bunkerwerk:legierungsofen"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "5873D426BC51FBE2"
+					type: "item"
+					item: {
+						id: "minecraft:brick"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"59C933E97B8FDBA2"
+			]
+		}
+		{
+			id: "244E0533EB3AEC08"
+			x: 13.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6B771417FC2B71BF"
+					type: "item"
+					item: {
+						id: "bunkerwerk:barren_bronze"
+						count: 1
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "46929C76CDBD1E18"
+					type: "item"
+					item: {
+						id: "bunkerwerk:roh_zinn"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"228124B9CD26666C"
+			]
+		}
+		{
+			id: "192541E95DD66247"
+			x: 15.75d
+			y: -1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "52F435BD7D69FAD7"
+					type: "item"
+					item: {
+						id: "bunkerwerk:barren_loetzinn"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "68457BFB6D3824C4"
+					type: "item"
+					item: {
+						id: "bunkerwerk:roh_blei"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"244E0533EB3AEC08"
+			]
+			optional: true
+		}
+		{
+			id: "08CAC745857AD060"
+			x: 15.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "059F3F2F6493DD7C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:hochofen"
+						count: 1
+					}
+				}
+				{
+					id: "788DDF3FFC50618D"
+					type: "item"
+					item: {
+						id: "bunkerwerk:barren_stahl"
+						count: 1
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "69791F2E968A5ACF"
+					type: "item"
+					item: {
+						id: "minecraft:coal"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"244E0533EB3AEC08"
+			]
+		}
+		{
+			id: "218FD50E9F0D2F74"
+			x: 18.0d
+			y: -1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "0A571BBC3A7CA7D8"
+					type: "item"
+					item: {
+						id: "bunkerwerk:graphit"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "7E3D40A5744865E3"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"08CAC745857AD060"
+			]
+			optional: true
+		}
+		{
+			id: "5C1FF81ECB7EBDD2"
+			x: 18.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "7818C9F2ECDCA07D"
+					type: "item"
+					item: {
+						id: "bunkerwerk:platte_eisen"
+						count: 1
+					}
+					count: 64L
+				}
+				{
+					id: "48E28413C5B6D672"
+					type: "item"
+					item: {
+						id: "bunkerwerk:draht_kupfer"
+						count: 1
+					}
+					count: 64L
+				}
+			]
+			rewards: [
+				{
+					id: "6686B2EEAACDBF97"
+					type: "item"
+					item: {
+						id: "bunkerwerk:leitung"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"08CAC745857AD060"
+			]
+		}
+		{
+			id: "0D7B60C781F85608"
+			x: 20.25d
+			y: 0.0d
+			shape: "rsquare"
+			size: 0.9d
+			tasks: [
+				{
+					id: "374EA49C8A32971A"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "7386CE217B0334BB"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"5C1FF81ECB7EBDD2"
+			]
+			icon: {
+				id: "ae2:fluix_glass_cable"
+				count: 1
+			}
+			optional: true
+		}
+		{
+			id: "376130A15BA78304"
+			x: 18.0d
+			y: 1.75d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "298C3C494496F542"
+					type: "item"
+					item: {
+						id: "bunkerwerk:sinterofen"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "5DEE24DEF15DD01A"
+					type: "item"
+					item: {
+						id: "minecraft:clay_ball"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"08CAC745857AD060"
+				"7D7F9A5D71282442"
+				"6B63FE98821430C1"
+			]
+		}
+		{
+			id: "428795C71CBB72E7"
+			x: 20.25d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "7EEA6E92DAE60ABF"
+					type: "item"
+					item: {
+						id: "bunkerwerk:stranggussanlage"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "65B2EF5082B3EFAF"
+					type: "item"
+					item: {
+						id: "bunkerwerk:stahltraeger"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"376130A15BA78304"
+			]
+			optional: true
+		}
+	]
+}

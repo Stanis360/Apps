@@ -1,0 +1,17 @@
+{
+ "values": [
+  "#c:concentrates/iron",
+  "#c:concentrates/copper",
+  "#c:concentrates/gold",
+  "#c:concentrates/tin",
+  "#c:concentrates/lead",
+  "#c:concentrates/silver",
+  "#c:concentrates/nickel",
+  "#c:concentrates/aluminum",
+  "#c:concentrates/lithium",
+  "#c:concentrates/cobalt",
+  "#c:concentrates/titanium",
+  "#c:concentrates/tungsten",
+  "#c:concentrates/iridium"
+ ]
+}

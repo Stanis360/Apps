@@ -1,0 +1,46 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "nanodrucker",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schaltkreis_5"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:feldspule"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/primal_steel"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:plasmazelle"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:nanofaser"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:ausbau_5",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 600,
+ "fe": 2000,
+ "netz": true
+}

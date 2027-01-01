@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "bunkerwerk:werkbeton"
+ },
+ "result": {
+  "id": "bunkerwerk:werkbeton_saeule",
+  "count": 1
+ }
+}

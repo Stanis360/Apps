@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WKW",
+  "WGW",
+  "WKW"
+ ],
+ "key": {
+  "W": {
+   "item": "bunkerwerk:werkbeton"
+  },
+  "K": {
+   "tag": "minecraft:coals"
+  },
+  "G": {
+   "tag": "c:ingots/gold"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:warnstreifen",
+  "count": 6
+ }
+}

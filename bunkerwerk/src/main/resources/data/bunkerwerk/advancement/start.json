@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "bunkerwerk:werkbeton"
+    },
+    "title": {
+      "translate": "fortschritt.bunkerwerk.start"
+    },
+    "description": {
+      "translate": "fortschritt.bunkerwerk.start.text"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/polished_deepslate.png"
+  },
+  "criteria": {
+    "von_selbst": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

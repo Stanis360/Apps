@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:glass"
+  },
+  "B": {
+   "item": "bunkerwerk:motor"
+  },
+  "C": {
+   "item": "bunkerwerk:pumpe"
+  },
+  "D": {
+   "item": "bunkerwerk:saegeblatt"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_leben"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:baumkammer",
+  "count": 1
+ }
+}

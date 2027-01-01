@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "zelltank",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:zellkultur"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:bone_meal"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naehrloesung",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:egg",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 120,
+ "netz": true
+}

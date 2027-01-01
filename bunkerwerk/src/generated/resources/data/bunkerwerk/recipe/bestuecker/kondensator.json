@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "bestuecker",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:foils/aluminum"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:keramik"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/copper"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:kondensator",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 300,
+ "netz": true
+}

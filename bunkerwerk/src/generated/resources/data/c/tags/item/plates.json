@@ -1,0 +1,21 @@
+{
+ "values": [
+  "#c:plates/iron",
+  "#c:plates/copper",
+  "#c:plates/gold",
+  "#c:plates/tin",
+  "#c:plates/lead",
+  "#c:plates/silver",
+  "#c:plates/nickel",
+  "#c:plates/aluminum",
+  "#c:plates/titanium",
+  "#c:plates/tungsten",
+  "#c:plates/iridium",
+  "#c:plates/bronze",
+  "#c:plates/steel",
+  "#c:plates/invar",
+  "#c:plates/titanium_steel",
+  "#c:plates/tungsten_carbide",
+  "#c:plates/primal_steel"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "algentank",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:algen"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "minecraft:glowstone_dust"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 1000
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:sauerstoff",
+   "menge": 1000
+  }
+ ],
+ "zeit": 120,
+ "fe": 80,
+ "netz": false
+}

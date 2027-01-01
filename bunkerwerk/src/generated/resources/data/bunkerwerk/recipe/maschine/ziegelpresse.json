@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "item": "bunkerwerk:feuerfestziegel"
+  },
+  "B": {
+   "item": "minecraft:piston"
+  },
+  "C": {
+   "item": "bunkerwerk:gussform"
+  },
+  "D": {
+   "item": "bunkerwerk:heizspule"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_baustoffe"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:ziegelpresse",
+  "count": 1
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "sinterofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/tungsten_carbide"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:platte_hartmetall",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 80,
+ "netz": true
+}

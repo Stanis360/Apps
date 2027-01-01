@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WWW",
+  "RRR",
+  "WWW"
+ ],
+ "key": {
+  "W": {
+   "item": "bunkerwerk:werkbeton"
+  },
+  "R": {
+   "tag": "c:pipes/copper"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:rohrwand",
+  "count": 8
+ }
+}

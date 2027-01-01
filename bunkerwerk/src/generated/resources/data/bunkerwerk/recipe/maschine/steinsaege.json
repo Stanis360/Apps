@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/steel"
+  },
+  "B": {
+   "item": "bunkerwerk:motor"
+  },
+  "C": {
+   "item": "bunkerwerk:saegeblatt"
+  },
+  "D": {
+   "item": "bunkerwerk:saegeblatt"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_baustoffe"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:steinsaege",
+  "count": 1
+ }
+}

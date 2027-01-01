@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "WWW"
+ ],
+ "key": {
+  "W": {
+   "item": "bunkerwerk:werkbeton_ziegel"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:werkbeton_ziegel_stufe",
+  "count": 6
+ }
+}

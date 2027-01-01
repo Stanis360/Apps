@@ -1,0 +1,23 @@
+{
+  "parent": "bunkerwerk:tor",
+  "display": {
+    "icon": {
+      "id": "bunkerwerk:weltmaschine"
+    },
+    "title": {
+      "translate": "fortschritt.bunkerwerk.weltmaschine"
+    },
+    "description": {
+      "translate": "fortschritt.bunkerwerk.weltmaschine.text"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gestartet": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

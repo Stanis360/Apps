@@ -1,0 +1,27 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "kaeltekammer",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:stickstoff",
+   "menge": 1000
+  },
+  {
+   "fluid": "bunkerwerk:kuehlmittel",
+   "menge": 200
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:fluessigstickstoff",
+   "menge": 1000
+  },
+  {
+   "fluid": "minecraft:water",
+   "menge": 200
+  }
+ ],
+ "zeit": 80,
+ "fe": 800,
+ "netz": false
+}

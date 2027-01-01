@@ -1,0 +1,613 @@
+{
+	id: "28757733417E86F7"
+	filename: "mechanik"
+	group: "46132AA0784D686B"
+	order_index: 3
+	icon: {
+		id: "bunkerwerk:bauplan_mechanik"
+		count: 1
+	}
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	autofocus_id: "001A717C5C97A818"
+	quest_links: [ ]
+	quests: [
+		{
+			id: "001A717C5C97A818"
+			x: 0.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.75d
+			tasks: [
+				{
+					id: "3F4D0BB8F612C2C7"
+					type: "advancement"
+					advancement: "bunkerwerk:halle_mechanik"
+					criterion: ""
+				}
+			]
+			rewards: [
+				{
+					id: "2F875A540968209D"
+					type: "item"
+					item: {
+						id: "minecraft:bread"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "0382248770B12A33"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"5C1FF81ECB7EBDD2"
+			]
+			icon: {
+				id: "bunkerwerk:zahnrad_eisen"
+				count: 1
+			}
+		}
+		{
+			id: "76AFA5FDEFD2BF15"
+			x: 2.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "7ABDC3DD3332861E"
+					type: "item"
+					item: {
+						id: "bunkerwerk:bauplan_mechanik"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "3F83D6C6F664817E"
+					type: "item"
+					item: {
+						id: "minecraft:flint"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"001A717C5C97A818"
+			]
+		}
+		{
+			id: "236AB1A61EA06D2F"
+			x: 4.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "7D2CFA97B7A57234"
+					type: "item"
+					item: {
+						id: "bunkerwerk:drehbank"
+						count: 1
+					}
+				}
+				{
+					id: "0B3760C381C57435"
+					type: "item"
+					item: {
+						id: "bunkerwerk:welle"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "398509B50DD34CF0"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"76AFA5FDEFD2BF15"
+			]
+		}
+		{
+			id: "7C8AA2B630168E56"
+			x: 6.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "7626646E9A586482"
+					type: "item"
+					item: {
+						id: "bunkerwerk:stanze"
+						count: 1
+					}
+				}
+				{
+					id: "42B65C4D88E8A69D"
+					type: "item"
+					item: {
+						id: "bunkerwerk:zahnrad_eisen"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "4B175BE89ECBA7E9"
+					type: "item"
+					item: {
+						id: "bunkerwerk:riffelblech"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"236AB1A61EA06D2F"
+			]
+		}
+		{
+			id: "4F510423DEE5012A"
+			x: 9.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "572119D77034951C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schleifmaschine"
+						count: 1
+					}
+				}
+				{
+					id: "25344C91DB9C7CAE"
+					type: "item"
+					item: {
+						id: "bunkerwerk:lager"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "082CDD588A0838C5"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"7C8AA2B630168E56"
+			]
+		}
+		{
+			id: "341E9FD2E08CD213"
+			x: 11.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "08FC0CDBE6F9B3B6"
+					type: "item"
+					item: {
+						id: "bunkerwerk:montagearm"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "22B405DC185F0B70"
+					type: "item"
+					item: {
+						id: "minecraft:piston"
+						count: 1
+					}
+				}
+			]
+			dependencies: [
+				"4F510423DEE5012A"
+			]
+		}
+		{
+			id: "4879F6B8C3CE2650"
+			x: 13.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "743E7ACBFE4CC4C6"
+					type: "item"
+					item: {
+						id: "bunkerwerk:motor"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "778C7DEA2E615D49"
+					type: "item"
+					item: {
+						id: "bunkerwerk:spule"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"341E9FD2E08CD213"
+			]
+		}
+		{
+			id: "6C0C66299F262FEA"
+			x: 15.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "66C7B27597533F9A"
+					type: "item"
+					item: {
+						id: "bunkerwerk:gewindeschneider"
+						count: 1
+					}
+				}
+				{
+					id: "23EDA73FE47EC225"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schraube_eisen"
+						count: 1
+					}
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "1194FE56A33FE8D0"
+					type: "item"
+					item: {
+						id: "bunkerwerk:leitung"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"4879F6B8C3CE2650"
+			]
+		}
+		{
+			id: "64BB783759808564"
+			x: 18.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "2E257C7626C27B90"
+					type: "item"
+					item: {
+						id: "bunkerwerk:fraese"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "152E0659C65C66AE"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schraube_eisen"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"6C0C66299F262FEA"
+			]
+		}
+		{
+			id: "5C2557DF875FDE49"
+			x: 20.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "162AD954E4E3D238"
+					type: "item"
+					item: {
+						id: "bunkerwerk:biegemaschine"
+						count: 1
+					}
+				}
+				{
+					id: "59DBB961DAEE8872"
+					type: "item"
+					item: {
+						id: "bunkerwerk:rohr_kupfer"
+						count: 1
+					}
+					count: 6L
+				}
+			]
+			rewards: [
+				{
+					id: "03B66B2175348875"
+					type: "item"
+					item: {
+						id: "bunkerwerk:feder_stahl"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"64BB783759808564"
+			]
+		}
+		{
+			id: "1024CC51B83AB373"
+			x: 22.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "2BC6716C128B8CB6"
+					type: "item"
+					item: {
+						id: "bunkerwerk:pumpe"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "1DD3887681F3DDF2"
+					type: "item"
+					item: {
+						id: "bunkerwerk:ventil"
+						count: 1
+					}
+					count: 2
+				}
+			]
+			dependencies: [
+				"5C2557DF875FDE49"
+			]
+		}
+		{
+			id: "7D7F9A5D71282442"
+			x: 24.75d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3B6742208F9F8117"
+					type: "item"
+					item: {
+						id: "bunkerwerk:heizspule"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "249873F6024A8C4C"
+					type: "item"
+					item: {
+						id: "minecraft:quartz"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"1024CC51B83AB373"
+			]
+		}
+		{
+			id: "6B63FE98821430C1"
+			x: 27.0d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "5F96A99CDB501A69"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schaltkreis_1"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "30572F9C32507F94"
+					type: "item"
+					item: {
+						id: "minecraft:redstone"
+						count: 1
+					}
+					count: 8
+				}
+			]
+			dependencies: [
+				"7D7F9A5D71282442"
+				"192541E95DD66247"
+			]
+		}
+		{
+			id: "59E88B02A0245546"
+			x: 29.25d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "6750C61C50681124"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schweissroboter"
+						count: 1
+					}
+				}
+				{
+					id: "4BA016FB9B4EB23C"
+					type: "item"
+					item: {
+						id: "bunkerwerk:gehaeuse_2"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "6986F3D16083D54A"
+					type: "item"
+					item: {
+						id: "bunkerwerk:stahlboden"
+						count: 1
+					}
+					count: 16
+				}
+			]
+			dependencies: [
+				"6B63FE98821430C1"
+			]
+		}
+		{
+			id: "5BC76A733F17F0CC"
+			x: 31.5d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "06C174C280137613"
+					type: "item"
+					item: {
+						id: "bunkerwerk:schaltkreis_2"
+						count: 1
+					}
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "1888BFE8EDEADFEE"
+					type: "item"
+					item: {
+						id: "ae2:silicon"
+						count: 1
+					}
+					count: 4
+				}
+			]
+			dependencies: [
+				"59E88B02A0245546"
+			]
+			optional: true
+		}
+		{
+			id: "1B1F426911C00EE6"
+			x: 33.75d
+			y: 1.75d
+			shape: "circle"
+			size: 1.0d
+			tasks: [
+				{
+					id: "25A8849F9EC845C4"
+					type: "item"
+					item: {
+						id: "bunkerwerk:ausbau_2"
+						count: 1
+					}
+				}
+			]
+			rewards: [
+				{
+					id: "2DA5FAF5544CE1AD"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"5BC76A733F17F0CC"
+			]
+			optional: true
+		}
+		{
+			id: "7A36D0D7314B684B"
+			x: 31.5d
+			y: 0.0d
+			shape: "square"
+			size: 1.25d
+			tasks: [
+				{
+					id: "3649F9987977B838"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2239B0A43868FE9F"
+					type: "item"
+					item: {
+						id: "minecraft:cooked_beef"
+						count: 1
+					}
+					count: 16
+				}
+				{
+					id: "06ABDA58C7B042EF"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"59E88B02A0245546"
+				"376130A15BA78304"
+			]
+			icon: {
+				id: "minecraft:compass"
+				count: 1
+			}
+		}
+	]
+}

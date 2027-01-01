@@ -1,0 +1,14 @@
+{
+ "values": [
+  "bunkerwerk:erdgas",
+  "bunkerwerk:biogas",
+  "bunkerwerk:wasserstoff",
+  "bunkerwerk:sauerstoff",
+  "bunkerwerk:stickstoff",
+  "bunkerwerk:chlor",
+  "bunkerwerk:ammoniak",
+  "bunkerwerk:ethen",
+  "bunkerwerk:argon",
+  "bunkerwerk:plasma"
+ ]
+}

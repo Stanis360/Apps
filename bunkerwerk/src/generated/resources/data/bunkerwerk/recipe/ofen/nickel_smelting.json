@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": [
+  {
+   "tag": "c:raw_materials/nickel"
+  },
+  {
+   "tag": "c:crushed_raw_materials/nickel"
+  },
+  {
+   "tag": "c:washed_raw_materials/nickel"
+  },
+  {
+   "tag": "c:concentrates/nickel"
+  },
+  {
+   "tag": "c:dusts/nickel"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_nickel"
+ },
+ "experience": 0.7,
+ "cookingtime": 200
+}

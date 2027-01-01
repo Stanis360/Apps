@@ -1,0 +1,49 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pflanzenkammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:dirt"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:bone_meal"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naehrloesung",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:carrot",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:potato",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:sweet_berries",
+   "anzahl": 1,
+   "chance": 0.5
+  },
+  {
+   "item": "minecraft:cocoa_beans",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "zeit": 160,
+ "fe": 60,
+ "netz": false
+}

@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:blasting",
+ "category": "misc",
+ "ingredient": [
+  {
+   "tag": "c:raw_materials/aluminum"
+  },
+  {
+   "tag": "c:crushed_raw_materials/aluminum"
+  },
+  {
+   "tag": "c:washed_raw_materials/aluminum"
+  },
+  {
+   "tag": "c:concentrates/aluminum"
+  },
+  {
+   "tag": "c:dusts/aluminum"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_aluminium"
+ },
+ "experience": 0.7,
+ "cookingtime": 100
+}

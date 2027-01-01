@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "RPR",
+  "RGR",
+  "SBS"
+ ],
+ "key": {
+  "R": {
+   "tag": "c:pipes/steel"
+  },
+  "P": {
+   "item": "bunkerwerk:pumpe"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "S": {
+   "tag": "c:plates/steel"
+  },
+  "B": {
+   "item": "bunkerwerk:bohrkopf"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:tiefbrunnen",
+  "count": 1
+ }
+}
