@@ -1,0 +1,25 @@
+{
+  "type": "atomwerk:spalten",
+  "input": {
+    "item": "atomwerk:kristallkonzentrat"
+  },
+  "atoms": {
+    "si": 900,
+    "fe": 1150,
+    "al": 560,
+    "ca": 240,
+    "c": 680,
+    "cu": 540,
+    "sn": 290,
+    "os": 370,
+    "s": 270,
+    "p": 220,
+    "pb": 230,
+    "au": 260,
+    "u": 140,
+    "yl": 220,
+    "li": 30,
+    "o": 900
+  },
+  "time": 40
+}

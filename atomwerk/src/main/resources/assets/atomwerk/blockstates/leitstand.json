@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomwerk:block/leitstand"
+    },
+    "facing=east": {
+      "model": "atomwerk:block/leitstand",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomwerk:block/leitstand",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomwerk:block/leitstand",
+      "y": 270
+    }
+  }
+}

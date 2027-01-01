@@ -1,0 +1,15 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "ca": 300,
+    "c": 200,
+    "n": 100,
+    "cu": 100
+  },
+  "result": {
+    "id": "minecraft:shulker_shell",
+    "count": 1
+  },
+  "time": 60,
+  "order": 29
+}

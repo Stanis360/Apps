@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SOS",
+    "NCN",
+    "SOS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/steel"
+    },
+    "O": {
+      "tag": "c:ingots/refined_obsidian"
+    },
+    "N": {
+      "item": "atomwerk:probe_nd"
+    },
+    "C": {
+      "tag": "c:circuits/elite"
+    }
+  },
+  "result": {
+    "id": "atomwerk:magnet",
+    "count": 4
+  }
+}

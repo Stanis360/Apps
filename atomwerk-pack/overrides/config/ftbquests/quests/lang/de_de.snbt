@@ -1,0 +1,661 @@
+{
+	"chapter.1329346ACD64BABF.chapter_subtitle": [
+		"Vom Bruchstein zum ersten Ring"
+	]
+	"chapter.1329346ACD64BABF.title": "Der Anfang"
+	"chapter.2953B2D11BEE00D9.chapter_subtitle": [
+		"AE2, sobald Redstone läuft"
+	]
+	"chapter.2953B2D11BEE00D9.title": "Das digitale Lager"
+	"chapter.480C55C46BBD43B1.chapter_subtitle": [
+		"Gebäude, Flügel und alles, was das Leben leichter macht"
+	]
+	"chapter.480C55C46BBD43B1.title": "Deine Insel"
+	"chapter.5BE9845A13D25205.chapter_subtitle": [
+		"Leitzentrale, Periodensystem und dein eigener Urknall"
+	]
+	"chapter.5BE9845A13D25205.title": "Der Kern"
+	"chapter.6B307BFF5421DCF9.chapter_subtitle": [
+		"Mit Mekanism steckt in jedem Stein mehr"
+	]
+	"chapter.6B307BFF5421DCF9.title": "Bessere Steine"
+	"chapter.6B7FD61822117F5D.chapter_subtitle": [
+		"Eine Spitzhacke, die frisst, lernt und wächst"
+	]
+	"chapter.6B7FD61822117F5D.title": "Das Lebende Werkzeug"
+	"chapter.704837FE142BA3F5.chapter_subtitle": [
+		"Flux Networks und dein eigener Reaktor"
+	]
+	"chapter.704837FE142BA3F5.title": "Strom"
+	"chapter_group.14BAD64ADAE715D9.title": "Freiwillig"
+	"chapter_group.4081F96F7848E997.title": "Der Weg der Atome"
+	"file.0000000000000001.title": "Atomwerk"
+	"quest.00B5CA9F0AB3BF29.quest_desc": [
+		"Springe zwischen deinen Inseln hin und her."
+	]
+	"quest.00B5CA9F0AB3BF29.title": "Wegsteine"
+	"quest.00E075B345348D25.quest_desc": [
+		"&bApplied Energistics 2&r zeigt dir alles, was du hast, an einem Ort und baut auf Knopfdruck. Dein Ring versteht sich damit: Steht ein Fänger auf einer &bME-Schnittstelle&r, geht alles direkt ins Lager."
+		""
+		"&6Tipp:&r Halt &bG&r über einem Item aus AE2 gedrückt, dann öffnet sich sein eigenes Handbuch."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Redstone und Quarz“ (Der Anfang)."
+		"&aDanach:&r „Certusquarz, Silizium, Himmelsstein“."
+	]
+	"quest.00E075B345348D25.title": "Wozu das alles?"
+	"quest.00F9720391D8A61F.quest_desc": [
+		"Der Spalter nimmt Gestein von &bjeder Seite&r an, auch aus einem Trichter. Zwei Wege liegen nah:"
+		"&6Steingenerator:&r Der Block aus Cobblegen Galore braucht Wasser und Lava an zwei Seiten, die sich gegenüberliegen. Er schiebt den Bruchstein nach oben. &bStell den Spalter direkt obendrauf&r, mehr brauchst du nicht."
+		"&6Knabber-Ableger:&r Dein Lebendes Werkzeug bekommt Nachwuchs, der für dich abbaut."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Spalter bekommt Bruchstein ohne mich&r."
+	]
+	"quest.00F9720391D8A61F.title": "Steine von allein"
+	"quest.043FBFFA09A03F5B.quest_desc": [
+		"Sieben Redstone, ein Obsidian und ein &6Fortschrittlicher Steuerschaltkreis&r ergeben 16 Flux-Staub. Obsidian baut die Fügekammer."
+		""
+		"&6Vorher nötig:&r „Stahl und Schaltkreise“ (Bessere Steine)."
+		"&aDanach:&r „Strom ohne Kabel“."
+	]
+	"quest.043FBFFA09A03F5B.title": "Flux-Staub"
+	"quest.047F650F046600C9.quest_desc": [
+		"Schreib Rezepte in der &bSchablonenkonsole&r auf und steck sie in den &bSchablonen-Provider&r. Der Assembler daneben baut sie, der Fertigungsspeicher merkt sich den Auftrag."
+		"Such das Item in der Konsole und klick es mit der &bmittleren Maustaste&r an."
+		""
+		"&aDanach:&r „Immer genug da“."
+	]
+	"quest.047F650F046600C9.title": "Es baut sich selbst"
+	"quest.0486DBD93126051F.quest_desc": [
+		"Verbrauchtes Yellorium wird zu &bCyanit&r. Der &6Reprocessor&r macht aus zwei Cyanit und etwas Wasser einen Barren &9Blutonium&r, und der ist wieder Brennstoff."
+		"Smaragd und Prismarin für den Bau liefert die Fügekammer."
+	]
+	"quest.0486DBD93126051F.title": "Auch der Rest ist Brennstoff"
+	"quest.04B62178DF3A2377.quest_desc": [
+		"Such dir einen freien Platz, &b13 mal 13 Blöcke&r, und stell den Kern in die Mitte. Kleine Lichter zeigen, wo die Magnete hingehören."
+		"Klick mit den Magneten auf den Kern, dann &bsetzen sie sich von selbst&r. Achtung: Rohr und Kabel müssen unter oder über dem Kreis hindurch."
+		""
+		"&6Vorher nötig:&r „Enderperlen und Lohenruten“ (Bessere Steine)."
+		"&aDanach:&r „Alles, was es gibt“."
+	]
+	"quest.04B62178DF3A2377.title": "Der Urknall-Kern"
+	"quest.06D5C32478FD2C27.quest_desc": [
+		"Nichts hier ist Pflicht. Such dir aus, was dir gefällt."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Bruchstein“ (Der Anfang)."
+		"&aDanach:&r „Fertige Gebäude“, „Himmelsflügel“, „Nie wieder Monster“, „Laser IO“."
+	]
+	"quest.06D5C32478FD2C27.title": "Mach es dir schön"
+	"quest.07415710D57A68D7.quest_desc": [
+		"Der &6Zerkleinerer&r macht aus Bruchstein Kies. Leg den Kies in den Spalter, dann bekommst du 60 Prozent mehr Atome und zum ersten Mal &eSchwefel&r und &6Phosphor&r."
+		""
+		"&6Tipp:&r Stell im Menü bei den Seiten ein, wo Items hinein- und hinausgehen, und schalte den automatischen Auswurf ein. Dann reichen sich die Maschinen alles von selbst weiter."
+		""
+		"&aDanach:&r „Gesteinskonzentrat“, „Enderperlen und Lohenruten“."
+	]
+	"quest.07415710D57A68D7.title": "Zerkleinerer und Kies"
+	"quest.08AD77D8B08D25FD.quest_desc": [
+		"Ein Würfel, &bdrei mal drei mal drei&r. In die Mitte kommt ein Brennstab, genau darüber in die Decke der Steuerstab."
+		"Alle Kanten sind Gehäuse, auch die Mitte vom Boden. In die Mitten der vier Seiten setzt du Controller, Stromanschluss, Materialanschluss und einen Redstone-Anschluss."
+		"Rechtsklick auf den Controller, und er ist an. Brennstoff gibst du in den Materialanschluss."
+		""
+		"&6Vorher nötig:&r „Diamanten aus Kohle“ (Bessere Steine)."
+		"&aDanach:&r „Muss er immer laufen?“."
+	]
+	"quest.08AD77D8B08D25FD.title": "Der kleinste Reaktor"
+	"quest.0C1276BC3A60CF1F.quest_desc": [
+		"Osmium und ein Wasserstoff sind Iridium, mit zweien Platin. Uran und zwei Wasserstoff sind &aPlutonium&r."
+		"Keine Sorge: Hier strahlt nichts."
+		""
+		"&6Vorher nötig:&r „Reinkonzentrat“ (Bessere Steine)."
+		"&aDanach:&r „Alle 41“."
+	]
+	"quest.0C1276BC3A60CF1F.title": "Die schweren"
+	"quest.0D7859BA0AA50A4B.quest_desc": [
+		"Sieben Blöcke breit, vier hoch, aus einem einzigen Gegenstand. Sie zeigt, was im Ring ist und wer gerade etwas braucht."
+		"Ein Rechtsklick darauf öffnet dasselbe Menü wie am Leitstand."
+	]
+	"quest.0D7859BA0AA50A4B.title": "Die große Anzeigewand"
+	"quest.0FA21C96449BBEC5.quest_desc": [
+		"Bau dir eine Spitzhacke aus Holz und hol den Bruchstein &bzwischen Wasser und Lava&r. Er wächst sofort nach, so oft du willst."
+		""
+		"&6Tipp:&r Steh neben deinen Setzlingen und &bduck dich ein paar Mal&r. Dann wachsen sie viel schneller."
+		""
+		"&aDanach:&r „Der Handspalter“."
+	]
+	"quest.0FA21C96449BBEC5.title": "Bruchstein"
+	"quest.10E444A5DE9BBC0B.quest_desc": [
+		"Ist der Ring voll, holt der Spalter links zurück, was &bgerade niemand fängt&r, und teilt es neu auf. So wird aus dem Rest wieder Eisen, Kupfer und alles andere."
+		"Du brauchst also keinen Mülleimer, und die Leitung verstopft nie, solange der Kreis &bgeschlossen&r ist. Ist er offen, sagt dir der Spalter das."
+		""
+		"&6Tipp:&r Im Menü des Spalters siehst du alle Atome im Ring. Türkis umrandete werden gefangen, die anderen laufen zurück."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&aDanach:&r „Ein Ring für alles“."
+	]
+	"quest.10E444A5DE9BBC0B.title": "Warum nichts verloren geht"
+	"quest.11C9298488B024E7.quest_desc": [
+		"Die &6Megafackel&r hält Monster aus einem großen Umkreis fern. Du brauchst Gold, Diamanten, Holz und Fackeln."
+		""
+		"&6Vorher nötig:&r „Gesteinskonzentrat“ (Bessere Steine), „Diamanten aus Kohle“ (Bessere Steine)."
+	]
+	"quest.11C9298488B024E7.title": "Nie wieder Monster"
+	"quest.13ABECCF184F4C2B.quest_desc": [
+		"Stahl, Redstone, Stahl: das ergibt acht &6Universalkabel&r. Sie verteilen den Strom, bis Flux Networks übernimmt."
+		""
+		"&6Vorher nötig:&r „Stahl und Schaltkreise“ (Bessere Steine)."
+		"&aDanach:&r „Windräder“."
+	]
+	"quest.13ABECCF184F4C2B.title": "Kabel für den Anfang"
+	"quest.145CCBFDE18F0A1F.quest_desc": [
+		"Aus Bruchstein allein kommen neun. &bKies&r bringt Schwefel und Phosphor, der &bLuftsammler&r Stickstoff und Wasserstoff."
+		""
+		"&aDanach:&r „Alles, was im Ring fließt“, „Die Kernschmiede“."
+	]
+	"quest.145CCBFDE18F0A1F.title": "Zehn Elemente"
+	"quest.148035353F226143.quest_desc": [
+		"In Stein stecken kein Stickstoff und kein Wasserstoff. Der Luftsammler holt beides &baus der Luft&r."
+		"Stell ihn irgendwo an den Ring. Er gibt nur etwas ab, wenn eine Fügekammer es gerade braucht."
+		""
+		"&6Vorher nötig:&r „Redstone und Quarz“ (Der Anfang)."
+		"&aDanach:&r „Solepumpe“."
+	]
+	"quest.148035353F226143.title": "Luftsammler"
+	"quest.14B77A63498F0DDF.quest_desc": [
+		"Er liegt in deiner Startkiste. Stell ihn auf und klick mit &bleerer Hand&r darauf, um das Element zu wählen. Geduckt geht es rückwärts."
+		"Dann nimm &bBruchstein in die Hand und halte die rechte Maustaste&r. Jede Drehung nimmt einen Stein, und nach vier Steinen hast du einen Barren."
+		"Strom und Ofen brauchst du dafür nicht."
+		""
+		"&aDanach:&r „Die ersten Metalle“."
+	]
+	"quest.14B77A63498F0DDF.title": "Der Handspalter"
+	"quest.175B6F7564CAC0CB.quest_desc": [
+		"Bereitest du das Gestein vor, kommen aus &bjedem Stück mehr Atome&r, und zwar von allem auf einmal:"
+		"&7Bruchstein&r 1000, &7Kies&r 1600, &6Gesteinskonzentrat&r 2600, &9Reinkonzentrat&r 4200, &3Kristallkonzentrat&r 7000."
+		"Jede Stufe bringt auch &aneue Elemente&r mit. Du baust also nur eine einzige Straße vor den Spalter, nicht eine je Rohstoff."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Redstone und Quarz“ (Der Anfang)."
+		"&aDanach:&r „Die Infusionsanlage“, „Lava aus Bruchstein“."
+	]
+	"quest.175B6F7564CAC0CB.title": "Eine Straße für alle Rohstoffe"
+	"quest.194CBCFE27D53B8B.quest_desc": [
+		"Statt Rohren verbindest du kleine Knoten mit &cLaserstrahlen&r. Klick zwei Knoten nacheinander mit dem Laserschlüssel an."
+		"In jeden Knoten kommen Karten: Eine holt heraus (Extract), die andere legt hinein (Insert). Das ist gut für den Weg vom Zerkleinerer zum Spalter, bis AE2 übernimmt."
+		""
+		"&6Vorher nötig:&r „Redstone und Quarz“ (Der Anfang)."
+	]
+	"quest.194CBCFE27D53B8B.title": "Laser IO"
+	"quest.1EF69E583817F355.quest_desc": [
+		"Der Spalter braucht 30 FE pro Tick, eine Fügekammer 20, mit Beschleunigern mehr. Fänger und Ausgeschaltetes brauchen nichts."
+		"&aEin Wärmegenerator unter einem Fänger für Kohle&r versorgt am Anfang alles: Eine Kohle bringt rund 27.000 FE."
+		"Danach kommen &bWindräder&r, und dein Ziel ist der &eExtreme Reactor&r. Die Reaktoren von Mekanism gibt es auch, aber du brauchst sie für nichts."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Redstone und Quarz“ (Der Anfang)."
+		"&aDanach:&r „Kabel für den Anfang“."
+	]
+	"quest.1EF69E583817F355.title": "Wie viel Strom?"
+	"quest.2021909877C138AB.quest_desc": [
+		"Auch das geht aus dem Ring. Die Perle braucht Chlor aus der Solepumpe und Phosphor aus Kies, die Rute Schwefel."
+		"Zusammen werden sie zu Enderaugen, und die brauchst du für &dFlux Networks&r."
+		""
+		"&aDanach:&r „Strom ohne Kabel“ (Strom), „Der Urknall-Kern“ (Der Kern)."
+	]
+	"quest.2021909877C138AB.title": "Enderperlen und Lohenruten"
+	"quest.214C4851B6B88283.quest_desc": [
+		"Der &6Wärmegenerator&r verbrennt alles, was auch im Ofen brennt. Mit Lava im Bauch läuft er auch. Kohle dafür machst du im Handspalter, acht Stück reichen für den Anfang."
+		"Später stellst du ihn &bdirekt unter einen Fänger für Kohle&r. Dann heizt er sich selbst, und Kabel tragen den Strom weiter."
+		""
+		"&aDanach:&r „Der Atomspalter“."
+	]
+	"quest.214C4851B6B88283.title": "Der erste Strom"
+	"quest.21BDCC8B57B0EEC7.quest_desc": [
+		"Stell den Handspalter auf &6Fe&r für Eisen, &6Cu&r für Kupfer und &6C&r für Kohle."
+		""
+		"&6Tipp:&r Acht Kupfer und eine Kohle ergeben das Ei für das &dLebende Werkzeug&r, eine Spitzhacke, die nie kaputtgeht. Sie hat ein eigenes Kapitel."
+		""
+		"&aDanach:&r „Aluminium, Osmium und Sand“."
+	]
+	"quest.21BDCC8B57B0EEC7.title": "Die ersten Metalle"
+	"quest.21D50D6C9A21FDCD.quest_desc": [
+		"Lassen sich aufrüsten, ohne sie auszuräumen. Auch unter einem Fänger."
+	]
+	"quest.21D50D6C9A21FDCD.title": "Bessere Kisten"
+	"quest.22D7168F4B10320F.quest_desc": [
+		"Jedes Element gibt dir und deinen Maschinen einen &akleinen dauerhaften Bonus&r: mehr Herzen, schnellere Maschinen, weniger Strom, mehr Reichweite."
+		"Ein Rechtsklick auf die Tafel zeigt, was welches Feld bringt und wo das Element herkommt."
+		""
+		"&aDanach:&r „Zehn Elemente“."
+	]
+	"quest.22D7168F4B10320F.title": "Es leuchtet"
+	"quest.22EF1CE81722E0F3.quest_desc": [
+		"Manches ist kein Element, sondern eine &bVerbindung&r. Die Fügekammer sitzt wie ein Fänger im Ring, nimmt sich mehrere Elemente auf einmal und baut daraus Redstone, Quarz, Ton, Obsidian und vieles mehr."
+		"Sie braucht Strom und gibt nach unten aus."
+		""
+		"&aDanach:&r „Redstone und Quarz“."
+	]
+	"quest.22EF1CE81722E0F3.title": "Die Fügekammer"
+	"quest.25420A104762C905.quest_desc": [
+		"&6Al&r gibt Aluminium für Rohre und Fänger, &6Os&r gibt Osmium für Mekanism, und &6Si&r gibt Sand. Zwei Steine sind ein Sand, und im Ofen wird daraus Glas."
+		""
+		"&aDanach:&r „Der erste Strom“, „Der Atomspalter“."
+	]
+	"quest.25420A104762C905.title": "Aluminium, Osmium und Sand"
+	"quest.26200E42D37EF769.quest_desc": [
+		"Ein Fänger sitzt &bmitten in der Leitung&r, genau wie ein Rohr. Stell eine &bKiste darunter&r und wähl im Menü &6Fe&r. Ab jetzt fällt Eisen in die Kiste, fertig als Barren."
+		"Er braucht keinen Strom."
+		""
+		"&aDanach:&r „Warum nichts verloren geht“, „Steine von allein“."
+	]
+	"quest.26200E42D37EF769.title": "Der erste Fänger"
+	"quest.26AD2115CF19BB03.quest_desc": [
+		"Diesmal will es &7Stahl&r. Die Fähigkeit &6Heimweg&r schickt alles, was du abbaust, direkt in eine Kiste oder dein ME-Netz."
+		""
+		"&6Vorher nötig:&r „Stahl und Schaltkreise“ (Bessere Steine)."
+	]
+	"quest.26AD2115CF19BB03.title": "Vielfraß"
+	"quest.2A932B0463F15B53.quest_desc": [
+		"Alles grün? Dann drück auf &eZünden&r und geh ein paar Schritte zurück. Es geht nichts kaputt."
+		""
+		"&aDanach:&r „Und jetzt?“."
+	]
+	"quest.2A932B0463F15B53.title": "Es werde Licht"
+	"quest.2C16EA9659E3AF8F.quest_desc": [
+		"Dein Universum gibt dir &ajedes Element, das dein Ring braucht, ohne Ende&r, und an jeder Seite &cbis zu 2 Millionen FE pro Tick&r."
+		"Häng einen zweiten Ring daran und bau, was du willst: eine Stadt, den größten Reaktor, ein Lager ohne Boden. Danke fürs Spielen."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.2C16EA9659E3AF8F.title": "Und jetzt?"
+	"quest.2DCA5D621D1CD797.quest_desc": [
+		"Verbinde alles mit &bGlasfaserkabel&r. Der Energieakzeptor bekommt Strom, die Zelle kommt ins Laufwerk, und in der Fertigungskonsole siehst du dein Lager."
+		""
+		"&6Tipp:&r Das &b+&r in JEI legt dir jedes Rezept fertig in die Konsole."
+		""
+		"&aDanach:&r „Der Ring füllt dein Lager“, „Controller und Kanäle“."
+	]
+	"quest.2DCA5D621D1CD797.title": "Dein Lager lebt"
+	"quest.2E9EB975354D1C79.quest_desc": [
+		"Zwei Fügekammern, eine für &cRedstone&r und eine für &fQuarz&r. Damit steht deine Grundversorgung, und alle großen Mods sind offen."
+		"Wie es weitergeht, steht in den Kapiteln &eBessere Steine&r, &eStrom&r und &eDas digitale Lager&r."
+		""
+		"&aDanach:&r „Eine Straße für alle Rohstoffe“ (Bessere Steine), „Diamanten aus Kohle“ (Bessere Steine), „Luftsammler“ (Bessere Steine), „Wie viel Strom?“ (Strom)."
+	]
+	"quest.2E9EB975354D1C79.title": "Redstone und Quarz"
+	"quest.306C6DC0D24D3BFD.quest_desc": [
+		"Der Kern braucht &b10.000 Atome von jedem der 21 Ringelemente&r, &deine Probe von jedem der 20 anderen&r und &ceine Milliarde FE&r (im Menü: 1G)."
+		"Die Atome zieht er sich über ein Atomrohr, den Strom gibt ihm am besten ein Flux Punkt. Ein Rechtsklick auf den Kern zeigt, was noch fehlt."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bKern hängt an Ring und Strom&r."
+		"&aDanach:&r „Es werde Licht“."
+	]
+	"quest.306C6DC0D24D3BFD.title": "Alles, was es gibt"
+	"quest.3126BB9F2073C595.quest_desc": [
+		"Mit &6Applied Mekanistics&r liegen auch Sauerstoff, Chlorwasserstoff und alle anderen Stoffe aus Mekanism in deinem ME-Netz."
+		""
+		"&6Vorher nötig:&r „Reinkonzentrat“ (Bessere Steine)."
+	]
+	"quest.3126BB9F2073C595.title": "Gase ins Lager"
+	"quest.34D3942316154647.quest_desc": [
+		"Der Ernte-Pylon erntet und sät in einem großen Umkreis. Andere Pylonen geben dir dauerhafte Tränke oder halten Besucher fern."
+		""
+		"&6Vorher nötig:&r „Redstone und Quarz“ (Der Anfang)."
+	]
+	"quest.34D3942316154647.title": "Pylonen"
+	"quest.367C01B9E6DAB749.quest_desc": [
+		"Der &bME-Anforderer&r hält deinen Vorrat an Gebautem. Trag ein Item und eine Menge ein, und er bestellt nach, sobald weniger da ist."
+	]
+	"quest.367C01B9E6DAB749.title": "Immer genug da"
+	"quest.3718804ACCF53C0D.quest_desc": [
+		"&6Klick auf ein Item&r in einer Aufgabe, dann zeigt JEI sein Rezept. Über jedem Item im Inventar zeigt Taste &bR&r das Rezept und Taste &bU&r, wofür es gut ist. Das geht auch mit den farbigen &bElementen&r."
+		"Unter jeder Quest steht, &awas danach kommt&r. &eEckige Felder&r sind der Hauptweg, Sechsecke ein großes Ziel, kleine runde sind freiwillig."
+		"Sieh eine Maschine an: Oben im Bild steht dann, &bob sie läuft und was ihr fehlt&r."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&aDanach:&r „Bruchstein“."
+	]
+	"quest.3718804ACCF53C0D.title": "So hilft dir dieses Buch"
+	"quest.38B03FFC94829FC3.quest_desc": [
+		"&6Stahl:&r Eisen zweimal mit Kohle durch die Infusionsanlage, dann den Staub schmelzen."
+		"&6Schaltkreis:&r Osmium mit Redstone."
+		"&6Legierung:&r Kupfer mit Redstone."
+		"Aus diesen drei Teilen besteht fast jede Maschine von Mekanism."
+		""
+		"&aDanach:&r „Zerkleinerer und Kies“, „Kabel für den Anfang“ (Strom), „Flux-Staub“ (Strom), „Die Kernschmiede“ (Der Kern)."
+	]
+	"quest.38B03FFC94829FC3.title": "Stahl und Schaltkreise"
+	"quest.3997FE62A99CFB8B.quest_desc": [
+		"Ein Pult, das &balle deine Atom-Maschinen&r kennt, ganz ohne Kabel. Was steht, kommt nach oben, mit dem Grund daneben."
+		"Schalte Maschinen an und aus oder stell ihren Vorrat ein, ohne hinzulaufen. Klickst du auf eine Zeile, &bleuchtet die Maschine durch alle Wände&r."
+		""
+		"&6Vorher nötig:&r „Redstone und Quarz“ (Der Anfang)."
+		"&aDanach:&r „Die große Anzeigewand“."
+	]
+	"quest.3997FE62A99CFB8B.title": "Die Leitzentrale"
+	"quest.3F9433BC123A73BF.quest_desc": [
+		"&bSechs Bruchstein, zwei Kohle und ein leerer Eimer&r ergeben an der Werkbank einen Eimer Lava. Für den Zerkleinerer brauchst du zwei, die leeren Eimer bekommst du zurück."
+		"&6Von allein:&r Die Fügekammer baut volle Lavaeimer auch direkt aus dem Ring, das Eisen für den Eimer nimmt sie gleich mit."
+		"&7Als Brennstoff lohnt sich Lava nicht: Ein Eimer heizt nur so viel wie zwei Kohle.&r"
+		""
+		"&aDanach:&r „Zerkleinerer und Kies“."
+	]
+	"quest.3F9433BC123A73BF.title": "Lava aus Bruchstein"
+	"quest.3FE3521297C01209.quest_desc": [
+		"Ein zweiter Zerkleinerer macht aus Kies Sand, und die &6Anreicherungskammer&r macht aus Sand &6Gesteinskonzentrat&r."
+		"Darin stecken &eGold&r und Blei. Setz gleich einen Fänger für Gold in den Ring."
+		""
+		"&aDanach:&r „Reinkonzentrat“, „Windräder“ (Strom), „Vier Gravurdrucke“ (Das digitale Lager)."
+	]
+	"quest.3FE3521297C01209.title": "Gesteinskonzentrat"
+	"quest.4038A29F31691663.quest_desc": [
+		"Tausch die Kisten unter den Fängern gegen &bME-Schnittstellen&r. &bHalt bei&r zählt dann, was im ganzen Lager liegt."
+		"Stell zum Beispiel überall 4096 ein. Der Ring macht dann immer das, was gerade fehlt, und ruht sich aus, wenn alles da ist."
+		""
+		"&aDanach:&r „Jetzt kommt der Kern“."
+	]
+	"quest.4038A29F31691663.title": "Der Ring füllt dein Lager"
+	"quest.404ECBF2C6EBCE49.quest_desc": [
+		"Ohne Controller gehen nur &bacht Geräte&r. Mit ihm trägt jede seiner sechs Seiten 32 Kanäle, ein normales Kabel acht davon und ein dichtes alle 32."
+		""
+		"&aDanach:&r „Es baut sich selbst“."
+	]
+	"quest.404ECBF2C6EBCE49.title": "Controller und Kanäle"
+	"quest.407618AFAF438A81.quest_desc": [
+		"Sie verschmilzt Atomkerne. Die Regel ist einfach: &bDie Ordnungszahlen zählen zusammen.&r Aluminium ist 13, Fluor ist 9, zusammen gibt das 22, und das ist Titan."
+		"Sie hängt am Ring wie eine Fügekammer und gibt nach unten aus. Sie braucht &c400 FE pro Tick&r, mit Beschleunigern mehr."
+		""
+		"&6Vorher nötig:&r „Diamanten aus Kohle“ (Bessere Steine), „Stahl und Schaltkreise“ (Bessere Steine)."
+		"&aDanach:&r „Die leichten“."
+	]
+	"quest.407618AFAF438A81.title": "Die Kernschmiede"
+	"quest.4482F98C97EFF19D.quest_desc": [
+		"Nein. &bAusgeschaltet verbraucht er nichts.&r Du kannst ihn jederzeit am Controller anhalten, und explodieren kann er nicht."
+		"Soll das von allein gehen, nimm zwei &cRedstone-Anschlüsse&r: Einer meldet, wie voll der Stromspeicher ist, der andere schaltet den Reaktor damit an und aus. Den zweiten setzt du anstelle des Gehäuses in den Boden."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&aDanach:&r „Auch der Rest ist Brennstoff“, „Jetzt kommt der Kern“ (Das digitale Lager)."
+	]
+	"quest.4482F98C97EFF19D.title": "Muss er immer laufen?"
+	"quest.4527526D8F939E55.quest_desc": [
+		"Faden, Leder, Knochen, Schwarzpulver, Schleim: Lebewesen bestehen aus denselben Atomen wie alles andere. Die Fügekammer baut dir das, &bwofür andere kämpfen&r."
+	]
+	"quest.4527526D8F939E55.title": "Ohne einen einzigen Kampf"
+	"quest.4566233ADA7E8247.quest_desc": [
+		"Ein kleiner Würfel mit einem großen Zimmer darin. Fünf Größen, gut für laute Fabriken."
+		""
+		"&6Vorher nötig:&r „Redstone und Quarz“ (Der Anfang)."
+	]
+	"quest.4566233ADA7E8247.title": "Raum im Raum"
+	"quest.47326ECCBA28D483.quest_desc": [
+		"Passt auf den Rücken und wächst mit."
+	]
+	"quest.47326ECCBA28D483.title": "Rucksack"
+	"quest.49C2C4F03EE8BFF5.quest_desc": [
+		"Noch eine ganze Wand, &b18 breit und 10 hoch&r. Der Kern sitzt unten in der Mitte: Häng dort von hinten oder unten ein &bAtomrohr&r aus deinem Ring an."
+		"Die Tafel nimmt sich von jedem Element einmal 1000 Atome, dann leuchtet das Feld &afür immer&r. Du darfst sie abbauen und umstellen, es geht nichts verloren."
+		""
+		"&6Vorher nötig:&r „Redstone und Quarz“ (Der Anfang)."
+		"&aDanach:&r „Es leuchtet“."
+	]
+	"quest.49C2C4F03EE8BFF5.title": "Das Periodensystem"
+	"quest.4A472EEF05B9992F.quest_desc": [
+		"&6Kontroller:&r Rechtsklick, dann ein Netz anlegen und auswählen."
+		"&aStecker:&r kommt an deine Generatoren und speist ein."
+		"&cPunkt:&r kommt an deine Maschinen und gibt aus."
+		"Wähl in jedem dasselbe Netz. Ab jetzt ist Strom überall, ganz ohne Kabel."
+		""
+		"&6Vorher nötig:&r „Enderperlen und Lohenruten“ (Bessere Steine)."
+		"&aDanach:&r „Vierzig Supermagnete“ (Der Kern)."
+	]
+	"quest.4A472EEF05B9992F.title": "Strom ohne Kabel"
+	"quest.507FE1E487F791CB.quest_desc": [
+		"Sie steht &bdirekt auf einem Wasserblock&r und holt Natrium, Chlor, Lithium, Fluor und Wasserstoff heraus. Das Wasser wird nicht weniger."
+		""
+		"&aDanach:&r „Kristallkonzentrat“, „Enderperlen und Lohenruten“, „Alles, was im Ring fließt“ (Der Kern), „Die leichten“ (Der Kern)."
+	]
+	"quest.507FE1E487F791CB.title": "Solepumpe"
+	"quest.516A4FC831844AC5.quest_desc": [
+		"Du hast eine kleine Insel, einen Steingenerator und den Rest eines alten Labors. Mehr brauchst du nicht."
+		"&bBruchstein besteht aus Atomen&r, und darin steckt fast alles: Eisen, Kupfer, Aluminium, Kohlenstoff, Osmium. Du spaltest ihn, lässt die Atome im Kreis laufen und fängst heraus, was du brauchst."
+		"Nichts davon ist Glück. Aus einem Stein kommen &aimmer dieselben Atome&r."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&aDanach:&r „So hilft dir dieses Buch“."
+	]
+	"quest.516A4FC831844AC5.title": "Willkommen"
+	"quest.55B474B56E7B3F89.quest_desc": [
+		"In der Startkiste liegt ein Bett. Schlaf jede Nacht, dann kommen &ckeine Phantome&r. Die tauchen erst nach drei Tagen ohne Schlaf auf."
+		"Brauchst du mehr Wolle: &bVier Pflanzen&r ergeben an der Werkbank einen Block. Setzlinge, Samen, Blumen, Weizen und Zuckerrohr gehen alle, auch gemischt."
+	]
+	"quest.55B474B56E7B3F89.title": "Ruhige Nächte"
+	"quest.57FC2BC8DFAB3715.quest_desc": [
+		"In Spalter und Fügekammer passen bis zu &bacht Beschleuniger&r. Jeder macht sie um ein volles Grundtempo schneller und braucht entsprechend mehr Strom."
+		""
+		"&6Tipp:&r Zuerst in den Spalter. Davon haben alle Fänger etwas."
+	]
+	"quest.57FC2BC8DFAB3715.title": "Beschleuniger"
+	"quest.582EE3271E94E1EB.quest_desc": [
+		"&eYellorium&r fängst du aus dem Ring, sobald &9Reinkonzentrat&r hineinkommt. &7Graphit&r ist einfach Kohle aus dem Ofen."
+		""
+		"&6Vorher nötig:&r „Reinkonzentrat“ (Bessere Steine)."
+		"&aDanach:&r „Der kleinste Reaktor“."
+	]
+	"quest.582EE3271E94E1EB.title": "Yellorium und Graphit"
+	"quest.58E93454B26487FD.quest_desc": [
+		"Setz für jeden Rohstoff &beinen weiteren Fänger in denselben Ring&r: Kupfer, Aluminium, Osmium, Zinn und Kohle. Mehr Maschinen brauchst du dafür nicht."
+		"Bei &bHalt bei&r stellst du ein, wie viel in der Kiste liegen soll. Ist genug da, macht der Fänger Pause, und die anderen bekommen mehr."
+		""
+		"&aDanach:&r „Die Fügekammer“."
+	]
+	"quest.58E93454B26487FD.title": "Ein Ring für alles"
+	"quest.59F1185A126E9679.quest_desc": [
+		"&6Gold&r und &8Blei&r kommen mit dem Konzentrat, &aUran&r und &eYellorium&r mit dem Reinkonzentrat. Chlor, Natrium, Lithium und Fluor holt die &bSolepumpe&r aus dem Wasser."
+		"Die dunklen Felder danach gibt es in keinem Stein der Welt. Die musst du &dselbst machen&r."
+		""
+		"&6Vorher nötig:&r „Reinkonzentrat“ (Bessere Steine), „Solepumpe“ (Bessere Steine)."
+		"&aDanach:&r „Alle 41“."
+	]
+	"quest.59F1185A126E9679.title": "Alles, was im Ring fließt"
+	"quest.5D27AF1579CB4CCF.quest_desc": [
+		"An der Werkbank: Eisen in die Ecken, Himmelsstein dazwischen, und in die Mitte das, was der Druck verarbeitet. &6Gold&r für Logik, &bCertusquarz&r für Rechnen, &3Diamant&r für Technik, &7Silizium&r für Silizium."
+		""
+		"&6Vorher nötig:&r „Gesteinskonzentrat“ (Bessere Steine), „Diamanten aus Kohle“ (Bessere Steine)."
+		"&aDanach:&r „Prozessoren“."
+	]
+	"quest.5D27AF1579CB4CCF.title": "Vier Gravurdrucke"
+	"quest.5EA49C117E5F4AAD.quest_desc": [
+		"Ist der Balken voll, klickst du auf &bWachsen&r. Dafür frisst es &6Bronze&r. Die macht die Infusionsanlage aus Kupfer und Zinnstaub."
+		"Ab jetzt wächst am Griff auch ein &bAbleger&r: kleine Helfer, die abbauen, setzen oder klicken, ohne Strom."
+		""
+		"&6Vorher nötig:&r „Die Infusionsanlage“ (Bessere Steine)."
+		"&aDanach:&r „Vielfraß“."
+	]
+	"quest.5EA49C117E5F4AAD.title": "Knirps"
+	"quest.6187D0588E33904F.quest_desc": [
+		"Der &bBauplan&r stellt dir ganze Gebäude hin: Fabrikhallen, Reinräume, Brücken, Inseln. Rechtsklick öffnet die Auswahl, du siehst das Gebäude erst als Vorschau und setzt es dann."
+	]
+	"quest.6187D0588E33904F.title": "Fertige Gebäude"
+	"quest.62FF07815494A291.quest_desc": [
+		"Je höher sie stehen, desto mehr Strom machen sie, und Brennstoff brauchen sie nie. Auf einer Insel im Himmel ist das ideal."
+		""
+		"&6Vorher nötig:&r „Gesteinskonzentrat“ (Bessere Steine)."
+	]
+	"quest.62FF07815494A291.title": "Windräder"
+	"quest.636B057B74E97829.quest_desc": [
+		"Ring, Reaktor und Lager laufen. Ab hier geht es nur noch um &ddas große Ziel&r: alle Elemente sammeln und damit &deinen eigenen Urknall&r zünden."
+		"Das nächste Kapitel heißt &bDer Kern&r."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+		"&6Vorher nötig:&r „Muss er immer laufen?“ (Strom), „Kristallkonzentrat“ (Bessere Steine)."
+	]
+	"quest.636B057B74E97829.title": "Jetzt kommt der Kern"
+	"quest.63C95D0C4FE31F6B.quest_desc": [
+		"&61.&r In der Gravurmaschine: Druck nach oben, Stoff in die Mitte. Das gibt ein Plättchen."
+		"&62.&r Plättchen nach oben, Siliziumplättchen nach unten, Redstone in die Mitte."
+		""
+		"&6Tipp:&r Bau fünf Stück. In vieren bleibt je ein Druck liegen, die fünfte setzt zusammen."
+		""
+		"&aDanach:&r „Dein Lager lebt“."
+	]
+	"quest.63C95D0C4FE31F6B.title": "Prozessoren"
+	"quest.651EDF873A93362F.quest_desc": [
+		"Eisen, Kupfer, Redstone und ein Stück Stoff. Zieh sie an und spring von der Insel."
+		"Ausbauen kannst du sie mit Eisen, Osmium, veredeltem Obsidian und zuletzt Netherit."
+		""
+		"&6Vorher nötig:&r „Redstone und Quarz“ (Der Anfang)."
+	]
+	"quest.651EDF873A93362F.title": "Himmelsflügel"
+	"quest.65E5556C603EB413.quest_desc": [
+		"Helium ist zweimal Wasserstoff, Neon ist Fluor und Wasserstoff, Magnesium ist zweimal Kohlenstoff."
+		"Klick mit der &bProbe auf die Tafel&r, und das Feld geht an. Ein Trichter oder ein ME-Exportbus am Kern der Tafel macht das von allein."
+		""
+		"&6Vorher nötig:&r „Solepumpe“ (Bessere Steine)."
+		"&aDanach:&r „Die Metalle“."
+	]
+	"quest.65E5556C603EB413.title": "Die leichten"
+	"quest.6667728B3D79BFDF.quest_desc": [
+		"Was du oft machst, kann es bald besser. Nach 150 Steinen gräbt es drei mal drei, nach 60 Stämmen fällt es ganze Bäume. Beim Schleichen bleibt es bei einem Block."
+		""
+		"&aDanach:&r „Knirps“."
+	]
+	"quest.6667728B3D79BFDF.title": "Es schaut dir zu"
+	"quest.6CB35F6D0450C55B.quest_desc": [
+		"Lade Certusquarz im &6Ladegerät&r auf. Wirf dann &bgeladenen Certusquarz, Redstone und Netherquarz&r zusammen ins Wasser, je eins davon. Ganze Stapel gehen auch."
+		""
+		"&aDanach:&r „Prozessoren“."
+	]
+	"quest.6CB35F6D0450C55B.title": "Fluixkristalle"
+	"quest.6D5F20133A4EB375.quest_desc": [
+		"Die ganze Wand leuchtet. Deine Maschinen laufen jetzt &aum 40 Prozent schneller&r und brauchen ein Viertel weniger Strom."
+		"Und du weißt, woraus die Welt gemacht ist. Zeit, eine neue zu bauen."
+		""
+		"&aDanach:&r „Vierzig Supermagnete“, „Der Urknall-Kern“."
+	]
+	"quest.6D5F20133A4EB375.title": "Alle 41"
+	"quest.6F72941C4B4DA72D.quest_desc": [
+		"&bNeodym&r ist Zinn, Fluor und Wasserstoff. Dazu Stahl, veredeltes Obsidian und Elite-Schaltkreise aus Mekanism. Ein Rezept gibt vier Magnete."
+		""
+		"&6Vorher nötig:&r „Strom ohne Kabel“ (Strom)."
+		"&aDanach:&r „Alles, was es gibt“."
+	]
+	"quest.6F72941C4B4DA72D.title": "Vierzig Supermagnete"
+	"quest.700F58D988CB2175.quest_desc": [
+		"Die letzte Stufe. Die &3Chemische Injektionskammer&r behandelt das Reinkonzentrat mit Chlorwasserstoff. Leg dafür &bSalz&r in ihr Zusatzfach, eins je Stück. Salz baut die Fügekammer aus Natrium und Chlor, beides liefert die Solepumpe."
+		"&b7000 Atome aus jedem Stück&r, siebenmal so viel wie am Anfang. Baue genug Rohre, der Ring muss mindestens sieben Teile haben."
+		""
+		"&aDanach:&r „Jetzt kommt der Kern“ (Das digitale Lager)."
+	]
+	"quest.700F58D988CB2175.title": "Kristallkonzentrat"
+	"quest.743965C683156323.quest_desc": [
+		"Nickel, Zink, Silber, Wolfram. Die Formeln stehen in JEI unter &dKerne verschmelzen&r."
+		""
+		"&6Tipp:&r &bHalt bei 1&r in der Kernschmiede reicht für die Tafel."
+		""
+		"&aDanach:&r „Die schweren“."
+	]
+	"quest.743965C683156323.title": "Die Metalle"
+	"quest.74E5960B5CA91B29.quest_desc": [
+		"Ein Bronzebarren in der Mitte, achtmal Futter außen herum: Weizen ruft eine Kuh, Samen ein Huhn, eine Karotte ein Schwein."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Tier gerufen&r."
+		"&6Vorher nötig:&r „Die Infusionsanlage“ (Bessere Steine)."
+	]
+	"quest.74E5960B5CA91B29.title": "Tiere rufen"
+	"quest.76259652C5910E69.quest_desc": [
+		"&bSchleichen und Rechtsklick in die Luft&r öffnet sein Menü. Klick unten auf ein Metall, dann wandert es in den Futterbeutel. Daraus frisst es von selbst, das billigste zuerst."
+		""
+		"&6Tipp:&r Kupfer und Zinn aus dem Ring reichen völlig."
+		""
+		"&aDanach:&r „Es schaut dir zu“."
+	]
+	"quest.76259652C5910E69.title": "Der Futterbeutel"
+	"quest.7856F0599B371E23.quest_desc": [
+		"Sie sammelt Zeit, solange du sie trägst. Klick eine Maschine an, und sie läuft schneller."
+		""
+		"&6Vorher nötig:&r „Reinkonzentrat“ (Bessere Steine), „Diamanten aus Kohle“ (Bessere Steine), „Solepumpe“ (Bessere Steine)."
+	]
+	"quest.7856F0599B371E23.title": "Zeit in der Flasche"
+	"quest.7934D7F8E6F0A923.quest_desc": [
+		"Er nimmt Bruchstein und drückt die Atome auf der Seite mit dem &3türkisen Ring&r hinaus. Das ist rechts, wenn du davorstehst. Auf der Seite mit dem &6orangen Ring&r kommen sie zurück."
+		"Dein Handspalter steckt als Herz darin. Bau dir einen zweiten, wenn du ihn noch brauchst, er kostet nur Holz und Stein."
+		""
+		"&aDanach:&r „Der Ring“."
+	]
+	"quest.7934D7F8E6F0A923.title": "Der Atomspalter"
+	"quest.7A4FECD2BA4A058F.quest_desc": [
+		"Aus einem Eichensetzling und einer Zutat wird eine andere Sorte: Knochenmehl ergibt Birke, Kohle Fichte, Sand Akazie, Redstone Kirsche. JEI zeigt alle."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEinen neuen Setzling gezüchtet&r."
+	]
+	"quest.7A4FECD2BA4A058F.title": "Andere Bäume"
+	"quest.7B200E5B5002E641.quest_desc": [
+		"Acht Kupferbarren rund um ein Stück Kohle. Stell das Ei &bdirekt neben etwas Heißes&r: ein Lagerfeuer, Lava oder einen Ofen, der gerade läuft. Nach 90 Sekunden schlüpft dein Werkzeug."
+		"Es ist Spitzhacke, Axt, Schaufel, Hacke und Schwert in einem und geht nie kaputt."
+		""
+		"&6Vorher nötig:&r „Die ersten Metalle“ (Der Anfang)."
+		"&aDanach:&r „Der Futterbeutel“."
+	]
+	"quest.7B200E5B5002E641.title": "Ein Ei aus Kupfer"
+	"quest.7BAA88D576E93C5D.quest_desc": [
+		"Ein Diamant ist nichts als Kohlenstoff, nur sehr viel davon. Die Fügekammer presst &b2500 Atome C&r zu einem Stein. Das sind zehn Kohle."
+		""
+		"&6Vorher nötig:&r „Redstone und Quarz“ (Der Anfang)."
+		"&aDanach:&r „Kristallkonzentrat“, „Der kleinste Reaktor“ (Strom), „Vier Gravurdrucke“ (Das digitale Lager), „Die Kernschmiede“ (Der Kern)."
+	]
+	"quest.7BAA88D576E93C5D.title": "Diamanten aus Kohle"
+	"quest.7BD0488C3A41C3D1.quest_desc": [
+		"Bau die Rohre &brechts am Spalter los, einmal im Kreis und links wieder hinein&r. Ein Rechteck reicht völlig."
+		"Jedes Rohr fasst 1000 Atome. &bAcht Teile&r genügen für Bruchstein, mit 16 hast du für später Platz."
+		""
+		"&6Tipp:&r Berühren sich zwei Rohre, die nicht zusammengehören? &bGeduckt mit leerer Hand&r klickst du die Verbindung zu und wieder auf."
+		""
+		"&aDanach:&r „Der erste Fänger“."
+	]
+	"quest.7BD0488C3A41C3D1.title": "Der Ring"
+	"quest.7E71D96EC1B3CD77.quest_desc": [
+		"&bSilizium&r kommt aus einem Fänger, den Rest baut die Fügekammer. Meteoriten musst du nicht suchen."
+		""
+		"&aDanach:&r „Fluixkristalle“, „Vier Gravurdrucke“."
+	]
+	"quest.7E71D96EC1B3CD77.title": "Certusquarz, Silizium, Himmelsstein"
+	"quest.7EEB0BB1C6186E75.quest_desc": [
+		"Die &9Klärkammer&r wäscht das Konzentrat mit Sauerstoff. Für den Anfang legst du &bFeuerstein&r in ihr Zusatzfach, sie macht sich den Sauerstoff daraus selbst. Ein Feuerstein reicht für zwei Stücke, und die Anreicherungskammer macht ihn aus Kies. Später liefert ihn ein Elektrolytischer Spalter aus Wasser."
+		"Neu darin: &aUran&r und &eYellorium&r, der Brennstoff für deinen Reaktor."
+		""
+		"&aDanach:&r „Kristallkonzentrat“, „Yellorium und Graphit“ (Strom), „Alles, was im Ring fließt“ (Der Kern), „Die schweren“ (Der Kern)."
+	]
+	"quest.7EEB0BB1C6186E75.title": "Reinkonzentrat"
+	"quest.7F80A9C37C6CE8DD.quest_desc": [
+		"Die &6Metallurgische Infusionsanlage&r verbindet Metall mit Redstone oder Kohle. Sie braucht nur Eisen, Öfen, Redstone und Osmium."
+		"Im Menü kommt der Zusatz ins Fach ganz links, das Metall in die Mitte."
+		""
+		"&aDanach:&r „Stahl und Schaltkreise“."
+	]
+	"quest.7F80A9C37C6CE8DD.title": "Die Infusionsanlage"
+	"task.008AFC2F2F4E445F.title": "Verstanden"
+	"task.06984C921E60E6E5.title": "Einen neuen Setzling gezüchtet"
+	"task.06C812E6048A43B3.title": "Verstanden"
+	"task.0D36CD4036674C91.title": "Ein Tier gerufen"
+	"task.10344D146EDE9C9B.title": "Verstanden"
+	"task.16C49D13B56E8033.title": "Lass das erste Element leuchten"
+	"task.17FF44E157DB90FF.title": "Verstanden"
+	"task.1B3DFFD716FA7A45.title": "Lass es auf Stufe 3 wachsen"
+	"task.251AB612BE6D7AB3.title": "Verstanden"
+	"task.25AB31F769A9032D.title": "Kern hängt an Ring und Strom"
+	"task.2FD882EBBC556EE5.title": "Verstanden"
+	"task.306CF0A840B86413.title": "Es hat etwas gelernt"
+	"task.31679E2CE13878A5.title": "Lass das ganze Periodensystem leuchten"
+	"task.33ABD409D4C04CFB.title": "Füttere dein Werkzeug"
+	"task.385B55EBABC8EC1D.title": "Brüte das Ei aus"
+	"task.47211F3DD93E492D.title": "Verstanden"
+	"task.47837519EB260BBB.title": "Lass es auf Stufe 2 wachsen"
+	"task.4F17DFB775F2DF21.title": "Verstanden"
+	"task.520CFDA92CA3833B.title": "Verstanden"
+	"task.54303C7D0913D345.title": "Lass zehn Elemente leuchten"
+	"task.5BC4B6FB70A946CD.title": "Verstanden"
+	"task.683ED80265C1153F.title": "Der Spalter bekommt Bruchstein ohne mich"
+	"task.71CBB969AC5730B1.title": "Zünde den Urknall"
+	"task.7B3279144DC400C1.title": "Lass alle 21 Elemente aus dem Ring leuchten"
+}

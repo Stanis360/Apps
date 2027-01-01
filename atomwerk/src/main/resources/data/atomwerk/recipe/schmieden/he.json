@@ -1,0 +1,12 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "h": 1000
+  },
+  "result": {
+    "id": "atomwerk:probe_he"
+  },
+  "time": 400,
+  "order": 0,
+  "core": true
+}

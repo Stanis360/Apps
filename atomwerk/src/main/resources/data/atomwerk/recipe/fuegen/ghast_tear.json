@@ -1,0 +1,15 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "na": 80,
+    "cl": 80,
+    "h": 100,
+    "o": 100
+  },
+  "result": {
+    "id": "minecraft:ghast_tear",
+    "count": 1
+  },
+  "time": 20,
+  "order": 27
+}

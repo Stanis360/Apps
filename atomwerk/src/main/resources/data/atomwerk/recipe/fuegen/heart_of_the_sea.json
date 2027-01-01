@@ -1,0 +1,16 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "cu": 800,
+    "si": 800,
+    "cl": 400,
+    "na": 400,
+    "o": 1200
+  },
+  "result": {
+    "id": "minecraft:heart_of_the_sea",
+    "count": 1
+  },
+  "time": 200,
+  "order": 36
+}

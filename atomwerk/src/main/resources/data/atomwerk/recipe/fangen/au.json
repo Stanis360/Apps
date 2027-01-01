@@ -1,0 +1,9 @@
+{
+  "type": "atomwerk:fangen",
+  "element": "au",
+  "amount": 250,
+  "hand": 0,
+  "result": {
+    "id": "minecraft:gold_ingot"
+  }
+}

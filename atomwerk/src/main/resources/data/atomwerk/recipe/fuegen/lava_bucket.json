@@ -1,0 +1,17 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "fe": 800,
+    "si": 300,
+    "al": 100,
+    "ca": 60,
+    "o": 400,
+    "c": 500
+  },
+  "result": {
+    "id": "minecraft:lava_bucket",
+    "count": 1
+  },
+  "time": 200,
+  "order": 41
+}

@@ -1,0 +1,9 @@
+{
+  "type": "atomwerk:fangen",
+  "element": "si",
+  "amount": 0,
+  "hand": 2,
+  "result": {
+    "id": "minecraft:sand"
+  }
+}

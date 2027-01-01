@@ -1,0 +1,6 @@
+# Nur, was vom Standard abweicht. Den Rest ergänzt Mekanism beim ersten Start.
+# Im Standard bringt eine Kohle rund 220 FE, hier rund 27.000. Dazu gehört HeatGeneratorMixin in unserer Mod:
+# Es gibt Kohle den zehnfachen Brennwert, damit Lava daneben nicht zur Stromquelle aus dem Nichts wird.
+[heat_generator]
+	heatGeneration = 1000
+	heatGenerationFluidRate = 10

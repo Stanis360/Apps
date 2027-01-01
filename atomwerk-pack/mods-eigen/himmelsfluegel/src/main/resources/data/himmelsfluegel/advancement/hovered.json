@@ -1,0 +1,20 @@
+{
+  "parent": "himmelsfluegel:stage_3",
+  "display": {
+    "icon": {
+      "id": "minecraft:scaffolding"
+    },
+    "title": {
+      "translate": "advancement.himmelsfluegel.hovered"
+    },
+    "description": {
+      "translate": "advancement.himmelsfluegel.hovered.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "atomwerk:block/dunkel",
+    "d": "atomwerk:block/dunkel",
+    "p": "atomwerk:block/pult",
+    "b": "atomwerk:block/bildschirm",
+    "w": "atomwerk:block/wand"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        4
+      ],
+      "to": [
+        15,
+        8,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#d"
+        },
+        "south": {
+          "texture": "#d"
+        },
+        "east": {
+          "texture": "#d"
+        },
+        "west": {
+          "texture": "#d"
+        },
+        "up": {
+          "texture": "#d"
+        },
+        "down": {
+          "texture": "#d",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        8,
+        1
+      ],
+      "to": [
+        16,
+        10,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#w"
+        },
+        "south": {
+          "texture": "#w",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#w",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#w",
+          "cullface": "west"
+        },
+        "down": {
+          "texture": "#w"
+        },
+        "up": {
+          "texture": "#p"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        9.5,
+        11
+      ],
+      "to": [
+        15,
+        19,
+        12.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#b"
+        },
+        "south": {
+          "texture": "#d"
+        },
+        "east": {
+          "texture": "#d"
+        },
+        "west": {
+          "texture": "#d"
+        },
+        "up": {
+          "texture": "#d"
+        },
+        "down": {
+          "texture": "#d"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          10,
+          11
+        ],
+        "axis": "x",
+        "angle": -22.5
+      }
+    }
+  ]
+}

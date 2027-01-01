@@ -1,0 +1,9 @@
+{
+  "type": "atomwerk:fangen",
+  "element": "fe",
+  "amount": 250,
+  "hand": 4,
+  "result": {
+    "id": "minecraft:iron_ingot"
+  }
+}

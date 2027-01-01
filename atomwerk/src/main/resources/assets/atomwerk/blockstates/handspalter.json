@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "atomwerk:block/handspalter"
+    },
+    "facing=east": {
+      "model": "atomwerk:block/handspalter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "atomwerk:block/handspalter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "atomwerk:block/handspalter",
+      "y": 270
+    }
+  }
+}

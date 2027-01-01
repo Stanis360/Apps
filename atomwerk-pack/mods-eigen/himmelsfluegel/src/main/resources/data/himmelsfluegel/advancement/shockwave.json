@@ -1,0 +1,20 @@
+{
+  "parent": "himmelsfluegel:stage_4",
+  "display": {
+    "icon": {
+      "id": "minecraft:mace"
+    },
+    "title": {
+      "translate": "advancement.himmelsfluegel.shockwave"
+    },
+    "description": {
+      "translate": "advancement.himmelsfluegel.shockwave.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

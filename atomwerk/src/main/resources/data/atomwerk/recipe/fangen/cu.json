@@ -1,0 +1,9 @@
+{
+  "type": "atomwerk:fangen",
+  "element": "cu",
+  "amount": 250,
+  "hand": 4,
+  "result": {
+    "id": "minecraft:copper_ingot"
+  }
+}

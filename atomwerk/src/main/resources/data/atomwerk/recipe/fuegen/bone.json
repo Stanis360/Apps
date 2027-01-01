@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "ca": 150,
+    "p": 100,
+    "o": 150
+  },
+  "result": {
+    "id": "minecraft:bone",
+    "count": 1
+  },
+  "time": 20,
+  "order": 16
+}

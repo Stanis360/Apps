@@ -1,0 +1,211 @@
+{
+	autofocus_id: "7B200E5B5002E641"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "f1_werkzeug"
+	group: "14BAD64ADAE715D9"
+	icon: {
+		id: "lebendeswerkzeug:living_tool"
+	}
+	id: "6B7FD61822117F5D"
+	images: [ ]
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			id: "7B200E5B5002E641"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "523F02097804B5B3"
+					item: {
+						count: 1
+						id: "lebendeswerkzeug:metal_egg"
+					}
+					type: "item"
+				}
+				{
+					advancement: "lebendeswerkzeug:hatched"
+					criterion: ""
+					id: "385B55EBABC8EC1D"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "33DB477ADAEB257B"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "00268422DB09664B"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"21BDCC8B57B0EEC7"
+			]
+			icon: {
+				id: "lebendeswerkzeug:living_tool"
+			}
+		}
+		{
+			id: "76259652C5910E69"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "lebendeswerkzeug:fed"
+					criterion: ""
+					id: "33ABD409D4C04CFB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "3FACDD0782F79E39"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "10AAF2B6AC104A6F"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"7B200E5B5002E641"
+			]
+			icon: {
+				id: "minecraft:bundle"
+			}
+		}
+		{
+			id: "6667728B3D79BFDF"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "lebendeswerkzeug:learned"
+					criterion: ""
+					id: "306CF0A840B86413"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "4224E16A207FEB49"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "24E90D62D9951087"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"76259652C5910E69"
+			]
+			icon: {
+				id: "minecraft:book"
+			}
+		}
+		{
+			id: "5EA49C117E5F4AAD"
+			shape: "hexagon"
+			size: 2.0d
+			x: 7.5d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "lebendeswerkzeug:stage_2"
+					criterion: ""
+					id: "47837519EB260BBB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "4B0C1CBBA9726EB3"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "6BE5A07A9FEE8309"
+					item: {
+						count: 1
+						id: "mekanism:ingot_bronze"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"6667728B3D79BFDF"
+				"7F80A9C37C6CE8DD"
+			]
+			icon: {
+				id: "mekanism:ingot_bronze"
+			}
+		}
+		{
+			id: "26AD2115CF19BB03"
+			shape: "hexagon"
+			size: 2.0d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "lebendeswerkzeug:stage_3"
+					criterion: ""
+					id: "1B3DFFD716FA7A45"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "4141740112CFDA17"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "60819FF4E7A2034B"
+					item: {
+						count: 1
+						id: "mekanism:ingot_steel"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"5EA49C117E5F4AAD"
+				"38B03FFC94829FC3"
+			]
+			icon: {
+				id: "mekanism:ingot_steel"
+			}
+		}
+	]
+}

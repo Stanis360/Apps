@@ -1,0 +1,17 @@
+{
+  "values": [
+    "atomwerk:atomrohr",
+    "atomwerk:magnet",
+    "atomwerk:periodensystem",
+    "atomwerk:anzeigewand",
+    "atomwerk:handspalter",
+    "atomwerk:spalter",
+    "atomwerk:faenger",
+    "atomwerk:fuegekammer",
+    "atomwerk:luftsammler",
+    "atomwerk:solepumpe",
+    "atomwerk:kernschmiede",
+    "atomwerk:leitstand",
+    "atomwerk:urknall"
+  ]
+}

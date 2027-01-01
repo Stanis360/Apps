@@ -1,0 +1,24 @@
+{
+  "type": "atomwerk:spalten",
+  "input": {
+    "item": "atomwerk:reinkonzentrat"
+  },
+  "atoms": {
+    "si": 640,
+    "fe": 680,
+    "al": 340,
+    "ca": 160,
+    "c": 380,
+    "cu": 300,
+    "sn": 160,
+    "os": 200,
+    "s": 170,
+    "p": 130,
+    "pb": 120,
+    "au": 120,
+    "u": 60,
+    "yl": 100,
+    "o": 640
+  },
+  "time": 40
+}

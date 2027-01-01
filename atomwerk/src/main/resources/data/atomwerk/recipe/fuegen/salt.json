@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "na": 60,
+    "cl": 60
+  },
+  "result": {
+    "id": "mekanism:salt",
+    "count": 4
+  },
+  "time": 20,
+  "order": 38
+}

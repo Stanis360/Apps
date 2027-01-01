@@ -1,0 +1,12 @@
+{
+  "jei.cobblegengalore.blockgen": "Steingenerator",
+  "jei.cobblegengalore.consumed": "Die Quelle wird verbraucht",
+  "block_gen.tooltip": "Tempo: %s",
+  "block.cobblegengalore.block_gen_stone": "Steingenerator",
+  "block.cobblegengalore.block_gen_copper": "Steingenerator aus Kupfer",
+  "block.cobblegengalore.block_gen_iron": "Steingenerator aus Eisen",
+  "block.cobblegengalore.block_gen_gold": "Steingenerator aus Gold",
+  "block.cobblegengalore.block_gen_emerald": "Steingenerator aus Smaragd",
+  "block.cobblegengalore.block_gen_diamond": "Steingenerator aus Diamant",
+  "block.cobblegengalore.block_gen_netherite": "Steingenerator aus Netherit"
+}

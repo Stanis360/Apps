@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "bigreactors"
+    }
+  ],
+  "type": "atomwerk:fangen",
+  "element": "yl",
+  "amount": 250,
+  "hand": 0,
+  "result": {
+    "id": "bigreactors:yellorium_ingot"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "atomwerk:fangen",
+  "element": "u",
+  "amount": 250,
+  "hand": 0,
+  "result": {
+    "id": "mekanism:ingot_uranium"
+  }
+}

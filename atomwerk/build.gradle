@@ -1,0 +1,85 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+group = 'io.github.stanis360'
+
+base {
+    archivesName = "atomwerk-neoforge-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = neo_version
+
+    runs {
+        client {
+            client()
+            if (project.hasProperty('welt')) programArguments.addAll('--quickPlaySingleplayer', project.property('welt'), '--width', '1280', '--height', '720')
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+    }
+
+    mods {
+        atomwerk {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // Nur die Schnittstelle, JEI selbst bleibt freiwillig.
+    compileOnly "maven.modrinth:jei:${jei_version}"
+    // Ebenso Jade: Status beim Anschauen einer Maschine.
+    compileOnly "maven.modrinth:jade:${jade_version}"
+    // Ebenso AE2: die Leitzentrale liest darüber den Bestand des ME-Netzes.
+    compileOnly("org.appliedenergistics:appliedenergistics2:${ae2_version}") { transitive = false }
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+def expandProps = [
+        mod_id           : mod_id,
+        mod_name         : mod_name,
+        mod_version      : mod_version,
+        minecraft_version: minecraft_version,
+]
+
+tasks.named('processResources', ProcessResources) {
+    inputs.properties expandProps
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand expandProps
+    }
+}
+
+// Das Periodensystem steht im Spielstand. Die Tests fangen deshalb jedes Mal mit einer leeren Tafel an.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst { delete 'run/world/data/atomwerk_tafel.dat' }
+}

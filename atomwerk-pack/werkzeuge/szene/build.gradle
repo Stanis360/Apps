@@ -1,0 +1,19 @@
+// Nur zum Entwickeln: startet den Client mit allen Mods aus run/mods, spielt ein Drehbuch ab und macht Bildschirmfotos.
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+version = '1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = neo_version
+    runs {
+        client {
+            client()
+            jvmArguments.addAll('-Xmx7G', "-Dszene=${findProperty('drehbuch') ?: ''}")
+            programArguments.addAll('--width', "${findProperty('breite') ?: 1280}", '--height', "${findProperty('hoehe') ?: 720}", '--username', 'Test')
+        }
+    }
+    mods { szene { sourceSet sourceSets.main } }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

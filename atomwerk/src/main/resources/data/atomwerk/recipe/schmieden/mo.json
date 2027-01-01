@@ -1,0 +1,13 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "cu": 500,
+    "al": 500
+  },
+  "result": {
+    "id": "atomwerk:probe_mo"
+  },
+  "time": 400,
+  "order": 13,
+  "core": true
+}

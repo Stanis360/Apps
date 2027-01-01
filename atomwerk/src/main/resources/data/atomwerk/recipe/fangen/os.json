@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "atomwerk:fangen",
+  "element": "os",
+  "amount": 250,
+  "hand": 4,
+  "result": {
+    "id": "mekanism:ingot_osmium"
+  }
+}

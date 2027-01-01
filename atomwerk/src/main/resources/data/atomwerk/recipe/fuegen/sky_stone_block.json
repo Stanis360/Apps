@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "si": 120,
+    "fe": 80,
+    "os": 40,
+    "o": 100
+  },
+  "result": {
+    "id": "ae2:sky_stone_block",
+    "count": 4
+  },
+  "time": 20,
+  "order": 10
+}

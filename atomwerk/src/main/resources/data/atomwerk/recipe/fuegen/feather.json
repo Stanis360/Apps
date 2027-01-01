@@ -1,0 +1,15 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "c": 60,
+    "h": 60,
+    "n": 40,
+    "s": 10
+  },
+  "result": {
+    "id": "minecraft:feather",
+    "count": 2
+  },
+  "time": 20,
+  "order": 19
+}

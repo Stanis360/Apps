@@ -1,0 +1,18 @@
+{
+  "type": "atomwerk:spalten",
+  "input": {
+    "tag": "c:cobblestones"
+  },
+  "atoms": {
+    "si": 240,
+    "fe": 130,
+    "al": 90,
+    "ca": 60,
+    "c": 70,
+    "cu": 50,
+    "sn": 30,
+    "os": 30,
+    "o": 300
+  },
+  "time": 40
+}

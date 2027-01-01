@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "RQR",
+    "ARA"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks/cheap"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "A": {
+      "tag": "c:ingots/aluminum"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "result": {
+    "id": "atomwerk:anzeigewand",
+    "count": 1
+  }
+}

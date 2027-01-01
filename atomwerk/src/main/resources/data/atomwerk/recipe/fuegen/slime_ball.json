@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "c": 80,
+    "h": 160,
+    "o": 80
+  },
+  "result": {
+    "id": "minecraft:slime_ball",
+    "count": 1
+  },
+  "time": 20,
+  "order": 21
+}

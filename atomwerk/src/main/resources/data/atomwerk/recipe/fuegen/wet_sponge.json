@@ -1,0 +1,15 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "c": 300,
+    "h": 400,
+    "s": 60,
+    "o": 300
+  },
+  "result": {
+    "id": "minecraft:wet_sponge",
+    "count": 1
+  },
+  "time": 60,
+  "order": 37
+}

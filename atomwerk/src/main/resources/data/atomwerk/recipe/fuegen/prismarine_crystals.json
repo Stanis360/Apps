@@ -1,0 +1,15 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "cu": 60,
+    "si": 80,
+    "o": 120,
+    "p": 30
+  },
+  "result": {
+    "id": "minecraft:prismarine_crystals",
+    "count": 2
+  },
+  "time": 20,
+  "order": 15
+}

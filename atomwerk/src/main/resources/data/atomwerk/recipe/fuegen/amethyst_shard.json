@@ -1,0 +1,14 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "si": 150,
+    "o": 250,
+    "fe": 20
+  },
+  "result": {
+    "id": "minecraft:amethyst_shard",
+    "count": 2
+  },
+  "time": 20,
+  "order": 13
+}

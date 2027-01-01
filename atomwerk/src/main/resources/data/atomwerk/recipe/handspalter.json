@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BSB",
+    "CHC",
+    "CCC"
+  ],
+  "key": {
+    "B": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "C": {
+      "tag": "c:cobblestones"
+    },
+    "H": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "result": {
+    "id": "atomwerk:handspalter",
+    "count": 1
+  }
+}

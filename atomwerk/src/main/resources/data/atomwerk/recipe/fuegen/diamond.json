@@ -1,0 +1,12 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "c": 2500
+  },
+  "result": {
+    "id": "minecraft:diamond",
+    "count": 1
+  },
+  "time": 200,
+  "order": 11
+}

@@ -1,0 +1,15 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "au": 500,
+    "os": 600,
+    "pb": 300,
+    "c": 400
+  },
+  "result": {
+    "id": "minecraft:netherite_scrap",
+    "count": 1
+  },
+  "time": 60,
+  "order": 28
+}

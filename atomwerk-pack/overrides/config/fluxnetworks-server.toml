@@ -1,0 +1,10 @@
+[general]
+	#Flux-Staub gibt es an der Werkbank, siehe kubejs/server_scripts/25_ae2_und_flux.js
+	enableFluxRecipe = false
+
+[energy]
+	#Der Standard von 800.000 FE/t würde große Reaktoren ausbremsen.
+	defaultLimit = 50000000
+	basicTransfer = 200000
+	herculeanTransfer = 2000000
+	gargantuanTransfer = 50000000

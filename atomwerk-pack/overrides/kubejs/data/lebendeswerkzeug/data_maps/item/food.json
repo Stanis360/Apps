@@ -1,0 +1,58 @@
+{
+  "values": {
+    "#c:ingots/aluminum": 40,
+    "#c:storage_blocks/aluminum": 360,
+    "#c:ingots/tin": 40,
+    "#c:storage_blocks/tin": 360,
+    "#c:ingots/lead": 60,
+    "#c:storage_blocks/lead": 540,
+    "#c:ingots/bronze": 70,
+    "#c:storage_blocks/bronze": 630,
+    "#c:ingots/osmium": 100,
+    "#c:storage_blocks/osmium": 900,
+    "#c:ingots/yellorium": 150,
+    "#c:storage_blocks/yellorium": 1350,
+    "#c:ingots/uranium": 150,
+    "#c:storage_blocks/uranium": 1350,
+    "#c:ingots/steel": 150,
+    "#c:storage_blocks/steel": 1350,
+    "#c:ingots/cyanite": 200,
+    "#c:storage_blocks/cyanite": 1800,
+    "#c:ingots/refined_glowstone": 600,
+    "#c:storage_blocks/refined_glowstone": 5400,
+    "#c:ingots/blutonium": 600,
+    "#c:storage_blocks/blutonium": 5400,
+    "#c:ingots/refined_obsidian": {
+      "food": 1200,
+      "boost": 500
+    },
+    "#c:storage_blocks/refined_obsidian": {
+      "food": 10800,
+      "boost": 4500
+    },
+    "#c:ingots/ludicrite": {
+      "food": 5000,
+      "boost": 2000
+    },
+    "#c:storage_blocks/ludicrite": {
+      "food": 45000,
+      "boost": 18000
+    },
+    "#c:ingots/ridiculite": {
+      "food": 10000,
+      "boost": 5000
+    },
+    "#c:storage_blocks/ridiculite": {
+      "food": 90000,
+      "boost": 45000
+    },
+    "#c:ingots/inanite": {
+      "food": 20000,
+      "boost": 10000
+    },
+    "#c:storage_blocks/inanite": {
+      "food": 180000,
+      "boost": 90000
+    }
+  }
+}

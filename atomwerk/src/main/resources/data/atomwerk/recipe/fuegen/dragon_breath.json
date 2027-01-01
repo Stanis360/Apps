@@ -1,0 +1,15 @@
+{
+  "type": "atomwerk:fuegen",
+  "atoms": {
+    "h": 200,
+    "o": 100,
+    "cl": 100,
+    "f": 60
+  },
+  "result": {
+    "id": "minecraft:dragon_breath",
+    "count": 1
+  },
+  "time": 20,
+  "order": 35
+}
